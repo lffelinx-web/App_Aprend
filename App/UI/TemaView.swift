@@ -12,10 +12,10 @@ struct TemaView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 Escena(tema: tema, valores: tema.libre)
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 8) {
                     Text(tema.nombre).font(.titulo(32, .largeTitle)).accessibilityAddTraits(.isHeader)
                     Text(tema.lema)
-                    VStack(spacing: 8) {
+                    VStack(spacing: 6) {
                         fila("Descubre", "Predice y mira", "eye.fill", .descubre)
                         fila("Practica", "Sin ver antes", "pencil", .practica)
                         fila("Reto", "De la vida real", "star.fill", .reto)
@@ -27,7 +27,8 @@ struct TemaView: View {
                         .underline()
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
-                .padding(20)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 12)
             }
         }
         .background(.white)
@@ -56,7 +57,7 @@ struct TemaView: View {
             ForEach(tema.misiones.indices.filter { tema.misiones[$0].tipo == tipo }, id: \.self) { circulo($0) }
         }
         .padding(.horizontal, 12)
-        .padding(.vertical, 8)
+        .padding(.vertical, 5)
         .background(Color.crema, in: .rect(cornerRadius: 14))
     }
 
@@ -83,7 +84,7 @@ struct TemaView: View {
                 Image(systemName: avance.aprobado ? "star.fill" : "flag.fill").font(.system(size: 18, weight: .bold)).foregroundStyle(Color.amarillo).frame(width: 24)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(avance.aprobado ? "Examen aprobado" : "Examen obligatorio").font(.titulo(18, .headline))
-                    Text(avance.aprobado ? "Puedes repetirlo cuando quieras" : siguiente.map { "Abre el tema \($0.numero): \($0.nombre). Si ya sabes, preséntalo directo." } ?? "Es el último del grado")
+                    Text(avance.aprobado ? "Puedes repetirlo cuando quieras" : siguiente.map { "Abre: \($0.nombre)" } ?? "Es el último del grado")
                         .font(.texto(14, .footnote))
                         .multilineTextAlignment(.leading)
                 }
@@ -91,7 +92,8 @@ struct TemaView: View {
                 Image(systemName: "chevron.right").font(.system(size: 15, weight: .bold))
             }
             .foregroundStyle(.white)
-            .padding(12)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
             .background(Color.tinta, in: .rect(cornerRadius: 14))
         }
         .buttonStyle(.plain)

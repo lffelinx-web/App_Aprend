@@ -26,10 +26,21 @@ struct ExamenView: View {
             }
         }
         .barra(titulo, fondo: .tinta, clara: true)
-        .navigationBarBackButtonHidden(paso == .superado)
+        .navigationBarBackButtonHidden(paso != .taller)
         .toolbar {
             if case .ejercicio = paso {
-                ToolbarItem(placement: .topBarTrailing) { Button("Piezas") { paso = .taller }.tint(.amarillo) }
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { paso = .taller } label: {
+                        Image(systemName: "chevron.left")
+                            .font(.system(size: 17, weight: .bold))
+                            .foregroundStyle(.white)
+                            .frame(width: 44, height: 44)
+                            .background(Color.morado, in: .circle)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Volver a las piezas")
+                }
+                .sinFondoDelSistema()
             }
         }
         .sensoryFeedback(trigger: respuesta?.bien) { _, bien in bien.map { $0 ? .success : .warning } }
@@ -254,13 +265,9 @@ private struct SuperadoView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Canvas { gc, tam in
-                    var c = gc
-                    c.scaleBy(x: tam.width / 390, y: tam.width / 390)
-                    paisaje(Lienzo(gc: c))
-                }
-                .aspectRatio(390.0 / 330, contentMode: .fit)
-                .accessibilityHidden(true)
+                Paisaje(apertura: abierta ? 1 : 0)
+                    .aspectRatio(390.0 / 330, contentMode: .fit)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 14) {
                     Text(tema.examen.reparado).font(.titulo(36, .largeTitle)).accessibilityAddTraits(.isHeader)
                     Text("Dominaste \(tema.nombre): \(tema.examen.logro)").font(.texto(17))
@@ -291,8 +298,26 @@ private struct SuperadoView: View {
         }
         .onAppear { withAnimation(sinMovimiento ? nil : .bouncy(duration: 0.9).delay(0.4)) { abierta = true } }
     }
+}
 
-    private func paisaje(_ l: Lienzo) {
+/// El camino que se abre. La barrera se levanta de forma animada.
+private struct Paisaje: View, Animatable {
+    var apertura: Double
+
+    var animatableData: Double {
+        get { apertura }
+        set { apertura = newValue }
+    }
+
+    var body: some View {
+        Canvas { gc, tam in
+            var c = gc
+            c.scaleBy(x: tam.width / 390, y: tam.width / 390)
+            dibujar(Lienzo(gc: c))
+        }
+    }
+
+    private func dibujar(_ l: Lienzo) {
         l.rect(0, 0, 390, 330, Color(hex: 0x7FD0F5))
         l.elipse(300, 76, 52, 52, Color(hex: 0xFFF3B0))
         l.forma("M0 190Q70 70 128 90L160 80Q230 130 260 190z", Color(hex: 0x8FA9E0))
@@ -304,7 +329,7 @@ private struct SuperadoView: View {
         l.agave(318, 250, 0.95)
         l.agave(340, 314, 1.3)
         l.agave(34, 240, 0.8)
-        l.barrera(76, 246, abierta: abierta, escala: 1.7)
+        l.barrera(76, 246, apertura: apertura, escala: 1.7)
     }
 }
 

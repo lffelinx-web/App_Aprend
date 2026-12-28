@@ -48,7 +48,7 @@ struct MisionView: View {
             .onChange(of: fase) { withAnimation { lector.scrollTo("arriba", anchor: .top) } }
         }
         .background(.white)
-        .pie { pie }
+        .pie(visible: fase != .predice) { pie }
         .barra("Misión \(indice + 1): \(mision.titulo)")
         .sensoryFeedback(.success, trigger: fase) { _, nueva in nueva == .porque }
         .onChange(of: valores) {
@@ -80,7 +80,7 @@ struct MisionView: View {
                     eleccion = i
                     fase = .experimenta
                 }
-                .buttonStyle(BotonOpcion(alto: 60, tam: 20))
+                .buttonStyle(BotonOpcion(alto: 50, tam: 20))
                 .marcaCorrecta(i == p.correcta)
             }
             Text("Elige lo que crees. Aquí equivocarse no resta nada: sirve para descubrir.").font(.texto(15, .subheadline))

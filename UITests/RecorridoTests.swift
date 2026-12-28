@@ -106,6 +106,7 @@ final class RecorridoTests: XCTestCase {
         tocar("correcta")
         tocar("Ver el resultado")
         aparece("Elevador reparado")
+        Thread.sleep(forTimeInterval: 1) // la barrera termina de levantarse
         captura("16-superado")
         tocar("Abrir Fracciones y decimales")
         aparece("El mismo pedazo, escrito de dos formas.")

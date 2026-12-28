@@ -155,7 +155,7 @@ private struct Mapa: View {
         l.linea(via, .white, 4, guiones: [12, 14])
         for i in 0..<12 {
             l.agave(i.isMultiple(of: 2) ? w - 38 : 36, y(i) + (i == 0 ? 66 : 16), i.isMultiple(of: 3) ? 1 : 0.85)
-            if i < 11 { l.barrera((x(i) + x(i + 1)) / 2, (y(i) + y(i + 1)) / 2 - 8, abierta: progreso.estado(paradas[i]) == .dominado) }
+            if i < 11 { l.barrera((x(i) + x(i + 1)) / 2, (y(i) + y(i + 1)) / 2 - 8, apertura: progreso.estado(paradas[i]) == .dominado ? 1 : 0) }
         }
     }
 }

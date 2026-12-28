@@ -87,10 +87,11 @@ struct Lienzo {
         }
     }
 
-    func barrera(_ x: Double, _ y: Double, abierta: Bool, escala: Double = 0.78) {
+    /// `apertura` va de 0 (cerrada) a 1 (levantada).
+    func barrera(_ x: Double, _ y: Double, apertura: Double, escala: Double = 0.78) {
         en(x, y, escala: escala) { l in
             l.rect(-13, 22, 26, 22, .tinta, radio: 5)
-            l.en(0, 28, giro: abierta ? -72 : 0) { b in
+            l.en(0, 28, giro: -72 * apertura) { b in
                 b.rect(-6, -62, 12, 62, .white, radio: 5)
                 b.rect(-6, -50, 12, 12, .rosa)
                 b.rect(-6, -26, 12, 12, .rosa)

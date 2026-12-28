@@ -32,7 +32,7 @@ Para agregar un tema: escribir su archivo en `App/Core/Temas` siguiendo la [fich
 
 ## Compilación
 
-El proyecto se genera con XcodeGen y se compila en GitHub Actions sobre macOS, sin necesidad de una Mac propia. Cada subida corre las pruebas y deja en la ejecución un IPA sin firmar y las **Capturas** de pantalla.
+El proyecto se genera con XcodeGen y se compila en GitHub Actions sobre macOS, sin necesidad de una Mac propia. Cada subida corre las pruebas y deja un IPA sin firmar. Las pantallas de la última versión se ven en la [rama `capturas`](../../tree/capturas).
 
 En una Mac: `brew install xcodegen && xcodegen generate && open Aprend.xcodeproj`. El núcleo también se prueba sin Xcode con `swift test`.
 

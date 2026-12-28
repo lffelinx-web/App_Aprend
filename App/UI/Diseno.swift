@@ -90,6 +90,14 @@ struct Operacion: View {
     }
 }
 
+extension ToolbarContent {
+    /// iOS 26 pone un fondo de cristal a cada botón de la barra; aquí el botón ya trae el suyo.
+    @ToolbarContentBuilder
+    func sinFondoDelSistema() -> some ToolbarContent {
+        if #available(iOS 26, *) { sharedBackgroundVisibility(.hidden) } else { self }
+    }
+}
+
 extension View {
     /// Barra de navegación del color de cada sección.
     func barra(_ titulo: String, fondo: Color = .amarillo, clara: Bool = false) -> some View {
@@ -102,13 +110,15 @@ extension View {
     }
 
     /// Zona fija de abajo, al alcance del pulgar.
-    func pie<Contenido: View>(fondo: Color = .white, @ViewBuilder _ contenido: () -> Contenido) -> some View {
+    func pie<Contenido: View>(fondo: Color = .white, visible: Bool = true, @ViewBuilder _ contenido: () -> Contenido) -> some View {
         safeAreaInset(edge: .bottom, spacing: 0) {
-            VStack(spacing: 12, content: contenido)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 12)
-                .frame(maxWidth: .infinity)
-                .background(fondo)
+            if visible {
+                VStack(spacing: 12, content: contenido)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 12)
+                    .frame(maxWidth: .infinity)
+                    .background(fondo)
+            }
         }
     }
 }
