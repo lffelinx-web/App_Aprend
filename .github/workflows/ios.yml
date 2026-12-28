@@ -55,7 +55,9 @@ jobs:
           cp -R build/Build/Products/Release-iphoneos/Aprend.app entrega/Payload/
           VERSION=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' entrega/Payload/Aprend.app/Info.plist)
           cd entrega && zip -qry "Aprend-$VERSION-sin-firmar.ipa" Payload
+      # Guardar estas copias es opcional: si GitHub falla aquí, la app se envía igual.
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: Aprend-sin-firmar
           path: entrega/*.ipa
@@ -64,6 +66,7 @@ jobs:
         run: xcrun xcresulttool export attachments --path TestResults.xcresult --output-path capturas && sips -Z 1311 capturas/*.png >/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true
         with:
           name: Capturas
           path: capturas
