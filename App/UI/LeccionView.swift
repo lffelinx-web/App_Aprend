@@ -291,7 +291,8 @@ private struct ClaseView: View {
     private static func marcado(_ texto: String) -> AttributedString {
         Frase.partes(texto).reduce(into: AttributedString()) { todo, parte in
             guard let tinta = parte.tinta else { return todo += AttributedString(parte.texto) }
-            var pedazo = AttributedString("\u{2009}\(parte.texto)\u{2009}")
+            // Espacios que no se parten: si no, queda una rayita de color al final del renglón.
+            var pedazo = AttributedString("\u{202F}\(parte.texto)\u{202F}")
             pedazo.font = .fuerte(19, .title3)
             pedazo.backgroundColor = tinta == .rosa ? Color(hex: 0xFFB9CF) : .amarillo
             todo += pedazo

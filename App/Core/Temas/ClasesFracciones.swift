@@ -228,14 +228,14 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("0.5 son *5 de 10* partes.", juntar(
-                    juntar([.texto("0.5  =", 70, 150, 50)], Trazo.fraccion(5, 10, x: 178, y: 136, 64, .amarillo, en: 0.6)).fijos,
+                    juntar([.texto("0.5 =", 74, 150, 50)], Trazo.fraccion(5, 10, x: 178, y: 136, 64, .amarillo, en: 0.6)).fijos,
                     Trazo.barra(x: 31, y: 250, ancho: 280, alto: 46, partes: 10, llenas: 5, en: 1.4).fijos), ve: "0.5 = 5/10. Una barra de 10 partes con 5 pintadas."),
                 Frase("5 es la mitad de 10. Así que también es ~un medio~.", juntar(
                     [.texto("=", 246, 150, 50)], Trazo.fraccion(1, 2, x: 292, y: 136, 64, .rosa, en: 0.4), Trazo.barra(x: 31, y: 316, ancho: 280, alto: 46, partes: 2, llenas: 1, .rosa, en: 1.2)), ve: "También es 1/2. Otra barra pintada a la mitad llega al mismo lugar."),
             ]),
             Paso(frases: [
                 Frase("Con dos lugares son *centésimos*: el entero partido en 100.", juntar(
-                    [.texto("0.25  =", 78, 170, 46)], Trazo.fraccion(25, 100, x: 196, y: 156, 56, .amarillo, en: 0.8)).fijos, ve: "0.25 = 25/100."),
+                    [.texto("0.25 =", 82, 170, 46)], Trazo.fraccion(25, 100, x: 196, y: 156, 56, .amarillo, en: 0.8)).fijos, ve: "0.25 = 25/100."),
                 Frase("4 veces 25 hacen 100. Por eso también es ~un cuarto~.", juntar(
                     [.texto("25 + 25 + 25 + 25 = 100", 171, 310, 28), .texto("=", 256, 170, 46, en: 0.9)], Trazo.fraccion(1, 4, x: 304, y: 156, 56, .rosa, en: 1.2)), ve: "25 + 25 + 25 + 25 = 100. 0.25 también es 1/4."),
             ]),
