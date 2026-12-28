@@ -189,7 +189,15 @@ struct InstruccionView: View {
         RenglonesLayout(espacio: 7, entreRenglones: 4) {
             ForEach(Array(palabras.enumerated()), id: \.offset) { _, palabra in
                 switch palabra.papel {
-                case .texto: NumeroView(texto: palabra.texto, tam: 26)
+                case .texto:
+                    if palabra.texto.hasSuffix("?"), NumeroView.partes(String(palabra.texto.dropLast())) != nil {
+                        HStack(spacing: 2) {
+                            NumeroView(texto: String(palabra.texto.dropLast()), tam: 26)
+                            Text("?").font(.titulo(26))
+                        }
+                    } else {
+                        NumeroView(texto: palabra.texto, tam: 26)
+                    }
                 case .salida: ficha(palabra.texto).background(Color(hex: 0xFFB9CF), in: .rect(cornerRadius: 9))
                     .overlay { RoundedRectangle(cornerRadius: 9).strokeBorder(Color(hex: 0xE0336D), lineWidth: 3) }
                 case .llegada: ficha(palabra.texto).foregroundStyle(.white).background(Color.tinta, in: .rect(cornerRadius: 9))
@@ -201,8 +209,8 @@ struct InstruccionView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
-        .background(.white, in: .rect(cornerRadius: 18))
-        .shadow(color: .tinta.opacity(0.22), radius: 5, y: 3)
+        // La sombra va solo en la tarjeta: puesta sobre todo, también ensuciaba las letras.
+        .background { RoundedRectangle(cornerRadius: 18).fill(.white).shadow(color: .tinta.opacity(0.22), radius: 5, y: 3) }
         .accessibilityElement()
         .accessibilityLabel(ejercicio.instruccion)
         .accessibilityAddTraits(.isHeader)
@@ -266,6 +274,8 @@ private struct ElevadorTactil: View {
     let elevador: Elevador
     @Binding var partida: Partida
     @Environment(\.accessibilityReduceMotion) private var sinMovimiento
+    /// Falso cuando el examen ya calificó.
+    @Environment(\.isEnabled) private var activo
 
     private var piezas: Int { partida.piezas }
     private var piso: Int { elevador.piso(piezas) }
@@ -284,7 +294,7 @@ private struct ElevadorTactil: View {
                 VStack(spacing: 10) {
                     tarjeta
                     movidas.frame(maxHeight: .infinity, alignment: .top)
-                    bandeja
+                    if activo { bandeja }
                 }
                 .padding(.vertical, 12)
                 .padding(.trailing, 12)
@@ -372,6 +382,7 @@ private struct ElevadorTactil: View {
                 Text(quita ? "Toca \(una) para quitar\(elevador.pieza == .globo ? "lo" : "la")" : "Toca \(una) para \(elevador.sube ? "subir" : "bajar") un piso")
                     .font(.fuerte(15, .subheadline))
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                 if quita {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 3), spacing: 4) {
                         ForEach(0..<max(quedan, 0), id: \.self) { _ in PiezaView(pieza: elevador.pieza).frame(width: 36, height: 50) }
