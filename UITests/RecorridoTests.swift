@@ -63,6 +63,7 @@ final class RecorridoTests: XCTestCase {
         tocar("¡A practicar!")
 
         captura("38-ejercicio-1")
+        XCTAssertTrue(app.buttons["Poner un globo"].isHittable, "El globo debe estar a la vista")
         XCTAssertFalse(app.buttons["Seguir"].isEnabled)
         tocar("Poner un globo", veces: 4)
         captura("39-ejercicio-1-pasado")

@@ -131,6 +131,7 @@ private struct ElevadorTactil: View {
                 .padding(.trailing, 14)
                 .padding(.leading, 194)
             }
+            .frame(width: g.size.width, height: g.size.height, alignment: .topLeading)
         }
         .clipped()
     }
@@ -154,7 +155,7 @@ private struct ElevadorTactil: View {
                     .frame(width: 84, height: p - 4)
                     .offset(x: 60, y: y(meta) + 2)
             }
-            Color(hex: 0xB9B7C6).frame(width: 3, height: 1000).offset(x: 100, y: y(piso) - 996)
+            Color(hex: 0xB9B7C6).frame(width: 3, height: max(0, y(piso) + 4)).offset(x: 100)
             HStack(spacing: 5) {
                 Color(hex: 0xFFD9E5).clipShape(.rect(cornerRadius: 3))
                 Color(hex: 0xFFB9CF).clipShape(.rect(cornerRadius: 3))
