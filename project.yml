@@ -54,4 +54,6 @@ schemes:
         AprendTests: [test]
         AprendUITests: [test]
     test:
+      # Conectar el depurador tardaba más que el límite en las Mac de GitHub.
+      debugEnabled: false
       targets: [AprendTests, AprendUITests]
