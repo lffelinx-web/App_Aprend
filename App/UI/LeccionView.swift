@@ -161,90 +161,157 @@ struct BotonBarra: View {
     }
 }
 
-/// Un paso de la clase: pizarrón arriba, Gis al frente y subtítulos abajo.
+/// Un paso de la clase. En cada frase primero se dibuja el pizarrón y, cuando termina, habla Gis:
+/// así nunca hay que elegir entre mirar el dibujo y leer.
 private struct ClaseView: View {
+    private struct Turno: Equatable { var frase = 0, vuelta = 0 }
+
     let leccion: Leccion
     let indice: Int
     let salir: () -> Void
     let anterior: () -> Void
     let seguir: () -> Void
-    @State private var vuelta = 0
+    @State private var turno = Turno()
+    @State private var yaHabla = false
     @State private var elegido: Int?
+    @Environment(\.accessibilityReduceMotion) private var sinMovimiento
+    @Environment(\.accessibilityVoiceOverEnabled) private var conVoiceOver
 
     private var paso: Paso { leccion.pasos[indice] }
+    private var frase: Frase { paso.frases[turno.frase] }
+    private var ultima: Bool { turno.frase == paso.frases.count - 1 }
+    private var habla: Bool { yaHabla || Pruebas.quietas }
     private var acerto: Bool { paso.toque.map { $0.correcto == elegido } ?? true }
+    private var celebra: Bool { paso.toque != nil && acerto }
 
-    private var subtitulo: String {
-        guard let toque = paso.toque, elegido != nil else { return paso.subtitulo }
+    private var texto: String {
+        guard let toque = paso.toque, elegido != nil else { return frase.texto }
         return acerto ? toque.bien : toque.casi
     }
 
+    /// Todo lo que se dice en la clase: el globo mide siempre lo que ocupa lo más largo, y el pizarrón no brinca.
+    private var textos: [String] { leccion.pasos.flatMap { p in p.frases.map(\.texto) + (p.toque.map { [$0.bien, $0.casi] } ?? []) } }
+
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 12) {
-                BotonBarra(icono: "xmark", nombre: "Salir de la clase", fondo: .morado, letra: .white, accion: salir)
-                HStack(spacing: 4) {
-                    ForEach(leccion.pasos.indices, id: \.self) { i in Capsule().fill(i <= indice ? Color.amarillo : .morado).frame(height: 10) }
+        GeometryReader { g in
+            let figura = min(140, g.size.height * 0.185)
+            VStack(spacing: 0) {
+                barra
+                PizarronView(trazos: frase.trazos, previos: paso.previos(turno.frase), descripcion: frase.ve, terminado: yaHabla, toque: habla ? paso.toque : nil, elegido: elegido) { elegido = $0 }
+                    .id("\(turno.frase)-\(turno.vuelta)")
+                    .padding(.horizontal, 14)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                globo
+                    .padding(.horizontal, 14)
+                    .padding(.top, 10)
+                HStack(alignment: .bottom) {
+                    GisView(cara: celebra ? .risa : habla ? paso.cara : .feliz, pose: celebra ? .arriba : habla ? paso.pose : .gis).frame(width: figura)
+                    Spacer()
+                    if paso.voz == .vale { Vale(sonrie: paso.valeSonrie).frame(width: figura * 0.95) }
                 }
-                .accessibilityElement()
-                .accessibilityLabel("Paso \(indice + 1) de \(leccion.pasos.count)")
+                .padding(.horizontal, 14)
+                .padding(.top, 20)
+                .background(alignment: .bottom) { Self.piso.frame(height: figura * 0.36) }
+                botones
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
-            GeometryReader { g in
-                let figura = min(176, g.size.height * 0.31)
-                ZStack(alignment: .bottom) {
-                    Color(hex: 0x3A2852).frame(height: figura * 0.36)
-                    PizarronView(trazos: paso.trazos, descripcion: paso.descripcion, toque: paso.toque, elegido: elegido) { elegido = $0 }
-                        .id(vuelta)
-                        .padding(.horizontal, 14)
-                        .frame(maxHeight: g.size.height - figura * 0.86)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-                    HStack(alignment: .bottom) {
-                        GisView(cara: paso.toque != nil && elegido != nil && acerto ? .risa : paso.cara, pose: paso.toque != nil && elegido != nil && acerto ? .arriba : paso.pose)
-                            .frame(width: figura)
-                        Spacer()
-                        if paso.voz == .vale { Vale(sonrie: paso.valeSonrie).frame(width: figura * 0.95) }
-                    }
-                    .padding(.horizontal, 12)
-                    .allowsHitTesting(false)
-                }
-            }
-            subtitulos
         }
         .background(Color(hex: 0x5B4378).ignoresSafeArea())
         .sensoryFeedback(trigger: elegido) { _, nuevo in nuevo == nil ? nil : acerto ? .success : .warning }
+        .task(id: turno) { await esperarAlPizarron() }
     }
 
-    private var subtitulos: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(paso.toque != nil ? "Te toca" : paso.voz == .vale ? "Vale" : "Gis")
-                    .font(.titulo(16, .headline))
-                    .foregroundStyle(paso.voz == .vale ? Color(hex: 0xFF9DB5) : .amarillo)
-                Text(subtitulo)
-                    .font(.texto(20, .title3))
-                    .foregroundStyle(.white)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .frame(maxWidth: .infinity, minHeight: 104, alignment: .topLeading)
-            .accessibilityElement(children: .combine)
-            HStack(spacing: 10) {
-                boton("chevron.left", "Paso anterior", anterior)
-                boton("arrow.counterclockwise", "Repetir este paso") {
-                    elegido = nil
-                    vuelta += 1
+    private static let piso = Color(hex: 0x3A2852)
+
+    private func esperarAlPizarron() async {
+        let dibujo = frase.trazos.map(\.fin).max() ?? 0
+        // Sin animación el dibujo aparece completo, pero de todos modos va antes que la explicación.
+        try? await Task.sleep(for: .seconds(conVoiceOver ? 0 : sinMovimiento ? 0.9 : dibujo + 0.35))
+        if !Task.isCancelled { hablar() }
+    }
+
+    private func hablar() {
+        guard !yaHabla else { return }
+        withAnimation(.easeOut(duration: 0.25)) { yaHabla = true }
+        AccessibilityNotification.Announcement(Frase.limpio(frase.texto)).post()
+    }
+
+    private func ir(a frase: Int) {
+        yaHabla = false
+        elegido = nil
+        turno = Turno(frase: frase, vuelta: turno.vuelta + 1)
+    }
+
+    private var barra: some View {
+        HStack(spacing: 12) {
+            BotonBarra(icono: "xmark", nombre: "Salir de la clase", fondo: .morado, letra: .white, accion: salir)
+            HStack(spacing: 4) {
+                ForEach(leccion.pasos.indices, id: \.self) { i in
+                    let avance = i < indice ? 1 : i > indice ? 0 : Double(turno.frase + 1) / Double(paso.frases.count)
+                    Color.morado
+                        .overlay(alignment: .leading) { Color.amarillo.scaleEffect(x: avance, anchor: .leading) }
+                        .clipShape(.capsule)
+                        .frame(height: 10)
                 }
-                Button(paso.boton, action: seguir)
-                    .buttonStyle(BotonGrande(fondo: .amarillo, letra: .tinta))
-                    .disabled(!acerto)
-                    .opacity(acerto ? 1 : 0.35)
             }
+            .accessibilityElement()
+            .accessibilityLabel("Paso \(indice + 1) de \(leccion.pasos.count)")
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+    }
+
+    private var globo: some View {
+        ZStack(alignment: .leading) {
+            ForEach(textos.indices, id: \.self) { dicho(textos[$0], titulo: " ").hidden() }
+            dicho(texto, titulo: paso.toque != nil ? "Te toca" : paso.voz == .vale ? "Vale" : "Gis")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .background(.white, in: .rect(cornerRadius: 20))
+        .overlay(alignment: paso.voz == .vale ? .bottomTrailing : .bottomLeading) {
+            Triangulo().fill(.white).frame(width: 28, height: 16).padding(.horizontal, 52).offset(y: 15)
+        }
+        .opacity(habla ? 1 : 0)
+        .accessibilityElement()
+        .accessibilityLabel(Frase.limpio(texto))
+        .accessibilityAddTraits(.isStaticText)
+        .accessibilityHidden(!habla)
+    }
+
+    private func dicho(_ texto: String, titulo: String) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(titulo).font(.titulo(15, .subheadline)).foregroundStyle(paso.voz == .vale ? Color(hex: 0xB3124A) : .morado)
+            Text(Self.marcado(texto)).font(.texto(19, .title3)).foregroundStyle(Color.tinta).lineSpacing(3)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// La palabra clave lleva el color de su dibujo en el pizarrón.
+    private static func marcado(_ texto: String) -> AttributedString {
+        Frase.partes(texto).reduce(into: AttributedString()) { todo, parte in
+            guard let tinta = parte.tinta else { return todo += AttributedString(parte.texto) }
+            var pedazo = AttributedString("\u{2009}\(parte.texto)\u{2009}")
+            pedazo.font = .fuerte(19, .title3)
+            pedazo.backgroundColor = tinta == .rosa ? Color(hex: 0xFFB9CF) : .amarillo
+            todo += pedazo
+        }
+    }
+
+    private var botones: some View {
+        HStack(spacing: 10) {
+            boton("chevron.left", "Paso anterior") { turno.frase > 0 ? ir(a: turno.frase - 1) : anterior() }
+            boton("arrow.counterclockwise", "Repetir este paso") { ir(a: turno.frase) }
+            // Mientras se dibuja, el mismo botón adelanta la explicación.
+            Button(ultima ? paso.boton : "Seguir") { !habla ? hablar() : ultima ? seguir() : ir(a: turno.frase + 1) }
+                .buttonStyle(BotonGrande(fondo: habla ? .amarillo : .morado, letra: habla ? .tinta : .white))
+                .disabled(habla && !acerto)
+                .opacity(habla && !acerto ? 0.35 : 1)
         }
         .padding(.horizontal, 20)
-        .padding(.top, 16)
+        .padding(.top, 10)
         .padding(.bottom, 12)
-        .background(Color.tinta.ignoresSafeArea(edges: .bottom))
+        .background(Self.piso.ignoresSafeArea(edges: .bottom))
     }
 
     private func boton(_ icono: String, _ nombre: String, _ accion: @escaping () -> Void) -> some View {

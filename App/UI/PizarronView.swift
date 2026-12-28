@@ -3,11 +3,15 @@ import SwiftUI
 /// Pizarrón donde los trazos aparecen poco a poco, como si alguien los dibujara.
 struct PizarronView: View {
     let trazos: [Trazo]
+    /// Lo que ya estaba dibujado. Se atenúa para que resalte lo nuevo, menos lo fijo.
+    var previos: [Trazo] = []
     let descripcion: String
     var ancho = 342.0
     var alto = 410.0
     /// Falso para mostrarlo ya terminado, como en los apuntes.
     var animado = true
+    /// Verdadero para acabar de golpe lo que falte por dibujar.
+    var terminado = false
     var toque: Paso.Toque?
     var elegido: Int?
     var tocar: (Int) -> Void = { _ in }
@@ -16,13 +20,15 @@ struct PizarronView: View {
     @Environment(\.accessibilityReduceMotion) private var sinMovimiento
 
     private var fin: Double { trazos.map(\.fin).max() ?? 0 }
-    private var completo: Bool { !animado || sinMovimiento || Pruebas.activas }
+    private var completo: Bool { !animado || sinMovimiento || Pruebas.quietas }
 
     var body: some View {
         GeometryReader { g in
             let k = g.size.width / ancho
             ZStack(alignment: .topLeading) {
-                DibujoGis(trazos: trazos, ancho: ancho, tiempo: completo ? fin : tiempo)
+                if !previos.isEmpty { DibujoGis(trazos: previos, ancho: ancho, tiempo: .greatestFiniteMagnitude, atenuado: true) }
+                // Un segundo de más distingue «terminado» del final normal, y así la animación en curso se corta.
+                DibujoGis(trazos: trazos, ancho: ancho, tiempo: completo || terminado ? fin + 1 : tiempo)
                 if let toque {
                     ForEach(toque.lugares.indices, id: \.self) { i in
                         Button { tocar(i) } label: { lugar(i, toque) }
@@ -63,6 +69,7 @@ private struct DibujoGis: View, Animatable {
     let trazos: [Trazo]
     let ancho: Double
     var tiempo: Double
+    var atenuado = false
 
     var animatableData: Double {
         get { tiempo }
@@ -74,6 +81,7 @@ private struct DibujoGis: View, Animatable {
             var c = gc
             c.scaleBy(x: tam.width / ancho, y: tam.width / ancho)
             for trazo in trazos where tiempo > trazo.inicio || tiempo >= trazo.fin {
+                c.opacity = atenuado && !trazo.fijo ? 0.4 : 1
                 pintar(trazo, c, avance: trazo.duracion == 0 ? 1 : min(1, (tiempo - trazo.inicio) / trazo.duracion))
             }
         }
@@ -84,6 +92,7 @@ private struct DibujoGis: View, Animatable {
         case .gis: Color(hex: 0xFBF7E6)
         case .amarillo: .amarillo
         case .rosa: Color(hex: 0xFF8FAB)
+        case .tenue: Color(hex: 0xFBF7E6).opacity(0.3)
         }
     }
 
@@ -94,13 +103,13 @@ private struct DibujoGis: View, Animatable {
         case let .linea(svg, grosor):
             c.stroke(Lienzo.camino(svg).trimmedPath(from: 0, to: avance), with: .color(tinta), style: StrokeStyle(lineWidth: grosor, lineCap: .round, lineJoin: .round))
         case let .puntos(svg):
-            c.opacity = avance
+            c.opacity *= avance
             c.stroke(Lienzo.camino(svg), with: .color(tinta), style: StrokeStyle(lineWidth: 4, lineCap: .round, dash: [3, 13]))
         case let .relleno(svg):
-            c.opacity = avance
+            c.opacity *= avance
             c.fill(Lienzo.camino(svg), with: .color(tinta))
         case let .texto(t, x, y, tam, ancla):
-            c.opacity = avance
+            c.opacity *= avance
             let texto = c.resolve(Text(t).font(.custom("GochiHand-Regular", fixedSize: tam)).foregroundStyle(tinta))
             let limite = CGSize(width: 1000, height: 300), medida = texto.measure(in: limite)
             let inicio = switch ancla {

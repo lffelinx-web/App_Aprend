@@ -11,8 +11,11 @@ enum Ruta: Hashable {
 enum Pruebas {
     #if DEBUG
     static let activas = ProcessInfo.processInfo.arguments.contains("-pruebas")
+    /// «-con-pizarron» deja que el pizarrón se dibuje a su ritmo.
+    static let quietas = activas && !ProcessInfo.processInfo.arguments.contains("-con-pizarron")
     #else
     static let activas = false
+    static let quietas = false
     #endif
 }
 

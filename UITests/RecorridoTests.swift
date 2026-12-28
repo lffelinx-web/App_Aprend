@@ -44,12 +44,13 @@ final class RecorridoTests: XCTestCase {
         tocar("clase-0")
         captura("03-clase-portada")
         tocar("Empezar la clase")
-        tocar("Seguir", veces: 3)
+        tocar("Seguir", veces: 7)
         tocar("Lugar vacío 1, de arriba abajo")
         XCTAssertFalse(app.buttons["Seguir"].isEnabled)
         tocar("correcta")
         tocar("Seguir")
         tocar("¿Tiene razón?")
+        tocar("Seguir")
         tocar("¡A practicar!")
 
         captura("04-ejercicio-1")
@@ -90,10 +91,11 @@ final class RecorridoTests: XCTestCase {
     func testEjerciciosDeFracciones() {
         abrir("-signos-aprobado", "-ir", "fracciones", "0")
         tocar("Empezar la clase")
-        tocar("Seguir", veces: 4)
+        tocar("Seguir", veces: 7)
         tocar("correcta")
         tocar("Seguir")
         tocar("¿Tiene razón?")
+        tocar("Seguir")
         tocar("¡A practicar!")
         tocar("Parte 2 de 4")
         tocar("Comprobar")
@@ -128,14 +130,28 @@ final class RecorridoTests: XCTestCase {
         aparece("Tu apunte de hoy")
     }
 
+    /// Con el pizarrón a su ritmo: Gis calla mientras se dibuja y habla al terminar.
+    func testPrimeroElPizarronYDespuesGis() {
+        abrir("-con-pizarron", "-ir", "signos", "0")
+        tocar("Empezar la clase")
+        let frase = app.staticTexts["En la sierra amaneció a 3 grados."].firstMatch
+        captura("09-pizarron-1")
+        XCTAssertTrue(frase.waitForExistence(timeout: 20))
+        captura("09-pizarron-2-gis")
+        tocar("Seguir")
+        XCTAssertFalse(frase.exists)
+        aparece("Después bajó 5. ¿En cuánto quedó?")
+        captura("09-pizarron-3")
+    }
+
     private func recorrer(_ tema: String, _ clases: ClosedRange<Int>, desde numero: Int) {
         for clase in clases {
             abrir("-signos-aprobado", "-ir", tema, "\(clase)")
             tocar("Empezar la clase")
             var paso = 1
-            while !app.buttons["resolver"].exists, paso < 9 {
+            while !app.buttons["resolver"].exists, paso < 20 {
                 if app.buttons["correcta"].exists { tocar("correcta") }
-                captura("\(numero + clase)-\(tema)-\(clase + 1)-paso-\(paso)")
+                captura("\(numero + clase)-\(tema)-\(clase + 1)-paso-\(paso < 10 ? "0" : "")\(paso)")
                 let boton = ["Seguir", "¿Tiene razón?", "Explícame", "¿Se vale?", "¡A practicar!"].first { app.buttons[$0].exists }
                 XCTAssertNotNil(boton)
                 tocar(boton ?? "Seguir")

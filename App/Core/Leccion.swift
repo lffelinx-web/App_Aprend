@@ -19,7 +19,38 @@ struct Leccion {
 enum Cara { case feliz, risa, piensa, sorpresa, anima }
 enum Pose { case gis, baja, saluda, barbilla, arriba }
 
-/// Un momento de la clase: un dibujo en el pizarrón y un subtítulo.
+/// Una idea corta. Primero se dibuja en el pizarrón y, cuando termina, alguien la dice.
+struct Frase {
+    /// Lo que se dice. `*así*` se marca en amarillo y `~así~` en rosa, como el dibujo del que habla.
+    let texto: String
+    let trazos: [Trazo]
+    /// Lo que se ve en el pizarrón, para VoiceOver.
+    let ve: String
+
+    init(_ texto: String, _ trazos: [Trazo], ve: String) {
+        self.texto = texto
+        self.trazos = trazos
+        self.ve = ve
+    }
+
+    /// El texto sin las marcas de color.
+    static func limpio(_ texto: String) -> String { texto.filter { $0 != "*" && $0 != "~" } }
+
+    /// El texto en pedazos, cada uno con su color.
+    static func partes(_ texto: String) -> [(texto: String, tinta: Trazo.Tinta?)] {
+        var partes: [(texto: String, tinta: Trazo.Tinta?)] = [], actual = "", tinta: Trazo.Tinta?
+        for c in texto {
+            guard c == "*" || c == "~" else { actual.append(c); continue }
+            if !actual.isEmpty { partes.append((actual, tinta)) }
+            actual = ""
+            tinta = tinta == nil ? (c == "*" ? .amarillo : .rosa) : nil
+        }
+        if !actual.isEmpty { partes.append((actual, tinta)) }
+        return partes
+    }
+}
+
+/// Un momento de la clase, dicho en una o más frases sobre el mismo pizarrón.
 struct Paso {
     enum Voz { case gis, vale }
 
@@ -33,21 +64,22 @@ struct Paso {
     }
 
     var voz = Voz.gis
-    let subtitulo: String
+    let frases: [Frase]
     var cara = Cara.feliz
     var pose = Pose.gis
-    let trazos: [Trazo]
-    /// Lo que se ve en el pizarrón, para VoiceOver.
-    let descripcion: String
     var toque: Toque?
     var boton = "Seguir"
     /// Vale sonríe cuando acierta o propone una buena idea.
     var valeSonrie = false
+
+    /// Lo que ya estaba en el pizarrón antes de esta frase.
+    func previos(_ frase: Int) -> [Trazo] { frases[..<frase].flatMap(\.trazos) }
 }
 
 /// Algo dibujado con gis. El pizarrón mide 342 × 410 y cada trazo aparece a su tiempo.
 struct Trazo {
-    enum Tinta { case gis, amarillo, rosa }
+    /// `tenue` es para lo que todavía no toca explicar.
+    enum Tinta { case gis, amarillo, rosa, tenue }
     enum Ancla { case inicio, centro, fin }
     enum Forma {
         case linea(String, grosor: Double)
@@ -62,8 +94,15 @@ struct Trazo {
     /// Segundos desde que empieza el paso.
     var inicio = 0.0
     var duracion = 0.4
+    /// Lo de frases anteriores se atenúa, menos lo que se marca como fijo.
+    var fijo = false
 
     var fin: Double { inicio + duracion }
+    var comoFijo: Trazo {
+        var t = self
+        t.fijo = true
+        return t
+    }
 
     static func linea(_ svg: String, _ tinta: Tinta = .gis, grosor: Double = 4, en inicio: Double = 0, dura: Double = 0.7) -> Trazo {
         Trazo(forma: .linea(svg, grosor: grosor), tinta: tinta, inicio: inicio, duracion: dura)
@@ -280,6 +319,10 @@ struct Apunte {
     let descripcion: String
     let ideas: [Idea]
     let errorComun: String
+}
+
+extension [Trazo] {
+    var fijos: [Trazo] { map(\.comoFijo) }
 }
 
 /// Une varios dibujos en uno. Es más rápido de compilar que sumar arreglos.

@@ -19,12 +19,20 @@ final class LeccionTests: XCTestCase {
             XCTAssertEqual(l.pasos.filter { $0.toque != nil }.count, 1, "\(l.titulo): cada clase tiene un «te toca»")
             XCTAssertEqual(l.pasos.filter { $0.voz == .vale }.count, 1, "\(l.titulo): Vale participa una vez")
             for p in l.pasos {
-                cabe(p.subtitulo, 90, "subtítulo")
+                XCTAssertTrue((1...3).contains(p.frases.count), l.titulo)
+                if p.toque != nil { XCTAssertEqual(p.frases.count, 1, "\(l.titulo): el «te toca» va en una sola frase") }
+                for f in p.frases {
+                    cabe(Frase.limpio(f.texto), 70, "frase")
+                    XCTAssertFalse(f.trazos.isEmpty, "cada frase tiene su dibujo: \(f.texto)")
+                    XCTAssertFalse(f.ve.isEmpty)
+                    let partes = Frase.partes(f.texto)
+                    XCTAssertEqual(partes.map(\.texto).joined(), Frase.limpio(f.texto))
+                    XCTAssertTrue(f.texto.filter { $0 == "*" }.count % 2 == 0 && f.texto.filter { $0 == "~" }.count % 2 == 0, "marca sin cerrar: \(f.texto)")
+                }
                 cabe(p.boton, 16, "botón")
-                XCTAssertFalse(p.descripcion.isEmpty)
                 if let t = p.toque {
-                    cabe(t.bien, 90, "toque bien")
-                    cabe(t.casi, 90, "toque casi")
+                    cabe(t.bien, 70, "toque bien")
+                    cabe(t.casi, 70, "toque casi")
                     cabe(t.marca, 4, "marca")
                 }
             }
@@ -45,8 +53,8 @@ final class LeccionTests: XCTestCase {
 
     func testElPizarronCabeYTerminaPronto() {
         for l in clases {
-            for (trazos, w, h) in l.pasos.map({ ($0.trazos, 342.0, 410.0) }) + [(l.apunte.trazos, 334, 138)] {
-                XCTAssertLessThanOrEqual(trazos.map(\.fin).max()!, 6.5, l.titulo)
+            for (trazos, w, h) in l.pasos.flatMap(\.frases).map({ ($0.trazos, 342.0, 410.0) }) + [(l.apunte.trazos, 334, 138)] {
+                XCTAssertLessThanOrEqual(trazos.map(\.fin).max()!, 3.6, "\(l.titulo): Gis no debe esperar tanto")
                 for t in trazos {
                     switch t.forma {
                     case let .texto(s, x, y, tam, ancla):
@@ -64,6 +72,12 @@ final class LeccionTests: XCTestCase {
                 for (a, b) in zip(toque.lugares, toque.lugares.dropFirst()) { XCTAssertGreaterThanOrEqual(hypot(a.x - b.x, a.y - b.y), 50, "lugares encimados") }
             }
         }
+    }
+
+    func testLasFrasesSePartenPorColor() {
+        let partes = Frase.partes("El de ~abajo~ y el de *arriba*.")
+        XCTAssertEqual(partes.map(\.texto), ["El de ", "abajo", " y el de ", "arriba", "."])
+        XCTAssertEqual(partes.map(\.tinta), [nil, .rosa, nil, .amarillo, nil])
     }
 
     func testTodosLosEjerciciosSeResuelvenSinFallar() {
