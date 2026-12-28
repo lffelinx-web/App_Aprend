@@ -1,7 +1,7 @@
 name: Compilar Aprend
 on:
   push:
-    branches-ignore: [certificados]
+    branches-ignore: [certificados, capturas]
   workflow_dispatch:
 permissions:
   contents: read
@@ -52,6 +52,40 @@ jobs:
           name: Resultados-XCTest
           path: TestResults.xcresult
           if-no-files-found: ignore
+  # Deja las capturas en la rama `capturas`, para verlas en GitHub desde cualquier teléfono.
+  capturas:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Capturas
+          path: origen
+      - name: Publicar en la rama capturas
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir salida && python3 - <<'PY'
+          import json, re, shutil
+          filas = []
+          for prueba in json.load(open('origen/manifest.json')):
+              for a in prueba['attachments']:
+                  m = re.match(r'(\d\d-[a-z0-9-]+?)_\d+_', a['suggestedHumanReadableName'])
+                  if m:
+                      filas.append(m[1])
+                      shutil.copy('origen/' + a['exportedFileName'], f'salida/{m[1]}.png')
+          with open('salida/README.md', 'w') as f:
+              f.write('# Capturas de Aprend\n\nSe actualizan solas con cada versión.\n\n')
+              f.writelines(f'### {n}\n<img src="{n}.png" width="300">\n\n' for n in sorted(filas))
+          PY
+          cd salida && git init -q -b capturas && git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Capturas de ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" capturas
   testflight:
     needs: build
     if: github.ref == 'refs/heads/main'
