@@ -24,19 +24,19 @@ final class RecorridoTests: XCTestCase {
 
     private func tocar(_ texto: String, veces: Int = 1) {
         let boton = app.buttons[texto].firstMatch
-        XCTAssertTrue(boton.waitForExistence(timeout: 8), "No aparece «\(texto)»")
+        XCTAssertTrue(boton.waitForExistence(timeout: 20), "No aparece «\(texto)»")
         for _ in 0..<veces { boton.tap() }
     }
 
     private func aparece(_ texto: String) {
-        XCTAssertTrue(app.staticTexts[texto].firstMatch.waitForExistence(timeout: 8), "No aparece «\(texto)»")
+        XCTAssertTrue(app.staticTexts[texto].firstMatch.waitForExistence(timeout: 20), "No aparece «\(texto)»")
     }
 
     func testPrimeraMision() {
         abrir()
         captura("01-camino")
         app.buttons["parada-2"].tap()
-        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 20))
         captura("02-tema-cerrado")
         tocar("Entendido")
         app.buttons["parada-1"].tap()
@@ -87,7 +87,7 @@ final class RecorridoTests: XCTestCase {
 
         for ejercicio in 0..<2 {
             let titulo = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Lleva el elevador'")).firstMatch
-            XCTAssertTrue(titulo.waitForExistence(timeout: 8))
+            XCTAssertTrue(titulo.waitForExistence(timeout: 20))
             let n = titulo.label.replacingOccurrences(of: "−", with: "-").split(separator: " ").compactMap { Int($0) }
             let falta = ejercicio == 0 ? n[1] - n[0] : n[0] - n[1]
             tocar(falta > 0 ? "Subir Número" : "Bajar Número", veces: abs(falta))

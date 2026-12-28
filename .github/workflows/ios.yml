@@ -10,17 +10,35 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: macos-26
-    timeout-minutes: 60
+    # Las Mac con chip de Apple (macos-26) son más rápidas, pero a menudo no hay libres.
+    runs-on: macos-26-intel
+    timeout-minutes: 120
     # `write` es para guardar el perfil de firma en la rama `certificados`.
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
+      # En Intel, Homebrew compila XcodeGen desde cero: se guarda para no repetirlo.
+      - uses: actions/cache/restore@v4
+        id: xcodegen
+        with:
+          path: herramientas/xcodegen
+          key: xcodegen-${{ runner.os }}-${{ runner.arch }}-1
       - name: Instalar XcodeGen
-        run: brew install xcodegen
+        if: steps.xcodegen.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          brew install xcodegen
+          mkdir -p herramientas/xcodegen
+          cp -RL "$(brew --prefix xcodegen)/." herramientas/xcodegen
+          test -d herramientas/xcodegen/share/xcodegen/SettingPresets
+      - uses: actions/cache/save@v4
+        if: steps.xcodegen.outputs.cache-hit != 'true'
+        with:
+          path: herramientas/xcodegen
+          key: ${{ steps.xcodegen.outputs.cache-primary-key }}
       - name: Generar proyecto
-        run: xcodegen generate
+        run: herramientas/xcodegen/bin/xcodegen generate
       - name: Probar en simulador
         shell: bash
         run: |
