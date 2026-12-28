@@ -123,7 +123,7 @@ jobs:
   # Deja las capturas en la rama `capturas`, para verlas en GitHub desde cualquier teléfono.
   capturas:
     needs: build
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -152,5 +152,5 @@ jobs:
               f.writelines(f'### {n}\n<img src="{n}.png" width="300">\n\n' for n in sorted(filas))
           PY
           cd salida && git init -q -b capturas && git add -A
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Capturas de ${GITHUB_SHA::7}"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Capturas de ${GITHUB_REF_NAME} (${GITHUB_SHA::7})"
           git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" capturas

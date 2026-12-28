@@ -14,33 +14,38 @@ struct EjercicioView: View {
     @State private var piezas = 0
     /// Números ya colocados, o pares ya resueltos.
     @State private var hechos = 0
+    /// La instrucción se ve primero; lo demás aparece un instante después.
+    @State private var leida = false
+    @Environment(\.accessibilityReduceMotion) private var sinMovimiento
 
     private var ejercicio: Ejercicio { leccion.ejercicios[indice] }
 
     var body: some View {
         VStack(spacing: 0) {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 12) {
-                    BotonBarra(icono: "xmark", nombre: "Salir de la clase", accion: salir)
-                    Text("Ejercicio \(indice + 1) de \(leccion.ejercicios.count)").font(.fuerte(16))
-                    Spacer()
-                    Button(action: verClase) { Label("Ver la clase", systemImage: "play.rectangle.fill").font(.fuerte(15, .subheadline)).frame(minHeight: 44) }
-                        .foregroundStyle(Color.tinta)
-                }
-                Text(ejercicio.instruccion)
-                    .font(.titulo(26, .title))
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
+            HStack(spacing: 12) {
+                BotonBarra(icono: "xmark", nombre: "Salir de la clase", accion: salir)
+                Text("Ejercicio \(indice + 1) de \(leccion.ejercicios.count)").font(.fuerte(16))
+                Spacer()
+                Button(action: verClase) { Label("Ver la clase", systemImage: "play.rectangle.fill").font(.fuerte(15, .subheadline)).frame(minHeight: 44) }
+                    .foregroundStyle(Color.tinta)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 16)
-            .padding(.top, 6)
-            .padding(.bottom, 14)
+            .padding(.vertical, 6)
             .background(Color.amarillo.ignoresSafeArea(edges: .top))
-            contenido
-            pie
+            InstruccionView(ejercicio: ejercicio)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .background(Color(hex: 0x7FD0F5))
+            Group {
+                contenido
+                pie
+            }
+            .opacity(leida ? 1 : 0)
         }
         .background(Color.white.ignoresSafeArea())
+        .onAppear {
+            if sinMovimiento || Pruebas.activas { leida = true } else { withAnimation(.easeOut(duration: 0.4).delay(0.5)) { leida = true } }
+        }
         .sensoryFeedback(trigger: estado) { _, nuevo in nuevo == .listo ? .success : nuevo == .casi ? .warning : nil }
     }
 
@@ -98,6 +103,89 @@ struct EjercicioView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
+    }
+}
+
+/// La instrucción, en una tarjeta. Los números llevan el mismo aspecto que su lugar en el dibujo:
+/// rosa para la salida y borde punteado para la llegada, si está marcada.
+private struct InstruccionView: View {
+    private enum Papel { case texto, salida, llegada }
+
+    let ejercicio: Ejercicio
+
+    private var palabras: [(texto: String, papel: Papel)] {
+        var pendientes: [(String, Papel)] = []
+        if case let .elevador(inicio, meta, _, _, marca) = ejercicio.tipo {
+            pendientes.append((num(inicio), .salida))
+            if marca { pendientes.append((num(meta), .llegada)) }
+        }
+        return ejercicio.instruccion.split(separator: " ").map { palabra in
+            guard let i = pendientes.firstIndex(where: { $0.0 == palabra }) else { return (String(palabra), .texto) }
+            return (String(palabra), pendientes.remove(at: i).1)
+        }
+    }
+
+    var body: some View {
+        RenglonesLayout(espacio: 7, entreRenglones: 4) {
+            ForEach(Array(palabras.enumerated()), id: \.offset) { _, palabra in
+                switch palabra.papel {
+                case .texto: Text(palabra.texto)
+                case .salida: ficha(palabra.texto).background(Color(hex: 0xFFB9CF), in: .rect(cornerRadius: 9))
+                    .overlay { RoundedRectangle(cornerRadius: 9).strokeBorder(Color(hex: 0xE0336D), lineWidth: 3) }
+                case .llegada: ficha(palabra.texto).foregroundStyle(.white).background(Color.tinta, in: .rect(cornerRadius: 9))
+                    .overlay { RoundedRectangle(cornerRadius: 9).strokeBorder(Color.amarillo, style: StrokeStyle(lineWidth: 3, dash: [6, 4])) }
+                }
+            }
+        }
+        .font(.titulo(27, .title))
+        .foregroundStyle(Color.tinta)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 13)
+        .background(.white, in: .rect(cornerRadius: 18))
+        .shadow(color: .tinta.opacity(0.22), radius: 5, y: 3)
+        .accessibilityElement()
+        .accessibilityLabel(ejercicio.instruccion)
+        .accessibilityAddTraits(.isHeader)
+    }
+
+    private func ficha(_ t: String) -> some View { Text(t).padding(.horizontal, 10).padding(.vertical, 1) }
+}
+
+/// Acomoda palabras y fichas en renglones, como un párrafo.
+private struct RenglonesLayout: Layout {
+    let espacio: CGFloat
+    let entreRenglones: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        acomodar(subviews, ancho: proposal.width ?? .infinity).tamano
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let lugares = acomodar(subviews, ancho: bounds.width).lugares
+        for (vista, lugar) in zip(subviews, lugares) {
+            vista.place(at: CGPoint(x: bounds.minX + lugar.minX, y: bounds.minY + lugar.minY), proposal: ProposedViewSize(lugar.size))
+        }
+    }
+
+    private func acomodar(_ vistas: Subviews, ancho: CGFloat) -> (lugares: [CGRect], tamano: CGSize) {
+        var lugares: [CGRect] = [], renglon: [Int] = [], x: CGFloat = 0, y: CGFloat = 0, alto: CGFloat = 0, maximo: CGFloat = 0
+        func cerrar() {
+            for i in renglon { lugares[i].origin.y = y + (alto - lugares[i].height) / 2 }
+            y += alto + entreRenglones
+            (x, alto, renglon) = (0, 0, [])
+        }
+        for (i, vista) in vistas.enumerated() {
+            let t = vista.sizeThatFits(.unspecified)
+            if x > 0, x + t.width > ancho { cerrar() }
+            lugares.append(CGRect(origin: CGPoint(x: x, y: 0), size: t))
+            renglon.append(i)
+            x += t.width + espacio
+            alto = max(alto, t.height)
+            maximo = max(maximo, x - espacio)
+        }
+        cerrar()
+        return (lugares, CGSize(width: maximo, height: max(0, y - entreRenglones)))
     }
 }
 
