@@ -17,10 +17,10 @@ final class ProgresoTests: XCTestCase {
         XCTAssertEqual(p.estado(Temario.grados[2][1]), .cerrado)
     }
 
-    func testTerminarLasMisionesNoAbreElSiguienteTema() {
+    func testTerminarLasClasesNoAbreElSiguienteTema() {
         var p = Progreso()
-        for i in 0..<7 { p.cumplir(i, de: "signos") }
-        XCTAssertNil(p.siguienteMision(TemaSignos()))
+        for i in 0..<4 { p.terminar(i, de: "signos") }
+        XCTAssertNil(p.siguienteClase(TemaSignos()))
         XCTAssertEqual(p.estado(fracciones), .cerrado)
     }
 
@@ -42,9 +42,9 @@ final class ProgresoTests: XCTestCase {
         p.responder(pieza: 1, bien: false, repaso: 2, de: "signos")
         XCTAssertEqual(p["signos"].aciertos, [1, 0, 0])
         XCTAssertEqual(p["signos"].repasar, [2])
-        XCTAssertTrue(p.puedeJugar(2, de: TemaSignos()))
-        XCTAssertFalse(p.puedeJugar(4, de: TemaSignos()))
-        p.cumplir(2, de: "signos")
+        XCTAssertTrue(p.puedeAbrir(2, de: TemaSignos()))
+        XCTAssertFalse(p.puedeAbrir(3, de: TemaSignos()))
+        p.terminar(2, de: "signos")
         XCTAssertEqual(p["signos"].repasar, [])
     }
 
@@ -60,8 +60,21 @@ final class ProgresoTests: XCTestCase {
     func testSeGuardaYSeRecupera() throws {
         var p = Progreso()
         p.grado = 3
-        p.cumplir(1, de: "signos")
+        p.terminar(1, de: "signos")
         aprobar("signos", en: &p)
         XCTAssertEqual(try JSONDecoder().decode(Progreso.self, from: JSONEncoder().encode(p)), p)
+    }
+
+    /// Lo que guardaban las versiones 0.1 y 0.2, con temas de 7 misiones.
+    func testConservaElAvanceDeLasVersionesAnteriores() throws {
+        let anterior = #"{"grado":1,"temas":{"signos":{"hechas":[0,1,2,3,4,5,6],"aciertos":[2,2,2],"aprobado":true,"repasar":[]},"fracciones":{"hechas":[0,1,2],"aciertos":[1,0,0],"aprobado":false,"repasar":[0,1]}}}"#
+        let p = try JSONDecoder().decode(Progreso.self, from: Data(anterior.utf8))
+        XCTAssertEqual(p["signos"].hechas, [0, 1, 2, 3])
+        XCTAssertEqual(p.estado(signos), .dominado)
+        XCTAssertEqual(p.estado(fracciones), .abierto)
+        XCTAssertEqual(p["fracciones"].hechas, [0])
+        XCTAssertEqual(p["fracciones"].repasar, [1, 2])
+        XCTAssertEqual(p["fracciones"].aciertos, [1, 0, 0])
+        XCTAssertEqual(try JSONDecoder().decode(Progreso.self, from: JSONEncoder().encode(p)), p, "no se convierte dos veces")
     }
 }

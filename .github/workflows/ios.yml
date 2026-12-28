@@ -61,7 +61,7 @@ jobs:
           path: entrega/*.ipa
       - name: Sacar capturas de pantalla
         if: always()
-        run: xcrun xcresulttool export attachments --path TestResults.xcresult --output-path capturas || true
+        run: xcrun xcresulttool export attachments --path TestResults.xcresult --output-path capturas && sips -Z 1311 capturas/*.png >/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

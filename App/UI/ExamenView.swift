@@ -9,7 +9,8 @@ struct ExamenView: View {
     let tema: any Tema
     @Environment(Tienda.self) private var tienda
     @State private var paso = Paso.taller
-    @State private var armado: Armado?
+    @State private var reactivo: Reactivo?
+    @State private var partida: Partida?
     @State private var pregunta: Pregunta?
     @State private var valores: Valores = [:]
     @State private var respuesta: Respuesta?
@@ -56,7 +57,7 @@ struct ExamenView: View {
     private var taller: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Escena(tema: tema, valores: tema.misiones[0].inicio, vista: .vacia, aciertos: avance.aciertos)
+                Escena(tema: tema, valores: tema.libre, vista: .vacia, aciertos: avance.aciertos)
                 VStack(alignment: .leading, spacing: 14) {
                     Text(examen.titulo).font(.titulo(32, .largeTitle)).accessibilityAddTraits(.isHeader)
                     Text("\(examen.roto) Repara las 3 piezas para dominar el tema. Sin reloj ni calificación.")
@@ -111,8 +112,8 @@ struct ExamenView: View {
         switch pieza {
         case .arma:
             let nuevo = examen.arma(avance.aciertos[0])
-            armado = nuevo
-            valores = nuevo.inicio
+            reactivo = nuevo
+            partida = Partida(nuevo.ejercicio)
         case .detecta: pregunta = examen.detecta(anterior)
         case .explica: pregunta = examen.explica(anterior)
         }
@@ -126,33 +127,40 @@ struct ExamenView: View {
 
     @ViewBuilder
     private func ejercicio(_ pieza: Pieza) -> some View {
-        if let respuesta {
+        if pieza == .arma, let reactivo, let partida {
+            arma(reactivo, Binding(get: { self.partida ?? partida }, set: { self.partida = $0 }))
+        } else if let respuesta {
             resultado(pieza, respuesta)
-        } else if pieza == .arma, let armado {
-            arma(armado)
         } else if let pregunta {
             preguntar(pieza, pregunta)
         }
     }
 
-    private func arma(_ a: Armado) -> some View {
-        ScrollView {
-            Escena(tema: tema, valores: valores, vista: .oculta, meta: a.meta, aciertos: avance.aciertos)
-            VStack(alignment: .leading, spacing: 14) {
-                Text(a.titulo).font(.titulo(27, .title)).accessibilityAddTraits(.isHeader)
-                Text("\(a.tarea) El resultado se ve cuando compruebes.")
-                Operacion(texto: tema.operacion(valores, oculto: true))
+    /// Un ejercicio como los de clase, pero solo cuenta el primer intento.
+    private func arma(_ reactivo: Reactivo, _ partida: Binding<Partida>) -> some View {
+        VStack(spacing: 0) {
+            InstruccionView(ejercicio: reactivo.ejercicio).padding(12).background(Color.morado)
+                .overlay(alignment: .topTrailing) { BotonResolver(partida: partida) }
+            ContenidoEjercicio(partida: partida, bloqueado: respuesta != nil)
+            VStack(alignment: .leading, spacing: 10) {
+                if let respuesta {
+                    Text(!respuesta.bien ? "Todavía no, y ya sabemos por qué" : avance.reparada(0) ? "¡Pieza reparada!" : "¡Correcto! Falta uno más").font(.titulo(23)).accessibilityAddTraits(.isHeader)
+                    Text(respuesta.porque).fixedSize(horizontal: false, vertical: true)
+                    if !respuesta.bien { Text("La idea que falta: \(tema.clases[respuesta.repaso].idea)").font(.fuerte(16)).fixedSize(horizontal: false, vertical: true) }
+                    acciones(.arma, respuesta)
+                } else {
+                    Text(partida.wrappedValue.mensaje).font(.fuerte(16)).fixedSize(horizontal: false, vertical: true)
+                    BotonComprobar(partida: partida)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(20)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 12)
         }
-        .background(.white)
-        .pie {
-            Controles(tema: tema, fijos: a.fijos, valores: $valores)
-            Button("Comprobar") {
-                calificar(.arma, bien: igual(tema.resultado(valores), a.meta), porque: a.porque, repaso: a.repaso)
-            }
-            .buttonStyle(BotonGrande())
+        .background(Color.white.ignoresSafeArea())
+        .onChange(of: partida.wrappedValue.estado) { _, estado in
+            guard respuesta == nil, estado != .jugando else { return }
+            calificar(.arma, bien: !partida.wrappedValue.fallo, porque: reactivo.porque, repaso: reactivo.repaso)
         }
     }
 
@@ -214,15 +222,15 @@ struct ExamenView: View {
     private func resultado(_ pieza: Pieza, _ r: Respuesta) -> some View {
         let reparada = avance.reparada(pieza.rawValue)
         return ScrollView {
-            Escena(tema: tema, valores: valores, meta: pieza == .arma ? armado?.meta : nil, aciertos: avance.aciertos)
+            Escena(tema: tema, valores: valores, aciertos: avance.aciertos)
             VStack(alignment: .leading, spacing: 14) {
                 Text(!r.bien ? "Todavía no, y ya sabemos por qué" : reparada ? "¡Pieza reparada!" : "¡Correcto! Falta uno más")
                     .font(.titulo(28, .title)).accessibilityAddTraits(.isHeader)
                 Text(r.porque).font(.texto(17))
-                if !r.bien, let idea = tema.misiones[r.repaso].prediccion?.idea {
+                if !r.bien {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("La idea que falta").font(.fuerte(14, .footnote))
-                        Text(idea).font(.titulo(22))
+                        Text(tema.clases[r.repaso].idea).font(.titulo(22))
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(16)
@@ -233,22 +241,26 @@ struct ExamenView: View {
             .padding(20)
         }
         .background(.white)
-        .pie {
-            if !r.bien {
-                Button("Repasar la misión \(r.repaso + 1)") {
-                    paso = .taller
-                    respuesta = nil
-                    tienda.ruta.append(.mision(tema.id, r.repaso))
-                }
-                .buttonStyle(BotonGrande())
-                Button("Intentar con otros números") { empezar(pieza) }.buttonStyle(BotonGrande(fondo: .crema, letra: .tinta))
-            } else if !reparada {
-                Button("Otro ejercicio") { empezar(pieza) }.buttonStyle(BotonGrande())
-            } else if let i = avance.siguientePieza, let proxima = Pieza(rawValue: i) {
-                Button("Siguiente pieza: \(proxima.nombre)") { empezar(proxima) }.buttonStyle(BotonGrande())
-            } else {
-                Button("Ver el resultado") { paso = .superado }.buttonStyle(BotonGrande())
+        .pie { acciones(pieza, r) }
+    }
+
+    /// Qué hacer después de cada respuesta.
+    @ViewBuilder
+    private func acciones(_ pieza: Pieza, _ r: Respuesta) -> some View {
+        if !r.bien {
+            Button("Repasar la clase \(r.repaso + 1)") {
+                paso = .taller
+                respuesta = nil
+                tienda.ruta.append(.clase(tema.id, r.repaso))
             }
+            .buttonStyle(BotonGrande())
+            Button("Intentar con otros números") { empezar(pieza) }.buttonStyle(BotonGrande(fondo: .crema, letra: .tinta))
+        } else if !avance.reparada(pieza.rawValue) {
+            Button("Otro ejercicio") { empezar(pieza) }.buttonStyle(BotonGrande())
+        } else if let i = avance.siguientePieza, let proxima = Pieza(rawValue: i) {
+            Button("Siguiente pieza: \(proxima.nombre)") { empezar(proxima) }.buttonStyle(BotonGrande())
+        } else {
+            Button("Ver el resultado") { paso = .superado }.buttonStyle(BotonGrande())
         }
     }
 }

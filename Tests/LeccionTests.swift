@@ -2,77 +2,145 @@ import XCTest
 @testable import Aprend
 
 final class LeccionTests: XCTestCase {
-    private var lecciones: [(tema: any Tema, mision: Int, leccion: Leccion)] {
-        Temario.construidos.flatMap { tema in tema.lecciones.map { (tema, $0.key, $0.value) } }
-    }
+    private var clases: [Leccion] { Temario.construidos.flatMap(\.clases) }
 
     private func cabe(_ texto: String, _ maximo: Int, _ que: String) {
         XCTAssertTrue((1...maximo).contains(texto.count), "\(que): \(texto.count) de \(maximo) letras → «\(texto)»")
     }
 
-    func testCadaLeccionSustituyeUnaMisionDeDescubrir() {
-        XCTAssertFalse(lecciones.isEmpty)
-        for (tema, mision, leccion) in lecciones {
-            XCTAssertEqual(tema.misiones[mision].tipo, .descubre)
-            XCTAssertEqual(tema.misiones[mision].titulo, leccion.titulo)
-        }
-    }
-
     func testLosTextosCabenEnLaPantalla() {
-        for (_, _, l) in lecciones {
+        for l in clases {
+            cabe(l.titulo, 25, "título")
             cabe(l.saludo, 70, "saludo")
             cabe(l.promesa, 80, "promesa")
+            cabe(l.idea, 50, "idea")
+            cabe(l.sigue, 60, "sigue")
+            XCTAssertTrue((6...7).contains(l.pasos.count), l.titulo)
+            XCTAssertEqual(l.pasos.filter { $0.toque != nil }.count, 1, "\(l.titulo): cada clase tiene un «te toca»")
+            XCTAssertEqual(l.pasos.filter { $0.voz == .vale }.count, 1, "\(l.titulo): Vale participa una vez")
             for p in l.pasos {
                 cabe(p.subtitulo, 90, "subtítulo")
+                cabe(p.boton, 16, "botón")
                 XCTAssertFalse(p.descripcion.isEmpty)
                 if let t = p.toque {
                     cabe(t.bien, 90, "toque bien")
                     cabe(t.casi, 90, "toque casi")
+                    cabe(t.marca, 4, "marca")
                 }
             }
             for e in l.ejercicios {
                 cabe(e.instruccion, 45, "instrucción")
                 [e.guia, e.casi, e.bien].forEach { cabe($0, 75, "mensaje de Gis") }
             }
-            l.apunte.ideas.forEach { cabe($0.titulo, 50, "idea") }
+            XCTAssertEqual(l.apunte.ideas.count, 2)
+            l.apunte.ideas.forEach { cabe($0.titulo, 50, "idea"); cabe($0.detalle, 45, "detalle") }
+            cabe(l.apunte.errorComun, 60, "error común")
         }
     }
 
+    /// Ancho aproximado de Gochi Hand, para que ninguna palabra se salga del pizarrón.
+    private func ancho(_ t: String, _ tam: Double) -> Double {
+        t.reduce(0) { $0 + (" .,:()¿?¡!-ijl1".contains($1) ? 0.3 : 0.52) } * tam
+    }
+
     func testElPizarronCabeYTerminaPronto() {
-        for (_, _, l) in lecciones {
-            for p in l.pasos {
-                XCTAssertLessThanOrEqual(p.trazos.map(\.fin).max()!, 6.5, p.subtitulo)
-                for t in p.trazos {
+        for l in clases {
+            for (trazos, w, h) in l.pasos.map({ ($0.trazos, 342.0, 410.0) }) + [(l.apunte.trazos, 334, 138)] {
+                XCTAssertLessThanOrEqual(trazos.map(\.fin).max()!, 6.5, l.titulo)
+                for t in trazos {
                     switch t.forma {
-                    case let .texto(_, x, y, _, _):
-                        XCTAssertTrue((0...342).contains(x) && (0...410).contains(y))
+                    case let .texto(s, x, y, tam, ancla):
+                        let a = ancho(s, tam), x0 = ancla == .inicio ? x : ancla == .centro ? x - a / 2 : x - a
+                        XCTAssertTrue(x0 >= -2 && x0 + a <= w + 2, "\(l.titulo): «\(s)» va de \(Int(x0)) a \(Int(x0 + a)) de \(Int(w))")
+                        XCTAssertTrue(y - tam * 0.6 >= 0 && y <= h, "\(l.titulo): «\(s)» se sale en vertical")
                     case let .linea(svg, _), let .puntos(svg), let .relleno(svg):
                         XCTAssertGreaterThan(TrazoSVG.leer(svg).count, 1, svg)
                     }
                 }
-                if let toque = p.toque {
-                    XCTAssertTrue(toque.lugares.indices.contains(toque.correcto))
-                    XCTAssertTrue(toque.lugares.allSatisfy { (26...316).contains($0.x) && (26...384).contains($0.y) })
-                }
+            }
+            for toque in l.pasos.compactMap(\.toque) {
+                XCTAssertTrue(toque.lugares.indices.contains(toque.correcto))
+                XCTAssertTrue(toque.lugares.allSatisfy { (26...316).contains($0.x) && (26...384).contains($0.y) }, l.titulo)
+                for (a, b) in zip(toque.lugares, toque.lugares.dropFirst()) { XCTAssertGreaterThanOrEqual(hypot(a.x - b.x, a.y - b.y), 50, "lugares encimados") }
             }
         }
     }
 
-    func testLosEjerciciosTienenSolucion() {
-        for (_, _, l) in lecciones {
+    func testTodosLosEjerciciosSeResuelvenSinFallar() {
+        for l in clases {
             XCTAssertEqual(l.ejercicios.count, 5)
             for e in l.ejercicios {
-                switch e.tipo {
-                case let .elevador(inicio, meta, rango, sube, _):
-                    XCTAssertTrue(rango.contains(inicio) && rango.contains(meta) && rango.contains(-1) && rango.contains(0), e.instruccion)
-                    XCTAssertEqual(meta > inicio, sube, e.instruccion)
-                case let .ordenar(numeros):
-                    XCTAssertEqual(Set(numeros).count, numeros.count)
-                    XCTAssertNotEqual(numeros, numeros.sorted(), "ya viene ordenado")
-                case let .comparar(pares):
-                    XCTAssertFalse(pares.isEmpty)
+                var p = Partida(e)
+                XCTAssertEqual(p.estado, .jugando)
+                p.resolver()
+                XCTAssertEqual(p.estado, .listo, "\(l.titulo): \(e.instruccion)")
+                XCTAssertFalse(p.fallo, e.instruccion)
+                if case let .ordenar(numeros) = e.tipo {
+                    XCTAssertEqual(Set(numeros.map(\.valor)).count, numeros.count)
+                    XCTAssertNotEqual(numeros, p.orden, "ya viene ordenado")
                 }
+                if case let .elevador(el) = e.tipo { XCTAssertTrue(el.rango.contains(-1) && el.rango.contains(0) && el.rango.contains(el.inicio)) }
+                if case let .elegir(opciones, _) = e.tipo { XCTAssertEqual(Set(opciones).count, 3) }
             }
         }
+    }
+
+    // MARK: Motor
+
+    private func ejercicio(_ tipo: Ejercicio.Tipo) -> Partida { Partida(Ejercicio(instruccion: "x", tipo: tipo, guia: "guia", casi: "casi", bien: "bien")) }
+
+    func testElevadorMarcadoAvisaSiTePasas() {
+        var p = ejercicio(.elevador(Elevador(inicio: -5, meta: -2, rango: -6...2, pieza: .globo, marca: true)))
+        p.mover(1)
+        p.mover(1)
+        XCTAssertEqual(p.estado, .jugando)
+        p.mover(1)
+        XCTAssertEqual(p.estado, .listo)
+        p.mover(1)
+        XCTAssertEqual(p.mensaje, "casi")
+        p.mover(-1)
+        XCTAssertEqual(p.estado, .listo)
+    }
+
+    func testLasCuatroFormasDeMoverElElevador() {
+        func e(_ pieza: Elevador.Pieza, _ accion: Elevador.Accion) -> Elevador { Elevador(inicio: 1, meta: 0, rango: -6...6, pieza: pieza, accion: accion, marca: false) }
+        XCTAssertEqual(e(.globo, .poner).operacion(3), "1 + 3 = 4")
+        XCTAssertEqual(e(.pesa, .poner).operacion(3), "1 + (−3) = −2")
+        XCTAssertEqual(e(.globo, .quitar).operacion(3), "1 − 3 = −2")
+        XCTAssertEqual(e(.pesa, .quitar).operacion(3), "1 − (−3) = 4")
+    }
+
+    func testLaJarraAceptaCualquierMitadMenosLaEvitada() {
+        var p = ejercicio(.jarra(Jarra(libreDesde: 3, meta: 1, de: 2, exacta: false, evita: 2)))
+        p.partir(en: 2)
+        p.tocarParte(1)
+        p.comprobar()
+        XCTAssertEqual(p.estado, .casi)
+        p.partir(en: 8)
+        p.tocarParte(4)
+        p.comprobar()
+        XCTAssertEqual(p.estado, .listo)
+    }
+
+    func testTocarLaUltimaParteLlenaLaVacia() {
+        var p = ejercicio(.jarra(Jarra(partes: 4, meta: 3)))
+        p.tocarParte(3)
+        XCTAssertEqual(p.llenas, 3)
+        p.tocarParte(3)
+        XCTAssertEqual(p.llenas, 2)
+    }
+
+    func testTecladoConSignoYPunto() {
+        var p = ejercicio(.escribir([Cuenta("5 + (−8) =", -3), Cuenta("1/4 =", decimal: 0.25)]))
+        XCTAssertFalse(p.puedeComprobar)
+        ["3", "−"].forEach { p.tecla($0) }
+        XCTAssertEqual(p.escrito, "−3")
+        p.comprobar()
+        XCTAssertEqual(p.hechos, 1)
+        [".", "2", ".", "5", "9", Partida.borrar].forEach { p.tecla($0) }
+        XCTAssertEqual(p.escrito, "0.25")
+        p.comprobar()
+        XCTAssertEqual(p.estado, .listo)
+        XCTAssertFalse(p.fallo)
     }
 }

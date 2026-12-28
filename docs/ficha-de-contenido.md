@@ -1,39 +1,44 @@
 # Ficha de contenido
 
-Todos los temas llenan estos mismos espacios. Si algo no cabe, se simplifica el contenido, no la pantalla. `Tests/ContenidoTests.swift` revisa los límites en cada subida.
+Todos los temas llenan estos mismos espacios. Si algo no cabe, se simplifica el contenido, no la pantalla. `Tests` revisa los límites en cada subida y resuelve todos los ejercicios.
 
 ## Reglas
 
-1. **Un tema, un experimento.** El mismo objeto acompaña desde la primera misión hasta el examen.
-2. **Primero ver, luego la regla.** La fórmula aparece después de haberla visto funcionar.
-3. **Cada error tiene su repaso.** Todo ejercicio apunta a la misión de *Descubre* que explica esa idea.
+1. **Un tema, un experimento.** El mismo objeto acompaña desde la primera clase hasta el examen.
+2. **Primero enseñar, luego pedir.** Ningún ejercicio usa algo que la clase no haya mostrado.
+3. **Primero ver, luego la regla.** El nombre formal aparece después de haberlo visto funcionar.
+4. **Cada error tiene su repaso.** Todo ejercicio del examen apunta a la clase que explica esa idea.
+5. **De más a menos ayuda.** Los ejercicios empiezan con dibujo y terminan solo con números.
 
-## Espacios
-
-| Pantalla | Qué se escribe | Límite (letras) |
-|---|---|---|
-| Portada | Nombre y para qué sirve | 28 y 80 |
-| Experimento | Un objeto que se mueve | Máximo 3 controles |
-| Todas las misiones | Título, tarea y porqué | 25, 100 y 130 |
-| Descubre (3) | Pregunta y 3 opciones | 120 y 30 |
-| Descubre (3) | Idea para el cuaderno, con un ejemplo | 50 |
-| Practica (3) | Pista si se equivoca | 75 |
-| Reto (1) | Una situación real como tarea | 160 |
-| Examen: Arma | Meta con números al azar | 45 |
-| Examen: Detecta | 3 pasos, uno con el primer error. Al menos 3 variantes | 45 por paso |
-| Examen: Explica | Una confusión común y 3 respuestas. Al menos 3 variantes | 90 y 85 |
-
-El segundo ejercicio de *Arma* debe ser más difícil que el primero.
-
-## Clases con Gis
-
-Una clase sustituye a una misión de *Descubre*. Se escribe como datos (`Leccion`), incluidos los dibujos del pizarrón, y la revisa `Tests/LeccionTests.swift`.
+## Un tema
 
 | Parte | Qué lleva | Límite (letras) |
 |---|---|---|
+| Portada | Nombre y para qué sirve | 28 y 80 |
+| Clases | 4 | |
+| Examen: Arma | Un ejercicio que se toca y otro sin dibujo, con números al azar | 45 |
+| Examen: Detecta | 3 pasos, uno con el primer error. Al menos 3 variantes | 45 por paso |
+| Examen: Explica | Una confusión común y 3 respuestas. Al menos 3 variantes | 90 y 85 |
+
+## Una clase
+
+| Parte | Qué lleva | Límite (letras) |
+|---|---|---|
+| Título e idea central | | 25 y 50 |
 | Portada | Saludo de Gis y qué se va a aprender | 70 y 80 |
-| Pizarrón | Un problema real, contarlo juntos, el nombre y la regla, un toque, la confusión de Vale y su aclaración | 90 por subtítulo; dibujo de 6.5 segundos como máximo |
-| Ejercicios (5) | De más a menos ayuda: con marca, sin marca y solo con números | Instrucción 45; mensajes de Gis 75 |
-| Apunte | Un dibujo, las ideas y el error común | 50 por idea |
+| Pizarrón (6 o 7 pasos) | Un problema real, resolverlo juntos, el nombre y la regla, un «te toca», la duda de Vale y su respuesta | 90 por subtítulo; dibujo de 6.5 segundos como máximo |
+| Ejercicios (5) | Instrucción y tres mensajes de Gis: guía, casi y bien | 45 y 75 |
+| Apunte | Un dibujo, 2 ideas y el error común | 50 por idea, 60 el error |
 
 Gis habla corto, no dice «mal» sino «casi», y siempre señala qué paso revisar.
+
+## Tipos de ejercicio
+
+| Tipo | Qué se hace |
+|---|---|
+| `elevador` | Poner o quitar globos y pesas |
+| `jarra` | Partir una jarra y tocar sus partes para llenarla |
+| `ordenar` | Tocar números de menor a mayor |
+| `comparar` | Elegir <, > o = |
+| `elegir` | Una de tres respuestas |
+| `escribir` | Resolver sin dibujo, con teclado |

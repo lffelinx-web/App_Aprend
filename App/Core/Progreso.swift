@@ -1,12 +1,35 @@
 import Foundation
 
 struct AvanceTema: Codable, Equatable {
+    /// Clases terminadas.
     var hechas: Set<Int> = []
     /// Aciertos seguidos en Arma, Detecta y Explica. Con 2 la pieza queda reparada.
     var aciertos = [0, 0, 0]
     var aprobado = false
-    /// Misiones de «descubre» cuya idea costó trabajo.
+    /// Clases cuya idea costó trabajo.
     var repasar: Set<Int> = []
+    /// 1: temas de 7 misiones. 2: temas de clases con Gis.
+    fileprivate(set) var formato = 2
+
+    init() {}
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        hechas = try c.decode(Set<Int>.self, forKey: .hechas)
+        aciertos = try c.decode([Int].self, forKey: .aciertos)
+        aprobado = try c.decode(Bool.self, forKey: .aprobado)
+        repasar = try c.decode(Set<Int>.self, forKey: .repasar)
+        formato = try c.decodeIfPresent(Int.self, forKey: .formato) ?? 1
+    }
+
+    /// Pasa el avance por misiones a clases. El examen y las piezas reparadas no cambian.
+    fileprivate mutating func convertir(_ tema: any Tema) {
+        guard formato == 1 else { return }
+        let misiones = hechas
+        hechas = Set(tema.misionesDeCadaClase.indices.filter { tema.misionesDeCadaClase[$0].isSubset(of: misiones) })
+        repasar = Set(repasar.compactMap { tema.claseDeCadaRepaso.indices.contains($0) ? tema.claseDeCadaRepaso[$0] : nil })
+        formato = 2
+    }
 
     func reparada(_ pieza: Int) -> Bool { aciertos[pieza] >= Progreso.aciertosPorPieza }
     var siguientePieza: Int? { aciertos.indices.first { !reparada($0) } }
@@ -20,6 +43,15 @@ struct Progreso: Codable, Equatable {
 
     var grado = 1
     private(set) var temas: [String: AvanceTema] = [:]
+
+    init() {}
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        grado = try c.decode(Int.self, forKey: .grado)
+        temas = try c.decode([String: AvanceTema].self, forKey: .temas)
+        for tema in Temario.construidos { temas[tema.id]?.convertir(tema) }
+    }
 
     subscript(id: String) -> AvanceTema { temas[id] ?? AvanceTema() }
 
@@ -42,25 +74,21 @@ struct Progreso: Codable, Equatable {
         Temario.grados[grado - 1].first { estado($0) != .dominado }
     }
 
-    // MARK: Misiones
+    // MARK: Clases
 
-    func siguienteMision(_ tema: any Tema) -> Int? {
-        tema.misiones.indices.first { !self[tema.id].hechas.contains($0) }
+    func siguienteClase(_ tema: any Tema) -> Int? {
+        tema.clases.indices.first { !self[tema.id].hechas.contains($0) }
     }
 
-    /// Se puede repetir cualquier misión hecha, jugar la que sigue o abrir una que toca repasar.
-    func puedeJugar(_ mision: Int, de tema: any Tema) -> Bool {
+    /// Se puede repetir cualquier clase hecha, tomar la que sigue o abrir una que toca repasar.
+    func puedeAbrir(_ clase: Int, de tema: any Tema) -> Bool {
         let avance = self[tema.id]
-        return avance.aprobado || avance.hechas.contains(mision) || avance.repasar.contains(mision) || siguienteMision(tema) == mision
+        return avance.aprobado || avance.hechas.contains(clase) || avance.repasar.contains(clase) || siguienteClase(tema) == clase
     }
 
-    mutating func cumplir(_ mision: Int, de id: String) {
-        temas[id, default: AvanceTema()].hechas.insert(mision)
-        temas[id]?.repasar.remove(mision)
-    }
-
-    mutating func anotarRepaso(_ mision: Int, de id: String) {
-        temas[id, default: AvanceTema()].repasar.insert(mision)
+    mutating func terminar(_ clase: Int, de id: String) {
+        temas[id, default: AvanceTema()].hechas.insert(clase)
+        temas[id]?.repasar.remove(clase)
     }
 
     // MARK: Examen

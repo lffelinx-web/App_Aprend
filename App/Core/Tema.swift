@@ -17,47 +17,11 @@ struct Control: Identifiable {
     var id: Clave { clave }
 }
 
-/// Una de las 7 misiones de un tema: 3 de descubrir, 3 de practicar y 1 reto.
-struct Mision {
-    enum Tipo { case descubre, practica, reto }
-
-    /// Solo en «descubre»: la predicción y la idea que se guarda en el cuaderno.
-    struct Prediccion {
-        let pregunta: String
-        let opciones: [String]
-        let correcta: Int
-        let idea: String
-        let ejemplo: String
-    }
-
-    let tipo: Tipo
-    let titulo: String
-    let tarea: String
-    let inicio: Valores
-    /// Controles que no se pueden mover en esta misión.
-    let fijos: Set<Clave>
+/// Primera pieza del examen: resolver un ejercicio al primer intento.
+struct Reactivo {
+    let ejercicio: Ejercicio
     let porque: String
-    var prediccion: Prediccion?
-    /// Solo en «practica» y «reto»: el resultado que hay que lograr, sin verlo hasta comprobar.
-    var meta: Double?
-    var pista = ""
-    /// Mensaje cuando llega a la meta pero todavía falta algo.
-    var mitad = ""
-    /// Misión de «descubre» que explica la idea si se equivoca.
-    var repaso = 0
-    /// Condición extra. Recibe los valores actuales y todos los intentos, incluido el actual.
-    var listo: (Valores, [Valores]) -> Bool = { _, _ in true }
-}
-
-/// Primera pieza del examen: lograr un resultado moviendo el experimento.
-struct Armado {
-    let titulo: String
-    let tarea: String
-    let meta: Double
-    let inicio: Valores
-    let fijos: Set<Clave>
-    let solucion: Valores
-    let porque: String
+    /// Clase que explica la idea si se equivoca.
     let repaso: Int
 }
 
@@ -100,8 +64,8 @@ struct Examen {
     let acciones: [String]
     /// Termina la frase «Dominaste X: …».
     let logro: String
-    /// `aciertos` vale 0 o 1: el segundo ejercicio seguido es más difícil.
-    let arma: (_ aciertos: Int) -> Armado
+    /// `aciertos` vale 0 o 1: el primer ejercicio se toca y el segundo se resuelve sin dibujo.
+    let arma: (_ aciertos: Int) -> Reactivo
     let detecta: (_ anterior: String?) -> Pregunta
     let explica: (_ anterior: String?) -> Pregunta
 }
@@ -113,10 +77,9 @@ protocol Tema {
     var lema: String { get }
     var controles: [Control] { get }
     var libre: Valores { get }
-    var misiones: [Mision] { get }
+    /// Las clases, en orden. Al terminarlas toca el examen.
+    var clases: [Leccion] { get }
     var examen: Examen { get }
-    /// Clases con Gis. La llave es la misión a la que sustituyen.
-    var lecciones: [Int: Leccion] { get }
 
     /// Corrige combinaciones imposibles, como llenar más partes de las que hay.
     func ajustar(_ v: Valores) -> Valores
@@ -126,11 +89,13 @@ protocol Tema {
     /// Dónde empieza la escena mientras el resultado está oculto.
     func salida(_ v: Valores) -> Double
     func operacion(_ v: Valores, oculto: Bool) -> String
-    func lectura(_ v: Valores) -> (nombre: String, valor: String)
+    /// Clases que ya cuentan como hechas para quien usó la versión de 7 misiones.
+    var misionesDeCadaClase: [Set<Int>] { get }
+    /// A qué clase corresponde el repaso de cada misión anterior de «descubre».
+    var claseDeCadaRepaso: [Int] { get }
 }
 
 extension Tema {
-    var lecciones: [Int: Leccion] { [:] }
     func ajustar(_ v: Valores) -> Valores { v }
     func rango(_ control: Control, _ v: Valores) -> ClosedRange<Int> { control.rango }
     func salida(_ v: Valores) -> Double { 0 }

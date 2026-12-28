@@ -64,12 +64,12 @@ struct CaminoView: View {
     private var continuar: some View {
         VStack(alignment: .leading, spacing: 10) {
             if let parada = progreso.actual(grado: progreso.grado), let tema = parada.tema {
-                let mision = progreso.siguienteMision(tema)
-                Text(mision.map { "Tema \(parada.numero), misión \($0 + 1) de \(tema.misiones.count)" } ?? "Tema \(parada.numero), misiones terminadas")
+                let clase = progreso.siguienteClase(tema)
+                Text(clase.map { "Tema \(parada.numero), clase \($0 + 1) de \(tema.clases.count)" } ?? "Tema \(parada.numero), clases terminadas")
                     .font(.texto(15, .subheadline))
-                Text(mision.map { tema.misiones[$0].titulo } ?? "Falta el examen").font(.titulo(24))
+                Text(clase.map { tema.clases[$0].titulo } ?? "Falta el examen").font(.titulo(24))
                 Button("Continuar") {
-                    tienda.ruta = [.tema(tema.id), mision.map { .mision(tema.id, $0) } ?? .examen(tema.id)]
+                    tienda.ruta = [.tema(tema.id), clase.map { .clase(tema.id, $0) } ?? .examen(tema.id)]
                 }
                 .buttonStyle(BotonGrande())
             } else {

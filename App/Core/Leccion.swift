@@ -7,6 +7,8 @@ struct Leccion {
     /// Lo primero que dice Gis.
     let saludo: String
     let promesa: String
+    /// La idea central, para señalarla cuando el examen muestra que falta.
+    let idea: String
     let pasos: [Paso]
     let ejercicios: [Ejercicio]
     let apunte: Apunte
@@ -39,6 +41,8 @@ struct Paso {
     let descripcion: String
     var toque: Toque?
     var boton = "Seguir"
+    /// Vale sonríe cuando acierta o propone una buena idea.
+    var valeSonrie = false
 }
 
 /// Algo dibujado con gis. El pizarrón mide 342 × 410 y cada trazo aparece a su tiempo.
@@ -63,6 +67,30 @@ struct Trazo {
 
     static func linea(_ svg: String, _ tinta: Tinta = .gis, grosor: Double = 4, en inicio: Double = 0, dura: Double = 0.7) -> Trazo {
         Trazo(forma: .linea(svg, grosor: grosor), tinta: tinta, inicio: inicio, duracion: dura)
+    }
+
+    /// Fracción escrita con su raya. `y` es la altura de la raya.
+    static func fraccion(_ arriba: Int, _ abajo: Int, x: Double, y: Double, _ tam: Double = 48, _ tinta: Tinta = .gis, en inicio: Double = 0) -> [Trazo] {
+        let ancho = tam * (max(arriba, abajo) > 9 ? 0.72 : 0.42)
+        return [texto("\(arriba)", x, y - tam * 0.2, tam, tinta, en: inicio), linea("M\(x - ancho) \(y)H\(x + ancho)", tinta, en: inicio + 0.2, dura: 0.2),
+                texto("\(abajo)", x, y + tam * 0.82, tam, tinta, en: inicio + 0.4)]
+    }
+
+    /// Barra partida en partes iguales, con algunas pintadas.
+    static func barra(x: Double, y: Double, ancho: Double, alto: Double, partes: Int, llenas: Int, _ tinta: Tinta = .amarillo, en inicio: Double = 0) -> [Trazo] {
+        let p = ancho / Double(partes)
+        var r: [Trazo] = []
+        if llenas > 0 { r.append(Trazo(forma: .relleno("M\(x) \(y)h\(p * Double(llenas))v\(alto)h-\(p * Double(llenas))z"), tinta: tinta, inicio: inicio + 0.6)) }
+        r.append(linea("M\(x) \(y)h\(ancho)v\(alto)h-\(ancho)z", en: inicio, dura: 0.5))
+        for i in 1..<max(partes, 2) where i < partes { r.append(linea("M\(x + p * Double(i)) \(y)v\(alto)", grosor: partes > 9 ? 2.5 : 4, en: inicio + 0.4, dura: 0.2)) }
+        return r
+    }
+
+    /// Flecha recta entre dos puntos en horizontal o vertical.
+    static func flecha(_ x1: Double, _ y1: Double, _ x2: Double, _ y2: Double, _ tinta: Tinta = .amarillo, en inicio: Double = 0) -> Trazo {
+        let punta = x1 == x2 ? (y2 > y1 ? "M\(x2 - 11) \(y2 - 14)L\(x2) \(y2)L\(x2 + 11) \(y2 - 14)" : "M\(x2 - 11) \(y2 + 14)L\(x2) \(y2)L\(x2 + 11) \(y2 + 14)")
+            : (x2 > x1 ? "M\(x2 - 14) \(y2 - 11)L\(x2) \(y2)L\(x2 - 14) \(y2 + 11)" : "M\(x2 + 14) \(y2 - 11)L\(x2) \(y2)L\(x2 + 14) \(y2 + 11)")
+        return linea("M\(x1) \(y1)L\(x2) \(y2)" + punta, tinta, grosor: 5, en: inicio, dura: 0.5)
     }
 
     static func texto(_ t: String, _ x: Double, _ y: Double, _ tam: Double = 34, _ tinta: Tinta = .gis, ancla: Ancla = .centro, en inicio: Double = 0) -> Trazo {
@@ -100,12 +128,15 @@ struct Trazo {
 
 struct Ejercicio {
     enum Tipo {
-        /// Tocar globos o pesas para mover el elevador. Sin marca hay que comprobar.
-        case elevador(inicio: Int, meta: Int, rango: ClosedRange<Int>, sube: Bool, marca: Bool)
+        case elevador(Elevador)
+        case jarra(Jarra)
         /// Tocar los números de menor a mayor.
-        case ordenar([Int])
+        case ordenar([Numero])
         /// Elegir <, > o = entre cada par.
-        case comparar([(Int, Int)])
+        case comparar([Par])
+        case elegir([String], correcta: Int)
+        /// Escribir el resultado con un teclado, sin dibujo.
+        case escribir([Cuenta])
     }
 
     let instruccion: String
@@ -114,6 +145,106 @@ struct Ejercicio {
     let guia: String
     let casi: String
     let bien: String
+}
+
+/// Un número y cómo se escribe: −3, 3/4 o 0.25.
+struct Numero: Hashable, ExpressibleByIntegerLiteral {
+    let texto: String
+    let valor: Double
+
+    init(integerLiteral n: Int) { self.init(n) }
+    init(_ n: Int) { (texto, valor) = (num(n), Double(n)) }
+    init(_ arriba: Int, entre abajo: Int) { (texto, valor) = ("\(arriba)/\(abajo)", Double(arriba) / Double(abajo)) }
+    init(decimal: Double) { (texto, valor) = (Aprend.decimal(decimal), decimal) }
+}
+
+struct Par {
+    let a: Numero
+    let b: Numero
+    init(_ a: Numero, _ b: Numero) { (self.a, self.b) = (a, b) }
+    var signo: String { igual(a.valor, b.valor) ? "=" : a.valor < b.valor ? "<" : ">" }
+}
+
+/// Tocar globos o pesas para mover el elevador.
+struct Elevador {
+    enum Pieza { case globo, pesa }
+    enum Accion { case poner, quitar }
+
+    let inicio: Int
+    let meta: Int
+    let rango: ClosedRange<Int>
+    let pieza: Pieza
+    var accion = Accion.poner
+    /// Marca la llegada. Sin marca hay que comprobar.
+    let marca: Bool
+    /// Muestra la operación mientras se mueve.
+    var escribe = true
+
+    var sube: Bool { (pieza == .globo) == (accion == .poner) }
+    func piso(_ piezas: Int) -> Int { inicio + (sube ? piezas : -piezas) }
+
+    /// «2 + (−3) = −1»
+    func operacion(_ piezas: Int) -> String {
+        let n = pieza == .globo ? "\(piezas)" : "(−\(piezas))"
+        return "\(num(inicio)) \(accion == .poner ? "+" : "−") \(n) = \(num(piso(piezas)))"
+    }
+}
+
+/// Partir una jarra de 1 litro y tocar las partes para llenarla.
+struct Jarra {
+    /// Partes al empezar. Si es libre, se pueden cambiar.
+    let partes: Int
+    var libre = false
+    /// Partes que hay que llenar, contadas sobre `metaPartes`.
+    let meta: Int
+    /// Si es nil, sirve cualquier fracción con el mismo nivel.
+    var metaPartes: Int?
+    /// Una respuesta con estas partes no cuenta.
+    var evita: Int?
+    /// Muestra la regla con decimales.
+    var regla = false
+
+    var nivel: Double { Double(meta) / Double(metaPartes ?? partes) }
+
+    init(partes: Int, meta: Int, regla: Bool = false) {
+        (self.partes, self.meta, self.regla) = (partes, meta, regla)
+    }
+
+    /// Jarra que se puede partir como se quiera.
+    init(libreDesde partes: Int, meta: Int, de metaPartes: Int, exacta: Bool = true, evita: Int? = nil, regla: Bool = false) {
+        (self.partes, self.meta, self.metaPartes, self.evita, self.regla) = (partes, meta, metaPartes, evita, regla)
+        libre = true
+        self.exacta = exacta
+    }
+
+    /// Exige esas partes y no solo el mismo nivel.
+    private(set) var exacta = false
+
+    func acepta(partes p: Int, llenas: Int) -> Bool {
+        if p == evita { return false }
+        if exacta { return p == metaPartes && llenas == meta }
+        return igual(Double(llenas) / Double(p), nivel)
+    }
+}
+
+/// Una operación con un hueco: «−2 + (−4) = ▢» o «1/2 = ▢/8».
+struct Cuenta {
+    enum Teclas { case naturales, enteros, decimales }
+
+    let antes: String
+    let despues: String
+    let respuesta: Double
+    let teclas: Teclas
+
+    init(_ antes: String, _ respuesta: Int, _ despues: String = "") {
+        (self.antes, self.despues, self.respuesta) = (antes, despues, Double(respuesta))
+        // El hueco de una fracción nunca lleva signo.
+        teclas = antes.hasSuffix("/") || despues.hasPrefix("/") ? .naturales : .enteros
+    }
+
+    init(_ antes: String, decimal: Double) {
+        (self.antes, despues, respuesta, teclas) = (antes, "", decimal, .decimales)
+    }
 }
 
 struct Apunte {
@@ -128,3 +259,6 @@ struct Apunte {
     let ideas: [Idea]
     let errorComun: String
 }
+
+/// Une varios dibujos en uno. Es más rápido de compilar que sumar arreglos.
+func juntar(_ dibujos: [Trazo]...) -> [Trazo] { dibujos.flatMap { $0 } }

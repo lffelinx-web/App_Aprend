@@ -125,6 +125,8 @@ struct GisView: View {
 
 /// La alumna que se atreve a preguntar.
 struct Vale: View {
+    var sonrie = false
+
     var body: some View {
         Canvas { gc, tam in
             var c = gc
@@ -137,7 +139,7 @@ struct Vale: View {
             l.forma("M40 62Q46 32 78 34Q110 36 111 62Q88 58 76 44Q64 60 40 62z", .tinta)
             l.elipse(62, 72, 4.5, 4.5, .tinta)
             l.elipse(89, 72, 4.5, 4.5, .tinta)
-            l.linea("M54 61q7-6 14-2M82 57q8-3 14 4M66 92q9-6 19 1", .tinta, 3, redonda: true)
+            l.linea(sonrie ? "M54 58q7-5 14 0M82 58q7-5 14 0M62 88q13 12 26 0" : "M54 61q7-6 14-2M82 57q8-3 14 4M66 92q9-6 19 1", .tinta, 3, redonda: true)
         }
         .aspectRatio(1, contentMode: .fit)
         .accessibilityHidden(true)

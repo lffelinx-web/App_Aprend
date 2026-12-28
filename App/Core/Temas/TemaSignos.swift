@@ -44,45 +44,10 @@ struct TemaSignos: Tema {
     func resultado(_ v: Valores) -> Double { Double(Self.llegada(v)) }
     func salida(_ v: Valores) -> Double { Double(v[.piso]!) }
     func operacion(_ v: Valores, oculto: Bool) -> String { "\(Self.expresion(v)) = \(oculto ? "?" : num(Self.llegada(v)))" }
-    func lectura(_ v: Valores) -> (nombre: String, valor: String) { ("Vas en el piso", num(Self.llegada(v))) }
 
-    let misiones: [Mision] = [
-        Mision(tipo: .descubre, titulo: "¿Qué hay abajo del cero?", tarea: "Estás en el −5. Suma globos hasta llegar al −2.",
-               inicio: v(-5, sumar, 0), fijos: [.piso, .operacion],
-               porque: "Del −5 al −2 subiste 3 pisos. El que está más arriba es el mayor, aunque 5 parezca más grande que 2.",
-               prediccion: .init(pregunta: "Cada globo sube un piso. ¿Cuál número es mayor, −5 o −2?", opciones: ["−5", "−2", "Son iguales"], correcta: 1,
-                                 idea: "El que está más arriba es el mayor.", ejemplo: "−2 > −5"),
-               listo: { v, _ in llegada(v) == -2 }),
-        Mision(tipo: .descubre, titulo: "Poner pesas", tarea: "Suma −5: pon 5 pesas. Cada pesa baja un piso.",
-               inicio: v(2, sumar, 0), fijos: [.piso, .operacion],
-               porque: "Del 2 bajas 5 pisos: pasas por el 0 y llegas al −3.",
-               prediccion: .init(pregunta: "Estás en el piso 2 y sumas −5. ¿A dónde llegas?", opciones: ["Al 7", "Al −3", "Al 3"], correcta: 1,
-                                 idea: "Sumar un negativo es poner pesas: bajas.", ejemplo: "2 + (−5) = −3"),
-               listo: { v, _ in v[.numero] == -5 }),
-        Mision(tipo: .descubre, titulo: "Quitar pesas", tarea: "Resta −3: quita 3 pesas y mira hacia dónde va.",
-               inicio: v(-2, restar, 0), fijos: [.piso, .operacion],
-               porque: "Sin ese peso, el elevador sube 3 pisos. Restar −3 hace lo mismo que sumar 3.",
-               prediccion: .init(pregunta: "Estás en el −2 y restas −3. ¿A dónde llegas?", opciones: ["Al −5", "Al −1", "Al 1"], correcta: 2,
-                                 idea: "Restar un negativo es quitar pesas: subes.", ejemplo: "−2 − (−3) = 1"),
-               listo: { v, _ in v[.numero] == -3 }),
-        Mision(tipo: .practica, titulo: "Del sótano al 2", tarea: "Estás en el −4. ¿Qué número sumas para llegar al 2?",
-               inicio: v(-4, sumar, 0), fijos: [.piso, .operacion], porque: "Son 4 pisos hasta el 0 y 2 más hasta el 2.",
-               meta: 2, pista: "Cuenta los pisos del −4 al 0 y luego del 0 al 2.", repaso: 0),
-        Mision(tipo: .practica, titulo: "Subir restando", tarea: "Estás en el 1 y quieres llegar al 4, pero solo puedes restar. ¿Qué número restas?",
-               inicio: v(1, restar, 0), fijos: [.piso, .operacion], porque: "Quitas 3 pesas, y por eso subes 3 pisos.",
-               meta: 4, pista: "Necesitas subir. ¿Qué quitas para lograrlo: globos o pesas?", repaso: 2),
-        Mision(tipo: .practica, titulo: "Dos caminos", tarea: "Lleva el elevador del 3 al −2 de dos maneras: una sumando y otra restando.",
-               inicio: v(3, sumar, 0), fijos: [.piso], porque: "Sumar −5 y restar 5 hacen exactamente lo mismo.",
-               meta: -2, pista: "Son 5 pisos hacia abajo. Puedes poner pesas o quitar globos.",
-               mitad: "¡Una manera lista! Ahora cambia la operación y logra lo mismo.", repaso: 1,
-               listo: { _, intentos in Set(intentos.filter { llegada($0) == -2 }.map { $0[.operacion]! }).count == 2 }),
-        Mision(tipo: .reto, titulo: "Un día en la sierra",
-               tarea: "Amanece a −2 °C. Al mediodía ya subió 5 °C y en la noche baja 6 °C. ¿Qué único número sumas a −2 para tener la temperatura de la noche?",
-               inicio: v(-2, sumar, 0), fijos: [.piso, .operacion], porque: "5 + (−6) = −1. Todo el día se resume en bajar un grado.",
-               meta: -3, pista: "Junta los dos cambios: +5 y después −6. ¿Cuánto queda?", repaso: 1),
-    ]
-
-    let lecciones = [0: Leccion.bajoCero]
+    let clases: [Leccion] = [.bajoCero, .sumarNegativos, .restarNegativos, .negativosEnLaVida]
+    let misionesDeCadaClase: [Set<Int>] = [[0], [1, 3], [2, 4], [5, 6]]
+    let claseDeCadaRepaso = [0, 1, 2]
 
     let examen = Examen(
         titulo: "La gran avería", roto: "El elevador se descompuso.", reparado: "Elevador reparado",
@@ -92,19 +57,26 @@ struct TemaSignos: Tema {
         detecta: { otroDistinto([quitarPesas, malaCuenta, globosPorPesas], de: $0) },
         explica: { otroDistinto([orden, restarSiempreBaja, menosYMenos], de: $0) })
 
-    private static func armar(_ aciertos: Int) -> Armado {
-        let resta = aciertos > 0
-        var a = 0, b = 0
-        // Primero sumar cruzando el cero; después subir restando.
-        repeat {
-            a = .random(in: -6...6)
-            b = .random(in: -6...6)
-        } while !(2...6).contains(abs(a - b)) || (resta ? b < a : a * b >= 0)
-        let operacion = resta ? restar : sumar
-        return Armado(titulo: "Lleva el elevador del \(num(a)) al \(num(b))", tarea: "Solo puedes \(resta ? "restar" : "sumar") un número.",
-                      meta: Double(b), inicio: v(a, operacion, 0), fijos: [.piso, .operacion],
-                      solucion: v(a, operacion, resta ? a - b : b - a),
-                      porque: "Había que \(b > a ? "subir" : "bajar") \(plural(abs(a - b), "piso")).", repaso: resta ? 2 : 1)
+    private static func armar(_ aciertos: Int) -> Reactivo {
+        if aciertos == 0 {
+            // Con el elevador: poner pesas o quitarlas, cruzando el cero siempre que se pueda.
+            let quita = Bool.random(), n = Int.random(in: 2...5)
+            let inicio = quita ? Int.random(in: (1 - n)...(-1)) : Int.random(in: 0...(n - 1))
+            let meta = quita ? inicio + n : inicio - n
+            let e = Elevador(inicio: inicio, meta: meta, rango: -5...5, pieza: .pesa, accion: quita ? .quitar : .poner, marca: false, escribe: false)
+            return Reactivo(
+                ejercicio: Ejercicio(instruccion: "Calcula \(num(inicio)) \(quita ? "−" : "+") (−\(n)) con el elevador", tipo: .elevador(e),
+                                     guia: "Mueve el elevador y comprueba cuando estés seguro.", casi: "Todavía no.", bien: "¡Correcto!"),
+                porque: "\(quita ? "Quitar" : "Poner") \(plural(n, "pesa")) hace \(quita ? "subir" : "bajar"): \(num(inicio)) \(quita ? "−" : "+") (−\(n)) = \(num(meta)).",
+                repaso: quita ? 2 : 1)
+        }
+        // Sin dibujo: una suma y una resta de negativos.
+        let a = Int.random(in: 1...9), b = Int.random(in: 2...9), c = -Int.random(in: 1...9), d = Int.random(in: 2...9)
+        return Reactivo(
+            ejercicio: Ejercicio(instruccion: "Resuelve sin dibujo", tipo: .escribir([
+                Cuenta("\(a) + (−\(b)) =", a - b), Cuenta("\(num(c)) − (−\(d)) =", c + d),
+            ]), guia: "Escribe los dos resultados.", casi: "Todavía no.", bien: "¡Correcto!"),
+            porque: "Sumar un negativo baja y restarlo sube: \(num(a - b)) y \(num(c + d)).", repaso: 2)
     }
 
     // MARK: Detecta

@@ -6,6 +6,7 @@ extension Leccion {
         titulo: "¿Qué hay abajo del cero?",
         saludo: "Hola, soy Gis. Hoy vamos a contar más abajo del cero.",
         promesa: "Vas a aprender a leer, escribir y ordenar números negativos.",
+        idea: "El que está más arriba es el mayor.",
         pasos: [
             Paso(subtitulo: "En la sierra amaneció a 3 grados. Luego bajó 5. ¿En cuánto quedó?",
                  trazos: termometro, descripcion: "Un termómetro marca 3 grados y una flecha hacia abajo dice: y bajó 5."),
@@ -14,8 +15,9 @@ extension Leccion {
             Paso(subtitulo: "Bajo cero seguimos contando, pero con un signo menos. Quedó en menos 2 grados.",
                  trazos: negativos, descripcion: "La recta sigue bajo el cero con −1 y −2. Se llaman números negativos. −2 se lee «menos dos»."),
             Paso(subtitulo: "Toca el lugar donde va el menos 4.", cara: .anima, pose: .baja,
-                 trazos: Trazo.recta(x: 130, cero: 54, paso: 62, -5...0, sin: [-3, -4, -5])
-                     + [.texto("¿Dónde va", 250, 150, 32, en: 0.8), .texto("-4?", 250, 206, 56, .amarillo, en: 1)],
+                 trazos: juntar(
+                    Trazo.recta(x: 130, cero: 54, paso: 62, -5...0, sin: [-3, -4, -5]),
+                    [.texto("¿Dónde va", 250, 150, 32, en: 0.8), .texto("-4?", 250, 206, 56, .amarillo, en: 1)]),
                  descripcion: "Una recta con 0, −1, −2 y tres lugares vacíos más abajo.",
                  toque: .init(lugares: [(130, 240), (130, 302), (130, 364)], correcto: 1, marca: "-4",
                               bien: "¡Eso! Cuatro pasos abajo del cero: ahí vive el menos 4.",
@@ -26,19 +28,19 @@ extension Leccion {
                  trazos: aclara, descripcion: "En la recta, −2 está más arriba que −5. Más arriba es mayor: −2 es mayor que −5.", boton: "¡A practicar!"),
         ],
         ejercicios: [
-            Ejercicio(instruccion: "Sube el elevador del −5 al −2", tipo: .elevador(inicio: -5, meta: -2, rango: -6...2, sube: true, marca: true),
+            Ejercicio(instruccion: "Sube el elevador del −5 al −2", tipo: .elevador(Elevador(inicio: -5, meta: -2, rango: -6...2, pieza: .globo, marca: true, escribe: true)),
                       guia: "El hueco amarillo marca a dónde hay que llegar.", casi: "Te pasaste. Toca los globos de arriba para quitar uno.",
                       bien: "¡Llegaste! Subiste 3 pisos: −2 es mayor que −5."),
-            Ejercicio(instruccion: "Baja el elevador del 1 al −3", tipo: .elevador(inicio: 1, meta: -3, rango: -6...2, sube: false, marca: true),
+            Ejercicio(instruccion: "Baja el elevador del 1 al −3", tipo: .elevador(Elevador(inicio: 1, meta: -3, rango: -6...2, pieza: .pesa, marca: true, escribe: false)),
                       guia: "Cada pesa baja un piso. Vas a cruzar el cero.", casi: "Te pasaste. Toca las pesas de arriba para quitar una.",
                       bien: "¡Eso! Bajaste 4 pisos y cruzaste el cero: −3 es menor que 1."),
-            Ejercicio(instruccion: "Estaba a 2 °C y bajó 6. ¿A cuánto quedó?", tipo: .elevador(inicio: 2, meta: -4, rango: -6...2, sube: false, marca: false),
+            Ejercicio(instruccion: "Estaba a 2 °C y bajó 6. ¿A cuánto quedó?", tipo: .elevador(Elevador(inicio: 2, meta: -4, rango: -6...2, pieza: .pesa, marca: false, escribe: false)),
                       guia: "Cada piso es un grado. Bájalo y después comprueba.", casi: "Casi. Empieza en el 2 y pon una pesa por cada grado que bajó.",
                       bien: "Quedó en −4: «menos cuatro grados». ¡Qué frío!"),
             Ejercicio(instruccion: "Ordénalos de menor a mayor", tipo: .ordenar([2, -3, 0, -6]),
                       guia: "Toca primero el menor: el que está más abajo.", casi: "Casi. De los que quedan, ¿cuál está más a la izquierda en la recta?",
                       bien: "−6, −3, 0 y 2: así van de abajo hacia arriba."),
-            Ejercicio(instruccion: "¿Qué signo va en medio?", tipo: .comparar([(-1, -6), (-4, 2), (0, -3)]),
+            Ejercicio(instruccion: "¿Qué signo va en medio?", tipo: .comparar([.init(-1, -6), .init(-4, 2), .init(0, -3)]),
                       guia: "La parte abierta del signo siempre mira al mayor.", casi: "Casi. Busca los dos en la recta: el de la derecha es el mayor.",
                       bien: "¡Listo! Ya comparas negativos solo con números."),
         ],
@@ -69,16 +71,19 @@ extension Leccion {
     }()
 
     private static let contar: [Trazo] =
-        Trazo.recta(x: 120, cero: 216, paso: 56, 0...3)
-        + Trazo.salto(x: 134, de: 48, a: 104, 1, en: 1.2) + Trazo.salto(x: 134, de: 104, a: 160, 2, en: 2) + Trazo.salto(x: 134, de: 160, a: 216, 3, en: 2.8)
-        + [Trazo(forma: .puntos("M120 236V330"), inicio: 3.6), .texto("?", 120, 384, 74, .amarillo, en: 3.9), .texto("faltan 2", 258, 300, 32, en: 4.2)]
+        juntar(Trazo.recta(x: 120, cero: 216, paso: 56, 0...3),
+        Trazo.salto(x: 134, de: 48, a: 104, 1, en: 1.2),
+        Trazo.salto(x: 134, de: 104, a: 160, 2, en: 2),
+        Trazo.salto(x: 134, de: 160, a: 216, 3, en: 2.8),
+        [Trazo(forma: .puntos("M120 236V330"), inicio: 3.6), .texto("?", 120, 384, 74, .amarillo, en: 3.9), .texto("faltan 2", 258, 300, 32, en: 4.2)])
 
     private static let negativos: [Trazo] =
-        Trazo.recta(x: 96, cero: 212, paso: 50, -2...3)
-        + Trazo.salto(x: 110, de: 212, a: 262, 4, en: 1.2) + Trazo.salto(x: 110, de: 262, a: 312, 5, en: 2)
-        + [.encerrar(x: 66, y: 312, .amarillo, en: 2.7), .texto("números", 242, 70, 36, .amarillo, en: 3.4), .texto("negativos", 242, 108, 36, .amarillo, en: 3.4),
+        juntar(Trazo.recta(x: 96, cero: 212, paso: 50, -2...3),
+        Trazo.salto(x: 110, de: 212, a: 262, 4, en: 1.2),
+        Trazo.salto(x: 110, de: 262, a: 312, 5, en: 2),
+        [.encerrar(x: 66, y: 312, .amarillo, en: 2.7), .texto("números", 242, 70, 36, .amarillo, en: 3.4), .texto("negativos", 242, 108, 36, .amarillo, en: 3.4),
            .linea("M184 120Q240 130 300 118", .amarillo, en: 3.8, dura: 0.4), .texto("-2", 242, 226, 62, en: 4.4), .texto("se lee", 242, 268, 26, en: 4.8),
-           .texto("«menos dos»", 242, 304, 32, en: 5)]
+           .texto("«menos dos»", 242, 304, 32, en: 5)])
 
     private static let duda: [Trazo] = [
         .texto("¿cuál es mayor?", 171, 84, 36, .amarillo), .texto("-5", 88, 194, 96, en: 0.4), .texto("o", 171, 184, 40, en: 0.6), .texto("-2", 254, 194, 96, en: 0.8),
@@ -86,10 +91,10 @@ extension Leccion {
     ]
 
     private static let aclara: [Trazo] =
-        Trazo.recta(x: 84, cero: 60, paso: 56, -5...0)
-        + [.encerrar(x: 54, y: 172, .amarillo, en: 1.2), .encerrar(x: 54, y: 340, .rosa, en: 1.9), .linea("M124 334V176M110 194l14-20 14 20", .amarillo, grosor: 5, en: 2.7),
+        juntar(Trazo.recta(x: 84, cero: 60, paso: 56, -5...0),
+        [.encerrar(x: 54, y: 172, .amarillo, en: 1.2), .encerrar(x: 54, y: 340, .rosa, en: 1.9), .linea("M124 334V176M110 194l14-20 14 20", .amarillo, grosor: 5, en: 2.7),
            .texto("más arriba", 236, 112, 32, .amarillo, en: 3.3), .texto("es mayor", 236, 148, 32, .amarillo, en: 3.3), .texto("-2 > -5", 236, 238, 54, en: 4.2),
-           .texto("-5 °C es", 236, 304, 28, en: 5), .texto("más frío", 236, 336, 28, en: 5)]
+           .texto("-5 °C es", 236, 304, 28, en: 5), .texto("más frío", 236, 336, 28, en: 5)])
 
     private static let rectaApunte: [Trazo] = {
         var r: [Trazo] = [.linea("M18 80H316M302 68l14 12-14 12")]

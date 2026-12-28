@@ -2,7 +2,7 @@ import SwiftUI
 
 enum Ruta: Hashable {
     case tema(String)
-    case mision(String, Int)
+    case clase(String, Int)
     case libre(String)
     case examen(String)
 }
@@ -62,12 +62,14 @@ final class Tienda {
         let argumentos = ProcessInfo.processInfo.arguments
         guard argumentos.contains("-pruebas") else { return }
         var inicial = Progreso()
-        if argumentos.contains("-misiones-signos") { (0..<7).forEach { inicial.cumplir($0, de: "signos") } }
+        if argumentos.contains("-clases-signos") { (0..<4).forEach { inicial.terminar($0, de: "signos") } }
         if argumentos.contains("-signos-aprobado") {
-            (0..<7).forEach { inicial.cumplir($0, de: "signos") }
+            (0..<4).forEach { inicial.terminar($0, de: "signos") }
             for pieza in 0..<3 { for _ in 0..<2 { inicial.responder(pieza: pieza, bien: true, repaso: 0, de: "signos") } }
         }
         progreso = inicial
+        // «-ir signos 1» abre directamente esa clase.
+        if let i = argumentos.firstIndex(of: "-ir"), argumentos.count > i + 2, let clase = Int(argumentos[i + 2]) { ruta = [.clase(argumentos[i + 1], clase)] }
     }
     #endif
 }

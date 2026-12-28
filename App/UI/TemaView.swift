@@ -15,13 +15,8 @@ struct TemaView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(tema.nombre).font(.titulo(32, .largeTitle)).accessibilityAddTraits(.isHeader)
                     Text(tema.lema)
-                    ForEach(tema.lecciones.keys.sorted(), id: \.self) { clase($0, tema.lecciones[$0]!) }
-                    VStack(spacing: 6) {
-                        fila("Descubre", "Predice y mira", "eye.fill", .descubre)
-                        fila("Practica", "Sin ver antes", "pencil", .practica)
-                        fila("Reto", "De la vida real", "star.fill", .reto)
-                        examen
-                    }
+                    ForEach(tema.clases.indices, id: \.self) { clase($0) }
+                    examen
                     Button("Jugar libre con el experimento") { tienda.ruta.append(.libre(tema.id)) }
                         .font(.fuerte())
                         .foregroundStyle(Color.tinta)
@@ -34,8 +29,8 @@ struct TemaView: View {
         }
         .background(.white)
         .pie {
-            if let mision = tienda.progreso.siguienteMision(tema), !avance.aprobado {
-                Button(mision == 0 ? "Empezar" : tema.lecciones[mision] != nil ? "Ir a la clase" : "Continuar con la misión \(mision + 1)") { tienda.ruta.append(.mision(tema.id, mision)) }
+            if let clase = tienda.progreso.siguienteClase(tema), !avance.aprobado {
+                Button(clase == 0 ? "Empezar" : "Continuar con la clase \(clase + 1)") { tienda.ruta.append(.clase(tema.id, clase)) }
                     .buttonStyle(BotonGrande())
             } else {
                 Button(avance.aprobado ? "Volver al camino" : "Hacer el examen") {
@@ -47,62 +42,35 @@ struct TemaView: View {
         .barra("\(parada.grado).º · Tema \(parada.numero)")
     }
 
-    private func fila(_ nombre: String, _ detalle: String, _ icono: String, _ tipo: Mision.Tipo) -> some View {
-        HStack(spacing: 10) {
-            Image(systemName: icono).font(.system(size: 18, weight: .bold)).frame(width: 24)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(nombre).font(.titulo(18, .headline))
-                Text(detalle).font(.texto(14, .footnote))
-            }
-            Spacer(minLength: 4)
-            ForEach(tema.misiones.indices.filter { tema.misiones[$0].tipo == tipo && tema.lecciones[$0] == nil }, id: \.self) { circulo($0) }
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 5)
-        .background(Color.crema, in: .rect(cornerRadius: 14))
-    }
-
-    /// Una clase con Gis se distingue de las misiones: es por donde se empieza a aprender.
-    private func clase(_ i: Int, _ leccion: Leccion) -> some View {
-        let hecha = avance.hechas.contains(i)
-        return Button { tienda.ruta.append(.mision(tema.id, i)) } label: {
+    /// La clase que sigue va en azul, con Gis. Las hechas llevan estrella y se pueden repetir.
+    private func clase(_ i: Int) -> some View {
+        let hecha = avance.hechas.contains(i), abierta = tienda.progreso.puedeAbrir(i, de: tema), sigue = !hecha && tienda.progreso.siguienteClase(tema) == i
+        return Button { tienda.ruta.append(.clase(tema.id, i)) } label: {
             HStack(spacing: 12) {
-                GisView(cara: .risa, pose: .saluda).frame(width: 76)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Clase con Gis").font(.fuerte(14, .footnote))
-                    Text(leccion.titulo).font(.titulo(20)).multilineTextAlignment(.leading)
+                if sigue {
+                    GisView(cara: .risa, pose: .saluda).frame(width: 72)
+                } else {
+                    Group { if hecha { Image(systemName: "star.fill").foregroundStyle(Color.amarillo) } else { Text("\(i + 1)").font(.titulo(20)).foregroundStyle(Color.tinta) } }
+                        .frame(width: 44, height: 44)
+                        .background(hecha ? Color.tinta : .white, in: .circle)
+                }
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(avance.repasar.contains(i) ? "Clase \(i + 1) · para repasar" : "Clase \(i + 1)").font(.fuerte(14, .footnote))
+                    Text(tema.clases[i].titulo).font(.titulo(19)).multilineTextAlignment(.leading)
                 }
                 Spacer(minLength: 4)
-                Image(systemName: hecha ? "star.fill" : "play.fill")
-                    .font(.system(size: 17, weight: .bold))
-                    .foregroundStyle(hecha ? Color.amarillo : .white)
-                    .frame(width: 44, height: 44)
-                    .background(hecha ? Color.tinta : .rosa, in: .circle)
+                Image(systemName: sigue ? "play.fill" : hecha ? "arrow.counterclockwise" : abierta ? "chevron.right" : "lock.fill").font(.system(size: 16, weight: .bold))
             }
-            .foregroundStyle(.white)
-            .padding(.leading, 8)
-            .padding(.trailing, 12)
-            .padding(.vertical, 8)
-            .background(Color.azul, in: .rect(cornerRadius: 14))
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("clase-\(i)")
-    }
-
-    private func circulo(_ i: Int) -> some View {
-        let hecha = avance.hechas.contains(i), abierta = tienda.progreso.puedeJugar(i, de: tema)
-        return Button { tienda.ruta.append(.mision(tema.id, i)) } label: {
-            Group {
-                if hecha { Image(systemName: "star.fill").foregroundStyle(Color.amarillo) } else { Text("\(i + 1)").font(.titulo(18, .headline)) }
-            }
-            .foregroundStyle(abierta ? .white : Color.tinta.opacity(0.65))
-            .frame(width: 44, height: 44)
-            .background(hecha ? Color.tinta : abierta ? .rosa : .white, in: .circle)
+            .foregroundStyle(sigue ? .white : Color.tinta)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .frame(minHeight: 60)
+            .background(sigue ? Color.azul : .crema, in: .rect(cornerRadius: 14))
         }
         .buttonStyle(.plain)
         .disabled(!abierta)
-        .accessibilityLabel("Misión \(i + 1), \(tema.misiones[i].titulo)")
-        .accessibilityValue(hecha ? "cumplida" : abierta ? "disponible" : "cerrada")
+        .accessibilityIdentifier("clase-\(i)")
+        .accessibilityValue(hecha ? "terminada" : abierta ? "disponible" : "cerrada")
     }
 
     private var examen: some View {

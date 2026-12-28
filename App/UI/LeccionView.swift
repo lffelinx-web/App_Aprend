@@ -6,11 +6,12 @@ struct LeccionView: View {
 
     let tema: any Tema
     let indice: Int
-    let leccion: Leccion
     @Environment(Tienda.self) private var tienda
     @State private var fase = Fase.portada
     /// Hasta qué ejercicio llegó, para volver ahí si regresa a ver la clase.
     @State private var pendiente = 0
+
+    private var leccion: Leccion { tema.clases[indice] }
 
     var body: some View {
         Group {
@@ -28,7 +29,7 @@ struct LeccionView: View {
                         fase = .ejercicio(i + 1)
                     } else {
                         pendiente = 0
-                        tienda.progreso.cumplir(indice, de: tema.id)
+                        tienda.progreso.terminar(indice, de: tema.id)
                         fase = .apunte
                     }
                 }
@@ -49,7 +50,7 @@ struct LeccionView: View {
         VStack(spacing: 0) {
             HStack(spacing: 12) {
                 BotonBarra(icono: "chevron.left", nombre: "Volver al tema", accion: salir)
-                Text("\(tema.nombre) · Clase \(indice + 1)").font(.fuerte(16))
+                Text("\(tema.nombre) · Clase \(indice + 1) de \(tema.clases.count)").font(.fuerte(16)).lineLimit(1).minimumScaleFactor(0.75)
                 Spacer()
             }
             .padding(.horizontal, 16)
@@ -122,8 +123,9 @@ struct LeccionView: View {
 
     private var siguiente: (texto: String, accion: () -> Void) {
         if tienda.vieneDelExamen { return ("Volver al examen", salir) }
-        if let proxima = tienda.progreso.siguienteMision(tema) { return ("Seguir", { tienda.reemplazar(por: .mision(tema.id, proxima)) }) }
-        return ("Volver al tema", { tienda.ruta = [.tema(tema.id)] })
+        if let proxima = tienda.progreso.siguienteClase(tema) { return ("Siguiente clase", { tienda.reemplazar(por: .clase(tema.id, proxima)) }) }
+        if tienda.progreso[tema.id].aprobado { return ("Volver al tema", { tienda.ruta = [.tema(tema.id)] }) }
+        return ("Ir al examen", { tienda.reemplazar(por: .examen(tema.id)) })
     }
 }
 
@@ -202,7 +204,7 @@ private struct ClaseView: View {
                         GisView(cara: paso.toque != nil && elegido != nil && acerto ? .risa : paso.cara, pose: paso.toque != nil && elegido != nil && acerto ? .arriba : paso.pose)
                             .frame(width: figura)
                         Spacer()
-                        if paso.voz == .vale { Vale().frame(width: figura * 0.95) }
+                        if paso.voz == .vale { Vale(sonrie: paso.valeSonrie).frame(width: figura * 0.95) }
                     }
                     .padding(.horizontal, 12)
                     .allowsHitTesting(false)

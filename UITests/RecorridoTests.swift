@@ -15,7 +15,7 @@ final class RecorridoTests: XCTestCase {
     }
 
     private func captura(_ nombre: String) {
-        Thread.sleep(forTimeInterval: 1)
+        Thread.sleep(forTimeInterval: 0.5)
         let c = XCTAttachment(screenshot: app.screenshot())
         c.name = nombre
         c.lifetime = .keepAlways
@@ -32,137 +32,166 @@ final class RecorridoTests: XCTestCase {
         XCTAssertTrue(app.staticTexts[texto].firstMatch.waitForExistence(timeout: 20), "No aparece «\(texto)»")
     }
 
-    /// La clase completa con Gis y la primera misión que sigue.
+    /// La primera clase, tocando todo como un alumno.
     func testClaseConGis() {
         abrir()
         captura("01-camino")
         app.buttons["parada-2"].tap()
         XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 20))
-        captura("02-tema-cerrado")
         tocar("Entendido")
         app.buttons["parada-1"].tap()
-        captura("03-tema")
+        captura("02-tema")
         tocar("clase-0")
-        captura("30-clase-portada")
+        captura("03-clase-portada")
         tocar("Empezar la clase")
-        captura("31-clase-problema")
-        tocar("Seguir")
-        captura("32-clase-contar")
-        tocar("Seguir")
-        captura("33-clase-negativos")
-        tocar("Seguir")
+        tocar("Seguir", veces: 3)
         tocar("Lugar vacío 1, de arriba abajo")
-        captura("34-clase-casi")
         XCTAssertFalse(app.buttons["Seguir"].isEnabled)
         tocar("correcta")
-        captura("35-clase-te-toca")
         tocar("Seguir")
-        captura("36-clase-vale")
         tocar("¿Tiene razón?")
-        captura("37-clase-aclara")
         tocar("¡A practicar!")
 
-        captura("38-ejercicio-1")
+        captura("04-ejercicio-1")
         XCTAssertTrue(app.buttons["Poner un globo"].isHittable, "El globo debe estar a la vista")
         XCTAssertFalse(app.buttons["Seguir"].isEnabled)
         tocar("Poner un globo", veces: 4)
-        captura("39-ejercicio-1-pasado")
+        aparece("Te pasaste. Toca los globos de arriba para quitar uno.")
         tocar("Quitar un globo")
-        captura("40-ejercicio-1-listo")
         tocar("Seguir")
         tocar("Poner una pesa", veces: 4)
-        captura("41-ejercicio-2")
         tocar("Seguir")
         tocar("Poner una pesa", veces: 5)
         tocar("Comprobar")
         aparece("Casi. Empieza en el 2 y pon una pesa por cada grado que bajó.")
         tocar("Poner una pesa")
         tocar("Comprobar")
-        captura("42-ejercicio-3")
         tocar("Seguir")
-        tocar("−6")
-        tocar("0")
-        captura("43-ejercicio-4-casi")
+        ["−6", "0"].forEach { tocar($0) }
+        captura("05-ejercicio-4-casi")
         ["−3", "0", "2"].forEach { tocar($0) }
         tocar("Seguir")
-        tocar("menor que")
-        tocar("mayor que")
-        tocar("menor que")
-        captura("44-ejercicio-5")
-        tocar("mayor que")
+        ["menor que", "mayor que", "menor que", "mayor que"].forEach { tocar($0) }
         tocar("Seguir")
         aparece("Tu apunte de hoy")
-        captura("45-apunte")
-
-        tocar("Seguir")
-        captura("04-predice")
-        tocar("Al 7")
-        tocar("Comprobar")
-        aparece("Todavía falta. Mueve el control y fíjate qué cambia.")
-        tocar("Bajar Número", veces: 5)
-        captura("05-experimenta")
-        tocar("Comprobar")
-        aparece("¡Sorpresa!")
-        captura("06-porque")
-        app.navigationBars.buttons.firstMatch.tap()
+        captura("06-apunte")
+        tocar("Siguiente clase")
+        aparece("¿Y si sumas un negativo?")
+        tocar("Volver al tema")
+        captura("07-tema-avanzado")
         app.navigationBars.buttons.firstMatch.tap()
         app.tabBars.buttons["Cuaderno"].tap()
-        aparece("El que está más arriba es el mayor.")
-        captura("07-cuaderno")
+        let apunte = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '¿Qué hay abajo del cero?'")).firstMatch
+        XCTAssertTrue(apunte.waitForExistence(timeout: 20))
+        captura("08-cuaderno")
     }
 
-    func testPracticaConResultadoOculto() {
-        abrir("-signos-aprobado")
-        captura("20-camino-tema-2")
-        tocar("Continuar")
+    /// Los ejercicios nuevos, también a mano.
+    func testEjerciciosDeFracciones() {
+        abrir("-signos-aprobado", "-ir", "fracciones", "0")
+        tocar("Empezar la clase")
+        tocar("Seguir", veces: 4)
         tocar("correcta")
-        tocar("Bajar Partes iguales")
-        captura("21-fracciones-experimenta")
+        tocar("Seguir")
+        tocar("¿Tiene razón?")
+        tocar("¡A practicar!")
+        tocar("Parte 2 de 4")
         tocar("Comprobar")
-        aparece("¡Lo predijiste!")
-        captura("22-fracciones-porque")
+        aparece("Casi. El número de arriba dice cuántas partes llenas.")
+        tocar("Parte 3 de 4")
+        tocar("Comprobar")
+        tocar("Seguir")
+        tocar("Más partes", veces: 2)
+        tocar("Parte 2 de 5")
+        captura("10-jarra-libre")
+        tocar("Comprobar")
+        tocar("Seguir")
+        tocar("8/3")
+        captura("11-elegir-casi")
+        tocar("3/8")
+        tocar("Seguir")
+        tocar("Parte 3 de 3")
+        tocar("Comprobar")
+        tocar("Seguir")
+        tocar("5")
+        tocar("Comprobar")
+        captura("12-escribir-casi")
+        tocar("Borrar")
+        tocar("7")
+        tocar("Comprobar")
+        tocar("5")
+        captura("13-escribir")
+        tocar("Comprobar")
+        tocar("9")
+        tocar("Comprobar")
+        tocar("Seguir")
+        aparece("Tu apunte de hoy")
     }
+
+    private func recorrer(_ tema: String, _ clases: ClosedRange<Int>, desde numero: Int) {
+        for clase in clases {
+            abrir("-signos-aprobado", "-ir", tema, "\(clase)")
+            tocar("Empezar la clase")
+            var paso = 1
+            while !app.buttons["resolver"].exists, paso < 9 {
+                if app.buttons["correcta"].exists { tocar("correcta") }
+                captura("\(numero + clase)-\(tema)-\(clase + 1)-paso-\(paso)")
+                let boton = ["Seguir", "¿Tiene razón?", "Explícame", "¿Se vale?", "¡A practicar!"].first { app.buttons[$0].exists }
+                XCTAssertNotNil(boton)
+                tocar(boton ?? "Seguir")
+                paso += 1
+            }
+            for ejercicio in 1...5 {
+                XCTAssertTrue(app.buttons["resolver"].waitForExistence(timeout: 20))
+                captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)")
+                tocar("resolver")
+                captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)-listo")
+                tocar("Seguir")
+            }
+            aparece("Tu apunte de hoy")
+            captura("\(numero + clase)-\(tema)-\(clase + 1)-z-apunte")
+        }
+    }
+
+    func testClasesDeSignos() { recorrer("signos", 1...3, desde: 30) }
+    func testClasesDeFracciones() { recorrer("fracciones", 0...3, desde: 40) }
 
     func testExamenAbreElSiguienteTema() {
-        abrir("-misiones-signos")
+        abrir("-clases-signos")
         tocar("Continuar")
-        captura("10-taller")
+        captura("20-taller")
         tocar("Empezar")
 
-        // Fallar a propósito: el número empieza en 0 y nunca es la respuesta.
-        captura("11-arma")
+        // Fallar a propósito: una sola pieza nunca es la respuesta.
+        captura("21-arma")
+        let pon = app.buttons["Poner una pesa"].exists ? "Poner una pesa" : "Quitar una pesa"
+        tocar(pon)
         tocar("Comprobar")
         aparece("Todavía no, y ya sabemos por qué")
-        captura("12-todavia-no")
+        captura("22-todavia-no")
         tocar("Intentar con otros números")
-
-        for ejercicio in 0..<2 {
-            let titulo = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Lleva el elevador'")).firstMatch
-            XCTAssertTrue(titulo.waitForExistence(timeout: 20))
-            let n = titulo.label.replacingOccurrences(of: "−", with: "-").split(separator: " ").compactMap { Int($0) }
-            let falta = ejercicio == 0 ? n[1] - n[0] : n[0] - n[1]
-            tocar(falta > 0 ? "Subir Número" : "Bajar Número", veces: abs(falta))
-            tocar("Comprobar")
-            tocar(ejercicio == 0 ? "Otro ejercicio" : "Siguiente pieza: Detecta")
-        }
-        captura("13-detecta")
+        tocar("resolver")
+        tocar("Otro ejercicio")
+        captura("23-arma-sin-dibujo")
+        tocar("resolver")
+        captura("24-arma-reparada")
+        tocar("Siguiente pieza: Detecta")
+        captura("25-detecta")
         tocar("correcta")
         tocar("Otro ejercicio")
         tocar("correcta")
-        captura("14-pieza-reparada")
+        captura("26-detecta-reparada")
         tocar("Siguiente pieza: Explica")
-        captura("15-explica")
+        captura("27-explica")
         tocar("correcta")
         tocar("Otro ejercicio")
         tocar("correcta")
         tocar("Ver el resultado")
         aparece("Elevador reparado")
         Thread.sleep(forTimeInterval: 1) // la barrera termina de levantarse
-        captura("16-superado")
+        captura("28-superado")
         tocar("Abrir Fracciones y decimales")
         aparece("El mismo pedazo, escrito de dos formas.")
-        captura("17-fracciones")
-        tocar("Jugar libre con el experimento")
-        captura("18-libre")
+        captura("29-fracciones")
     }
 }
