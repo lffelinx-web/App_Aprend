@@ -7,9 +7,11 @@ Todos los temas llenan estos mismos espacios. Si algo no cabe, se simplifica el 
 1. **Un tema, un experimento.** El mismo objeto acompaña desde la primera clase hasta el examen.
 2. **Primero enseñar, luego pedir.** Ningún ejercicio usa algo que la clase no haya mostrado.
 3. **Primero ver, luego la regla.** El nombre formal aparece después de haberlo visto funcionar.
-4. **Cada error tiene su repaso.** Todo ejercicio del examen apunta a la clase que explica esa idea.
-5. **De más a menos ayuda.** Los ejercicios empiezan con dibujo y terminan solo con números. El dibujo se usa cuando ayuda a entender, no de adorno.
-6. **Nada se estrena en el examen.** Cada formato del examen se practica antes en una clase.
+4. **Primero el pizarrón, después Gis.** Cada idea se dibuja en silencio y Gis la explica cuando termina el dibujo. Nunca hay que elegir entre mirar y leer.
+5. **El pizarrón muestra y Gis explica.** Arriba va lo mínimo; Gis no repite lo que ya está escrito. La palabra clave lleva el color de su dibujo.
+6. **Cada error tiene su repaso.** Todo ejercicio del examen apunta a la clase que explica esa idea.
+7. **De más a menos ayuda.** Los ejercicios empiezan con dibujo y terminan solo con números. El dibujo se usa cuando ayuda a entender, no de adorno.
+8. **Nada se estrena en el examen.** Cada formato del examen se practica antes en una clase.
 
 ## Un tema
 
@@ -27,7 +29,7 @@ Todos los temas llenan estos mismos espacios. Si algo no cabe, se simplifica el 
 |---|---|---|
 | Título e idea central | | 25 y 50 |
 | Portada | Saludo de Gis y qué se va a aprender | 70 y 80 |
-| Pizarrón (6 o 7 pasos) | Un problema real, resolverlo juntos, el nombre y la regla, un «te toca», la duda de Vale y su respuesta | 90 por subtítulo; dibujo de 6.5 segundos como máximo |
+| Pizarrón (6 o 7 pasos) | Un problema real, resolverlo juntos, el nombre y la regla, un «te toca», la duda de Vale y su respuesta | De 1 a 3 frases por paso, 70 letras cada una; dibujo de 3.6 segundos como máximo por frase |
 | Ejercicios (5) | Instrucción y tres mensajes de Gis: guía, casi y bien | 45 y 75 |
 | Apunte | Un dibujo, 2 ideas y el error común | 50 por idea, 60 el error |
 

@@ -251,7 +251,7 @@ extension Leccion {
             Paso(frases: [
                 Frase("Compara primero los décimos: *0.5* tiene 5 y ~0.25~ solo 2.", juntar(
                     [.texto("0.5", 60, 98, 44, .amarillo)], Trazo.barra(x: 110, y: 64, ancho: 210, alto: 50, partes: 10, llenas: 5, en: 0.3),
-                    [.texto("0.25", 56, 198, 44, .rosa, en: 1.3)], Trazo.barra(x: 110, y: 164, ancho: 210, alto: 50, partes: 10, llenas: 0, en: 1.5), [Trazo(forma: .relleno("M112 166h50.5v46h-50.5z"), tinta: .rosa, inicio: 2.2)]).fijos, ve: "Dos barras de 10 partes: 0.5 llega más lejos que 0.25."),
+                    [.texto("0.25", 56, 198, 44, .rosa, en: 1.3), Trazo(forma: .relleno("M110 164h52.5v50h-52.5z"), tinta: .rosa, inicio: 2.2)], Trazo.barra(x: 110, y: 164, ancho: 210, alto: 50, partes: 10, llenas: 0, en: 1.5)).fijos, ve: "Dos barras de 10 partes: 0.5 llega más lejos que 0.25."),
                 Frase("Gana *0.5*, aunque tenga menos cifras.", [.texto("0.5 > 0.25", 171, 330, 64)], ve: "0.5 es mayor que 0.25."),
             ], boton: "¡A practicar!"),
         ],

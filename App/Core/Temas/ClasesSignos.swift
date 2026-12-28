@@ -39,7 +39,7 @@ extension Leccion {
                 Frase("No siempre. *Sumar* menos 5 y ~restar~ 5 llegan al mismo lugar.",
                       [.texto("2 + (-5) = -3", 171, 90, 52, .amarillo), .texto("2 - 5 = -3", 171, 170, 52, .rosa, en: 0.9)], ve: "2 + (−5) = −3 y 2 − 5 = −3."),
                 Frase("Sumar un *positivo* sube. Sumar un ~negativo~ baja.",
-                      [.linea("M40 206H302"), .texto("+ 5", 82, 316, 50, .amarillo, en: 0.6), .flecha(140, 340, 140, 256, en: 0.9), .texto("+ (-5)", 222, 316, 50, .rosa, en: 1.6), .flecha(302, 256, 302, 340, .rosa, en: 1.9)], ve: "+ 5 con una flecha hacia arriba. + (−5) con una flecha hacia abajo."),
+                      [.linea("M40 206H302"), .texto("+ 5", 62, 316, 50, .amarillo, en: 0.6), .flecha(116, 340, 116, 256, en: 0.9), .texto("+ (-5)", 222, 316, 50, .rosa, en: 1.6), .flecha(302, 256, 302, 340, .rosa, en: 1.9)], ve: "+ 5 con una flecha hacia arriba. + (−5) con una flecha hacia abajo."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [
