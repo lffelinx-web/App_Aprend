@@ -23,6 +23,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.lfaz.aprend.ios
+        # XcodeGen pone iPhone y iPad en cada app; sin esta línea Apple exige girar la pantalla.
+        TARGETED_DEVICE_FAMILY: '1'
         INFOPLIST_FILE: App/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: NO
