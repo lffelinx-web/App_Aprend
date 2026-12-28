@@ -7,6 +7,15 @@ enum Ruta: Hashable {
     case examen(String)
 }
 
+/// Las pruebas de interfaz corren sin movimiento continuo, para que terminen pronto.
+enum Pruebas {
+    #if DEBUG
+    static let activas = ProcessInfo.processInfo.arguments.contains("-pruebas")
+    #else
+    static let activas = false
+    #endif
+}
+
 enum Pestana: Hashable { case camino, cuaderno }
 
 /// Estado de la app: el progreso guardado y en qué pantalla está.

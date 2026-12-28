@@ -38,7 +38,10 @@ struct Raiz: View {
     private func destino(_ ruta: Ruta) -> some View {
         switch ruta {
         case .tema(let id): if let tema = Temario.tema(id) { TemaView(tema: tema) }
-        case .mision(let id, let i): if let tema = Temario.tema(id) { MisionView(tema: tema, indice: i) }
+        case .mision(let id, let i):
+            if let tema = Temario.tema(id) {
+                if let leccion = tema.lecciones[i] { LeccionView(tema: tema, indice: i, leccion: leccion) } else { MisionView(tema: tema, indice: i) }
+            }
         case .libre(let id): if let tema = Temario.tema(id) { LibreView(tema: tema) }
         case .examen(let id): if let tema = Temario.tema(id) { ExamenView(tema: tema) }
         }

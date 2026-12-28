@@ -115,6 +115,8 @@ protocol Tema {
     var libre: Valores { get }
     var misiones: [Mision] { get }
     var examen: Examen { get }
+    /// Clases con Gis. La llave es la misión a la que sustituyen.
+    var lecciones: [Int: Leccion] { get }
 
     /// Corrige combinaciones imposibles, como llenar más partes de las que hay.
     func ajustar(_ v: Valores) -> Valores
@@ -128,6 +130,7 @@ protocol Tema {
 }
 
 extension Tema {
+    var lecciones: [Int: Leccion] { [:] }
     func ajustar(_ v: Valores) -> Valores { v }
     func rango(_ control: Control, _ v: Valores) -> ClosedRange<Int> { control.rango }
     func salida(_ v: Valores) -> Double { 0 }

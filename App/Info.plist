@@ -31,6 +31,7 @@
 	<key>UIAppFonts</key>
 	<array>
 		<string>Fredoka-SemiBold.ttf</string>
+		<string>GochiHand-Regular.ttf</string>
 		<string>Lexend-Regular.ttf</string>
 		<string>Lexend-SemiBold.ttf</string>
 	</array>

@@ -8,6 +8,7 @@ Está hecha en SwiftUI, sin dependencias externas. Funciona sin conexión, no pi
 
 - **Camino:** 12 temas por grado (1.º, 2.º y 3.º), basados en el Programa Sintético de la Fase 6 de la SEP (Plan 2022).
 - **Tema:** un solo experimento y 7 misiones: 3 para descubrir, 3 para practicar y 1 reto de la vida real.
+- **Clase con Gis:** Gis, un ajolote, enseña en un pizarrón animado con subtítulos antes de pedir nada. Después hay 5 ejercicios con cada vez menos ayuda y un apunte para el cuaderno. Es el nuevo formato para enseñar; por ahora lo tiene la primera misión de Números con signo.
 - **Examen obligatorio:** abre el siguiente tema. No tiene reloj ni calificación: se reparan tres piezas con dos aciertos seguidos cada una. *Arma* (lograr un resultado), *Detecta* (encontrar el primer error) y *Explica* (ayudar a alguien confundido).
 - **Cuaderno:** guarda las ideas descubiertas y señala cuáles conviene repasar.
 
@@ -51,4 +52,4 @@ Antes de la primera subida, la app debe existir en App Store Connect con el iden
 
 ## Créditos
 
-Tipografías Fredoka y Lexend, con licencia SIL Open Font License (`App/Resources/Fuentes`).
+Tipografías Fredoka, Lexend y Gochi Hand, con licencia SIL Open Font License (`App/Resources/Fuentes`).

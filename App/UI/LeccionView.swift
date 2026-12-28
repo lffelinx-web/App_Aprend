@@ -1,0 +1,259 @@
+import SwiftUI
+
+/// Una clase con Gis: portada, pizarrón, ejercicios y apunte.
+struct LeccionView: View {
+    private enum Fase: Equatable { case portada, paso(Int), ejercicio(Int), apunte }
+
+    let tema: any Tema
+    let indice: Int
+    let leccion: Leccion
+    @Environment(Tienda.self) private var tienda
+    @State private var fase = Fase.portada
+    /// Hasta qué ejercicio llegó, para volver ahí si regresa a ver la clase.
+    @State private var pendiente = 0
+
+    var body: some View {
+        Group {
+            switch fase {
+            case .portada: portada
+            case .paso(let i):
+                ClaseView(leccion: leccion, indice: i, salir: salir, anterior: { fase = i == 0 ? .portada : .paso(i - 1) }) {
+                    fase = i + 1 < leccion.pasos.count ? .paso(i + 1) : .ejercicio(pendiente)
+                }
+                .id(i)
+            case .ejercicio(let i):
+                EjercicioView(leccion: leccion, indice: i, salir: salir, verClase: { fase = .paso(0) }) {
+                    if i + 1 < leccion.ejercicios.count {
+                        pendiente = i + 1
+                        fase = .ejercicio(i + 1)
+                    } else {
+                        pendiente = 0
+                        tienda.progreso.cumplir(indice, de: tema.id)
+                        fase = .apunte
+                    }
+                }
+                .id(i)
+            case .apunte: apunte
+            }
+        }
+        .toolbar(.hidden, for: .navigationBar)
+        .toolbar(.hidden, for: .tabBar)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+    }
+
+    private func salir() { if !tienda.ruta.isEmpty { tienda.ruta.removeLast() } }
+
+    // MARK: Portada
+
+    private var portada: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 12) {
+                BotonBarra(icono: "chevron.left", nombre: "Volver al tema", accion: salir)
+                Text("\(tema.nombre) · Clase \(indice + 1)").font(.fuerte(16))
+                Spacer()
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            ZStack(alignment: .bottom) {
+                Color.azul
+                Canvas { gc, tam in
+                    let l = Lienzo(gc: gc), w = tam.width, h = tam.height
+                    l.forma("M0 \(h * 0.28)Q\(w * 0.28) \(h * 0.1) \(w * 0.56) \(h * 0.3)Q\(w * 0.8) \(h * 0.44) \(w) \(h * 0.2)V\(h)H0z", Color(hex: 0x2A6CD3))
+                    l.forma("M0 \(h * 0.8)Q\(w / 2) \(h * 0.68) \(w) \(h * 0.81)V\(h)H0z", Color(hex: 0x174FA8))
+                    l.agave(40, h * 0.86, 1.1)
+                    l.agave(w - 36, h * 0.88, 1.2)
+                }
+                .accessibilityHidden(true)
+                VStack(spacing: 0) {
+                    Text(leccion.saludo)
+                        .font(.titulo(23))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(16)
+                        .background(.white, in: .rect(cornerRadius: 22))
+                    Triangulo().fill(.white).frame(width: 30, height: 18).accessibilityHidden(true)
+                    GisView(cara: .risa, pose: .saluda).frame(maxWidth: 270)
+                }
+                .padding(.horizontal, 24)
+                .padding(.vertical, 18)
+            }
+            .clipped()
+            VStack(alignment: .leading, spacing: 12) {
+                Text(leccion.titulo).font(.titulo(31, .largeTitle)).accessibilityAddTraits(.isHeader)
+                Text(leccion.promesa).font(.texto(17))
+                Text("Primero la clase en el pizarrón. Después, \(leccion.ejercicios.count) ejercicios.").font(.texto(15, .subheadline))
+                Button("Empezar la clase") { fase = .paso(0) }.buttonStyle(BotonGrande()).padding(.top, 6)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(20)
+        }
+        .background(Color.amarillo.ignoresSafeArea())
+    }
+
+    // MARK: Apunte
+
+    private var apunte: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                ApunteView(apunte: leccion.apunte)
+                HStack(spacing: 12) {
+                    GisView(cara: .risa, pose: .saluda).frame(width: 92)
+                    Text(leccion.sigue).font(.fuerte(17))
+                }
+            }
+            .padding(20)
+        }
+        .background(.white)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Tu apunte de hoy").font(.titulo(31, .largeTitle)).accessibilityAddTraits(.isHeader)
+                Text("Se guardó en tu cuaderno.").font(.texto(15, .subheadline))
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 14)
+            .background(Color.amarillo.ignoresSafeArea(edges: .top))
+        }
+        .pie {
+            Button("Repetir la clase") { fase = .paso(0) }.buttonStyle(BotonGrande(fondo: .crema, letra: .tinta))
+            Button(siguiente.texto, action: siguiente.accion).buttonStyle(BotonGrande())
+        }
+    }
+
+    private var siguiente: (texto: String, accion: () -> Void) {
+        if tienda.vieneDelExamen { return ("Volver al examen", salir) }
+        if let proxima = tienda.progreso.siguienteMision(tema) { return ("Seguir", { tienda.reemplazar(por: .mision(tema.id, proxima)) }) }
+        return ("Volver al tema", { tienda.ruta = [.tema(tema.id)] })
+    }
+}
+
+private struct Triangulo: Shape {
+    func path(in r: CGRect) -> Path {
+        Path { p in
+            p.move(to: r.origin)
+            p.addLine(to: CGPoint(x: r.maxX, y: r.minY))
+            p.addLine(to: CGPoint(x: r.midX, y: r.maxY))
+            p.closeSubpath()
+        }
+    }
+}
+
+/// Botón cuadrado de las barras propias de la clase.
+struct BotonBarra: View {
+    let icono: String
+    let nombre: String
+    var fondo = Color.crema
+    var letra = Color.tinta
+    let accion: () -> Void
+
+    var body: some View {
+        Button(action: accion) {
+            Image(systemName: icono)
+                .font(.system(size: 17, weight: .bold))
+                .foregroundStyle(letra)
+                .frame(width: 44, height: 44)
+                .background(fondo, in: .rect(cornerRadius: 12))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(nombre)
+    }
+}
+
+/// Un paso de la clase: pizarrón arriba, Gis al frente y subtítulos abajo.
+private struct ClaseView: View {
+    let leccion: Leccion
+    let indice: Int
+    let salir: () -> Void
+    let anterior: () -> Void
+    let seguir: () -> Void
+    @State private var vuelta = 0
+    @State private var elegido: Int?
+
+    private var paso: Paso { leccion.pasos[indice] }
+    private var acerto: Bool { paso.toque.map { $0.correcto == elegido } ?? true }
+
+    private var subtitulo: String {
+        guard let toque = paso.toque, elegido != nil else { return paso.subtitulo }
+        return acerto ? toque.bien : toque.casi
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 12) {
+                BotonBarra(icono: "xmark", nombre: "Salir de la clase", fondo: .morado, letra: .white, accion: salir)
+                HStack(spacing: 4) {
+                    ForEach(leccion.pasos.indices, id: \.self) { i in Capsule().fill(i <= indice ? Color.amarillo : .morado).frame(height: 10) }
+                }
+                .accessibilityElement()
+                .accessibilityLabel("Paso \(indice + 1) de \(leccion.pasos.count)")
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            GeometryReader { g in
+                let figura = min(176, g.size.height * 0.31)
+                ZStack(alignment: .bottom) {
+                    Color(hex: 0x3A2852).frame(height: figura * 0.36)
+                    PizarronView(trazos: paso.trazos, descripcion: paso.descripcion, toque: paso.toque, elegido: elegido) { elegido = $0 }
+                        .id(vuelta)
+                        .padding(.horizontal, 14)
+                        .frame(maxHeight: g.size.height - figura * 0.86)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    HStack(alignment: .bottom) {
+                        GisView(cara: paso.toque != nil && elegido != nil && acerto ? .risa : paso.cara, pose: paso.toque != nil && elegido != nil && acerto ? .arriba : paso.pose)
+                            .frame(width: figura)
+                        Spacer()
+                        if paso.voz == .vale { Vale().frame(width: figura * 0.95) }
+                    }
+                    .padding(.horizontal, 12)
+                    .allowsHitTesting(false)
+                }
+            }
+            subtitulos
+        }
+        .background(Color(hex: 0x5B4378).ignoresSafeArea())
+        .sensoryFeedback(trigger: elegido) { _, nuevo in nuevo == nil ? nil : acerto ? .success : .warning }
+    }
+
+    private var subtitulos: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(paso.toque != nil ? "Te toca" : paso.voz == .vale ? "Vale" : "Gis")
+                    .font(.titulo(16, .headline))
+                    .foregroundStyle(paso.voz == .vale ? Color(hex: 0xFF9DB5) : .amarillo)
+                Text(subtitulo)
+                    .font(.texto(20, .title3))
+                    .foregroundStyle(.white)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, minHeight: 104, alignment: .topLeading)
+            .accessibilityElement(children: .combine)
+            HStack(spacing: 10) {
+                boton("chevron.left", "Paso anterior", anterior)
+                boton("arrow.counterclockwise", "Repetir este paso") {
+                    elegido = nil
+                    vuelta += 1
+                }
+                Button(paso.boton, action: seguir)
+                    .buttonStyle(BotonGrande(fondo: .amarillo, letra: .tinta))
+                    .disabled(!acerto)
+                    .opacity(acerto ? 1 : 0.35)
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 16)
+        .padding(.bottom, 12)
+        .background(Color.tinta.ignoresSafeArea(edges: .bottom))
+    }
+
+    private func boton(_ icono: String, _ nombre: String, _ accion: @escaping () -> Void) -> some View {
+        Button(action: accion) {
+            Image(systemName: icono)
+                .font(.system(size: 19, weight: .bold))
+                .foregroundStyle(.white)
+                .frame(width: 50, height: 54)
+                .background(Color.morado, in: .rect(cornerRadius: 14))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(nombre)
+    }
+}

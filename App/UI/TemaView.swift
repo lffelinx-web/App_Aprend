@@ -15,6 +15,7 @@ struct TemaView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(tema.nombre).font(.titulo(32, .largeTitle)).accessibilityAddTraits(.isHeader)
                     Text(tema.lema)
+                    ForEach(tema.lecciones.keys.sorted(), id: \.self) { clase($0, tema.lecciones[$0]!) }
                     VStack(spacing: 6) {
                         fila("Descubre", "Predice y mira", "eye.fill", .descubre)
                         fila("Practica", "Sin ver antes", "pencil", .practica)
@@ -34,7 +35,7 @@ struct TemaView: View {
         .background(.white)
         .pie {
             if let mision = tienda.progreso.siguienteMision(tema), !avance.aprobado {
-                Button(mision == 0 ? "Empezar" : "Continuar con la misión \(mision + 1)") { tienda.ruta.append(.mision(tema.id, mision)) }
+                Button(mision == 0 ? "Empezar" : tema.lecciones[mision] != nil ? "Ir a la clase" : "Continuar con la misión \(mision + 1)") { tienda.ruta.append(.mision(tema.id, mision)) }
                     .buttonStyle(BotonGrande())
             } else {
                 Button(avance.aprobado ? "Volver al camino" : "Hacer el examen") {
@@ -54,11 +55,38 @@ struct TemaView: View {
                 Text(detalle).font(.texto(14, .footnote))
             }
             Spacer(minLength: 4)
-            ForEach(tema.misiones.indices.filter { tema.misiones[$0].tipo == tipo }, id: \.self) { circulo($0) }
+            ForEach(tema.misiones.indices.filter { tema.misiones[$0].tipo == tipo && tema.lecciones[$0] == nil }, id: \.self) { circulo($0) }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 5)
         .background(Color.crema, in: .rect(cornerRadius: 14))
+    }
+
+    /// Una clase con Gis se distingue de las misiones: es por donde se empieza a aprender.
+    private func clase(_ i: Int, _ leccion: Leccion) -> some View {
+        let hecha = avance.hechas.contains(i)
+        return Button { tienda.ruta.append(.mision(tema.id, i)) } label: {
+            HStack(spacing: 12) {
+                GisView(cara: .risa, pose: .saluda).frame(width: 76)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Clase con Gis").font(.fuerte(14, .footnote))
+                    Text(leccion.titulo).font(.titulo(20)).multilineTextAlignment(.leading)
+                }
+                Spacer(minLength: 4)
+                Image(systemName: hecha ? "star.fill" : "play.fill")
+                    .font(.system(size: 17, weight: .bold))
+                    .foregroundStyle(hecha ? Color.amarillo : .white)
+                    .frame(width: 44, height: 44)
+                    .background(hecha ? Color.tinta : .rosa, in: .circle)
+            }
+            .foregroundStyle(.white)
+            .padding(.leading, 8)
+            .padding(.trailing, 12)
+            .padding(.vertical, 8)
+            .background(Color.azul, in: .rect(cornerRadius: 14))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("clase-\(i)")
     }
 
     private func circulo(_ i: Int) -> some View {

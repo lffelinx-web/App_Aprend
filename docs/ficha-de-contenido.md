@@ -24,3 +24,16 @@ Todos los temas llenan estos mismos espacios. Si algo no cabe, se simplifica el 
 | Examen: Explica | Una confusión común y 3 respuestas. Al menos 3 variantes | 90 y 85 |
 
 El segundo ejercicio de *Arma* debe ser más difícil que el primero.
+
+## Clases con Gis
+
+Una clase sustituye a una misión de *Descubre*. Se escribe como datos (`Leccion`), incluidos los dibujos del pizarrón, y la revisa `Tests/LeccionTests.swift`.
+
+| Parte | Qué lleva | Límite (letras) |
+|---|---|---|
+| Portada | Saludo de Gis y qué se va a aprender | 70 y 80 |
+| Pizarrón | Un problema real, contarlo juntos, el nombre y la regla, un toque, la confusión de Vale y su aclaración | 90 por subtítulo; dibujo de 6.5 segundos como máximo |
+| Ejercicios (5) | De más a menos ayuda: con marca, sin marca y solo con números | Instrucción 45; mensajes de Gis 75 |
+| Apunte | Un dibujo, las ideas y el error común | 50 por idea |
+
+Gis habla corto, no dice «mal» sino «casi», y siempre señala qué paso revisar.

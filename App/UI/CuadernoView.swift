@@ -36,7 +36,9 @@ struct CuadernoView: View {
                 }
                 ForEach(conIdeas, id: \.id) { tema in
                     Text(tema.nombre).font(.titulo(22)).padding(.top, 6).accessibilityAddTraits(.isHeader)
-                    ForEach(ideas(tema), id: \.self) { idea(tema.misiones[$0].prediccion!, orden: $0) }
+                    ForEach(ideas(tema), id: \.self) { i in
+                        if let leccion = tema.lecciones[i] { ApunteView(apunte: leccion.apunte) } else { idea(tema.misiones[i].prediccion!, orden: i) }
+                    }
                 }
                 if tienda.progreso != Progreso() {
                     Button("Borrar mi avance") { preguntarBorrar = true }

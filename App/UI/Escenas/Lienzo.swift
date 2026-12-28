@@ -70,11 +70,11 @@ struct Lienzo {
     }
 
     /// Mueve, gira y escala lo que se dibuje dentro.
-    func en(_ x: Double, _ y: Double, escala: Double = 1, giro: Double = 0, _ dibujar: (Lienzo) -> Void) {
+    func en(_ x: Double, _ y: Double, escala: Double = 1, giro: Double = 0, espejo: Bool = false, _ dibujar: (Lienzo) -> Void) {
         var copia = gc
         copia.translateBy(x: x, y: y)
         copia.rotate(by: .degrees(giro))
-        copia.scaleBy(x: escala, y: escala)
+        copia.scaleBy(x: espejo ? -escala : escala, y: escala)
         dibujar(Lienzo(gc: copia))
     }
 

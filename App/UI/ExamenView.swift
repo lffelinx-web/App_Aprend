@@ -332,23 +332,3 @@ private struct Paisaje: View, Animatable {
         l.barrera(76, 246, apertura: apertura, escala: 1.7)
     }
 }
-
-/// Quien pide ayuda en «Explica».
-private struct Vale: View {
-    var body: some View {
-        Canvas { gc, tam in
-            var c = gc
-            c.scaleBy(x: tam.width / 150, y: tam.height / 150)
-            let l = Lienzo(gc: c)
-            l.forma("M22 150Q22 112 75 112Q128 112 128 150z", .rosa)
-            l.rect(62, 92, 26, 28, Color(hex: 0xB9754A), radio: 10)
-            l.forma("M30 74Q24 18 76 16Q128 14 122 74Q126 104 112 108H38Q26 104 30 74z", .tinta)
-            l.elipse(75, 70, 34, 38, Color(hex: 0xD08D5F))
-            l.forma("M40 62Q46 32 78 34Q110 36 111 62Q88 58 76 44Q64 60 40 62z", .tinta)
-            l.elipse(62, 72, 4.5, 4.5, .tinta)
-            l.elipse(89, 72, 4.5, 4.5, .tinta)
-            l.linea("M54 61q7-6 14-2M82 57q8-3 14 4M66 92q9-6 19 1", .tinta, 3, redonda: true)
-        }
-        .accessibilityHidden(true)
-    }
-}

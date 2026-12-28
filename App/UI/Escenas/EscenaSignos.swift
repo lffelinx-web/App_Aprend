@@ -50,14 +50,14 @@ enum EscenaSignos {
         }
     }
 
-    private static func globo(_ l: Lienzo) {
+    static func globo(_ l: Lienzo) {
         l.linea("M0 17q5 9 0 18", .tinta, 2)
         l.elipse(0, 0, 15, 18, Color(hex: 0xE0336D))
         l.forma("M4-17Q15-12 15 0Q14 16 0 18Q10 4 4-17z", Color(hex: 0xA8124A))
         l.elipse(-5, -7, 3, 5, .white.opacity(0.7))
     }
 
-    private static func pesa(_ l: Lienzo) {
+    static func pesa(_ l: Lienzo) {
         l.aro(0, -12, 7, .tinta, 4)
         l.forma("M-11-6h22l6 28h-34z", Color(hex: 0x4A5578))
         l.forma("M3-6h8l6 28h-9z", Color(hex: 0x2F3857))

@@ -47,7 +47,7 @@ struct TemaSignos: Tema {
     func lectura(_ v: Valores) -> (nombre: String, valor: String) { ("Vas en el piso", num(Self.llegada(v))) }
 
     let misiones: [Mision] = [
-        Mision(tipo: .descubre, titulo: "¿Quién está más arriba?", tarea: "Estás en el −5. Suma globos hasta llegar al −2.",
+        Mision(tipo: .descubre, titulo: "¿Qué hay abajo del cero?", tarea: "Estás en el −5. Suma globos hasta llegar al −2.",
                inicio: v(-5, sumar, 0), fijos: [.piso, .operacion],
                porque: "Del −5 al −2 subiste 3 pisos. El que está más arriba es el mayor, aunque 5 parezca más grande que 2.",
                prediccion: .init(pregunta: "Cada globo sube un piso. ¿Cuál número es mayor, −5 o −2?", opciones: ["−5", "−2", "Son iguales"], correcta: 1,
@@ -81,6 +81,8 @@ struct TemaSignos: Tema {
                inicio: v(-2, sumar, 0), fijos: [.piso, .operacion], porque: "5 + (−6) = −1. Todo el día se resume en bajar un grado.",
                meta: -3, pista: "Junta los dos cambios: +5 y después −6. ¿Cuánto queda?", repaso: 1),
     ]
+
+    let lecciones = [0: Leccion.bajoCero]
 
     let examen = Examen(
         titulo: "La gran avería", roto: "El elevador se descompuso.", reparado: "Elevador reparado",
