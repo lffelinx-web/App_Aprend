@@ -1,4 +1,4 @@
-name: Compilar Aprend
+name: Compilar Axonauta
 on:
   push:
     branches-ignore: [certificados, capturas]
@@ -148,7 +148,7 @@ jobs:
                       filas.append(m[1])
                       shutil.copy('origen/' + a['exportedFileName'], f'salida/{m[1]}.png')
           with open('salida/README.md', 'w') as f:
-              f.write('# Capturas de Aprend\n\nSe actualizan solas con cada versión.\n\n')
+              f.write('# Capturas de Axonauta\n\nSe actualizan solas con cada versión.\n\n')
               f.writelines(f'### {n}\n<img src="{n}.png" width="300">\n\n' for n in sorted(filas))
           PY
           cd salida && git init -q -b capturas && git add -A

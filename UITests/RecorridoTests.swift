@@ -142,6 +142,13 @@ final class RecorridoTests: XCTestCase {
         XCTAssertFalse(frase.exists)
         aparece("Después bajó 5. ¿En cuánto quedó?")
         captura("09-pizarron-3")
+        // El ícono y el nombre, como se ven en el teléfono.
+        XCUIDevice.shared.press(.home)
+        Thread.sleep(forTimeInterval: 3)
+        let inicio = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        inicio.name = "00-icono"
+        inicio.lifetime = .keepAlways
+        add(inicio)
     }
 
     private func recorrer(_ tema: String, _ clases: ClosedRange<Int>, desde numero: Int) {

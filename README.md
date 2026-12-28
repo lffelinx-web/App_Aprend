@@ -1,4 +1,4 @@
-# Aprend
+# Axonauta
 
 App para iPhone que enseña matemáticas de secundaria experimentando. En lugar de empezar por la fórmula, cada clase parte de un problema real, lo dibuja en el pizarrón y deja que quien aprende lo **toque y lo resuelva**.
 
@@ -36,7 +36,7 @@ Para agregar un tema: escribir su archivo y sus 4 clases en `App/Core/Temas` sig
 
 El proyecto se genera con XcodeGen y se compila en GitHub Actions sobre macOS, sin necesidad de una Mac propia. Cada subida corre las pruebas y deja un IPA sin firmar. Las pantallas de la última versión se ven en la [rama `capturas`](../../tree/capturas).
 
-En una Mac: `brew install xcodegen && xcodegen generate && open Aprend.xcodeproj`. El núcleo también se prueba sin Xcode con `swift test`.
+El proyecto, el identificador y el repositorio conservan el nombre interno `Aprend`. En una Mac: `brew install xcodegen && xcodegen generate && open Aprend.xcodeproj`. El núcleo también se prueba sin Xcode con `swift test`.
 
 ### TestFlight
 

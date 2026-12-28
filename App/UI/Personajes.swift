@@ -21,14 +21,17 @@ struct GisView: View {
         .accessibilityHidden(true)
     }
 
-    private static let violeta = Color(hex: 0x8F6FC9), claro = Color(hex: 0xD9C9F3), sombra = Color(hex: 0x7355AD), branquia = Color(hex: 0xFF6F91)
+    // Los mismos colores que el ícono de la app.
+    private static let violeta = Color(hex: 0xA877DF), brillo = Color(hex: 0xC08EEA), sombra = Color(hex: 0x8656C4), claro = Color(hex: 0xE3D2F8)
+    private static let branquia = Color(hex: 0xF5647F), chapa = Color(hex: 0xFF7FB2)
 
     private func dibujar(_ l: Lienzo, _ t: Double) {
         typealias G = GisView
         l.forma("M140 214Q206 238 226 186Q236 150 206 132Q216 164 190 180Q166 192 142 180z", G.sombra)
         l.linea("M150 206Q202 218 214 180Q216 164 212 152", G.branquia.opacity(0.7), 6, redonda: true)
-        for (x, espejo) in [(56.0, true), (184, false)] {
-            for giro in [38.0, 4, -30] { branquias(l, x, giro: espejo ? giro : -giro, espejo: espejo) }
+        for (x, y, giro) in [(190.0, 62.0, -34.0), (196, 88, 2), (190, 112, 30)] {
+            branquia(l, x, y, giro: giro, espejo: false)
+            branquia(l, 240 - x, y, giro: -giro, espejo: true)
         }
         l.elipse(98, 240, 20, 10, G.sombra)
         l.elipse(144, 240, 20, 10, G.sombra)
@@ -43,11 +46,12 @@ struct GisView: View {
 
         l.forma("M80 140Q66 232 98 240H142Q174 232 160 140z", G.violeta)
         l.forma("M120 156Q148 158 146 204Q142 232 120 232Q98 232 94 204Q92 158 120 156z", G.claro)
-        l.forma("M38 84Q36 30 120 30Q204 30 202 84Q200 142 120 144Q40 142 38 84z", G.violeta)
-        l.forma("M44 104Q58 142 120 144Q182 142 196 104Q176 128 120 130Q64 128 44 104z", G.sombra.opacity(0.45))
-        for (x, y, r) in [(104.0, 48.0, 4.5), (120, 42, 3), (138, 50, 4), (126, 58, 2.5), (54, 70, 3), (188, 72, 3), (150, 44, 2.5)] { l.elipse(x, y, r, r, .amarillo) }
-        l.elipse(60, 106, 12, 8, G.branquia.opacity(0.55))
-        l.elipse(180, 106, 12, 8, G.branquia.opacity(0.55))
+        l.gc.fill(Path(ellipseIn: CGRect(x: 37, y: 29, width: 166, height: 116)), with: .linearGradient(
+            Gradient(stops: [.init(color: G.brillo, location: 0), .init(color: G.violeta, location: 0.62), .init(color: G.sombra, location: 1)]),
+            startPoint: CGPoint(x: 120, y: 28), endPoint: CGPoint(x: 120, y: 146)))
+        for (x, y, r) in [(100.0, 47.0, 5.6), (115, 41, 3.3), (132, 51, 4.3), (144, 44, 3.2), (121, 59, 3), (55, 69, 3.4), (185, 69, 3.4)] { l.elipse(x, y, r, r, .amarillo) }
+        l.elipse(63, 105, 12, 7.6, G.chapa)
+        l.elipse(177, 105, 12, 7.6, G.chapa)
         ojos(l, cerrados: t.truncatingRemainder(dividingBy: 4.2) > 4.05)
         boca(l)
 
@@ -57,11 +61,11 @@ struct GisView: View {
         if pose == .barbilla { brazoDerecho(l, t) }
     }
 
-    private func branquias(_ l: Lienzo, _ x: Double, giro: Double, espejo: Bool) {
-        l.en(x, 80, giro: giro, espejo: espejo) { b in
-            b.forma("M0-8Q26-17 54-2Q56 2 52 4Q26 17 0 8z", GisView.branquia)
-            b.linea("M16-10l3-9M28-11l5-9M40-8l7-7M16 10l3 9M28 11l5 9M40 8l7 7", GisView.branquia, 6, redonda: true)
-            b.linea("M4 0H44", Color(hex: 0xD94873), 4, redonda: true)
+    /// Una branquia con forma de coral, dibujada hacia la derecha.
+    private func branquia(_ l: Lienzo, _ x: Double, _ y: Double, giro: Double, espejo: Bool) {
+        l.en(x, y, escala: 0.86, giro: giro, espejo: espejo) { b in
+            b.linea("M-6 0L40-2", GisView.branquia, 14, redonda: true)
+            b.linea("M16-2Q20-9 21-16M28-3Q34-11 36-20M20 2Q28 7 33 13", GisView.branquia, 11, redonda: true)
         }
     }
 
@@ -96,29 +100,28 @@ struct GisView: View {
     }
 
     private func ojos(_ l: Lienzo, cerrados: Bool) {
-        if cara == .risa { return l.linea("M64 88q12-15 24 0M152 88q12-15 24 0", .tinta, 6, redonda: true) }
-        if cerrados { return l.linea("M66 85h20M154 85h20", .tinta, 5, redonda: true) }
-        for x in [76.0, 164] {
+        if cara == .risa { return l.linea("M70 88q11-15 22 0M148 88q11-15 22 0", .tinta, 6, redonda: true) }
+        if cerrados { return l.linea("M73 86h18M149 86h18", .tinta, 5, redonda: true) }
+        for x in [82.0, 158] {
             if cara == .sorpresa {
-                l.elipse(x, 82, 13, 13, .white)
-                l.elipse(x, 82, 8, 8, .tinta)
+                l.elipse(x, 84, 12, 13, .white)
+                l.elipse(x, 84, 6.5, 8.5, .tinta)
             } else {
-                l.elipse(x, 84, 10, 10, .tinta)
-                l.elipse(x + 3, 80, 3.5, 3.5, .white)
+                l.elipse(x, 85, 6.5, 10.5, .tinta)
             }
         }
-        if cara == .piensa { l.linea("M64 66q12-7 24-3M152 60q12-5 24 3", .tinta, 5, redonda: true) }
+        if cara == .piensa { l.linea("M70 66q11-7 23-3M147 60q12-4 23 4", .tinta, 5, redonda: true) }
     }
 
     private func boca(_ l: Lienzo) {
         switch cara {
         case .risa:
-            l.forma("M92 104H148Q144 132 120 132Q96 132 92 104z", .tinta)
-            l.forma("M104 124Q120 114 136 124Q130 132 120 132Q110 132 104 124z", GisView.branquia)
-        case .sorpresa: l.elipse(120, 114, 10, 12, .tinta)
-        case .feliz: l.linea("M94 106Q120 126 146 106", .tinta, 5.5, redonda: true)
-        case .piensa: l.linea("M106 112Q120 108 134 114", .tinta, 5.5, redonda: true)
-        case .anima: l.linea("M100 108Q120 120 140 108", .tinta, 5.5, redonda: true)
+            l.forma("M96 102H144Q141 128 120 128Q99 128 96 102z", .tinta)
+            l.forma("M106 121Q120 112 134 121Q129 128 120 128Q111 128 106 121z", GisView.branquia)
+        case .sorpresa: l.elipse(120, 112, 8, 10, .tinta)
+        case .feliz: l.linea("M104 105Q120 122 136 105", .tinta, 5.5, redonda: true)
+        case .piensa: l.linea("M108 111Q120 107 132 112", .tinta, 5.5, redonda: true)
+        case .anima: l.linea("M106 107Q120 118 134 107", .tinta, 5.5, redonda: true)
         }
     }
 }
