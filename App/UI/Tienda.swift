@@ -1,0 +1,76 @@
+import SwiftUI
+
+enum Ruta: Hashable {
+    case tema(String)
+    case mision(String, Int)
+    case libre(String)
+    case examen(String)
+}
+
+enum Pestana: Hashable { case camino, cuaderno }
+
+/// Estado de la app: el progreso guardado y en qué pantalla está.
+@Observable
+final class Tienda {
+    private static let llave = "progreso.v1"
+
+    var progreso: Progreso { didSet { guardar() } }
+    var pestana = Pestana.camino
+    var ruta: [Ruta] = []
+
+    init() {
+        let datos = UserDefaults.standard.data(forKey: Self.llave)
+        progreso = datos.flatMap { try? JSONDecoder().decode(Progreso.self, from: $0) } ?? Progreso()
+        #if DEBUG
+        prepararPruebas()
+        #endif
+    }
+
+    private func guardar() {
+        UserDefaults.standard.set(try? JSONEncoder().encode(progreso), forKey: Self.llave)
+    }
+
+    func borrarTodo() {
+        progreso = Progreso()
+        ruta = []
+        pestana = .camino
+    }
+
+    /// Cambia la pantalla actual por otra, sin apilarlas.
+    func reemplazar(por nueva: Ruta) {
+        if ruta.isEmpty { ruta = [nueva] } else { ruta[ruta.count - 1] = nueva }
+    }
+
+    /// Verdadero si se llegó a repasar desde el examen.
+    var vieneDelExamen: Bool {
+        guard ruta.count > 1, case .examen = ruta[ruta.count - 2] else { return false }
+        return true
+    }
+
+    #if DEBUG
+    /// Las pruebas de interfaz arrancan con un progreso conocido.
+    private func prepararPruebas() {
+        let argumentos = ProcessInfo.processInfo.arguments
+        guard argumentos.contains("-pruebas") else { return }
+        var inicial = Progreso()
+        if argumentos.contains("-misiones-signos") { (0..<7).forEach { inicial.cumplir($0, de: "signos") } }
+        if argumentos.contains("-signos-aprobado") {
+            (0..<7).forEach { inicial.cumplir($0, de: "signos") }
+            for pieza in 0..<3 { for _ in 0..<2 { inicial.responder(pieza: pieza, bien: true, repaso: 0, de: "signos") } }
+        }
+        progreso = inicial
+    }
+    #endif
+}
+
+extension View {
+    /// Marca la respuesta correcta para las pruebas de interfaz. No existe en la versión que se publica.
+    @ViewBuilder
+    func marcaCorrecta(_ correcta: Bool) -> some View {
+        #if DEBUG
+        if correcta, ProcessInfo.processInfo.arguments.contains("-pruebas") { accessibilityIdentifier("correcta") } else { self }
+        #else
+        self
+        #endif
+    }
+}
