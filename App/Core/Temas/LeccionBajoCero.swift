@@ -36,14 +36,14 @@ extension Leccion {
                       guia: "Cada piso es un grado. Bájalo y después comprueba.", casi: "Casi. Empieza en el 2 y pon una pesa por cada grado que bajó.",
                       bien: "Quedó en −4: «menos cuatro grados». ¡Qué frío!"),
             Ejercicio(instruccion: "Ordénalos de menor a mayor", tipo: .ordenar([2, -3, 0, -6]),
-                      guia: "Toca primero el menor: el que está más abajo.", casi: "Casi. De los que quedan, ¿cuál está más abajo en la recta?",
+                      guia: "Toca primero el menor: el que está más abajo.", casi: "Casi. De los que quedan, ¿cuál está más a la izquierda en la recta?",
                       bien: "−6, −3, 0 y 2: así van de abajo hacia arriba."),
             Ejercicio(instruccion: "¿Qué signo va en medio?", tipo: .comparar([(-1, -6), (-4, 2), (0, -3)]),
                       guia: "La parte abierta del signo siempre mira al mayor.", casi: "Casi. Busca los dos en la recta: el de la derecha es el mayor.",
                       bien: "¡Listo! Ya comparas negativos solo con números."),
         ],
         apunte: Apunte(
-            trazos: rectaApunte, descripcion: "Recta con los números del −5 al 3: negativos a la izquierda del cero y positivos a la derecha.",
+            trazos: rectaApunte, descripcion: "Recta con los números del −6 al 3: negativos a la izquierda del cero y positivos a la derecha.",
             ideas: [.init(titulo: "Los negativos están abajo del cero.", detalle: "−2 se lee «menos dos»"),
                     .init(titulo: "El que está más arriba es el mayor.", detalle: "−2 > −5")],
             errorComun: "Pensar que −5 es mayor porque 5 es mayor que 2."),
@@ -93,9 +93,9 @@ extension Leccion {
 
     private static let rectaApunte: [Trazo] = {
         var r: [Trazo] = [.linea("M18 80H316M302 68l14 12-14 12")]
-        for k in -5...3 {
-            r.append(.linea("M\(190 + k * 32) 71v18", grosor: k == 0 ? 6 : 4, dura: 0.2))
-            r.append(.texto("\(k)", Double(190 + k * 32 - (k < 0 ? 4 : 0)), 120, 27, k == 0 ? .amarillo : .gis))
+        for k in -6...3 {
+            r.append(.linea("M\(208 + k * 30) 71v18", grosor: k == 0 ? 6 : 4, dura: 0.2))
+            r.append(.texto("\(k)", Double(208 + k * 30 - (k < 0 ? 4 : 0)), 120, 27, k == 0 ? .amarillo : .gis))
         }
         return r + [.texto("negativos", 92, 36, 30, .rosa), .texto("positivos", 258, 36, 30, .amarillo)]
     }()
