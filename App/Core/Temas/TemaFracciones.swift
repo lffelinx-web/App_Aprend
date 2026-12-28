@@ -33,7 +33,7 @@ struct TemaFracciones: Tema {
 
     let examen = Examen(
         titulo: "La cocina descompuesta", roto: "La cocina se quedó sin medidas.", reparado: "Cocina reparada",
-        acciones: ["Resuelve dos ejercicios", "Encuentra qué hizo mal Vale", "Resuelve la duda de Vale"],
+        acciones: ["Resuelve dos ejercicios", "El error de Vale", "La duda de Vale"],
         logro: "los comparas, pasas de una forma a la otra y sabes explicar por qué son lo mismo.",
         arma: armar,
         corrige: { otroDistinto($0 == 0 ? [otrasPartes, faltaronPartes] : [pegarNumeros, dividirAlReves, decimalComoPartes], de: $1) { $0.clase } },

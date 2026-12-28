@@ -58,13 +58,14 @@ struct ExamenView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 Escena(tema: tema, valores: tema.libre, vista: .vacia, aciertos: avance.aciertos)
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 10) {
                     Text(examen.titulo).font(.titulo(32, .largeTitle)).accessibilityAddTraits(.isHeader)
-                    Text("\(examen.roto) Repara las 3 piezas para dominar el tema. Sin reloj ni calificación.")
+                    Text("\(examen.roto) Repara sus 3 piezas, sin reloj ni calificación.")
                     ForEach(Pieza.allCases) { tarjeta($0) }
                 }
                 .foregroundStyle(.white)
-                .padding(20)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 12)
             }
         }
         .background(Color.tinta)
@@ -96,7 +97,7 @@ struct ExamenView: View {
                 Text(lista ? "Lista" : "\(avance.aciertos[pieza.rawValue]) de 2").font(.fuerte(14, .footnote))
             }
             .foregroundStyle(lista ? Color.tinta : .white)
-            .padding(12)
+            .padding(8)
             .background(lista ? Color.amarillo : .morado, in: .rect(cornerRadius: 18))
         }
         .buttonStyle(.plain)

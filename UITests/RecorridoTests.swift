@@ -145,6 +145,8 @@ final class RecorridoTests: XCTestCase {
                 XCTAssertTrue(app.buttons["resolver"].waitForExistence(timeout: 20))
                 captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)")
                 if app.staticTexts["¿En qué se equivocó Vale?"].exists || app.otherElements["¿En qué se equivocó Vale?"].exists {
+                    XCTAssertTrue(app.buttons["Contó mal los pisos"].isHittable || app.buttons["Llenó partes de más"].isHittable)
+                    XCTAssertFalse(app.buttons["Seguir"].exists)
                     tocar("correcta")
                     captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)-arreglo")
                 }

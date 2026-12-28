@@ -36,6 +36,9 @@ struct Partida {
         return correccion != nil
     }
 
+    /// Todavía hay que encontrar el error: se responde tocando, sin otro botón.
+    var buscandoError: Bool { correccion != nil && !arreglando }
+
     var instruccion: String { arreglando ? correccion!.instruccionArreglo : ejercicio.instruccion }
 
     /// Verdadero si hay que tocar «Comprobar». Los demás ejercicios se revisan solos.

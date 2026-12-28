@@ -65,7 +65,7 @@ struct EjercicioView: View {
             .frame(minHeight: 84)
             if partida.necesitaComprobar, !listo {
                 BotonComprobar(partida: $partida)
-            } else {
+            } else if !partida.buscandoError {
                 Button("Seguir", action: seguir)
                     .buttonStyle(BotonGrande())
                     .disabled(!listo)
@@ -834,9 +834,9 @@ private struct CorregirTactil: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 12) {
+            VStack(spacing: 10) {
                 HStack(alignment: .bottom, spacing: 10) {
-                    Vale().frame(width: 78)
+                    Vale().frame(width: 70)
                     FraseView(texto: correccion.dice, tam: 20)
                         .foregroundStyle(Color.tinta)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -844,7 +844,7 @@ private struct CorregirTactil: View {
                         .background(Color.amarillo, in: UnevenRoundedRectangle(topLeadingRadius: 18, bottomLeadingRadius: 4, bottomTrailingRadius: 18, topTrailingRadius: 18))
                 }
                 if let d = correccion.dibujo, let tema = Temario.tema(d.tema) {
-                    Escena(tema: tema, valores: d.valores).frame(maxWidth: 300).clipShape(.rect(cornerRadius: 16))
+                    Escena(tema: tema, valores: d.valores).frame(maxWidth: 258).clipShape(.rect(cornerRadius: 16))
                 }
                 ForEach(correccion.opciones.indices, id: \.self) { i in
                     let elegida = partida.elegida == i
@@ -862,7 +862,7 @@ private struct CorregirTactil: View {
                 }
             }
             .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(.vertical, 10)
         }
         .scrollBounceBehavior(.basedOnSize)
     }

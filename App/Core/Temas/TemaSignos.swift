@@ -51,7 +51,7 @@ struct TemaSignos: Tema {
 
     let examen = Examen(
         titulo: "La gran avería", roto: "El elevador se descompuso.", reparado: "Elevador reparado",
-        acciones: ["Resuelve dos cuentas", "Encuentra qué hizo mal Vale", "Resuelve la duda de Vale"],
+        acciones: ["Resuelve dos cuentas", "El error de Vale", "La duda de Vale"],
         logro: "los ordenas, los sumas, los restas y sabes explicar por qué funciona.",
         arma: armar,
         corrige: { otroDistinto($0 == 0 ? [globosPorPesas, ponerEnVezDeQuitar] : [restarAlReves, menosYMenosDaMas, bajarEnVezDeSubir], de: $1) { $0.clase } },
