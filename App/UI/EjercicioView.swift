@@ -34,7 +34,7 @@ struct EjercicioView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 6)
             .background(Color.amarillo.ignoresSafeArea(edges: .top))
-            InstruccionView(ejercicio: partida.ejercicio)
+            InstruccionView(partida: partida)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 10)
                 .background(Color(hex: 0x7FD0F5))
@@ -113,13 +113,14 @@ struct ContenidoEjercicio: View {
 
     var body: some View {
         Group {
-            switch partida.ejercicio.tipo {
+            switch partida.tipo {
             case .elevador(let e): ElevadorTactil(elevador: e, partida: $partida)
             case .jarra(let j): JarraTactil(jarra: j, partida: $partida)
             case .ordenar(let numeros): OrdenarTactil(numeros: numeros, ayuda: ayuda, partida: $partida)
             case .comparar(let pares): CompararTactil(pares: pares, ayuda: ayuda, partida: $partida)
             case .elegir(let opciones, let correcta): ElegirTactil(opciones: opciones, correcta: correcta, ayuda: ayuda, partida: $partida)
             case .escribir(let cuentas): EscribirTactil(cuentas: cuentas, teclado: !bloqueado, partida: $partida)
+            case .corregir(let c): CorregirTactil(correccion: c, partida: $partida)
             }
         }
         .disabled(bloqueado)
@@ -171,15 +172,15 @@ struct FraccionView<Arriba: View, Abajo: View>: View {
 struct InstruccionView: View {
     private enum Papel { case texto, salida, llegada }
 
-    let ejercicio: Ejercicio
+    let partida: Partida
 
     private var palabras: [(texto: String, papel: Papel)] {
         var pendientes: [(String, Papel)] = []
-        if case let .elevador(e) = ejercicio.tipo {
+        if case let .elevador(e) = partida.tipo {
             pendientes.append((num(e.inicio), .salida))
             if e.marca { pendientes.append((num(e.meta), .llegada)) }
         }
-        return ejercicio.instruccion.split(separator: " ").map { palabra in
+        return partida.instruccion.split(separator: " ").map { palabra in
             guard let i = pendientes.firstIndex(where: { $0.0 == palabra }) else { return (String(palabra), .texto) }
             return (String(palabra), pendientes.remove(at: i).1)
         }
@@ -189,15 +190,7 @@ struct InstruccionView: View {
         RenglonesLayout(espacio: 7, entreRenglones: 4) {
             ForEach(Array(palabras.enumerated()), id: \.offset) { _, palabra in
                 switch palabra.papel {
-                case .texto:
-                    if palabra.texto.hasSuffix("?"), NumeroView.partes(String(palabra.texto.dropLast())) != nil {
-                        HStack(spacing: 2) {
-                            NumeroView(texto: String(palabra.texto.dropLast()), tam: 26)
-                            Text("?").font(.titulo(26))
-                        }
-                    } else {
-                        NumeroView(texto: palabra.texto, tam: 26)
-                    }
+                case .texto: PalabraView(texto: palabra.texto, tam: 26)
                 case .salida: ficha(palabra.texto).background(Color(hex: 0xFFB9CF), in: .rect(cornerRadius: 9))
                     .overlay { RoundedRectangle(cornerRadius: 9).strokeBorder(Color(hex: 0xE0336D), lineWidth: 3) }
                 case .llegada: ficha(palabra.texto).foregroundStyle(.white).background(Color.tinta, in: .rect(cornerRadius: 9))
@@ -212,11 +205,42 @@ struct InstruccionView: View {
         // La sombra va solo en la tarjeta: puesta sobre todo, también ensuciaba las letras.
         .background { RoundedRectangle(cornerRadius: 18).fill(.white).shadow(color: .tinta.opacity(0.22), radius: 5, y: 3) }
         .accessibilityElement()
-        .accessibilityLabel(ejercicio.instruccion)
+        .accessibilityLabel(partida.instruccion)
         .accessibilityAddTraits(.isHeader)
     }
 
     private func ficha(_ t: String) -> some View { Text(t).font(.titulo(26)).padding(.horizontal, 10).padding(.vertical, 1) }
+}
+
+/// Una palabra; si es una fracción, con su raya aunque lleve un signo de puntuación pegado.
+private struct PalabraView: View {
+    let texto: String
+    let tam: CGFloat
+
+    var body: some View {
+        if let final = texto.last, "?.,".contains(final), NumeroView.partes(String(texto.dropLast())) != nil {
+            HStack(spacing: 2) {
+                NumeroView(texto: String(texto.dropLast()), tam: tam)
+                Text(String(final)).font(.titulo(tam))
+            }
+        } else {
+            NumeroView(texto: texto, tam: tam)
+        }
+    }
+}
+
+/// Una frase con fracciones bien escritas.
+struct FraseView: View {
+    let texto: String
+    let tam: CGFloat
+
+    var body: some View {
+        RenglonesLayout(espacio: tam * 0.27, entreRenglones: 3) {
+            ForEach(Array(texto.split(separator: " ").enumerated()), id: \.offset) { _, p in PalabraView(texto: String(p), tam: tam) }
+        }
+        .accessibilityElement()
+        .accessibilityLabel(texto)
+    }
 }
 
 /// Acomoda palabras y fichas en renglones, como un párrafo.
@@ -798,5 +822,48 @@ private struct CuentaView: View {
             .frame(minWidth: tam * 1.9, minHeight: tam * 1.4)
             .background(resuelta ? Color.azul : casi ? Color(hex: 0xFFC9D6) : .white, in: .rect(cornerRadius: 11))
             .overlay { if !resuelta { RoundedRectangle(cornerRadius: 11).strokeBorder(casi ? Color.rosa : .azul, lineWidth: 3) } }
+    }
+}
+
+// MARK: Corregir
+
+/// Lo que hizo Vale y tres posibles errores. Al encontrarlo, la pantalla cambia para arreglarlo.
+private struct CorregirTactil: View {
+    let correccion: Correccion
+    @Binding var partida: Partida
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 12) {
+                HStack(alignment: .bottom, spacing: 10) {
+                    Vale().frame(width: 78)
+                    FraseView(texto: correccion.dice, tam: 20)
+                        .foregroundStyle(Color.tinta)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(14)
+                        .background(Color.amarillo, in: UnevenRoundedRectangle(topLeadingRadius: 18, bottomLeadingRadius: 4, bottomTrailingRadius: 18, topTrailingRadius: 18))
+                }
+                if let d = correccion.dibujo, let tema = Temario.tema(d.tema) {
+                    Escena(tema: tema, valores: d.valores).frame(maxWidth: 300).clipShape(.rect(cornerRadius: 16))
+                }
+                ForEach(correccion.opciones.indices, id: \.self) { i in
+                    let elegida = partida.elegida == i
+                    Button { partida.elegir(i) } label: {
+                        Text(correccion.opciones[i])
+                            .font(.fuerte(17))
+                            .multilineTextAlignment(.leading)
+                            .foregroundStyle(elegida ? .white : Color.tinta)
+                            .frame(maxWidth: .infinity, minHeight: correccion.dibujo == nil ? 68 : 52, alignment: .leading)
+                            .padding(.horizontal, 16)
+                            .background(elegida ? Color.rosa : .crema, in: .rect(cornerRadius: 14))
+                    }
+                    .buttonStyle(.plain)
+                    .marcaCorrecta(i == correccion.correcta)
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+        }
+        .scrollBounceBehavior(.basedOnSize)
     }
 }

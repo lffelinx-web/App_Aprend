@@ -51,11 +51,11 @@ struct TemaSignos: Tema {
 
     let examen = Examen(
         titulo: "La gran avería", roto: "El elevador se descompuso.", reparado: "Elevador reparado",
-        acciones: ["Mueve el elevador", "Encuentra el error", "Ayuda a Vale"],
+        acciones: ["Resuelve dos cuentas", "Encuentra qué hizo mal Vale", "Resuelve la duda de Vale"],
         logro: "los ordenas, los sumas, los restas y sabes explicar por qué funciona.",
         arma: armar,
-        detecta: { otroDistinto([quitarPesas, malaCuenta, globosPorPesas], de: $0) },
-        explica: { otroDistinto([orden, restarSiempreBaja, menosYMenos], de: $0) })
+        corrige: { otroDistinto($0 == 0 ? [globosPorPesas, ponerEnVezDeQuitar] : [restarAlReves, menosYMenosDaMas, bajarEnVezDeSubir], de: $1) { $0.clase } },
+        explica: { otroDistinto([orden, restarSiempreBaja, menosYMenos], de: $0) { $0.clase } })
 
     private static func armar(_ aciertos: Int) -> Reactivo {
         if aciertos == 0 {
@@ -79,29 +79,50 @@ struct TemaSignos: Tema {
             porque: "Sumar un negativo baja y restarlo sube: \(num(a - b)) y \(num(c + d)).", repaso: 2)
     }
 
-    // MARK: Detecta
+    // MARK: Corrige
 
-    private static func quitarPesas() -> Pregunta {
-        let a = Int.random(in: 1...4), b = Int.random(in: 2...6)
-        return .detecta("quitar", problema: "−\(a) − (−\(b))", salio: num(-a - b),
-                        pasos: ["Restar −\(b) es quitar \(plural(b, "pesa"))", "Al quitar \(b) pesas, el elevador baja \(b) pisos", "Del −\(a) bajo \(b) y llego al \(num(-a - b))"],
-                        error: 1, muestra: v(-a, restar, -b), porque: "Al quitar pesas el elevador sube: −\(a) − (−\(b)) = \(num(b - a)).", repaso: 2)
+    /// Vale resolvió `a + (−b)` o `a − (−b)` y le salió otra cosa.
+    private static func vale(_ clase: String, _ a: Int, suma: Bool, _ b: Int, salio: Int, dibujo: Valores? = nil, error: String, otras: [String], porque: String, repaso: Int) -> Reactivo {
+        let bien = suma ? a - b : a + b, cuenta = "\(num(a)) \(suma ? "+" : "−") (−\(b))"
+        let arreglo: Ejercicio.Tipo = dibujo == nil ? .escribir([Cuenta("\(cuenta) =", bien)])
+            : .elevador(Elevador(inicio: a, meta: bien, rango: -6...6, pieza: .pesa, accion: suma ? .poner : .quitar, marca: false, escribe: false))
+        return Reactivo(
+            clase: clase,
+            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+                dice: "Hice \(cuenta) y me salió \(num(salio)).", dibujo: dibujo.map { ("signos", $0) }, error: error, otras: otras,
+                arregla: "Ahora arréglalo: \(cuenta)", arreglo, guia: dibujo == nil ? "¡Eso fue! Escribe el resultado correcto." : "¡Eso fue! Hazlo bien y comprueba.")),
+                guia: "Solo hay un error. Tócalo.", casi: "Todavía no.", bien: "¡Correcto!"),
+            porque: "\(porque) \(cuenta) = \(num(bien)).", repaso: repaso)
     }
 
-    private static func malaCuenta() -> Pregunta {
-        let a = Int.random(in: 1...4), b = Int.random(in: 2...6)
-        return .detecta("cuenta", problema: "\(a) + (−\(b))", salio: num(-a - b),
-                        pasos: ["Sumar −\(b) es poner \(plural(b, "pesa"))", "Las pesas bajan el elevador \(plural(b, "piso"))", "Del \(a) bajo \(b) y llego al \(num(-a - b))"],
-                        error: 2, muestra: v(a, sumar, -b),
-                        porque: "Los dos primeros pasos están bien, pero si sales del \(a) y bajas \(b) llegas al \(num(a - b)).", repaso: 1)
+    private static func globosPorPesas() -> Reactivo {
+        let b = Int.random(in: 2...4), a = Int.random(in: 1...(6 - b))
+        return vale("globos", a, suma: true, b, salio: a + b, dibujo: v(a, sumar, b), error: "Puso globos en vez de pesas", otras: ["Contó mal los pisos", "Salió de otro piso"],
+                    porque: "Sumar −\(b) es poner \(plural(b, "pesa")), no globos.", repaso: 1)
     }
 
-    private static func globosPorPesas() -> Pregunta {
-        let a = Int.random(in: 1...4), b = Int.random(in: 2...6)
-        return .detecta("globos", problema: "\(a) + (−\(b))", salio: num(a + b),
-                        pasos: ["Sumar −\(b) es poner \(plural(b, "globo"))", "Los globos suben el elevador \(plural(b, "piso"))", "Del \(a) subo \(b) y llego al \(num(a + b))"],
-                        error: 0, muestra: v(a, sumar, -b),
-                        porque: "Sumar −\(b) es poner \(plural(b, "pesa")), no globos. El resultado es \(num(a - b)).", repaso: 1)
+    private static func ponerEnVezDeQuitar() -> Reactivo {
+        let b = Int.random(in: 2...4), a = Int.random(in: 1...(6 - b))
+        return vale("quitar", -a, suma: false, b, salio: -a - b, dibujo: v(-a, sumar, -b), error: "Puso pesas en vez de quitarlas", otras: ["Contó mal los pisos", "Salió de otro piso"],
+                    porque: "Restar −\(b) es quitar \(plural(b, "pesa")), y por eso sube.", repaso: 2)
+    }
+
+    private static func restarAlReves() -> Reactivo {
+        let a = Int.random(in: 1...6), b = a + Int.random(in: 2...5)
+        return vale("reves", a, suma: true, b, salio: b - a, error: "Restó al revés: \(b) − \(a)", otras: ["Sumó \(a) y \(b)", "Contó un lugar de más"],
+                    porque: "Sales del \(a) y bajas \(b) lugares.", repaso: 1)
+    }
+
+    private static func menosYMenosDaMas() -> Reactivo {
+        let a = Int.random(in: 1...8), b = Int.random(in: 2...8)
+        return vale("menos", -a, suma: true, b, salio: a + b, error: "Creyó que menos y menos da más", otras: ["Restó en vez de sumar", "Contó un lugar de menos"],
+                    porque: "Ya estás bajo cero y bajas \(b) más.", repaso: 1)
+    }
+
+    private static func bajarEnVezDeSubir() -> Reactivo {
+        let a = Int.random(in: 1...8), b = Int.random(in: 2...8)
+        return vale("bajar", -a, suma: false, b, salio: -a - b, error: "Bajó en vez de subir", otras: ["Se le olvidaron los signos", "Contó un lugar de más"],
+                    porque: "Restar un negativo sube.", repaso: 2)
     }
 
     // MARK: Explica

@@ -109,15 +109,18 @@ struct ExamenView: View {
     private func empezar(_ pieza: Pieza) {
         respuesta = nil
         let anterior = pregunta?.clase
+        let aciertos = avance.aciertos[pieza.rawValue]
         switch pieza {
-        case .arma:
-            let nuevo = examen.arma(avance.aciertos[0])
-            reactivo = nuevo
-            partida = Partida(nuevo.ejercicio)
-        case .detecta: pregunta = examen.detecta(anterior)
+        case .arma: presentar(examen.arma(aciertos))
+        case .corrige: presentar(examen.corrige(aciertos, reactivo?.clase))
         case .explica: pregunta = examen.explica(anterior)
         }
         paso = .ejercicio(pieza)
+    }
+
+    private func presentar(_ nuevo: Reactivo) {
+        reactivo = nuevo
+        partida = Partida(nuevo.ejercicio)
     }
 
     private func calificar(_ pieza: Pieza, bien: Bool, porque: String, repaso: Int) {
@@ -127,30 +130,30 @@ struct ExamenView: View {
 
     @ViewBuilder
     private func ejercicio(_ pieza: Pieza) -> some View {
-        if pieza == .arma, let reactivo, let partida {
-            arma(reactivo, Binding(get: { self.partida ?? partida }, set: { self.partida = $0 }))
+        if pieza != .explica, let reactivo, let partida {
+            tactil(pieza, reactivo, Binding(get: { self.partida ?? partida }, set: { self.partida = $0 }))
         } else if let respuesta {
             resultado(pieza, respuesta)
         } else if let pregunta {
-            preguntar(pieza, pregunta)
+            preguntar(pregunta)
         }
     }
 
     /// Un ejercicio como los de clase, pero solo cuenta el primer intento.
-    private func arma(_ reactivo: Reactivo, _ partida: Binding<Partida>) -> some View {
+    private func tactil(_ pieza: Pieza, _ reactivo: Reactivo, _ partida: Binding<Partida>) -> some View {
         VStack(spacing: 0) {
-            InstruccionView(ejercicio: reactivo.ejercicio).padding(12).background(Color.morado)
+            InstruccionView(partida: partida.wrappedValue).padding(12).background(Color.morado)
                 .overlay(alignment: .topTrailing) { BotonResolver(partida: partida) }
             ContenidoEjercicio(partida: partida, bloqueado: respuesta != nil)
             VStack(alignment: .leading, spacing: 10) {
                 if let respuesta {
-                    Text(!respuesta.bien ? "Todavía no, y ya sabemos por qué" : avance.reparada(0) ? "¡Pieza reparada!" : "¡Correcto! Falta uno más").font(.titulo(23)).accessibilityAddTraits(.isHeader)
+                    Text(!respuesta.bien ? "Todavía no, y ya sabemos por qué" : avance.reparada(pieza.rawValue) ? "¡Pieza reparada!" : "¡Correcto! Falta uno más").font(.titulo(23)).accessibilityAddTraits(.isHeader)
                     Text(respuesta.porque).fixedSize(horizontal: false, vertical: true)
                     if !respuesta.bien { Text("La idea que falta: \(tema.clases[respuesta.repaso].idea)").font(.fuerte(16)).fixedSize(horizontal: false, vertical: true) }
-                    acciones(.arma, respuesta)
+                    acciones(pieza, respuesta)
                 } else {
                     Text(partida.wrappedValue.mensaje).font(.fuerte(16)).fixedSize(horizontal: false, vertical: true)
-                    BotonComprobar(partida: partida)
+                    if partida.wrappedValue.necesitaComprobar { BotonComprobar(partida: partida) }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -160,57 +163,36 @@ struct ExamenView: View {
         .background(Color.white.ignoresSafeArea())
         .onChange(of: partida.wrappedValue.estado) { _, estado in
             guard respuesta == nil, estado != .jugando else { return }
-            calificar(.arma, bien: !partida.wrappedValue.fallo, porque: reactivo.porque, repaso: reactivo.repaso)
+            calificar(pieza, bien: !partida.wrappedValue.fallo, porque: reactivo.porque, repaso: reactivo.repaso)
         }
     }
 
-    private func preguntar(_ pieza: Pieza, _ q: Pregunta) -> some View {
+    private func preguntar(_ q: Pregunta) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                switch q.enunciado {
-                case let .error(problema, salio):
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Alguien resolvió esto").font(.texto(15, .subheadline))
-                        Text(problema).font(.titulo(48, .largeTitle)).lineLimit(1).minimumScaleFactor(0.5)
-                        Text("y dice que sale \(salio)").font(.titulo(22))
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(q.dice)
+                        .font(.titulo(22))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(16)
+                        .background(.white, in: UnevenRoundedRectangle(topLeadingRadius: 20, bottomLeadingRadius: 4, bottomTrailingRadius: 20, topTrailingRadius: 20))
+                    HStack(alignment: .bottom, spacing: 12) {
+                        Vale().frame(width: 130, height: 130)
+                        Text("Vale está en duda").font(.fuerte()).padding(.bottom, 18)
                     }
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(20)
-                    .background(Color.azul)
-                case .duda(let dice):
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text(dice)
-                            .font(.titulo(22))
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(16)
-                            .background(.white, in: UnevenRoundedRectangle(topLeadingRadius: 20, bottomLeadingRadius: 4, bottomTrailingRadius: 20, topTrailingRadius: 20))
-                        HStack(alignment: .bottom, spacing: 12) {
-                            Vale().frame(width: 130, height: 130)
-                            Text("Vale está en duda").font(.fuerte()).padding(.bottom, 18)
-                        }
-                    }
-                    .padding([.horizontal, .top], 20)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.amarillo)
                 }
+                .padding([.horizontal, .top], 20)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.amarillo)
                 VStack(alignment: .leading, spacing: 12) {
-                    Text(pieza == .detecta ? "¿En qué paso está el primer error?" : "¿Qué le respondes?").font(.titulo(25, .title)).accessibilityAddTraits(.isHeader)
+                    Text("¿Qué le respondes?").font(.titulo(25, .title)).accessibilityAddTraits(.isHeader)
                     ForEach(q.opciones.indices, id: \.self) { i in
-                        Button {
+                        Button(q.opciones[i]) {
                             valores = q.muestra
-                            calificar(pieza, bien: i == q.correcta, porque: q.porque, repaso: q.repaso)
-                        } label: {
-                            HStack(spacing: 14) {
-                                if pieza == .detecta { Text("\(i + 1)").font(.titulo(26)) }
-                                Text(q.opciones[i])
-                            }
+                            calificar(.explica, bien: i == q.correcta, porque: q.porque, repaso: q.repaso)
                         }
                         .buttonStyle(BotonOpcion())
                         .marcaCorrecta(i == q.correcta)
-                    }
-                    if pieza == .detecta {
-                        Text("Toca el paso donde empieza a fallar. Los siguientes pueden estar mal solo por culpa de ese.").font(.texto(15, .subheadline))
                     }
                 }
                 .padding(20)

@@ -175,8 +175,8 @@ private struct EscenaAnimada: View, Animatable {
 }
 
 enum Pieza: Int, CaseIterable, Identifiable {
-    case arma, detecta, explica
+    case arma, corrige, explica
     var id: Int { rawValue }
-    var nombre: String { ["Arma", "Detecta", "Explica"][rawValue] }
-    var icono: String { ["wrench.adjustable.fill", "magnifyingglass", "bubble.left.fill"][rawValue] }
+    var nombre: String { ["Arma", "Corrige", "Explica"][rawValue] }
+    var icono: String { ["wrench.adjustable.fill", "pencil.and.scribble", "bubble.left.fill"][rawValue] }
 }

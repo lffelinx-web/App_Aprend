@@ -23,8 +23,8 @@ func decimal(_ x: Double) -> String {
 func igual(_ a: Double, _ b: Double) -> Bool { abs(a - b) < 1e-9 }
 
 /// Crea un ejercicio al azar que no sea de la misma clase que el anterior.
-func otroDistinto(_ creadores: [() -> Pregunta], de anterior: String?) -> Pregunta {
-    var pregunta: Pregunta
-    repeat { pregunta = creadores.randomElement()!() } while pregunta.clase == anterior
-    return pregunta
+func otroDistinto<T>(_ creadores: [() -> T], de anterior: String?, clase: (T) -> String) -> T {
+    var ejercicio: T
+    repeat { ejercicio = creadores.randomElement()!() } while clase(ejercicio) == anterior
+    return ejercicio
 }

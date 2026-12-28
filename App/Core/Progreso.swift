@@ -3,7 +3,7 @@ import Foundation
 struct AvanceTema: Codable, Equatable {
     /// Clases terminadas.
     var hechas: Set<Int> = []
-    /// Aciertos seguidos en Arma, Detecta y Explica. Con 2 la pieza queda reparada.
+    /// Aciertos seguidos en Arma, Corrige y Explica. Con 2 la pieza queda reparada.
     var aciertos = [0, 0, 0]
     var aprobado = false
     /// Clases cuya idea costó trabajo.

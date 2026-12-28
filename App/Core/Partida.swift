@@ -6,6 +6,8 @@ struct Partida {
     enum Estado: Equatable { case jugando, casi, listo }
 
     let ejercicio: Ejercicio
+    /// Lo que se está resolviendo. Al corregir a Vale cambia: primero el error y luego el arreglo.
+    private(set) var tipo: Ejercicio.Tipo
     private(set) var estado = Estado.jugando
     /// Hubo al menos un error. En el examen solo cuenta el primer intento.
     private(set) var fallo = false
@@ -20,21 +22,34 @@ struct Partida {
 
     init(_ ejercicio: Ejercicio) {
         self.ejercicio = ejercicio
-        if case let .jarra(j) = ejercicio.tipo { partes = j.partes }
+        tipo = ejercicio.tipo
+        if case let .jarra(j) = tipo { partes = j.partes }
     }
+
+    private var correccion: Correccion? {
+        guard case let .corregir(c) = ejercicio.tipo else { return nil }
+        return c
+    }
+
+    private var arreglando: Bool {
+        if case .corregir = tipo { return false }
+        return correccion != nil
+    }
+
+    var instruccion: String { arreglando ? correccion!.instruccionArreglo : ejercicio.instruccion }
 
     /// Verdadero si hay que tocar «Comprobar». Los demás ejercicios se revisan solos.
     var necesitaComprobar: Bool {
-        switch ejercicio.tipo {
+        switch tipo {
         case let .elevador(e): !e.marca
         case .jarra, .escribir: true
-        case .ordenar, .comparar, .elegir: false
+        case .ordenar, .comparar, .elegir, .corregir: false
         }
     }
 
     var puedeComprobar: Bool {
         guard estado != .listo else { return false }
-        switch ejercicio.tipo {
+        switch tipo {
         case .elevador: return piezas > 0
         case .jarra: return llenas > 0
         case .escribir: return escrito.contains { $0.isNumber }
@@ -44,7 +59,7 @@ struct Partida {
 
     var mensaje: String {
         switch estado {
-        case .jugando: ejercicio.guia
+        case .jugando: arreglando ? correccion!.guiaArreglo : ejercicio.guia
         case .casi: ejercicio.casi
         case .listo: ejercicio.bien
         }
@@ -60,7 +75,7 @@ struct Partida {
     func cabeOtra(_ e: Elevador) -> Bool { e.rango.contains(e.piso(piezas + 1)) }
 
     mutating func mover(_ cuantas: Int) {
-        guard case let .elevador(e) = ejercicio.tipo, estado != .listo || e.marca else { return }
+        guard case let .elevador(e) = tipo, estado != .listo || e.marca else { return }
         let n = piezas + cuantas
         guard n >= 0, e.rango.contains(e.piso(n)) else { return }
         piezas = n
@@ -73,13 +88,13 @@ struct Partida {
 
     /// Tocar una parte llena hasta ahí; tocar la última llena la vacía.
     mutating func tocarParte(_ i: Int) {
-        guard case .jarra = ejercicio.tipo, estado != .listo, (1...partes).contains(i) else { return }
+        guard case .jarra = tipo, estado != .listo, (1...partes).contains(i) else { return }
         llenas = i == llenas ? i - 1 : i
         estado = .jugando
     }
 
     mutating func partir(en p: Int) {
-        guard case let .jarra(j) = ejercicio.tipo, j.libre, estado != .listo, (1...10).contains(p) else { return }
+        guard case let .jarra(j) = tipo, j.libre, estado != .listo, (1...10).contains(p) else { return }
         partes = p
         llenas = min(llenas, p)
         estado = .jugando
@@ -88,28 +103,37 @@ struct Partida {
     // MARK: Ordenar, comparar y elegir
 
     mutating func colocar(_ n: Numero) {
-        guard case let .ordenar(numeros) = ejercicio.tipo, hechos < numeros.count else { return }
+        guard case let .ordenar(numeros) = tipo, hechos < numeros.count else { return }
         guard n == orden[hechos] else { return calificar(false) }
         hechos += 1
         estado = hechos == numeros.count ? .listo : .jugando
     }
 
     var orden: [Numero] {
-        guard case let .ordenar(numeros) = ejercicio.tipo else { return [] }
+        guard case let .ordenar(numeros) = tipo else { return [] }
         return numeros.sorted { $0.valor < $1.valor }
     }
 
     mutating func signo(_ s: String) {
-        guard case let .comparar(pares) = ejercicio.tipo, hechos < pares.count else { return }
+        guard case let .comparar(pares) = tipo, hechos < pares.count else { return }
         guard s == pares[hechos].signo else { return calificar(false) }
         hechos += 1
         estado = hechos == pares.count ? .listo : .jugando
     }
 
     mutating func elegir(_ i: Int) {
-        guard case let .elegir(_, correcta) = ejercicio.tipo, estado != .listo else { return }
-        elegida = i
-        calificar(i == correcta)
+        switch tipo {
+        case let .elegir(_, correcta) where estado != .listo:
+            elegida = i
+            calificar(i == correcta)
+        case let .corregir(c):
+            elegida = i
+            guard i == c.correcta else { return calificar(false) }
+            tipo = c.arreglo
+            estado = .jugando
+            if case let .jarra(j) = c.arreglo { partes = j.partes }
+        default: break
+        }
     }
 
     // MARK: Escribir
@@ -117,7 +141,7 @@ struct Partida {
     static let borrar = "⌫"
 
     var cuentaActual: Cuenta? {
-        guard case let .escribir(cuentas) = ejercicio.tipo, hechos < cuentas.count else { return nil }
+        guard case let .escribir(cuentas) = tipo, hechos < cuentas.count else { return nil }
         return cuentas[hechos]
     }
 
@@ -137,7 +161,7 @@ struct Partida {
     // MARK: Comprobar
 
     mutating func comprobar() {
-        switch ejercicio.tipo {
+        switch tipo {
         case let .elevador(e): calificar(e.piso(piezas) == e.meta)
         case let .jarra(j): calificar(j.acepta(partes: partes, llenas: llenas))
         case let .escribir(cuentas):
@@ -152,7 +176,7 @@ struct Partida {
 
     /// La resuelve con las mismas acciones que tendría que hacer una persona.
     mutating func resolver() {
-        switch ejercicio.tipo {
+        switch tipo {
         case let .elevador(e):
             while piezas < abs(e.meta - e.inicio), cabeOtra(e) { mover(1) }
             if !e.marca { comprobar() }
@@ -166,6 +190,9 @@ struct Partida {
         case .ordenar: orden.forEach { colocar($0) }
         case let .comparar(pares): pares.forEach { signo($0.signo) }
         case let .elegir(_, correcta): elegir(correcta)
+        case let .corregir(c):
+            elegir(c.correcta)
+            resolver()
         case let .escribir(cuentas):
             for c in cuentas {
                 (c.teclas == .decimales ? decimal(c.respuesta) : num(Int(c.respuesta))).forEach { tecla(String($0)) }

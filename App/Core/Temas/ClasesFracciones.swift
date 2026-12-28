@@ -258,8 +258,10 @@ extension Leccion {
                  descripcion: "0.5 llega más lejos que 0.25.", boton: "¡A practicar!"),
         ],
         ejercicios: [
-            Ejercicio(instruccion: "Llena 0.4 de la jarra", tipo: .jarra(Jarra(partes: 10, meta: 4, regla: true)),
-                      guia: "Está partida en décimos. Mira la regla.", casi: "Casi. 0.4 son 4 décimos.", bien: "0.4 = 4/10. También es 2/5."),
+            Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+                dice: "Quise llenar 0.4 de la jarra y llené 1/4.", dibujo: ("fracciones", TemaFracciones.v(1, 4)), error: "Usó el 4 como número de partes", otras: ["Llenó partes de más", "Dividió al revés"],
+                arregla: "Ahora arréglalo: llena 0.4", .jarra(Jarra(partes: 10, meta: 4, regla: true)), guia: "¡Eso fue! Está partida en décimos. Llénala bien.")),
+                      guia: "Solo hay un error. ¿Qué significa el 4 en 0.4?", casi: "Casi. Fíjate en cuántas partes la partió.", bien: "0.4 = 4/10. También es 2/5."),
             Ejercicio(instruccion: "¿Qué fracción es 0.7?", tipo: .elegir(["7/10", "1/7", "7/100"], correcta: 0),
                       guia: "¿En qué lugar está el 7?", casi: "Casi. Un solo lugar después del punto: décimos.", bien: "0.7 son 7 décimos: 7/10."),
             Ejercicio(instruccion: "Junta 3/4 de litro con vasos de 0.25", tipo: .jarra(Jarra(libreDesde: 1, meta: 3, de: 4)),

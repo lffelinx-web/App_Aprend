@@ -33,11 +33,11 @@ struct TemaFracciones: Tema {
 
     let examen = Examen(
         titulo: "La cocina descompuesta", roto: "La cocina se quedó sin medidas.", reparado: "Cocina reparada",
-        acciones: ["Llena la jarra", "Encuentra el error", "Ayuda a Vale"],
+        acciones: ["Resuelve dos ejercicios", "Encuentra qué hizo mal Vale", "Resuelve la duda de Vale"],
         logro: "los comparas, pasas de una forma a la otra y sabes explicar por qué son lo mismo.",
         arma: armar,
-        detecta: { otroDistinto([pegarNumeros, compararAlReves, dividirAlReves], de: $0) },
-        explica: { otroDistinto([masCifras, masPartes, exacto], de: $0) })
+        corrige: { otroDistinto($0 == 0 ? [otrasPartes, faltaronPartes] : [pegarNumeros, dividirAlReves, decimalComoPartes], de: $1) { $0.clase } },
+        explica: { otroDistinto([masCifras, masPartes, exacto], de: $0) { $0.clase } })
 
     private static let nombres = [4: "cuartos", 5: "quintos", 6: "sextos", 8: "octavos", 9: "novenos", 10: "décimos"]
 
@@ -70,30 +70,46 @@ struct TemaFracciones: Tema {
             porque: "\(f) = \(decimal(valor)) y \(d) = \(a)/\(b).", repaso: 3)
     }
 
-    // MARK: Detecta
+    // MARK: Corrige
 
-    private static func pegarNumeros() -> Pregunta {
-        let b = [2, 4, 5].randomElement()!
-        return .detecta("pegar", problema: "1/\(b) en decimal", salio: "1.\(b)",
-                        pasos: ["Parto la jarra en \(b) partes iguales", "Lleno 1 parte", "Junto el 1 y el \(b): es 1.\(b)"],
-                        error: 2, muestra: v(1, b),
-                        porque: "La raya es una división: 1 ÷ \(b) = \(decimal(1 / Double(b))). Además, 1.\(b) no cabe en una jarra de 1 litro.", repaso: 2)
+    private static func vale(_ clase: String, dice: String, dibujo: Valores? = nil, error: String, otras: [String], arregla: String, _ arreglo: Ejercicio.Tipo, porque: String, repaso: Int) -> Reactivo {
+        Reactivo(
+            clase: clase,
+            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+                dice: dice, dibujo: dibujo.map { ("fracciones", $0) }, error: error, otras: otras, arregla: arregla, arreglo,
+                guia: dibujo == nil ? "¡Eso fue! Escribe el resultado correcto." : "¡Eso fue! Hazlo bien y comprueba.")),
+                guia: "Solo hay un error. Tócalo.", casi: "Todavía no.", bien: "¡Correcto!"),
+            porque: porque, repaso: repaso)
     }
 
-    private static func compararAlReves() -> Pregunta {
-        let a = Int.random(in: 2...4), b = a + Int.random(in: 2...5)
-        return .detecta("comparar", problema: "¿1/\(a) o 1/\(b)?", salio: "que 1/\(b) es mayor",
-                        pasos: ["1/\(b) tiene más partes que 1/\(a)", "Con más partes, cada una es más grande", "Entonces 1/\(b) es mayor"],
-                        error: 1, muestra: v(1, a), porque: "Con más partes, cada una es más chica. Por eso 1/\(a) es mayor.", repaso: 1)
+    private static func otrasPartes() -> Reactivo {
+        let b = Int.random(in: 3...5), a = Int.random(in: 2..<b), mal = b + Int.random(in: 2...3)
+        return vale("partes", dice: "Quise llenar \(a)/\(b) de la jarra y me quedó así.", dibujo: v(a, mal), error: "Partió la jarra en \(mal) partes", otras: ["Llenó \(plural(a + 1, "parte"))", "Llenó \(plural(a - 1, "parte"))"],
+                    arregla: "Ahora arréglalo: llena \(a)/\(b)", .jarra(Jarra(libreDesde: mal, meta: a, de: b)), porque: "El número de abajo dice en cuántas partes: \(b), no \(mal).", repaso: 0)
     }
 
-    private static func dividirAlReves() -> Pregunta {
-        let (a, b) = [(3, 5), (3, 4), (2, 5), (4, 5)].randomElement()!
-        let mal = decimal(Double(b) / Double(a))
-        return .detecta("reves", problema: "\(a)/\(b) en decimal", salio: mal,
-                        pasos: ["\(a)/\(b) es dividir \(b) entre \(a)", "\(b) ÷ \(a) = \(mal)", "Entonces \(a)/\(b) es \(mal)"],
-                        error: 0, muestra: v(a, b),
-                        porque: "Es al revés: \(a) ÷ \(b) = \(decimal(Double(a) / Double(b))). El número de arriba se reparte entre el de abajo.", repaso: 2)
+    private static func faltaronPartes() -> Reactivo {
+        let (a, b, p) = [(1, 2, 4), (1, 2, 6), (1, 2, 8), (2, 3, 6), (1, 3, 6), (3, 4, 8), (2, 5, 10)].randomElement()!, n = a * p / b
+        return vale("faltaron", dice: "Quise llenar \(a)/\(b) de una jarra partida en \(p).", dibujo: v(a, p), error: "Le faltaron partes por llenar", otras: ["Llenó partes de más", "Cambió el número de partes"],
+                    arregla: "Ahora arréglalo: llena \(a)/\(b)", .jarra(Jarra(partes: p, meta: n)), porque: "\(a)/\(b) es lo mismo que \(n)/\(p): había que llenar \(n), no \(a).", repaso: 1)
+    }
+
+    private static func pegarNumeros() -> Reactivo {
+        let b = [2, 4, 5].randomElement()!, bien = 1 / Double(b)
+        return vale("pegar", dice: "Pasé 1/\(b) a decimal y me salió 1.\(b).", error: "Pegó los números en vez de dividir", otras: ["Dividió al revés", "Movió el punto un lugar"],
+                    arregla: "Ahora arréglalo: 1/\(b)", .escribir([Cuenta("1/\(b) =", decimal: bien)]), porque: "La raya divide: 1 ÷ \(b) = \(decimal(bien)).", repaso: 2)
+    }
+
+    private static func dividirAlReves() -> Reactivo {
+        let (a, b) = [(4, 5), (2, 5), (1, 4), (1, 2)].randomElement()!, bien = Double(a) / Double(b)
+        return vale("reves", dice: "Pasé \(a)/\(b) a decimal y me salió \(decimal(1 / bien)).", error: "Dividió \(b) entre \(a)", otras: ["Pegó los números", "Movió el punto un lugar"],
+                    arregla: "Ahora arréglalo: \(a)/\(b)", .escribir([Cuenta("\(a)/\(b) =", decimal: bien)]), porque: "Es el de arriba entre el de abajo: \(a) ÷ \(b) = \(decimal(bien)).", repaso: 2)
+    }
+
+    private static func decimalComoPartes() -> Reactivo {
+        let d = [3, 4, 6, 7, 9].randomElement()!
+        return vale("decimos", dice: "Pasé 0.\(d) a fracción y me salió 1/\(d).", error: "Usó el \(d) como número de partes", otras: ["Dividió al revés", "Le faltó un cero al decimal"],
+                    arregla: "Ahora arréglalo: 0.\(d)", .escribir([Cuenta("0.\(d) =", d, "/10")]), porque: "El \(d) está en los décimos: son \(d) de 10 partes, \(d)/10.", repaso: 3)
     }
 
     // MARK: Explica

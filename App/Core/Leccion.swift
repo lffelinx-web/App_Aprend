@@ -137,6 +137,8 @@ struct Ejercicio {
         case elegir([String], correcta: Int)
         /// Escribir el resultado con un teclado, sin dibujo.
         case escribir([Cuenta])
+        /// Encontrar en qué se equivocó Vale y después arreglarlo.
+        indirect case corregir(Correccion)
     }
 
     let instruccion: String
@@ -145,6 +147,26 @@ struct Ejercicio {
     let guia: String
     let casi: String
     let bien: String
+}
+
+/// Algo que Vale hizo mal. Tiene un solo error, y al encontrarlo toca arreglarlo.
+struct Correccion {
+    /// «Hice 1 + (−3) y me salió 4.»
+    let dice: String
+    /// Cómo quedó su experimento. Sin dibujo, solo se ven los números.
+    var dibujo: (tema: String, valores: Valores)?
+    let opciones: [String]
+    let correcta: Int
+    let instruccionArreglo: String
+    let arreglo: Ejercicio.Tipo
+    let guiaArreglo: String
+
+    /// Mezcla las opciones y recuerda dónde quedó la correcta.
+    init(dice: String, dibujo: (tema: String, valores: Valores)? = nil, error: String, otras: [String], arregla instruccion: String, _ arreglo: Ejercicio.Tipo, guia: String) {
+        opciones = ([error] + otras).shuffled()
+        correcta = opciones.firstIndex(of: error)!
+        (self.dice, self.dibujo, instruccionArreglo, self.arreglo, guiaArreglo) = (dice, dibujo, instruccion, arreglo, guia)
+    }
 }
 
 /// Un número y cómo se escribe: −3, 3/4 o 0.25.

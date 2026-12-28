@@ -17,23 +17,19 @@ struct Control: Identifiable {
     var id: Clave { clave }
 }
 
-/// Primera pieza del examen: resolver un ejercicio al primer intento.
+/// Un ejercicio del examen que se resuelve al primer intento.
 struct Reactivo {
+    var clase = ""
     let ejercicio: Ejercicio
     let porque: String
     /// Clase que explica la idea si se equivoca.
     let repaso: Int
 }
 
-/// Segunda y tercera pieza: encontrar el primer error, o responder a una confusión.
+/// Tercera pieza del examen: responder a una confusión de Vale.
 struct Pregunta {
-    enum Enunciado: Equatable {
-        case error(problema: String, salio: String)
-        case duda(String)
-    }
-
     let clase: String
-    let enunciado: Enunciado
+    let dice: String
     let opciones: [String]
     let correcta: Int
     /// Valores con los que el experimento muestra la respuesta.
@@ -41,18 +37,11 @@ struct Pregunta {
     let porque: String
     let repaso: Int
 
-    static func detecta(_ clase: String, problema: String, salio: String, pasos: [String], error: Int,
-                        muestra: Valores, porque: String, repaso: Int) -> Pregunta {
-        Pregunta(clase: clase, enunciado: .error(problema: problema, salio: salio), opciones: pasos,
-                 correcta: error, muestra: muestra, porque: porque, repaso: repaso)
-    }
-
     /// Mezcla la respuesta correcta con las otras y recuerda dónde quedó.
     static func explica(_ clase: String, dice: String, correcta: String, otras: [String],
                         muestra: Valores, porque: String, repaso: Int) -> Pregunta {
         let opciones = ([correcta] + otras).shuffled()
-        return Pregunta(clase: clase, enunciado: .duda(dice), opciones: opciones,
-                        correcta: opciones.firstIndex(of: correcta)!, muestra: muestra, porque: porque, repaso: repaso)
+        return Pregunta(clase: clase, dice: dice, opciones: opciones, correcta: opciones.firstIndex(of: correcta)!, muestra: muestra, porque: porque, repaso: repaso)
     }
 }
 
@@ -60,13 +49,14 @@ struct Examen {
     let titulo: String
     let roto: String
     let reparado: String
-    /// Lo que se hace en Arma, Detecta y Explica.
+    /// Lo que se hace en Arma, Corrige y Explica.
     let acciones: [String]
     /// Termina la frase «Dominaste X: …».
     let logro: String
     /// `aciertos` vale 0 o 1: el primer ejercicio se toca y el segundo se resuelve sin dibujo.
     let arma: (_ aciertos: Int) -> Reactivo
-    let detecta: (_ anterior: String?) -> Pregunta
+    /// Igual que en Arma: el primero lleva dibujo y el segundo solo números.
+    let corrige: (_ aciertos: Int, _ anterior: String?) -> Reactivo
     let explica: (_ anterior: String?) -> Pregunta
 }
 

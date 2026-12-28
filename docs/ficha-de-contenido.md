@@ -8,7 +8,8 @@ Todos los temas llenan estos mismos espacios. Si algo no cabe, se simplifica el 
 2. **Primero enseñar, luego pedir.** Ningún ejercicio usa algo que la clase no haya mostrado.
 3. **Primero ver, luego la regla.** El nombre formal aparece después de haberlo visto funcionar.
 4. **Cada error tiene su repaso.** Todo ejercicio del examen apunta a la clase que explica esa idea.
-5. **De más a menos ayuda.** Los ejercicios empiezan con dibujo y terminan solo con números.
+5. **De más a menos ayuda.** Los ejercicios empiezan con dibujo y terminan solo con números. El dibujo se usa cuando ayuda a entender, no de adorno.
+6. **Nada se estrena en el examen.** Cada formato del examen se practica antes en una clase.
 
 ## Un tema
 
@@ -17,7 +18,7 @@ Todos los temas llenan estos mismos espacios. Si algo no cabe, se simplifica el 
 | Portada | Nombre y para qué sirve | 28 y 80 |
 | Clases | 4 | |
 | Examen: Arma | Un ejercicio que se toca y otro sin dibujo, con números al azar | 45 |
-| Examen: Detecta | 3 pasos, uno con el primer error. Al menos 3 variantes | 45 por paso |
+| Examen: Corrige | Algo que Vale hizo mal, con un solo error, y su arreglo. El primero con dibujo y el segundo solo con números. Al menos 2 y 3 variantes | 60 lo que dice, 36 por opción |
 | Examen: Explica | Una confusión común y 3 respuestas. Al menos 3 variantes | 90 y 85 |
 
 ## Una clase
@@ -42,3 +43,4 @@ Gis habla corto, no dice «mal» sino «casi», y siempre señala qué paso revi
 | `comparar` | Elegir <, > o = |
 | `elegir` | Una de tres respuestas |
 | `escribir` | Resolver sin dibujo, con teclado |
+| `corregir` | Encontrar el error de Vale y arreglarlo |

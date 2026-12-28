@@ -159,8 +159,10 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "Estaba a −2 °C y subió 7. ¿Qué cuenta es?", tipo: .elegir(["−2 − 7", "2 + 7", "−2 + 7"], correcta: 2),
                       guia: "Busca dos cosas: dónde empieza y qué cambió.", casi: "Casi. Empieza bajo cero y luego sube.", bien: "−2 + 7 = 5. La temperatura llegó a 5 grados."),
-            Ejercicio(instruccion: "Estás en el sótano 3 y subes 5 pisos", tipo: .elevador(Elevador(inicio: -3, meta: 2, rango: -5...3, pieza: .globo, marca: false)),
-                      guia: "El sótano 3 es el piso −3. Sube y comprueba.", casi: "Casi. Son 5 globos, uno por cada piso.", bien: "−3 + 5 = 2. Saliste al segundo piso."),
+            Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+                dice: "Hice 2 + (−4) y me salió 6.", dibujo: ("signos", TemaSignos.v(2, TemaSignos.sumar, 4)), error: "Puso globos en vez de pesas", otras: ["Contó mal los pisos", "Salió de otro piso"],
+                arregla: "Ahora arréglalo: 2 + (−4)", .elevador(Elevador(inicio: 2, meta: -2, rango: -6...3, pieza: .pesa, marca: false)), guia: "¡Eso fue! Pon las pesas que van y comprueba.")),
+                      guia: "Solo hay un error. Mira qué puso en el elevador.", casi: "Casi. Compara la cuenta con lo que hizo.", bien: "2 + (−4) = −2. Vale ya no se equivoca."),
             Ejercicio(instruccion: "Ordénalos del más frío al más caliente", tipo: .ordenar([4, -1, -7, 0]),
                       guia: "El más frío es el menor.", casi: "Casi. De los que quedan, ¿cuál está más abajo del cero?", bien: "−7, −1, 0 y 4 grados."),
             Ejercicio(instruccion: "Debes $8 y pagas $5. ¿Cómo quedas?", tipo: .escribir([Cuenta("−8 + 5 =", -3)]),
@@ -171,7 +173,7 @@ extension Leccion {
         apunte: Apunte(
             trazos: [.texto("historia", 84, 44, 32, .amarillo), .flecha(148, 34, 190, 34), .texto("cuenta", 252, 44, 32, .amarillo), .texto("está a -4", 84, 90, 28), .texto("-4", 252, 90, 32), .texto("sube 3, baja 5", 88, 126, 25), .texto("+ 3 - 5", 252, 126, 32)],
             descripcion: "De la historia a la cuenta: está a −4, sube 3 y baja 5 se escribe −4 + 3 − 5.",
-            ideas: [.init(titulo: "Bajo cero, deber o hundirse: negativo.", detalle: "Sótano 3 → −3"), .init(titulo: "Subir, ganar o pagar: se suma.", detalle: "−8 + 5 = −3")],
+            ideas: [.init(titulo: "Bajo cero, deber o hundirse: negativo.", detalle: "4 metros bajo el mar: −4"), .init(titulo: "Subir, ganar o pagar: se suma.", detalle: "−8 + 5 = −3")],
             errorComun: "Hacer la cuenta sin leer toda la historia."),
         sigue: "Ya viste todo el tema. ¡Te espera el examen!")
 
