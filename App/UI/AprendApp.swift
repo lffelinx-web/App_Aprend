@@ -42,7 +42,10 @@ struct Raiz: View {
         case .tema(let id): if let tema = Temario.tema(id) { TemaView(tema: tema) }
         case .clase(let id, let i): if let tema = Temario.tema(id) { LeccionView(tema: tema, indice: i) }
         case .libre(let id): if let tema = Temario.tema(id) { LibreView(tema: tema) }
-        case .examen(let id): if let tema = Temario.tema(id) { ExamenView(tema: tema) }
+        case .examen(let id): 
+            if let tema = Temario.tema(id) {
+                if let evaluacion = tema.evaluacion { DespegueView(tema: tema, evaluacion: evaluacion) } else { ExamenView(tema: tema) }
+            }
         case .practica: PracticaView()
         case .experimentos: ExperimentosView()
         }

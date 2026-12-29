@@ -213,6 +213,8 @@ struct Ejercicio {
         case recta(Recta)
         case barras(Barras)
         case casita(Casita)
+        /// Decir si Estela tiene razón y elegir el motivo.
+        case razon(Razon)
         /// Encontrar en qué se equivocó Estela y después arreglarlo.
         indirect case corregir(Correccion)
     }
@@ -344,6 +346,11 @@ struct Cuenta {
         // El hueco de una fracción nunca lleva signo.
         teclas = antes.hasSuffix("/") || despues.hasPrefix("/") ? .naturales : .enteros
     }
+
+    /// La respuesta escrita.
+    var texto: String { teclas == .decimales ? decimal(respuesta) : num(Int(respuesta)) }
+    /// Lo que va después del número: « metros», « °C».
+    var unidad: String { despues.hasPrefix(" ") ? despues : "" }
 
     init(_ antes: String, decimal: Double) {
         (self.antes, despues, respuesta, teclas) = (antes, "", decimal, .decimales)

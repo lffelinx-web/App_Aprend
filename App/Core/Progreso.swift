@@ -10,6 +10,8 @@ struct AvanceTema: Codable, Equatable {
     var repasar: Set<Int> = []
     /// 1: temas de 7 misiones. 2: temas de 4 clases con Gis. Desde el 3, sube uno cada vez que un tema crece.
     fileprivate(set) var formato = Self.formatoActual
+    /// El examen de 10 preguntas que está a medias o recién terminado.
+    fileprivate(set) var intento: Intento?
     fileprivate static let formatoActual = 11
 
     init() {}
@@ -21,6 +23,7 @@ struct AvanceTema: Codable, Equatable {
         aprobado = try c.decode(Bool.self, forKey: .aprobado)
         repasar = try c.decode(Set<Int>.self, forKey: .repasar)
         formato = try c.decodeIfPresent(Int.self, forKey: .formato) ?? 1
+        intento = try? c.decodeIfPresent(Intento.self, forKey: .intento)
     }
 
     /// Pasa el avance de versiones anteriores a las clases de ahora. El examen y las piezas reparadas no cambian.
@@ -123,6 +126,20 @@ struct Progreso: Codable, Equatable {
         }
         if avance.siguientePieza == nil { avance.aprobado = true }
         temas[id] = avance
+    }
+
+    /// Empieza el examen de 10 preguntas, o uno nuevo si ya se había terminado.
+    mutating func empezarExamen(de id: String, cola: [Int]) {
+        temas[id, default: AvanceTema()].intento = Intento(cola: cola)
+    }
+
+    /// Lo que se falla vuelve al final y queda anotado para repasar. Al encender todas las luces, el tema queda dominado.
+    mutating func contestar(bien: Bool, clase: Int, de id: String) {
+        guard var intento = self[id].intento, intento.actual != nil else { return }
+        intento.responder(bien: bien)
+        temas[id]?.intento = intento
+        if !bien { temas[id]?.repasar.insert(clase) }
+        if intento.actual == nil { temas[id]?.aprobado = true }
     }
 
     /// Volver a presentar el examen no quita el tema dominado.

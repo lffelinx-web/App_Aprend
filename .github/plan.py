@@ -5,7 +5,8 @@ Compara la rama con lo último publicado (`main`) y escribe la matriz de trabajo
 - una pieza que usan todas las clases, o un archivo que no se reconoce -> todas;
 - lo demás (Inicio, camino, documentos…) -> ninguna, porque lo cubre `recorrido`.
 
-`python3 .github/plan.py` muestra el plan; con `--todo` se recorre todo.
+`python3 .github/plan.py` muestra el plan; con `--todo` se recorre todo. Si el mensaje del cambio dice
+`[recorrido]`, solo se ven las pantallas generales: sirve para ir ajustando un diseño, no para publicar.
 """
 import json, math, os, re, subprocess, sys
 
@@ -14,9 +15,9 @@ POR_MAC = 19  # clases que recorre una Mac en poco más de una hora
 MAS_DE_UN_ARCHIVO = {'ClasesConversiones': 'Fracciones', 'LeccionBajoCero': 'Signos'}
 # Pantallas propias, que ninguna clase usa. Lo que no esté aquí cuenta como compartido.
 AJENOS = re.compile(r'(docs/|Tests/|README|\.gitignore|Package\.swift|fastlane/|App/Resources/Assets'
-                    r'|App/Core/(Practica|Progreso|Temario)\.swift'
-                    r'|App/UI/(AprendApp|CaminoView|CuadernoView|ExamenView|InicioView|MateriasView|PracticaView|TemaView|Tienda|Controles)\.swift'
-                    r'|App/UI/Escenas/Ilustraciones\.swift|UITests/RecorridoTests\.swift)')
+                    r'|App/Core/(Evaluacion|Practica|Progreso|Temario)\.swift'
+                    r'|App/UI/(AprendApp|CaminoView|CuadernoView|DespegueView|ExamenView|InicioView|MateriasView|PracticaView|TemaView|Tienda|Controles)\.swift'
+                    r'|App/Core/Temas/Examen\w+\.swift|App/UI/Escenas/Ilustraciones\.swift|UITests/RecorridoTests\.swift)')
 
 
 def git(*a):
@@ -75,6 +76,8 @@ def main():
         elegidos, motivo = set(), 'las clases ya pasaron en su rama'
     elif '--todo' in sys.argv or os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch':
         elegidos, motivo = set(listos), 'se pidió la vuelta completa'
+    elif '[recorrido]' in git('log', '-1', '--format=%s'):
+        elegidos, motivo = set(), 'el cambio pide ver solo el recorrido (falta la vuelta de las clases)'
     else:
         try:
             base = git('merge-base', 'origin/main', 'HEAD').strip()

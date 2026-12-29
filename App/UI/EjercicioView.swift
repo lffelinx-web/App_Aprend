@@ -141,6 +141,7 @@ struct ContenidoEjercicio: View {
             case .plano(let p): PlanoTactil(plano: p, partida: $partida)
             case .recta(let r): RectaTactil(recta: r, examen: examen, partida: $partida)
             case .traducir(let t): TraducirTactil(traduccion: t, partida: $partida)
+            case .razon(let r): RazonTactil(razon: r, partida: $partida)
             case .corregir(let c): CorregirTactil(correccion: c, partida: $partida)
             }
         }
@@ -771,7 +772,7 @@ private struct EscribirTactil: View {
         VStack(spacing: 12) {
             Spacer(minLength: 0)
             ForEach(cuentas.indices.filter { $0 <= hechos }, id: \.self) { i in
-                CuentaView(cuenta: cuentas[i], escrito: i < hechos ? escrita(cuentas[i]) : partida.escrito, resuelta: i < hechos, casi: i == hechos && partida.estado == .casi)
+                CuentaView(cuenta: cuentas[i], escrito: i < hechos ? cuentas[i].texto : partida.escrito, resuelta: i < hechos, casi: i == hechos && partida.estado == .casi)
             }
             Spacer(minLength: 0)
             if teclado, let cuenta = partida.cuentaActual { teclas(cuenta) }
@@ -780,8 +781,6 @@ private struct EscribirTactil: View {
         .padding(.vertical, 10)
         .frame(maxHeight: .infinity)
     }
-
-    private func escrita(_ c: Cuenta) -> String { c.teclas == .decimales ? decimal(c.respuesta) : num(Int(c.respuesta)) }
 
     private func teclas(_ cuenta: Cuenta) -> some View {
         let extra = switch cuenta.teclas {
@@ -877,5 +876,68 @@ private struct CorregirTactil: View {
             .padding(.vertical, 10)
         }
         .scrollBounceBehavior(.basedOnSize)
+    }
+}
+
+/// Estela afirma algo: ¿tiene razón, y por qué? Hacen falta las dos respuestas.
+private struct RazonTactil: View {
+    let razon: Razon
+    @Binding var partida: Partida
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .bottom, spacing: 10) {
+                    // Siempre con la misma cara: si se viera preocupada, daría la respuesta.
+                    Estela(sonrie: true).frame(width: 70)
+                    FraseView(texto: razon.dice, tam: 21)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(14)
+                        .background(Color.amarillo, in: UnevenRoundedRectangle(topLeadingRadius: 18, bottomLeadingRadius: 4, bottomTrailingRadius: 18, topTrailingRadius: 18))
+                }
+                titulo("¿Tiene razón?")
+                HStack(spacing: 10) {
+                    opcion("Sí", partida.dijoSi == true, centro: true) { partida.opinar(true) }.marcaRazon(razon.cierto)
+                    opcion("No", partida.dijoSi == false, centro: true) { partida.opinar(false) }.marcaRazon(!razon.cierto)
+                }
+                titulo("¿Por qué?")
+                ForEach(razon.motivos.indices, id: \.self) { i in
+                    opcion(razon.motivos[i], partida.elegida == i) { partida.elegir(i) }.marcaCorrecta(i == razon.correcto)
+                }
+            }
+            .foregroundStyle(Color.tinta)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+    }
+
+    private func titulo(_ t: String) -> some View { Text(t).font(.titulo(21)).padding(.top, 8).accessibilityAddTraits(.isHeader) }
+
+    private func opcion(_ texto: String, _ elegida: Bool, centro: Bool = false, _ accion: @escaping () -> Void) -> some View {
+        Button(action: accion) {
+            Text(texto.pegado)
+                .font(.fuerte(17))
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, minHeight: 54, alignment: centro ? .center : .leading)
+                .padding(.horizontal, centro ? 0 : 16)
+                .background(elegida ? Color(hex: 0xE7EFFC) : .crema, in: .rect(cornerRadius: 14))
+                .overlay { if elegida { RoundedRectangle(cornerRadius: 14).strokeBorder(Color.azul, lineWidth: 3) } }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(texto)
+        .accessibilityAddTraits(elegida ? .isSelected : [])
+    }
+}
+
+private extension View {
+    /// Marca el sí o el no correcto para las pruebas de interfaz.
+    @ViewBuilder
+    func marcaRazon(_ correcta: Bool) -> some View {
+        #if DEBUG
+        if correcta, Pruebas.activas { accessibilityIdentifier("razon-correcta") } else { self }
+        #else
+        self
+        #endif
     }
 }

@@ -70,6 +70,8 @@ protocol Tema {
     /// Las clases, en orden. Al terminarlas toca el examen.
     var clases: [Leccion] { get }
     var examen: Examen { get }
+    /// El examen de 10 preguntas. Mientras un tema no lo tenga, usa el anterior.
+    var evaluacion: Evaluacion? { get }
 
     /// Corrige combinaciones imposibles, como llenar más partes de las que hay.
     func ajustar(_ v: Valores) -> Valores
@@ -89,6 +91,7 @@ protocol Tema {
 
 extension Tema {
     var crecimientos: [Int: [Int]] { [:] }
+    var evaluacion: Evaluacion? { nil }
     func ajustar(_ v: Valores) -> Valores { v }
     func rango(_ control: Control, _ v: Valores) -> ClosedRange<Int> { control.rango }
     func salida(_ v: Valores) -> Double { 0 }

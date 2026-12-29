@@ -19,6 +19,8 @@ struct Partida {
     private(set) var partes = 1
     private(set) var llenas = 0
     private(set) var elegida: Int?
+    /// Lo que se contestó a «¿Tiene razón?».
+    private(set) var dijoSi: Bool?
     /// La cuenta larga como va, y los renglones que ya se resolvieron.
     private(set) var expresion: Expresion?
     private(set) var renglones: [Expresion] = []
@@ -79,7 +81,7 @@ struct Partida {
     var necesitaComprobar: Bool {
         switch tipo {
         case let .elevador(e): !e.marca
-        case .jarra, .barra, .barras, .casita, .escribir, .mesas, .regla, .recta, .caja: true
+        case .jarra, .barra, .barras, .casita, .escribir, .mesas, .regla, .recta, .caja, .razon: true
         case .ordenar, .comparar, .elegir, .corregir, .reducir, .traducir, .balanza, .plano: false
         }
     }
@@ -91,6 +93,7 @@ struct Partida {
         case .jarra, .barra, .barras: return llenas > 0
         case .escribir, .casita: return escrito.contains { $0.isNumber }
         case .mesas, .regla, .recta, .caja: return movio
+        case .razon: return dijoSi != nil && elegida != nil
         default: return false
         }
     }
@@ -168,10 +171,43 @@ struct Partida {
         case let .corregir(c):
             elegida = i
             guard i == c.correcta else { return calificar(false) }
+            elegida = nil
             tipo = c.arreglo
             estado = .jugando
             preparar()
+        case .razon where estado != .listo:
+            elegida = i
+            estado = .jugando
         default: break
+        }
+    }
+
+    // MARK: ¿Tiene razón?
+
+    mutating func opinar(_ si: Bool) {
+        guard case .razon = tipo, estado != .listo else { return }
+        dijoSi = si
+        estado = .jugando
+    }
+
+    /// Lo que se contestó, para mostrarlo junto a la respuesta correcta. Es nil si se contesta tocando un dibujo.
+    var contestado: String? {
+        switch tipo {
+        case let .elegir(opciones, _): elegida.map { opciones[$0] }
+        case let .corregir(c): elegida.map { c.opciones[$0] }
+        case let .razon(r): elegida.flatMap { i in dijoSi.map { "\($0 ? "Sí" : "No"). \(r.motivos[i])" } }
+        case .escribir: escrito.isEmpty ? nil : escrito + (cuentaActual?.unidad ?? "")
+        default: nil
+        }
+    }
+
+    var solucion: String? {
+        switch tipo {
+        case let .elegir(opciones, correcta): opciones[correcta]
+        case let .corregir(c): c.opciones[c.correcta]
+        case let .razon(r): "\(r.cierto ? "Sí" : "No"). \(r.motivos[r.correcto])"
+        case let .escribir(cuentas): cuentas.last.map { $0.texto + $0.unidad }
+        default: nil
         }
     }
 
@@ -285,6 +321,7 @@ struct Partida {
         case let .regla(r): calificar(perillas == [r.por, r.mas])
         case let .recta(r): calificar(perillas == [r.sube, r.empieza])
         case let .caja(c): calificar(perillas == [c.numero])
+        case let .razon(r): calificar(dijoSi == r.cierto && elegida == r.correcto)
         case let .escribir(cuentas):
             guard let cuenta = cuentaActual, let valor = Double(escrito.replacingOccurrences(of: "−", with: "-")) else { return }
             guard igual(valor, cuenta.respuesta) else { return calificar(false) }
@@ -311,6 +348,10 @@ struct Partida {
         case .ordenar: orden.forEach { colocar($0) }
         case let .comparar(pares): pares.forEach { signo($0.signo) }
         case let .elegir(_, correcta): elegir(correcta)
+        case let .razon(r):
+            opinar(r.cierto)
+            elegir(r.correcto)
+            comprobar()
         case .reducir: while let i = expresion?.siguiente { operar(i) }
         case let .mesas(m): llevar(a: [m.mesas])
         case let .regla(r): llevar(a: [r.por, r.mas])

@@ -32,7 +32,7 @@ class PruebaDePantalla: XCTestCase {
     func resolver() {
         for _ in 0..<3 {
             tocar("resolver")
-            for siguiente in ["Seguir", "Otro ejercicio", "Siguiente pieza: Corrige", "Siguiente pieza: Explica"] where app.buttons[siguiente].firstMatch.exists && app.buttons[siguiente].firstMatch.isEnabled { return }
+            for siguiente in ["Seguir", "Otro ejercicio", "Siguiente pieza: Corrige", "Siguiente pieza: Explica", "Siguiente pregunta", "¡Despegar!"] where app.buttons[siguiente].firstMatch.exists && app.buttons[siguiente].firstMatch.isEnabled { return }
         }
     }
 
@@ -429,55 +429,64 @@ final class RecorridoTests: PruebaDePantalla {
         aparece("Tu progreso")
     }
 
+    /// El examen de 10 preguntas: fallar una, salir a medias, volver y despegar.
     func testExamenAbreElSiguienteTema() {
         abrir("-clases-signos")
         tocar("Continuar")
-        captura("20-taller")
+        aparece("Listo para despegar")
+        captura("20-examen-inicio")
         tocar("Empezar")
 
-        // Fallar a propósito: una sola pieza nunca es la respuesta.
-        captura("21-arma")
-        let pon = app.buttons["Poner una pesa"].exists ? "Poner una pesa" : "Quitar una pesa"
-        tocar(pon)
+        aparece("Pregunta 1 de 10 · Resuelve")
+        XCTAssertFalse(app.buttons["Comprobar"].isEnabled)
+        captura("21-examen-01")
+        tocar("9", veces: 3)
         tocar("Comprobar")
-        aparece("Esta vez no salió")
-        XCTAssertTrue(app.staticTexts["Necesitas 2 aciertos seguidos. Vas en 0."].exists)
-        captura("22-todavia-no")
-        tocar("Intentar con otros números")
-        resolver()
-        tocar("Otro ejercicio")
-        captura("23-arma-sin-dibujo")
-        resolver()
-        captura("24-arma-reparada")
-        tocar("Siguiente pieza: Corrige")
-        captura("25-corrige-1")
-        tocar("correcta")
-        captura("25-corrige-2-arreglo")
-        resolver()
-        tocar("Otro ejercicio")
-        captura("26-corrige-3-sin-dibujo")
-        tocar("correcta")
-        captura("26-corrige-4-escribir")
-        resolver()
-        captura("26-corrige-5-reparada")
-        tocar("Siguiente pieza: Explica")
-        captura("27-explica")
-        // Fallar también aquí: la pregunta y las dos respuestas siguen a la vista.
-        let opciones = app.scrollViews.buttons.allElementsBoundByIndex.filter { $0.identifier != "correcta" }
-        opciones.first?.tap()
         aparece("No era esa")
-        for texto in ["Estela dijo", "Tú elegiste", "La respuesta era", "¿Por qué?"] { aparece(texto) }
-        captura("27-explica-2-no-era-esa")
-        tocar("Intentar otra pregunta")
-        tocar("correcta")
-        captura("27-explica-3-correcto")
-        tocar("Otro ejercicio")
-        tocar("correcta")
-        tocar("Ver el resultado")
-        aparece("Elevador reparado")
-        Thread.sleep(forTimeInterval: 1) // la barrera termina de levantarse
-        captura("28-superado")
-        tocar("Abrir Fracciones y decimales")
+        for texto in ["Tú contestaste", "La respuesta era", "¿Por qué?"] {
+            XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", texto)).firstMatch.exists, texto)
+        }
+        captura("21-examen-01-no-era-esa")
+        tocar("Siguiente pregunta")
+
+        for i in 2...10 {
+            let numero = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Pregunta \(i) de 10'")).firstMatch
+            XCTAssertTrue(numero.waitForExistence(timeout: 20))
+            captura("2\(i < 10 ? "2" : "3")-examen-\(i < 10 ? "0" : "")\(i)")
+            if app.buttons["razon-correcta"].exists {
+                tocar("razon-correcta")
+                tocar("correcta")
+                captura("24-examen-razon")
+                tocar("Comprobar")
+            } else {
+                if app.buttons["correcta"].exists, app.staticTexts["¿En qué se equivocó Estela?"].exists {
+                    tocar("correcta")
+                    captura("24-examen-arreglo")
+                }
+                resolver()
+            }
+            aparece("¡Luz encendida!")
+            if i < 6 { captura("25-examen-0\(i)-luz") }
+            // A la mitad se sale, y las luces siguen ahí.
+            if i == 6 {
+                tocar("Salir del examen")
+                tocar("Hacer el examen")
+                aparece("Sigue tu despegue")
+                captura("26-examen-a-medias")
+                tocar("Continuar")
+            } else {
+                tocar("Siguiente pregunta")
+            }
+        }
+        // La que se falló vuelve al final.
+        aparece("Falta 1 luz · Resuelve")
+        captura("27-examen-vuelve")
+        resolver()
+        tocar("¡Despegar!")
+        aparece("¡Despegue!")
+        aparece("9 de 10 a la primera")
+        captura("28-despegue")
+        tocar("Ir a Fracciones y decimales")
         aparece("El mismo pedazo, escrito de dos formas.")
         captura("29-fracciones")
         app.navigationBars.buttons.firstMatch.tap()
