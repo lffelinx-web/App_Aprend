@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: ${{ fromJSON(github.ref == 'refs/heads/main' && '["recorrido"]' || '["recorrido", "clases-1", "clases-2", "clases-3", "clases-4"]') }}
+        parte: ${{ fromJSON(github.ref == 'refs/heads/main' && '["recorrido"]' || '["recorrido"]') }}
     # `write` es para guardar el perfil de firma en la rama `certificados`.
     permissions:
       contents: write
