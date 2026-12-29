@@ -228,10 +228,10 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("0.5 son *5 de 10* partes.", juntar(
-                    juntar([.texto("0.5 =", 74, 150, 50)], Trazo.fraccion(5, 10, x: 178, y: 136, 64, .amarillo, en: 0.6)).fijos,
+                    juntar([.texto("0.5 =", 70, 150, 50)], Trazo.fraccion(5, 10, x: 184, y: 136, 64, .amarillo, en: 0.6)).fijos,
                     Trazo.barra(x: 31, y: 250, ancho: 280, alto: 46, partes: 10, llenas: 5, en: 1.4).fijos), ve: "0.5 = 5/10. Una barra de 10 partes con 5 pintadas."),
                 Frase("5 es la mitad de 10. Así que también es ~un medio~.", juntar(
-                    [.texto("=", 246, 150, 50)], Trazo.fraccion(1, 2, x: 292, y: 136, 64, .rosa, en: 0.4), Trazo.barra(x: 31, y: 316, ancho: 280, alto: 46, partes: 2, llenas: 1, .rosa, en: 1.2)), ve: "También es 1/2. Otra barra pintada a la mitad llega al mismo lugar."),
+                    [.texto("=", 250, 150, 50)], Trazo.fraccion(1, 2, x: 298, y: 136, 64, .rosa, en: 0.4), Trazo.barra(x: 31, y: 316, ancho: 280, alto: 46, partes: 2, llenas: 1, .rosa, en: 1.2)), ve: "También es 1/2. Otra barra pintada a la mitad llega al mismo lugar."),
             ]),
             Paso(frases: [
                 Frase("Con dos lugares son *centésimos*: el entero partido en 100.", juntar(
@@ -270,7 +270,7 @@ extension Leccion {
                       guia: "Piensa cuántas partes de ese tamaño son.", casi: "Casi. Ayúdate con tu apunte de la clase anterior.", bien: "¡Listo! Ya puedes con el examen."),
         ],
         apunte: Apunte(
-            trazos: [.texto("0.47", 84, 84, 74), .linea("M84 98v16", .amarillo), .texto("4 décimos", 226, 50, 30, .amarillo), .texto("7 centésimos", 236, 100, 30, .rosa), .linea("M114 98v16", .rosa)],
+            trazos: [.texto("0.47", 84, 84, 74), .linea("M98 98v16", .amarillo), .texto("4 décimos", 226, 50, 30, .amarillo), .texto("7 centésimos", 236, 100, 30, .rosa), .linea("M133 98v16", .rosa)],
             descripcion: "En 0.47 hay 4 décimos y 7 centésimos.",
             ideas: [.init(titulo: "El lugar del decimal dice las partes.", detalle: "0.7 = 7/10 y 0.25 = 25/100"), .init(titulo: "Compara primero los décimos.", detalle: "0.5 > 0.25")],
             errorComun: "Pensar que gana el que tiene más cifras."),

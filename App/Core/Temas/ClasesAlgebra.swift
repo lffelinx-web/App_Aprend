@@ -187,7 +187,7 @@ extension Leccion {
                 Frase("Se escribe así, pero se puede *acortar*.", [.texto("2𝒙 + 3 + 𝒙", 171, 290, 66, .amarillo)], ve: "2x + 3 + x."),
             ]),
             Paso(frases: [
-                Frase("Junto *las cajas*: 2 y 1 son 3.", [Trazo.texto("2𝒙 + 3 + 𝒙", 171, 100, 62).comoFijo, .subraya(66, 116, y: 118, en: 0.6), .subraya(244, 280, y: 118, en: 0.8), .texto("3𝒙", 110, 250, 84, .amarillo, en: 1.3)], ve: "En 2x + 3 + x, están subrayadas 2x y x. Abajo, 3x."),
+                Frase("Junto *las cajas*: 2 y 1 son 3.", [Trazo.texto("2𝒙 + 3 + 𝒙", 171, 100, 62).comoFijo, .subraya(48, 104, y: 118, en: 0.6), .subraya(268, 298, y: 118, en: 0.8), .texto("3𝒙", 110, 250, 84, .amarillo, en: 1.3)], ve: "En 2x + 3 + x, están subrayadas 2x y x. Abajo, 3x."),
                 Frase("Y ~las fichas~ van aparte.", [.texto("+ 3", 236, 250, 84, .rosa)], ve: "3x + 3."),
             ]),
             Paso(frases: [
@@ -224,7 +224,7 @@ extension Leccion {
                       guia: "Su doble es 2 veces el mismo número.", casi: "Casi. Lee otra vez la parte marcada.", bien: "𝒙 + 2𝒙 + 4, o más corta: 3𝒙 + 4."),
         ],
         apunte: Apunte(
-            trazos: [.texto("2𝒙 + 3 + 𝒙", 167, 50, 42), .subraya(96, 132, y: 64), .subraya(216, 244, y: 64), .texto("= 3𝒙", 134, 118, 42, .amarillo), .texto("+ 3", 212, 118, 42, .rosa)],
+            trazos: [.texto("2𝒙 + 3 + 𝒙", 167, 50, 42), .subraya(84, 121, y: 64), .subraya(233, 254, y: 64), .texto("= 3𝒙", 134, 118, 42, .amarillo), .texto("+ 3", 212, 118, 42, .rosa)],
             descripcion: "2x + 3 + x = 3x + 3.",
             ideas: [.init(titulo: "Junta solo los que llevan 𝒙.", detalle: "2𝒙 + 𝒙 = 3𝒙"), .init(titulo: "Los números sueltos van aparte.", detalle: "4𝒙 + 2 + 3𝒙 = 7𝒙 + 2")],
             errorComun: "Juntar cajas con fichas: 3𝒙 + 3 no es 6𝒙."),

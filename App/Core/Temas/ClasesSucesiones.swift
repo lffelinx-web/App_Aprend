@@ -174,7 +174,7 @@ extension Leccion {
                       guia: "Primero multiplica por 2 y luego suma 2.", casi: "Casi. Primero el ×, después el +.", bien: "¡Listo! 100 mesas y ni un dibujo."),
         ],
         apunte: Apunte(
-            trazos: juntar(Trazo.mesas(3, x: 32, y: 48, lado: 38, puntas: .rosa), [.texto("lugar × 2", 218, 60, 32, .amarillo), .texto("+ 2", 304, 60, 32, .rosa), .texto("20 × 2 + 2 = 42", 240, 112, 25)]),
+            trazos: juntar(Trazo.mesas(3, x: 32, y: 48, lado: 38, puntas: .rosa), [.texto("lugar × 2", 226, 60, 28, .amarillo), .texto("+ 2", 306, 60, 28, .rosa), .texto("20 × 2 + 2 = 42", 246, 112, 22)]),
             descripcion: "Tres mesas juntas. Lugar × 2 + 2. Con 20: 20 × 2 + 2 = 42.",
             ideas: [.init(titulo: "Lo que aumenta, multiplica.", detalle: "De 2 en 2: lugar × 2"), .init(titulo: "El lugar 1 dice cuánto sumar.", detalle: "1 × 2 = 2, y hay 4: faltan 2")],
             errorComun: "Multiplicar por el primer número de la lista."),
@@ -187,7 +187,7 @@ extension Leccion {
         idea: "n es el lugar que tú quieras.",
         pasos: [
             Paso(frases: [
-                Frase("La regla dice *lugar*, pero el lugar cambia.", [Trazo.texto("lugar × 2 + 2", 171, 130, 54, .amarillo), .subraya(26, 116, y: 148, en: 0.7)], ve: "Lugar × 2 + 2, con la palabra lugar subrayada."),
+                Frase("La regla dice *lugar*, pero el lugar cambia.", [Trazo.texto("lugar × 2 + 2", 171, 130, 54, .amarillo), .subraya(26, 140, y: 148, en: 0.7)], ve: "Lugar × 2 + 2, con la palabra lugar subrayada."),
                 Frase("En vez de la palabra pongo una letra: ~n~.", [.texto("n", 86, 280, 80, .rosa), .texto("× 2 + 2", 210, 280, 60, en: 0.5)], ve: "n × 2 + 2."),
             ]),
             Paso(frases: [

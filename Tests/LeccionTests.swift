@@ -46,9 +46,9 @@ final class LeccionTests: XCTestCase {
         }
     }
 
-    /// Ancho aproximado de Gochi Hand, para que ninguna palabra se salga del pizarrón.
+    /// Ancho aproximado de la letra del pizarrón, para que ninguna palabra se salga del pizarrón.
     private func ancho(_ t: String, _ tam: Double) -> Double {
-        t.reduce(0) { $0 + (" .,:()¿?¡!-ijl1".contains($1) ? 0.3 : 0.52) } * tam
+        t.reduce(0) { $0 + (" .,:¡!ijl".contains($1) ? 0.3 : "()¿?-1".contains($1) ? 0.42 : 0.52) } * tam
     }
 
     func testElPizarronCabeYTerminaPronto() {

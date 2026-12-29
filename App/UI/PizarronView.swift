@@ -56,7 +56,7 @@ struct PizarronView: View {
     private func lugar(_ i: Int, _ toque: Paso.Toque) -> some View {
         let puesto = elegido == i
         return Text(puesto ? toque.marca : " ")
-            .font(.custom("GochiHand-Regular", fixedSize: 30))
+            .font(.gis(30))
             .foregroundStyle(Color.tinta)
             .frame(width: 50, height: 50)
             .background(puesto ? (i == toque.correcto ? Color.amarillo : Color(hex: 0xFF8FAB)) : Color.white.opacity(0.001), in: .circle)
@@ -110,7 +110,7 @@ private struct DibujoGis: View, Animatable {
             c.fill(Lienzo.camino(svg), with: .color(tinta))
         case let .texto(t, x, y, tam, ancla):
             c.opacity *= avance
-            let texto = c.resolve(Text(t).font(.custom("GochiHand-Regular", fixedSize: tam)).foregroundStyle(tinta))
+            let texto = c.resolve(Text(t).font(.gis(tam)).foregroundStyle(tinta))
             let limite = CGSize(width: 1000, height: 300), medida = texto.measure(in: limite)
             let inicio = switch ancla {
             case .inicio: x

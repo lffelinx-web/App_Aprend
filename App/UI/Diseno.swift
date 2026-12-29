@@ -18,6 +18,8 @@ extension Font {
     static func titulo(_ tam: CGFloat, _ estilo: TextStyle = .title2) -> Font { .custom("Fredoka-SemiBold", size: tam, relativeTo: estilo) }
     static func texto(_ tam: CGFloat = 16, _ estilo: TextStyle = .body) -> Font { .custom("Lexend-Regular", size: tam, relativeTo: estilo) }
     static func fuerte(_ tam: CGFloat = 16, _ estilo: TextStyle = .body) -> Font { .custom("Lexend-SemiBold", size: tam, relativeTo: estilo) }
+    /// La letra del pizarrón. Es más grande que otras del mismo tamaño, por eso se reduce.
+    static func gis(_ tam: CGFloat) -> Font { .custom("PlaypenSans-SemiBold", fixedSize: tam * 0.82) }
 }
 
 /// Botón ancho de las acciones principales.
