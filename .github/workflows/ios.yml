@@ -166,7 +166,7 @@ jobs:
               carpeta = os.path.dirname(indice)
               for prueba in json.load(open(indice)):
                   for a in prueba['attachments']:
-                      m = re.match(r'(\d\d-[a-z0-9-]+?)_\d+_', a['suggestedHumanReadableName'])
+                      m = re.match(r'(\d\d\d?-[a-z0-9-]+?)_\d+_', a['suggestedHumanReadableName'])
                       if m:
                           filas.append(m[1])
                           shutil.copy(os.path.join(carpeta, a['exportedFileName']), f'salida/{m[1]}.png')
