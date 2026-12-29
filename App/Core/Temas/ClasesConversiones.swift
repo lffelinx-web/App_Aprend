@@ -116,7 +116,7 @@ extension Leccion {
             Ejercicio(instruccion: "¿Qué signo va en medio?", tipo: .comparar([Par(.init(6, entre: 8), .init(3, entre: 4)), Par(.init(1, entre: 2), .init(4, entre: 6)), Par(.init(2, entre: 10), .init(1, entre: 5))]),
                       guia: "Haz más simple la que se pueda y compara.", casi: "Casi. 4/6 es 2/3, y 2/10 es 1/5.", bien: "¡Muy bien! Dos parejas valían lo mismo."),
             Ejercicio(instruccion: "Hasta la más simple", tipo: .escribir([Cuenta("8/12 =", 2, "/3"), Cuenta("10/15 =", 2, "/3"), Cuenta("75/100 =", 3, "/4")]),
-                      guia: "Puedes ir por partes: primero entre 5, luego otra vez.", casi: "Casi. ¿Entre cuánto se dividió el de abajo?", bien: "¡Listo! Eso te va a servir con los decimales."),
+                      guia: "¿Qué número cabe exacto en los dos? Puedes ir por partes.", casi: "Casi. ¿Entre cuánto se dividió el de abajo?", bien: "¡Listo! Eso te va a servir con los decimales."),
         ],
         apunte: Apunte(
             trazos: juntar(Trazo.fraccion(6, 8, x: 70, y: 66, 50), Trazo.fraccion(3, 4, x: 232, y: 66, 50, .amarillo), [.linea("M100 36Q150 12 200 34M200 34l-16-8M200 34l-14 10", .rosa), .texto("÷ 2", 150, 50, 28, .rosa), .linea("M100 104Q150 130 200 106M200 106l-14-10M200 106l-16 8", .rosa), .texto("÷ 2", 150, 106, 28, .rosa)]),
