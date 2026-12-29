@@ -209,7 +209,7 @@ private struct ClaseView: View {
                 HStack(alignment: .bottom) {
                     GisView(cara: celebra ? .risa : habla ? paso.cara : .feliz, pose: celebra ? .arriba : habla ? paso.pose : .gis).frame(width: figura)
                     Spacer()
-                    if paso.voz == .vale { Vale(sonrie: paso.valeSonrie).frame(width: figura * 0.95) }
+                    if paso.voz == .estela { Estela(sonrie: paso.estelaSonrie).frame(width: figura * 0.95) }
                 }
                 .padding(.horizontal, 14)
                 .padding(.top, 20)
@@ -265,13 +265,13 @@ private struct ClaseView: View {
     private var globo: some View {
         ZStack(alignment: .leading) {
             ForEach(textos.indices, id: \.self) { dicho(textos[$0], titulo: " ").hidden() }
-            dicho(texto, titulo: paso.toque != nil ? "Te toca" : paso.voz == .vale ? "Vale" : "Gis")
+            dicho(texto, titulo: paso.toque != nil ? "Te toca" : paso.voz == .estela ? "Estela" : "Gis")
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
         .background(.white, in: .rect(cornerRadius: 20))
-        .overlay(alignment: paso.voz == .vale ? .bottomTrailing : .bottomLeading) {
+        .overlay(alignment: paso.voz == .estela ? .bottomTrailing : .bottomLeading) {
             Triangulo().fill(.white).frame(width: 28, height: 16).padding(.horizontal, 52).offset(y: 15)
         }
         .opacity(habla ? 1 : 0)
@@ -283,7 +283,7 @@ private struct ClaseView: View {
 
     private func dicho(_ texto: String, titulo: String) -> some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text(titulo).font(.titulo(15, .subheadline)).foregroundStyle(paso.voz == .vale ? Color(hex: 0xB3124A) : .morado)
+            Text(titulo).font(.titulo(15, .subheadline)).foregroundStyle(paso.voz == .estela ? Color(hex: 0xB3124A) : .morado)
             Text(Self.marcado(texto.pegado)).font(.texto(19, .title3)).foregroundStyle(Color.tinta).lineSpacing(3)
         }
         .fixedSize(horizontal: false, vertical: true)

@@ -29,7 +29,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [mapa.en(2, 4), mapa.en(4, 2), mapa.en(2, 2)], correcto: 1, marca: "sí",
                               bien: "¡Eso! 4 a la derecha y 2 hacia arriba.", casi: "Casi. El primer número es hacia la derecha.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Y si digo (4, 3) en vez de (3, 4)? Son los mismos números.", [.texto("(4, 3)", 171, 160, 76), .texto("(3, 4)", 171, 280, 76, .rosa, en: 0.5)], ve: "4 coma 3 y 3 coma 4."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -79,7 +79,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [ejes.en(3, 6), ejes.en(3, 4), ejes.en(3, 2)], correcto: 0, marca: "6",
                               bien: "¡Eso! 3 minutos por 2 litros son 6.", casi: "Casi. Cada minuto caen 2 litros.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Y se puede saber cuánta agua hay al minuto y medio?", [.texto("1.5 min", 171, 170, 72), .texto("¿?", 171, 290, 84, .rosa, en: 0.5)], ve: "1.5 minutos, y un signo de interrogación."),
             ], cara: .sorpresa, pose: .baja, boton: "Buena pregunta"),
             Paso(frases: [
@@ -133,7 +133,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [ejes.en(4, 8), ejes.en(5, 5), ejes.en(4, 2)], correcto: 0, marca: "2𝒙",
                               bien: "¡Eso! En cada paso a la derecha sube 2.", casi: "Casi. Da un paso a la derecha y cuenta cuánto sube.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("La recta más larga es la que sube más, ¿no?", juntar(ejes.trazos(numeros: false), [ejes.recta((0, 0), (5, 5), .gis, en: 0.7), ejes.recta((0, 0), (1, 3), .rosa, en: 1.2)]), ve: "Una recta larga que sube despacio y una corta muy parada."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -182,7 +182,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [ejes.en(2, 8), ejes.en(4, 8), ejes.en(5, 5)], correcto: 1, marca: "sí",
                               bien: "¡Eso! Empieza en 4 y sube 1 en cada paso.", casi: "Casi. Primero busca cuál empieza en el 4.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Esta empieza más arriba. ¡Siempre va a ir ganando!", juntar(ejes.trazos(), [ejes.recta((0, 4), (1.2, 5.2), .rosa, en: 0.8), ejes.recta((0, 0), (1.2, 3.6), .gis, en: 1.2)]), ve: "Dos rectas que apenas empiezan: una sale del 4 y otra del cero, más parada."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -193,7 +193,7 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "Haz que la recta pase por los puntos", tipo: .recta(Recta(sube: 2, empieza: 3)),
                       guia: "¿Dónde empieza? Luego, ¿cuánto sube?", casi: "Casi. Primero busca el punto que está sobre el 0.", bien: "y = 2𝒙 + 3: empieza en 3 y sube 2."),
-            Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "Dibujé y = 2𝒙 + 1 y me quedó así.", dibujo: ("graficas", TemaGraficas.recta(1, 2)), error: "Cambió los dos números", otras: ["Se le olvidó el 1", "La dibujó acostada"],
                 arregla: "Ahora arréglala: y = 2𝒙 + 1", .recta(Recta(sube: 2, empieza: 1)), guia: "¡Eso fue! El 2 es lo que sube; el 1, donde empieza.")),
                       guia: "Solo hay un error. ¿Dónde empieza su recta?", casi: "Casi. Su recta empieza en 2 y sube 1.", bien: "Empieza en 1 y sube 2 en cada paso."),

@@ -36,7 +36,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(226, 162), (226, 246), (226, 330)], correcto: 1, marca: "sí",
                               bien: "¡Eso! −4 es menor que 1: la punta señala al −4.", casi: "Casi. Se abre hacia el mayor. ¿Cuál está más arriba?")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Menos 5 es más que menos 2, ¿no? Porque 5 es más que 2.",
                       [.texto("¿cuál es mayor?", 171, 110, 38, .amarillo), .texto("-5", 88, 250, 96, en: 0.5), .texto("o", 171, 240, 40, en: 0.7), .texto("-2", 254, 250, 96, en: 0.9)], ve: "¿Cuál es mayor, −5 o −2?"),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
@@ -98,7 +98,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(130, 110), (130, 162), (130, 266)], correcto: 0, marca: "2",
                               bien: "¡Eso! 3 para llegar al cero y 2 más.", casi: "Casi. Sube 5 lugares desde el −3, uno por uno.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("−4 + 6… Veo un más. ¿No son 10?", [.texto("-4 + 6 = 10", 171, 220, 66, .rosa)], ve: "−4 + 6 = 10."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -159,7 +159,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(130, 212), (130, 268), (130, 324)], correcto: 2, marca: "-4",
                               bien: "¡Eso! 1 para llegar al cero y 4 más abajo.", casi: "Casi. Baja 5 lugares desde el 1, uno por uno.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("4 − 1 y 1 − 4 tienen los mismos números. Dan lo mismo, ¿no?", [.texto("4 - 1", 171, 160, 76), .texto("1 - 4", 171, 280, 76, .rosa, en: 0.5)], ve: "4 − 1 y 1 − 4."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -214,7 +214,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 1, marca: "sí",
                               bien: "¡Eso! 4 deudas de 5 pesos: debes 20.", casi: "Casi. Son 4 veces una deuda de 5.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Y para 8 × (−7) tengo que hacer ocho saltos?", [.texto("8 × (-7)", 171, 170, 76), .texto("¿?", 171, 300, 84, .rosa, en: 0.6)], ve: "8 × (−7) y un signo de interrogación."),
             ], cara: .sorpresa, pose: .baja, boton: "¿Hay atajo?"),
             Paso(frases: [
@@ -269,7 +269,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 0, marca: "sí",
                               bien: "¡Eso! 4 por 3 son 12, y los signos son iguales.", casi: "Casi. Multiplica, y luego mira si los signos son iguales.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Entonces −4 + (−3) también da positivo: menos y menos, más.", [.texto("-4 + (-3) = 7", 171, 220, 60, .rosa)], ve: "−4 + (−3) = 7."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -323,7 +323,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 2, marca: "sí",
                               bien: "¡Eso! −5 por −3 sí da 15.", casi: "Casi. ¿−5 por cuánto da 15?")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Siempre dudo del signo. ¿Cómo sé si me equivoqué?", [.texto("-20 ÷ (-4)", 171, 160, 64), .texto("¿5 o -5?", 171, 280, 64, .rosa, en: 0.6)], ve: "−20 ÷ (−4). ¿5 o −5?"),
             ], cara: .sorpresa, pose: .baja, boton: "Buena pregunta"),
             Paso(frases: [

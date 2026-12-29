@@ -17,7 +17,7 @@ final class LeccionTests: XCTestCase {
             cabe(l.sigue, 60, "sigue")
             XCTAssertTrue((6...9).contains(l.pasos.count), l.titulo)
             XCTAssertEqual(l.pasos.filter { $0.toque != nil }.count, 1, "\(l.titulo): cada clase tiene un «te toca»")
-            XCTAssertEqual(l.pasos.filter { $0.voz == .vale }.count, 1, "\(l.titulo): Vale participa una vez")
+            XCTAssertEqual(l.pasos.filter { $0.voz == .estela }.count, 1, "\(l.titulo): Estela participa una vez")
             for p in l.pasos {
                 XCTAssertTrue((1...3).contains(p.frases.count), l.titulo)
                 if p.toque != nil { XCTAssertEqual(p.frases.count, 1, "\(l.titulo): el «te toca» va en una sola frase") }

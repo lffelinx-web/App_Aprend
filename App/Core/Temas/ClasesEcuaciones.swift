@@ -31,7 +31,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 0, marca: "𝒙",
                               bien: "¡Eso! Quito 2 de cada lado: 9 menos 2 son 7.", casi: "Casi. Quita 2 de los dos lados.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Y cómo sé que está bien, si no puedo abrir la caja?", juntar(Trazo.caja(x: 116, y: 90, lado: 110, "𝒙"), [.texto("¿5?", 171, 320, 90, .rosa, en: 0.7)]), ve: "La caja cerrada. Abajo, 5 entre signos de pregunta."),
             ], cara: .sorpresa, pose: .baja, boton: "Buena pregunta"),
             Paso(frases: [
@@ -86,7 +86,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 2, marca: "1.º",
                               bien: "¡Eso! Queda 3𝒙 = 12, y cada 𝒙 vale 4.", casi: "Casi. Primero se quita lo que está suelto.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("2𝒙 = 8. ¿Le quito el 2 y me queda 𝒙 = 6?", [.texto("2𝒙 = 8", 171, 160, 76), .texto("𝒙 = 6", 171, 280, 84, .rosa, en: 0.6)], ve: "2x = 8. Abajo, x = 6."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -142,7 +142,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 1, marca: "𝒙",
                               bien: "¡Eso! 3 más 6 son 9, y 9 menos 6 son 3.", casi: "Casi. Regresa los 6 que se quitaron.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("En 𝒙 − 4 = 6 dice menos. Entonces le quito 4 al 6 y da 2, ¿no?", [.texto("𝒙 - 4 = 6", 171, 160, 72), .texto("𝒙 = 2", 171, 280, 84, .rosa, en: 0.6)], ve: "x − 4 = 6. Abajo, x = 2."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -198,9 +198,9 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 1, marca: "1.º",
                               bien: "¡Eso! Queda 3𝒙 = 9, y la 𝒙 vale 3.", casi: "Casi. Busca las 𝒙 que se repiten en los dos lados.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Yo voy probando: 1, luego 2, luego 3… hasta que salga.", [.texto("𝒙 = 1", 171, 120, 60), .tacha(100, 242, y: 102, en: 0.4), .texto("𝒙 = 2", 171, 220, 60, en: 0.8), .tacha(100, 242, y: 202, en: 1.2), .texto("𝒙 = 3", 171, 330, 72, .amarillo, en: 1.6)], ve: "x = 1 y x = 2, tachados. Abajo, x = 3."),
-            ], cara: .sorpresa, pose: .baja, boton: "¿Se vale?", valeSonrie: true),
+            ], cara: .sorpresa, pose: .baja, boton: "¿Se vale?", estelaSonrie: true),
             Paso(frases: [
                 Frase("Se vale, y con números *chicos* sale rápido.", [.texto("𝒙 = 3", 171, 130, 80, .amarillo)], ve: "x = 3."),
                 Frase("Pero si la 𝒙 vale ~127~, ¡te vas a tardar!", [.texto("𝒙 = 127", 171, 310, 80, .rosa)], ve: "x = 127."),
@@ -209,10 +209,10 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "Deja sola una 𝒙", tipo: .balanza(Balanza(cajas: 3, fichas: 1, igualA: 7, cajasDerecha: 1)),
                       guia: "Quita lo que se repite en los dos lados.", casi: "Casi. Primero quita la caja y la ficha repetidas.", bien: "2𝒙 = 6, y 𝒙 = 3."),
-            Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "En 2𝒙 + 3 = 11 me salió 𝒙 = 8.", dibujo: ("ecuaciones", TemaEcuaciones.v(8, 2, 3, 11)), error: "Se le olvidó repartir entre 2", otras: ["Se le olvidó quitar el 3", "Sumó en vez de restar"],
                 arregla: "Ahora arréglalo: deja sola una 𝒙", .balanza(Balanza(cajas: 2, fichas: 3, igualA: 11)), guia: "¡Eso fue! Primero lo suelto y luego reparte.")),
-                      guia: "Solo hay un error. ¿Qué paso le faltó?", casi: "Casi. Quitar el 3 sí lo hizo: 11 menos 3 son 8.", bien: "2𝒙 = 8, y 𝒙 = 4. Vale ya no se equivoca."),
+                      guia: "Solo hay un error. ¿Qué paso le faltó?", casi: "Casi. Quitar el 3 sí lo hizo: 11 menos 3 son 8.", bien: "2𝒙 = 8, y 𝒙 = 4. Estela ya no se equivoca."),
             Ejercicio(instruccion: "En 6𝒙 + 1 = 4𝒙 + 9, ¿qué quitas primero?", tipo: .elegir(["6𝒙 de un lado", "9 de los dos lados", "4𝒙 de los dos lados"], correcta: 2),
                       guia: "Busca las 𝒙 que se repiten.", casi: "Casi. Haz lo mismo en los dos lados, y que ya no haya 𝒙 en uno.", bien: "Queda 2𝒙 + 1 = 9, y 𝒙 = 4."),
             Ejercicio(instruccion: "Resuelve 4𝒙 + 2 = 𝒙 + 14", tipo: .escribir([Cuenta("3𝒙 + 2 =", 14), Cuenta("3𝒙 =", 12), Cuenta("𝒙 =", 4)]),

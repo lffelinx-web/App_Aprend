@@ -31,7 +31,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 2, marca: "sí",
                               bien: "¡Eso! Cambias la 𝒙 por 4: 4 más 3 son 7.", casi: "Casi. Quita la 𝒙, pon un 4 y suma.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Hace rato 𝒙 valía 5 y ahora 4. ¿No valía siempre 5?", [.texto("𝒙 = 5", 171, 150, 72), .texto("𝒙 = 4", 171, 270, 72, .rosa, en: 0.6)], ve: "x = 5 y x = 4."),
             ], cara: .piensa, pose: .barbilla, boton: "Buena pregunta"),
             Paso(frases: [
@@ -94,7 +94,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(250, 162), (250, 246), (250, 330)], correcto: 1, marca: "sí",
                               bien: "¡Eso! El triple es 3 veces: 3𝒙.", casi: "Casi. El triple quiere decir 3 veces el número.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Cómo lo traduzco si no sé qué número es?", [.texto("un número…", 171, 170, 56), .texto("¿cuál?", 171, 290, 70, .rosa, en: 0.6)], ve: "Un número… ¿cuál?"),
             ], cara: .piensa, pose: .barbilla, boton: "Buena pregunta"),
             Paso(frases: [
@@ -149,7 +149,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(276, 92), (276, 192), (276, 292)], correcto: 1, marca: "sí",
                               bien: "¡Eso! Primero la suma, y luego 3 veces todo.", casi: "Casi. «La suma de» va junta: necesita paréntesis.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Y si no pongo el paréntesis? Se entiende, ¿no?", [.texto("2𝒙 + 3", 171, 220, 90, .rosa)], ve: "2x + 3."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Se vale?"),
             Paso(frases: [
@@ -206,7 +206,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(262, 162), (262, 246), (262, 330)], correcto: 2, marca: "sí",
                               bien: "¡Eso! 4 y 3 cajas son 7, y las 2 fichas van aparte.", casi: "Casi. Junta solo las que llevan 𝒙.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Entonces 3𝒙 + 3 son 6𝒙, ¿no? Porque 3 y 3 son 6.", [.texto("3𝒙 + 3", 171, 160, 84), .texto("6𝒙", 171, 300, 96, .rosa, en: 0.6)], ve: "3x + 3. Abajo, 6x."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -217,7 +217,7 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "2 cajas, 3 fichas y 1 caja más. ¿Qué es?", tipo: .elegir(["6𝒙", "3𝒙 + 3", "2𝒙 + 4"], correcta: 1),
                       guia: "Cuenta las cajas por un lado y las fichas por otro.", casi: "Casi. Las fichas no se juntan con las cajas.", bien: "3 cajas y 3 fichas: 3𝒙 + 3."),
-            Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "Con 𝒙 = 4, hice 2(𝒙 + 3) y me salió 11.", dibujo: ("algebra", TemaAlgebra.v(4, 2, 3)), error: "Solo duplicó la 𝒙", otras: ["Se le olvidó el 3", "Puso otro número en la 𝒙"],
                 arregla: "Ahora arréglalo: 2 × (4 + 3)", .reducir(Reduccion("2 × (4 + 3)")), guia: "¡Eso fue! Toca los signos en el orden correcto.")),
                       guia: "Solo hay un error. ¿Cuántas fichas debía haber?", casi: "Casi. El 2 multiplica a todo el paréntesis.", bien: "2 × 7 = 14. Eran 2 grupos completos."),

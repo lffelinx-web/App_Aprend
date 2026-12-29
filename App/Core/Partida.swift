@@ -6,7 +6,7 @@ struct Partida {
     enum Estado: Equatable { case jugando, casi, listo }
 
     let ejercicio: Ejercicio
-    /// Lo que se está resolviendo. Al corregir a Vale cambia: primero el error y luego el arreglo.
+    /// Lo que se está resolviendo. Al corregir a Estela cambia: primero el error y luego el arreglo.
     private(set) var tipo: Ejercicio.Tipo
     private(set) var estado = Estado.jugando
     /// Hubo al menos un error. En el examen solo cuenta el primer intento.

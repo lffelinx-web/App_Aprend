@@ -36,7 +36,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(250, 116), (250, 236), (250, 344)], correcto: 0, marca: "sí",
                               bien: "¡Eso! 1/2 son 5/10, y 2/5 son 4/10.", casi: "Casi. 1/2 = 5/10. ¿Y 2/5?")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("A 2/3 le falta un pedazo y a 3/4 también. ¿No empatan?", juntar(Trazo.barra(x: 41, y: 90, ancho: 260, alto: 60, partes: 3, llenas: 2), Trazo.barra(x: 41, y: 200, ancho: 260, alto: 60, partes: 4, llenas: 3, .rosa, en: 0.9)), ve: "Dos barras. A cada una le falta un pedazo."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -92,7 +92,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(130, 100), (130, 212), (130, 324)], correcto: 1, marca: "sí",
                               bien: "¡Eso! A la mitad entre −1 y −2.", casi: "Casi. Baja al −1 y luego medio lugar más.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Después del 3 sigue el 4. En medio no hay nadie, ¿no?", [.texto("3", 90, 220, 96), .flecha(140, 188, 200, 188, .gis, en: 0.4), .texto("4", 252, 220, 96, en: 0.7)], ve: "3, una flecha y 4."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -109,7 +109,7 @@ extension Leccion {
                       guia: "El menor es el que está más abajo.", casi: "Casi. Abajo del cero, más lejos es más chico.", bien: "−1.5, −0.5, 0 y 0.5."),
             Ejercicio(instruccion: "¿Qué signo va en medio?", tipo: .comparar([Par(.init(decimal: -0.5), .init(decimal: -0.75)), Par(.init(decimal: -1.2), .init(decimal: 0.3)), Par(.init(decimal: 0.35), .init(decimal: 0.4))]),
                       guia: "¿Cuál está más arriba en la recta?", casi: "Casi. Busca los dos en la recta.", bien: "¡Muy bien! También con punto y con signo."),
-            Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "Dije que 0.35 es mayor que 0.4, porque 35 es más que 4.", dibujo: nil, error: "No comparó los décimos", otras: ["Se le olvidó el punto", "Era menor que 0"],
                 arregla: "Ahora arréglalo: 0.35 o 0.4", .escribir([Cuenta("El mayor es:", decimal: 0.4)]), guia: "¡Eso fue! Escribe cuál es el mayor.")),
                       guia: "Solo hay un error. Escribe 0.4 como 0.40.", casi: "Casi. Compara primero el lugar junto al punto.", bien: "40 centésimos le ganan a 35. ¡Listo para el examen!"),

@@ -30,7 +30,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(246, 162), (246, 246), (246, 330)], correcto: 0, marca: "÷ 2",
                               bien: "¡Eso! 5 es la mitad de 10, y 100 es la mitad de 200.", casi: "Casi. Si divides los boletos entre 2, ¿el precio?")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("De 6 a 2 kilos quité 4. Entonces 90 menos 4: $86.", juntar(renglones(["6 kg", "2 kg"], ["$90", "$86"]), [.texto("- 4", 44, 146, 34, .rosa, en: 1), .texto("- 4", 302, 146, 34, .rosa, en: 1.2)]), ve: "6 kilos, 90 pesos. 2 kilos, 86 pesos. De un renglón a otro, menos 4."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -84,7 +84,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(246, 162), (246, 246), (246, 330)], correcto: 1, marca: "sí",
                               bien: "¡Eso! El 10 % son 8, y la mitad son 4.", casi: "Casi. Saca el 10 % y pártelo a la mitad.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Y si me toca uno bien raro, como el 18 % de 50?", [.texto("18 % de 50", 171, 200, 62), .texto("¿?", 171, 320, 84, .rosa, en: 0.5)], ve: "18 por ciento de 50 y un signo de interrogación."),
             ], cara: .sorpresa, pose: .baja, boton: "Buena pregunta"),
             Paso(frases: [
@@ -137,7 +137,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(246, 162), (246, 246), (246, 330)], correcto: 0, marca: "sí",
                               bien: "¡Eso! 7 de cada 100: 7 centésimos.", casi: "Casi. Son 7 centésimos: ¿cuántos lugares lleva?")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Nomás le pongo el punto adelante: 7 % es 0.7, ¿no?", [.texto("7 %", 90, 220, 76), .flecha(150, 196, 196, 196, .gis, en: 0.4), .texto("0.7", 264, 220, 76, .rosa, en: 0.7)], ve: "7 por ciento, una flecha y 0.7."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -193,7 +193,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(246, 162), (246, 246), (246, 330)], correcto: 2, marca: "sí",
                               bien: "¡Eso! 8 entre 10 son 0.8: el 80 %.", casi: "Casi. Si fueran 100 tiros, ¿cuántos meterías?")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Son 12 alumnos. ¿No es el 12 %?", [.texto("12 alumnos", 171, 160, 56), .texto("¿12 %?", 171, 280, 76, .rosa, en: 0.6)], ve: "12 alumnos. ¿12 por ciento?"),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -247,7 +247,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(246, 162), (246, 246), (246, 330)], correcto: 1, marca: "sí",
                               bien: "¡Eso! El 10 % son 20, y 200 más 20 son 220.", casi: "Casi. Saca el 10 % de 200 y súmalo.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Si sube 10 % y luego baja 10 %, queda igual, ¿no?", [.texto("+ 10 %", 171, 160, 66), .texto("- 10 %", 171, 270, 66, .rosa, en: 0.5)], ve: "Más 10 por ciento. Menos 10 por ciento."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -260,7 +260,7 @@ extension Leccion {
                       guia: "25 % es la cuarta parte.", casi: "Casi. Calcula la cuarta parte y súmala.", bien: "80 + 20 = 100 pesos."),
             Ejercicio(instruccion: "Sube 5 %. ¿Qué porcentaje pagas?", tipo: .elegir(["El 105 %", "El 95 %", "El 5 %"], correcta: 0),
                       guia: "Antes pagabas el 100 %.", casi: "Casi. Si sube, pagas más del 100 %.", bien: "100 más 5: el 105 %."),
-            Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "Una playera de $200 sube 10 %. Dije que cuesta $210.", dibujo: nil, error: "Sumó 10 pesos, no el 10 %", otras: ["Se le olvidó sumar", "Calculó el 20 %"],
                 arregla: "Ahora arréglalo: $200 sube 10 %", .escribir([Cuenta("Cuesta: $", 220)]), guia: "¡Eso fue! Escribe el precio correcto.")),
                       guia: "Solo hay un error. ¿Cuánto es el 10 % de 200?", casi: "Casi. Ella sumó 10.", bien: "El 10 % son 20: cuesta $220."),

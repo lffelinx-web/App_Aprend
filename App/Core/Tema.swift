@@ -26,7 +26,7 @@ struct Reactivo {
     let repaso: Int
 }
 
-/// Tercera pieza del examen: responder a una confusión de Vale.
+/// Tercera pieza del examen: responder a una confusión de Estela.
 struct Pregunta {
     let clase: String
     let dice: String

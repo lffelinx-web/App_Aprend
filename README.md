@@ -11,7 +11,7 @@ Está hecha en SwiftUI, sin dependencias externas. Funciona sin conexión, no pi
 - **Camino:** 12 temas por grado (1.º, 2.º y 3.º), basados en el Programa Sintético de la Fase 6 de la SEP (Plan 2022).
 - **Tema:** un solo experimento y de 8 a 11 clases con Gis, un ajolote que enseña en un pizarrón animado. Primero se dibuja cada idea y, cuando termina, Gis la explica.
 - **Clase:** primero enseña, después vienen 5 ejercicios que se resuelven tocando el dibujo, con cada vez menos ayuda, y al final queda un apunte.
-- **Examen obligatorio:** abre el siguiente tema. No tiene reloj ni calificación: se reparan tres piezas con dos aciertos seguidos cada una. *Arma* (resolver, primero tocando y luego sin dibujo), *Corrige* (ver qué hizo mal Vale y arreglarlo) y *Explica* (ayudar a alguien confundido).
+- **Examen obligatorio:** abre el siguiente tema. No tiene reloj ni calificación: se reparan tres piezas con dos aciertos seguidos cada una. *Arma* (resolver, primero tocando y luego sin dibujo), *Corrige* (ver qué hizo mal Estela y arreglarlo) y *Explica* (ayudar a alguien confundido).
 - **Cuaderno:** guarda el apunte de cada clase y señala cuáles conviene repasar.
 
 | Tema | Experimento | Estado |

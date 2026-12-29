@@ -43,7 +43,7 @@ struct TemaAlgebra: Tema {
 
     let examen = Examen(
         titulo: "El traductor perdido", roto: "El traductor confunde las palabras.", reparado: "Traductor reparado",
-        acciones: ["Traduce y calcula", "El error de Vale", "La duda de Vale"],
+        acciones: ["Traduce y calcula", "El error de Estela", "La duda de Estela"],
         logro: "usas letras, traduces frases y haces más cortas las expresiones.",
         arma: armar,
         corrige: { otroDistinto($0 == 0 ? [soloLaEquis, tambienLasFichas] : [pegar, juntarTodo, restaAlReves, abrirAMedias, dosLados], de: $1) { $0.clase } },
@@ -86,7 +86,7 @@ struct TemaAlgebra: Tema {
     private static func vale(_ clase: String, dice: String, dibujo: Valores? = nil, error: String, otras: [String], arregla: String, _ arreglo: Ejercicio.Tipo, porque: String, repaso: Int) -> Reactivo {
         Reactivo(
             clase: clase,
-            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: dice, dibujo: dibujo.map { ("algebra", $0) }, error: error, otras: otras, arregla: "Arréglalo: \(arregla)", arreglo,
                 guia: dibujo == nil ? "¡Eso fue! Escribe el resultado correcto." : "¡Eso fue! Toca los signos en el orden correcto.")),
                 guia: "Solo hay un error. Tócalo.", casi: "Todavía no.", bien: "¡Correcto!"),

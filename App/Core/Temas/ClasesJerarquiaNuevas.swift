@@ -27,7 +27,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(116, 262), (228, 262)], correcto: 1, marca: "1.º",
                               bien: "¡Eso! 8 entre 2 son 4, y 10 menos 4 son 6.", casi: "Casi. Busca el signo que reparte.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Yo fui en orden: 2 más 12 son 14, entre 3… ¡no sale exacto!", [.texto("2 + 12 = 14", 171, 150, 58), .texto("14 ÷ 3 = ¿?", 171, 260, 58, .rosa, en: 0.8)], ve: "2 + 12 = 14. 14 ÷ 3 es igual a un signo de interrogación."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -82,7 +82,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(84, 262), (178, 262), (268, 262)], correcto: 1, marca: "3.º",
                               bien: "¡Eso! Primero 8 y 2, y al final se juntan: 10.", casi: "Casi. × y ÷ son paquetes. ¿Cuál los junta?")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("2 por 5, 10. Más 3, 13. Por 4, 52. ¿Voy bien?", [.texto("2 × 5 = 10", 171, 120, 50), .texto("10 + 3 = 13", 171, 200, 50, .rosa, en: 0.6), .texto("13 × 4 = 52", 171, 280, 50, .rosa, en: 1.2)], ve: "2 × 5 = 10. 10 + 3 = 13. 13 × 4 = 52."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -136,7 +136,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(114, 262), (228, 262)], correcto: 0, marca: "1.º",
                               bien: "¡Eso! 8 menos 3 son 5, y 5 más 2 son 7.", casi: "Casi. Empatan: va el que está más a la izquierda.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Yo sumé primero: 4 más 3 son 7, y 10 menos 7 son 3.", [.texto("4 + 3 = 7", 171, 150, 60, .rosa), .texto("10 - 7 = 3", 171, 260, 60, .rosa, en: 0.7)], ve: "4 + 3 = 7 y 10 − 7 = 3."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -187,7 +187,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(118, 262), (230, 262)], correcto: 0, marca: "1.º",
                               bien: "¡Eso! 18 entre 3 son 6, y 6 por 2 son 12.", casi: "Casi. × y ÷ empatan: va el que está más a la izquierda.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿El × no va antes? Siempre lo dicen primero: «por y entre».", [.texto("3 × 2 = 6", 171, 150, 60, .rosa), .texto("12 ÷ 6 = 2", 171, 260, 60, .rosa, en: 0.7)], ve: "3 × 2 = 6 y 12 ÷ 6 = 2."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -243,9 +243,9 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(246, 162), (246, 246), (246, 330)], correcto: 1, marca: "sí",
                               bien: "¡Eso! 7 filas de 5 o 5 filas de 7: son 35.", casi: "Casi. Busca la que solo cambió el orden.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("En 25 × 7 × 4, ¿puedo hacer primero 25 × 4?", [.texto("25 × 7 × 4", 171, 180, 62), .texto("¿25 × 4?", 171, 290, 56, .rosa, en: 0.6)], ve: "25 × 7 × 4. ¿25 × 4?"),
-            ], cara: .sorpresa, pose: .baja, boton: "¿Se vale?", valeSonrie: true),
+            ], cara: .sorpresa, pose: .baja, boton: "¿Se vale?", estelaSonrie: true),
             Paso(frases: [
                 Frase("¡Sí! 25 por 4 son *100*, y por 7 son 700.", [.texto("25 × 4 = 100", 171, 110, 54, .amarillo), .texto("100 × 7 = 700", 171, 180, 50, .amarillo, en: 0.7)], ve: "25 × 4 = 100 y 100 × 7 = 700."),
                 Frase("Pero solo con ~puros ×~ o ~puros +~.", [.texto("× × ×", 92, 310, 54, .rosa), .texto("+ + +", 250, 310, 54, .rosa, en: 0.5)], ve: "Puros por, o puros más."),
@@ -296,7 +296,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(296, 162), (296, 246), (296, 330)], correcto: 0, marca: "sí",
                               bien: "¡Eso! El 5 le toca al 2 y también al 3: son 25.", casi: "Casi. El 5 les toca a los dos de adentro.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Y para qué lo reparto, si el paréntesis ya funciona?", [.texto("3 × (2 + 4)", 171, 160, 58), .texto("¿?", 171, 290, 84, .rosa, en: 0.6)], ve: "3 × (2 + 4) y un signo de interrogación."),
             ], cara: .piensa, pose: .barbilla, boton: "Buena pregunta"),
             Paso(frases: [
@@ -312,10 +312,10 @@ extension Leccion {
                       guia: "Son dos paquetes.", casi: "Casi. Termina los dos paquetes antes de sumar.", bien: "40 + 8 = 48, igual que 4 × 12."),
             Ejercicio(instruccion: "¿Cuánto falta sumar?", tipo: .escribir([Cuenta("6 × 14 = 60 +", 24), Cuenta("5 × 13 = 50 +", 15), Cuenta("3 × 21 = 60 +", 3)]),
                       guia: "Ya está lo de las decenas. Falta lo demás.", casi: "Casi. Multiplica también las unidades.", bien: "84, 65 y 63."),
-            Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "Hice 4 × (5 + 2) y me salió 22.", dibujo: nil, error: "No multiplicó el 2", otras: ["Se le olvidó sumar", "Multiplicó mal 4 × 5"],
                 arregla: "Ahora arréglalo: 4 × (5 + 2)", .escribir([Cuenta("4 × (5 + 2) =", 28)]), guia: "¡Eso fue! Escribe el resultado correcto.")),
-                      guia: "Hizo 20 + 2. ¿A quién le faltó el 4?", casi: "Casi. El 4 les toca a los dos de adentro.", bien: "20 + 8 = 28. Vale ya no se equivoca."),
+                      guia: "Hizo 20 + 2. ¿A quién le faltó el 4?", casi: "Casi. El 4 les toca a los dos de adentro.", bien: "20 + 8 = 28. Estela ya no se equivoca."),
             Ejercicio(instruccion: "Hazlas de memoria", tipo: .escribir([Cuenta("7 × 12 =", 84), Cuenta("4 × 15 =", 60), Cuenta("8 × 11 =", 88)]),
                       guia: "12 es 10 más 2. Reparte.", casi: "Casi. Primero por 10, luego por lo que falta, y suma.", bien: "¡Listo! Ya puedes con el examen."),
         ],

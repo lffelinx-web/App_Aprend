@@ -29,7 +29,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [plano.en(-3, 2), plano.en(2, -3), plano.en(-2, 3)], correcto: 1, marca: "sí",
                               bien: "¡Eso! 2 a la derecha y 3 hacia abajo.", casi: "Casi. El 2 no lleva menos: va a la derecha.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("(−3, 2) y (3, −2) tienen los mismos números. ¿Son el mismo?", [.texto("(-3, 2)", 171, 160, 72), .texto("(3, -2)", 171, 280, 72, .rosa, en: 0.5)], ve: "−3 coma 2 y 3 coma −2."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -85,7 +85,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(230, 162), (230, 246), (230, 330)], correcto: 1, marca: "y",
                               bien: "¡Eso! 3 por 2 son 6.", casi: "Casi. 3𝒙 es 3 por lo que vale 𝒙.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("En las ecuaciones la 𝒙 valía un número. ¿Aquí cuánto vale?", [.texto("y = 2𝒙", 171, 170, 76), .texto("𝒙 = ¿?", 171, 290, 76, .rosa, en: 0.5)], ve: "y = 2x. x = un signo de interrogación."),
             ], cara: .piensa, pose: .barbilla, boton: "Buena pregunta"),
             Paso(frases: [
@@ -119,7 +119,7 @@ extension Leccion {
         idea: "Busca abajo, sube a la línea y lee a un lado.",
         pasos: [
             Paso(frases: [
-                Frase("Vale fue a la tienda. Abajo van *los minutos*…", juntar(ejes.trazos(), [.texto("minutos", 250, 404, 26, .amarillo, en: 1)]).fijos, ve: "Los ejes. Abajo dice minutos."),
+                Frase("Estela fue a la tienda. Abajo van *los minutos*…", juntar(ejes.trazos(), [.texto("minutos", 250, 404, 26, .amarillo, en: 1)]).fijos, ve: "Los ejes. Abajo dice minutos."),
                 Frase("…y a un lado, ~las cuadras que lleva~.", [.texto("cuadras", 104, 32, 28, .rosa), ejes.recta((0, 0), (2, 4), en: 0.6, dura: 0.4), ejes.recta((2, 4), (3, 4), en: 1, dura: 0.3), ejes.recta((3, 4), (5, 8), en: 1.3, dura: 0.4)], ve: "Dice cuadras. Una línea sube hasta 2 y 4, sigue acostada hasta 3 y 4, y sube hasta 5 y 8."),
             ]),
             Paso(frases: [
@@ -139,7 +139,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [ejes.en(0.5, 2.5), ejes.en(2, 5), ejes.en(4, 6.5)], correcto: 1, marca: "sí",
                               bien: "¡Eso! Ahí pasan los minutos, pero no avanza.", casi: "Casi. Busca el pedazo que va acostado.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Si la línea sube, ¿es que iba de subida por un cerro?", juntar(ejes.trazos(numeros: false), [ejes.recta((0, 0), (5, 8), .rosa, en: 0.7)]), ve: "Una línea que sube."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -193,7 +193,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(270, 162), (270, 246), (270, 330)], correcto: 2, marca: "sí",
                               bien: "¡Eso! No hay nada suelto: empieza en cero.", casi: "Casi. Pon 𝒙 = 0. ¿Cuál da 0?")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Y si sale del cero, pero va chueca?", juntar(ejes.trazos(numeros: false), [curva]), ve: "Una curva que sale del cero."),
             ], cara: .sorpresa, pose: .baja, boton: "Buena pregunta"),
             Paso(frases: [
@@ -247,7 +247,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [ejes.en(4, 8), ejes.en(3, 2), ejes.en(5, 1)], correcto: 2, marca: "sí",
                               bien: "¡Eso! Empieza en 6 y baja 1 en cada paso.", casi: "Casi. Busca la que empieza en 6 y baja.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Si baja, su pendiente es chiquita, ¿no?", juntar(ejes.trazos(numeros: false), [ejes.recta((0, 8), (4, 0), .rosa, en: 0.7)]), ve: "Una recta que baja."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -264,7 +264,7 @@ extension Leccion {
                       guia: "Usa la tabla: primero 𝒙, luego y.", casi: "Casi. 𝒙 va a la derecha; y, hacia arriba.", bien: "Van bajando: su pendiente es −1."),
             Ejercicio(instruccion: "Una vela de 12 cm baja 2 cm por hora", tipo: .elegir(["y = 2𝒙 + 12", "y = 2 − 12𝒙", "y = 12 − 2𝒙"], correcta: 2),
                       guia: "¿Cuánto mide antes de prenderla?", casi: "Casi. Empieza en 12 y se le quita.", bien: "En 6 horas se acaba."),
-            Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "En y = 9 − 2𝒙, con 𝒙 = 3, me salió y = 15.", dibujo: nil, error: "Sumó en vez de restar", otras: ["Se le olvidó el 3", "Cambió los dos números"],
                 arregla: "Ahora arréglalo: y = 9 − 2𝒙", .escribir([Cuenta("Si 𝒙 = 3, y =", 3)]), guia: "¡Eso fue! Escribe el resultado correcto.")),
                       guia: "Solo hay un error. Hizo 9 y 6…", casi: "Casi. 2 por 3 sí son 6. ¿Qué hizo después?", bien: "9 − 6 = 3. ¡Listo! Ya puedes con el examen."),

@@ -58,13 +58,13 @@ final class ContenidoTests: XCTestCase {
     }
 
     private func revisar(_ c: Correccion) {
-        cabe(c.dice, 60, "lo que dice Vale")
+        cabe(c.dice, 60, "lo que dice Estela")
         cabe(c.instruccionArreglo, 45, "instrucción del arreglo")
         cabe(c.guiaArreglo, 75, "guía del arreglo")
         XCTAssertEqual(Set(c.opciones).count, 3)
         c.opciones.forEach { cabe($0, 36, "error") }
         guard let d = c.dibujo, let tema = Temario.tema(d.tema) else { return }
-        XCTAssertEqual(tema.ajustar(d.valores), d.valores, "el dibujo de Vale no se puede hacer")
+        XCTAssertEqual(tema.ajustar(d.valores), d.valores, "el dibujo de Estela no se puede hacer")
         // El dibujo muestra lo que ella dice, no la respuesta correcta.
         if ["signos", "jerarquia", "algebra"].contains(d.tema) { XCTAssertTrue(c.dice.hasSuffix("salió \(num(Int(tema.resultado(d.valores)))).")) }
         switch c.arreglo {
@@ -73,7 +73,7 @@ final class ContenidoTests: XCTestCase {
         case let .reducir(r): XCTAssertNotEqual(tema.resultado(d.valores), Double(r.expresion.valor))
         case let .mesas(m): XCTAssertNotEqual(tema.resultado(d.valores), Double(m.personas))
         case let .balanza(b):
-            // La balanza de Vale se ve chueca: su número no da lo que hay del otro lado.
+            // La balanza de Estela se ve chueca: su número no da lo que hay del otro lado.
             XCTAssertNotEqual(d.valores[.equis], b.numero)
             XCTAssertEqual(d.valores[.total], b.derecha.fichas)
             XCTAssertTrue(c.dice.hasSuffix("𝒙 = \(d.valores[.equis]!)."))
@@ -105,8 +105,8 @@ final class ContenidoTests: XCTestCase {
     }
 
     /// Con ciertos números, dos explicaciones distintas dan el mismo resultado y las dos serían ciertas.
-    func testElErrorDeValeTieneUnaSolaExplicacion() {
-        // Recibe los números de lo que dice Vale, en orden, y calcula lo que daría cada una de las otras opciones.
+    func testElErrorDeEstelaTieneUnaSolaExplicacion() {
+        // Recibe los números de lo que dice Estela, en orden, y calcula lo que daría cada una de las otras opciones.
         let otras: [String: ([Int]) -> [Int]] = [
             "repartir": { n in [n[2] % n[0] == 0 ? n[2] / n[0] : -1, (n[2] + n[1]) / n[0]] },
             "sumo": { n in [n[2] - n[1]] },

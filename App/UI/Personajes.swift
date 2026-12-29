@@ -156,7 +156,7 @@ struct GisView: View {
 }
 
 /// La alumna que se atreve a preguntar.
-struct Vale: View {
+struct Estela: View {
     var sonrie = false
 
     var body: some View {

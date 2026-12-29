@@ -40,7 +40,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(130, 166), (130, 228), (130, 290)], correcto: 2, marca: "-3",
                               bien: "¡Eso! Bajaste 4 lugares desde el 1 y llegaste a menos 3.", casi: "Casi. Empieza en el 1 y baja 4 lugares, uno por uno.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Si veo un signo más, el resultado siempre sube, ¿no?", [.texto("+", 110, 262, 170, .amarillo), .flecha(236, 290, 236, 120, .rosa, en: 0.6)], ve: "Un signo más y una flecha hacia arriba."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -101,7 +101,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(130, 172), (130, 234), (130, 358)], correcto: 0, marca: "-2",
                               bien: "¡Eso! Quitaste 2 pesas y subiste a menos 2.", casi: "Casi. Quitar pesas sube: desde menos 4, sube 2 lugares.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Cómo va a crecer un número si le estoy restando?", [.texto("restar", 171, 130, 64), .flecha(171, 320, 171, 170, .rosa, en: 0.6)], ve: "La palabra restar y una flecha hacia arriba."),
             ], cara: .piensa, pose: .barbilla, boton: "Explícame"),
             Paso(frases: [
@@ -163,11 +163,11 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(130, 258), (130, 314), (130, 370)], correcto: 2, marca: "-6",
                               bien: "¡Eso! El buzo quedó a 6 metros bajo el mar.", casi: "Casi. Sal de menos 1 y baja 5 lugares.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Y si junto primero los cambios? *Subir 3 y bajar 5* es bajar 2.", [.texto("+3 - 5 = -2", 171, 150, 56, .amarillo), .texto("-4 - 2 = ?", 171, 270, 56, en: 1)], ve: "3 − 5 = −2. Después, −4 − 2."),
-            ], cara: .sorpresa, pose: .baja, boton: "¿Se vale?", valeSonrie: true),
+            ], cara: .sorpresa, pose: .baja, boton: "¿Se vale?", estelaSonrie: true),
             Paso(frases: [
-                Frase("¡Muy buena idea, Vale! También da *menos 6*.",
+                Frase("¡Muy buena idea, Estela! También da *menos 6*.",
                       [Trazo.texto("paso a paso", 171, 70, 30, .amarillo), .texto("-4 + 3 - 5 = -6", 171, 126, 46, en: 0.4), .texto("juntando cambios", 171, 226, 30, .amarillo, en: 1.4), .texto("-4 - 2 = -6", 171, 282, 46, en: 1.8)].fijos, ve: "Paso a paso: −4 + 3 − 5 = −6. Juntando cambios: −4 − 2 = −6."),
                 Frase("Hay más de ~un camino~ correcto.", [.linea("M130 350l24 26 50-54", .rosa, grosor: 9)], ve: "Una palomita."),
             ], cara: .risa, pose: .arriba, boton: "¡A practicar!"),
@@ -175,10 +175,10 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "Estaba a −2 °C y subió 7. ¿Qué cuenta es?", tipo: .elegir(["−2 − 7", "2 + 7", "−2 + 7"], correcta: 2),
                       guia: "Busca dos cosas: dónde empieza y qué cambió.", casi: "Casi. Empieza bajo cero y luego sube.", bien: "−2 + 7 = 5. La temperatura llegó a 5 grados."),
-            Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "Hice 2 + (−4) y me salió 6.", dibujo: ("signos", TemaSignos.v(2, TemaSignos.sumar, 4)), error: "Puso globos en vez de pesas", otras: ["Contó mal los pisos", "Salió de otro piso"],
                 arregla: "Ahora arréglalo: 2 + (−4)", .elevador(Elevador(inicio: 2, meta: -2, rango: -6...3, pieza: .pesa, marca: false)), guia: "¡Eso fue! Pon las pesas que van y comprueba.")),
-                      guia: "Solo hay un error. Mira qué puso en el elevador.", casi: "Casi. Compara la cuenta con lo que hizo.", bien: "2 + (−4) = −2. Vale ya no se equivoca."),
+                      guia: "Solo hay un error. Mira qué puso en el elevador.", casi: "Casi. Compara la cuenta con lo que hizo.", bien: "2 + (−4) = −2. Estela ya no se equivoca."),
             Ejercicio(instruccion: "Bajas 3 metros por minuto. ¿Y en 4 minutos?", tipo: .elegir(["−7", "−12", "12"], correcta: 1),
                       guia: "Bajar 3 es −3, y pasa 4 veces.", casi: "Casi. Es 4 × (−3).", bien: "4 × (−3) = −12: estás 12 metros más abajo."),
             Ejercicio(instruccion: "Debes $8 y pagas $5. ¿Cómo quedas?", tipo: .escribir([Cuenta("−8 + 5 =", -3)]),

@@ -38,7 +38,7 @@ struct TemaEcuaciones: Tema {
 
     let examen = Examen(
         titulo: "La balanza chueca", roto: "La balanza perdió el equilibrio.", reparado: "Balanza en equilibrio",
-        acciones: ["Resuelve las ecuaciones", "El error de Vale", "La duda de Vale"],
+        acciones: ["Resuelve las ecuaciones", "El error de Estela", "La duda de Estela"],
         logro: "resuelves ecuaciones, compruebas tu respuesta y explicas cada paso.",
         arma: armar,
         corrige: { otroDistinto($0 == 0 ? [olvidoRepartir, sumoLasFichas] : [unSoloLado, restaMal, restoParaRepartir, dividioOtraVez, volteoLaResta], de: $1) { $0.clase } },
@@ -77,7 +77,7 @@ struct TemaEcuaciones: Tema {
     private static func vale(_ clase: String, dice: String, dibujo: Valores? = nil, error: String, otras: [String], arregla: String, _ arreglo: Ejercicio.Tipo, porque: String, repaso: Int) -> Reactivo {
         Reactivo(
             clase: clase,
-            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: dice, dibujo: dibujo.map { ("ecuaciones", $0) }, error: error, otras: otras, arregla: "Arréglalo: \(arregla)", arreglo,
                 guia: dibujo == nil ? "¡Eso fue! Escribe el resultado correcto." : "¡Eso fue! Haz lo mismo de los dos lados.")),
                 guia: "Solo hay un error. Tócalo.", casi: "Todavía no.", bien: "¡Correcto!"),

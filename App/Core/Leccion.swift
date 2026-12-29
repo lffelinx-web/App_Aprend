@@ -52,7 +52,7 @@ struct Frase {
 
 /// Un momento de la clase, dicho en una o más frases sobre el mismo pizarrón.
 struct Paso {
-    enum Voz { case gis, vale }
+    enum Voz { case gis, estela }
 
     /// Quien aprende toca un lugar del pizarrón.
     struct Toque {
@@ -84,8 +84,8 @@ struct Paso {
     var pose = Pose.gis
     var toque: Toque?
     var boton = "Seguir"
-    /// Vale sonríe cuando acierta o propone una buena idea.
-    var valeSonrie = false
+    /// Estela sonríe cuando acierta o propone una buena idea.
+    var estelaSonrie = false
 
     /// Lo que ya estaba en el pizarrón antes de esta frase.
     func previos(_ frase: Int) -> [Trazo] { frases[..<frase].flatMap(\.trazos) }
@@ -213,7 +213,7 @@ struct Ejercicio {
         case recta(Recta)
         case barras(Barras)
         case casita(Casita)
-        /// Encontrar en qué se equivocó Vale y después arreglarlo.
+        /// Encontrar en qué se equivocó Estela y después arreglarlo.
         indirect case corregir(Correccion)
     }
 
@@ -225,7 +225,7 @@ struct Ejercicio {
     let bien: String
 }
 
-/// Algo que Vale hizo mal. Tiene un solo error, y al encontrarlo toca arreglarlo.
+/// Algo que Estela hizo mal. Tiene un solo error, y al encontrarlo toca arreglarlo.
 struct Correccion {
     /// «Hice 1 + (−3) y me salió 4.»
     let dice: String

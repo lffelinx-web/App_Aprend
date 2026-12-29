@@ -409,7 +409,7 @@ final class RecorridoTests: PruebaDePantalla {
         for i in 1...5 {
             aparece("Práctica \(i) de 5")
             captura("03-practica-\(i)")
-            if app.staticTexts["¿En qué se equivocó Vale?"].exists || app.otherElements["¿En qué se equivocó Vale?"].exists { tocar("correcta") }
+            if app.staticTexts["¿En qué se equivocó Estela?"].exists || app.otherElements["¿En qué se equivocó Estela?"].exists { tocar("correcta") }
             tocar("resolver")
             tocar("Seguir")
         }

@@ -19,7 +19,7 @@ final class ClasesTests: PruebaDePantalla {
             for ejercicio in 1...5 {
                 XCTAssertTrue(app.buttons["resolver"].waitForExistence(timeout: 20))
                 captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)")
-                if app.staticTexts["¿En qué se equivocó Vale?"].exists || app.otherElements["¿En qué se equivocó Vale?"].exists {
+                if app.staticTexts["¿En qué se equivocó Estela?"].exists || app.otherElements["¿En qué se equivocó Estela?"].exists {
                     XCTAssertTrue(["Contó mal los pisos", "Llenó partes de más", "Se le olvidó sumar", "Usó mesas largas", "Se le olvidó el 3", "Se le olvidó quitar el 3", "Sumó el descuento", "Se le olvidó el 1", "Se le olvidó el 4", "Se le olvidó quitar el 6", "Se le olvidó el punto"].contains { app.buttons[$0].isHittable })
                     XCTAssertFalse(app.buttons["Seguir"].exists)
                     tocar("correcta")

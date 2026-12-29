@@ -38,7 +38,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(236, 150), (236, 236), (236, 322)], correcto: 2, marca: "sí",
                               bien: "¡Eso! El 2 cabe 2 veces en 5, y sobra 1.", casi: "Casi. ¿Cuántas veces cabe el 2 en 5? ¿Y cuánto sobra?")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Y 4/4? Tiene 4 arriba y 4 abajo. ¿Pasa de un entero?", juntar(Trazo.fraccion(4, 4, x: 171, y: 170, 90), [.texto("¿?", 171, 344, 72, .rosa, en: 0.7)]), ve: "4/4 y un signo de interrogación."),
             ], cara: .sorpresa, pose: .baja, boton: "Buena pregunta"),
             Paso(frases: [
@@ -98,9 +98,9 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(236, 150), (236, 238), (236, 326)], correcto: 0, marca: "sí",
                               bien: "¡Eso! 4 entre 2 y 10 entre 2.", casi: "Casi. Divide los dos entre el mismo número.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Y 3/5? Busco y busco, y nada cabe en los dos.", juntar(Trazo.fraccion(3, 5, x: 171, y: 170, 90), [.texto("¿?", 171, 344, 72, .rosa, en: 0.7)]), ve: "3/5 y un signo de interrogación."),
-            ], cara: .sorpresa, pose: .baja, boton: "¿Se vale?", valeSonrie: true),
+            ], cara: .sorpresa, pose: .baja, boton: "¿Se vale?", estelaSonrie: true),
             Paso(frases: [
                 Frase("¡Porque ya no se puede! *Solo el 1* está en las dos listas.", [.texto("3:  1, 3", 171, 120, 50), .texto("5:  1, 5", 171, 200, 50, en: 0.5)], ve: "El 3 se divide entre 1 y 3. El 5, entre 1 y 5."),
                 Frase("Ya está en su forma ~más simple~.", Trazo.fraccion(3, 5, x: 171, y: 310, 76, .rosa), ve: "3/5."),
@@ -158,7 +158,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(80, 262), (182, 262), (270, 262)], correcto: 1, marca: "1/10",
                               bien: "¡Eso! 4 décimos. El 7 está en los centésimos.", casi: "Casi. Los décimos van justo después del punto.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("0.25 es mayor que 0.5, porque 25 es mayor que 5, ¿no?", [.texto("0.25", 92, 230, 74), .texto("o", 188, 224, 40, en: 0.5), .texto("0.5", 270, 230, 74, en: 0.7)], ve: "0.25 o 0.5."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -223,9 +223,9 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(240, 162), (240, 246), (240, 330)], correcto: 2, marca: "sí",
                               bien: "¡Eso! 2/5 es lo mismo que 4/10: 0.4.", casi: "Casi. ¿Por cuánto multiplicas 5 para llegar a 10?")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Y 1/3? Ningún número por 3 da 10. ¡Ni 100!", [.texto("3 × 3 = 9", 171, 150, 58), .texto("3 × 4 = 12", 171, 240, 58, .rosa, en: 0.5)], ve: "3 × 3 = 9. 3 × 4 = 12."),
-            ], cara: .sorpresa, pose: .baja, boton: "¿Tiene razón?", valeSonrie: true),
+            ], cara: .sorpresa, pose: .baja, boton: "¿Tiene razón?", estelaSonrie: true),
             Paso(frases: [
                 Frase("¡Muy bien visto! Con 1/3 *no se puede llegar*.", [.texto("3 × 33 = 99", 171, 130, 54, .amarillo), .texto("3 × 34 = 102", 171, 206, 54, .amarillo, en: 0.5)], ve: "3 × 33 = 99. 3 × 34 = 102."),
                 Frase("Para esas hay otro camino: ~dividir~. Es la próxima clase.", [.texto("1 ÷ 3", 171, 330, 76, .rosa)], ve: "1 ÷ 3."),
@@ -284,7 +284,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(226, 162), (226, 246), (226, 330)], correcto: 1, marca: "sí",
                               bien: "¡Eso! 6 por 8 son 48, y sobran 2.", casi: "Casi. Busca 8 por algo que llegue cerca de 50 sin pasarse.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("A mí me dijeron que adentro siempre va el más grande.", [.linea("M146 200V130H280"), .texto("3", 116, 186, 62, en: 0.4), .texto("4", 186, 186, 62, .rosa, en: 0.6), .texto("¿?", 171, 330, 72, .rosa, en: 1)], ve: "La casita con 4 adentro y 3 afuera."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -341,7 +341,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(236, 150), (236, 238), (236, 326)], correcto: 0, marca: "sí",
                               bien: "¡Eso! 2 entre 3 es 0.666… y no acaba.", casi: "Casi. ¿Cuál no puede llegar a 10 ni a 100?")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Para no escribir tanto, pongo que 1/3 es 0.3 y ya, ¿no?", [.texto("1/3 = 0.3", 171, 220, 76, .rosa)], ve: "1/3 = 0.3."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -404,7 +404,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(236, 150), (236, 238), (236, 326)], correcto: 2, marca: "sí",
                               bien: "¡Eso! El 8 está en los centésimos.", casi: "Casi. ¿En qué lugar después del punto está el 8?")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("0.4 lleva un 4. Entonces es 1/4, ¿no?", [.texto("0.4 = 1/4", 171, 220, 78, .rosa)], ve: "0.4 = 1/4."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -415,7 +415,7 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "Escríbelo tal como suena", tipo: .escribir([Cuenta("0.8 =", 8, "/10"), Cuenta("0.35 =", 35, "/100"), Cuenta("0.05 =", 5, "/100")]),
                       guia: "Léelo: ¿son décimos o centésimos?", casi: "Casi. Un lugar: décimos. Dos lugares: centésimos.", bien: "8 décimos, 35 centésimos y 5 centésimos."),
-            Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "Quise llenar 0.4 de la jarra y llené 1/4.", dibujo: ("fracciones", TemaFracciones.v(1, 4)), error: "Usó el 4 como número de partes", otras: ["Llenó partes de más", "Dividió al revés"],
                 arregla: "Ahora arréglalo: llena 0.4", .jarra(Jarra(partes: 10, meta: 4, regla: true)), guia: "¡Eso fue! Está partida en décimos. Llénala bien.")),
                       guia: "Solo hay un error. ¿Qué significa el 4 en 0.4?", casi: "Casi. Fíjate en cuántas partes la partió.", bien: "0.4 = 4/10. Más simple: 2/5."),

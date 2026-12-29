@@ -40,7 +40,7 @@ extension Leccion {
                  toque: .init(lugares: [(130, 258), (130, 314), (130, 370)], correcto: 0, marca: "-4",
                               bien: "¡Eso! Cuatro pasos abajo del cero: ahí vive el menos 4.",
                               casi: "Casi. Cuenta los pasos desde el cero hacia abajo: uno, dos, tres…")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Y el cero? ¿Es positivo o negativo?",
                       [.texto("0", 171, 190, 150, .amarillo), .texto("¿?", 171, 330, 80, .rosa, en: 0.6)], ve: "Un cero grande y un signo de interrogación."),
             ], cara: .piensa, pose: .barbilla, boton: "Buena pregunta"),

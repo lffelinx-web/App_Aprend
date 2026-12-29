@@ -29,7 +29,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 2, marca: "𝒙",
                               bien: "¡Eso! 2 por 4 son 8, y 8 entre 4 son 2.", casi: "Casi. Junta 4 montones de 2.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Ahí dice entre 3. Entonces yo divido 5 entre 3, ¿no?", [.texto("𝒙 ÷ 3 = 5", 171, 160, 72), .texto("5 ÷ 3 = 1.666…", 171, 280, 50, .rosa, en: 0.6)], ve: "x ÷ 3 = 5. Abajo, 5 ÷ 3 = 1.666…"),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -84,7 +84,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 0, marca: "1.º",
                               bien: "¡Eso! Queda 3𝒙 = 15, y la 𝒙 vale 5.", casi: "Casi. ¿Qué fue lo último que pasó? Deshazlo.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Y si primero divido entre 2? 11 entre 2 me da 5.5…", [.texto("2𝒙 - 3 = 11", 171, 150, 64), .texto("11 ÷ 2 = 5.5", 171, 270, 58, .rosa, en: 0.6)], ve: "2x − 3 = 11. 11 ÷ 2 = 5.5."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Se vale?"),
             Paso(frases: [
@@ -142,7 +142,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(276, 164), (276, 248), (276, 332)], correcto: 0, marca: "sí",
                               bien: "¡Eso! Su edad más 5 son 17: tiene 12.", casi: "Casi. En 5 años va a tener 5 más.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Y por qué la 𝒙 no es el total?", [.texto("¿𝒙 = 40?", 171, 220, 84, .rosa)], ve: "¿x = 40?"),
             ], cara: .piensa, pose: .barbilla, boton: "Buena pregunta"),
             Paso(frases: [
@@ -199,7 +199,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 2, marca: "𝒙",
                               bien: "¡Eso! 4 menos 7 son −3, y −3 más 7 son 4.", casi: "Casi. Es 4 menos 7. ¿Cruzas el cero?")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Me salió 𝒙 = −2. Seguro me equivoqué, ¿verdad?", [.texto("𝒙 = -2", 171, 200, 90, .rosa), .texto("¿mal?", 171, 310, 60, en: 0.6)], ve: "x = −2. ¿Mal?"),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -212,10 +212,10 @@ extension Leccion {
                       guia: "Quita de los dos lados, aunque cruces el cero.", casi: "Casi. Es el de la derecha menos el que quitas.", bien: "−3, −5 y −1."),
             Ejercicio(instruccion: "2𝒙 = 7. ¿Cuánto vale 𝒙?", tipo: .elegir(["3", "3.5", "14"], correcta: 1),
                       guia: "7 entre 2. ¿Sale exacto?", casi: "Casi. Comprueba: 2 por tu número debe dar 7.", bien: "2 × 3.5 = 7."),
-            Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "En 𝒙 + 6 = 2 me salió 𝒙 = 4.", dibujo: nil, error: "Restó al revés: 6 − 2", otras: ["Se le olvidó quitar el 6", "Sumó en vez de restar"],
                 arregla: "Ahora arréglalo: 𝒙 + 6 = 2", .escribir([Cuenta("𝒙 =", -4)]), guia: "¡Eso fue! Ahora sí: 2 menos 6.")),
-                      guia: "Solo hay un error. Comprueba con el 4.", casi: "Casi. Hizo 6 − 2, y era 2 − 6.", bien: "−4 + 6 = 2. Vale ya no se equivoca."),
+                      guia: "Solo hay un error. Comprueba con el 4.", casi: "Casi. Hizo 6 − 2, y era 2 − 6.", bien: "−4 + 6 = 2. Estela ya no se equivoca."),
             Ejercicio(instruccion: "Estas llevan punto", tipo: .escribir([Cuenta("2𝒙 = 3, 𝒙 =", decimal: 1.5), Cuenta("4𝒙 = 10, 𝒙 =", decimal: 2.5), Cuenta("2𝒙 + 1 = 10, 𝒙 =", decimal: 4.5)]),
                       guia: "Divide aunque no salga exacto.", casi: "Casi. Haz la división con punto.", bien: "1.5, 2.5 y 4.5."),
             Ejercicio(instruccion: "Y estas, negativos", tipo: .escribir([Cuenta("2𝒙 = −8, 𝒙 =", -4), Cuenta("𝒙 − 3 = −5, 𝒙 =", -2), Cuenta("3𝒙 + 9 = 0, 𝒙 =", -3)]),

@@ -34,7 +34,7 @@ struct TemaSucesiones: Tema {
 
     let examen = Examen(
         titulo: "La fiesta sin lugares", roto: "Las mesas de la fiesta se revolvieron.", reparado: "Fiesta lista",
-        acciones: ["Encuentra dos reglas", "El error de Vale", "La duda de Vale"],
+        acciones: ["Encuentra dos reglas", "El error de Estela", "La duda de Estela"],
         logro: "encuentras la regla, calculas cualquier lugar y explicas por qué funciona.",
         arma: armar,
         corrige: { otroDistinto($0 == 0 ? [separadas, faltoUna] : [porElPrimero, olvidoSumar, dioElLugar, sumoAlBajar], de: $1) { $0.clase } },
@@ -81,7 +81,7 @@ struct TemaSucesiones: Tema {
     private static func vale(_ clase: String, dice: String, dibujo: Valores? = nil, error: String, otras: [String], arregla: String, _ arreglo: Ejercicio.Tipo, porque: String, repaso: Int) -> Reactivo {
         Reactivo(
             clase: clase,
-            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: dice, dibujo: dibujo.map { ("sucesiones", $0) }, error: error, otras: otras, arregla: arregla, arreglo,
                 guia: dibujo == nil ? "¡Eso fue! Escribe el resultado correcto." : "¡Eso fue! Hazlo bien y comprueba.")),
                 guia: "Solo hay un error. Tócalo.", casi: "Todavía no.", bien: "¡Correcto!"),

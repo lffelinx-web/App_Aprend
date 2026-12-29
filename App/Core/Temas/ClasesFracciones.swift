@@ -40,7 +40,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(296, 81), (296, 203), (296, 325)], correcto: 2, marca: "2/3",
                               bien: "¡Eso! Está partida en 3 y hay 2 pintadas.", casi: "Casi. Primero busca las partidas en 3; luego, 2 pintadas.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Si parto en 4 pedazos distintos y tomo uno, ¿también es un cuarto?",
                       [.linea("M41 150h260v90h-260z"), .linea("M170 150v90M222 150v90M254 150v90", en: 0.6), Trazo(forma: .relleno("M44 153h123v84h-123z"), tinta: .rosa, inicio: 1.2)], ve: "Una barra partida en 4 pedazos de distinto tamaño, con el más grande pintado."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
@@ -111,7 +111,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(296, 149), (296, 241), (296, 333)], correcto: 1, marca: "3/6",
                               bien: "¡Eso! Tres sextos llegan justo a la mitad.", casi: "Casi. Busca la que termina donde termina 1/2.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("1/8 es mayor que 1/4, ¿no? Porque 8 es más que 4.", juntar(
                     Trazo.fraccion(1, 8, x: 86, y: 200, 100), [.texto("o", 171, 212, 44, en: 0.6)], Trazo.fraccion(1, 4, x: 256, y: 200, 100, en: 0.8)), ve: "1/8 o 1/4."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),

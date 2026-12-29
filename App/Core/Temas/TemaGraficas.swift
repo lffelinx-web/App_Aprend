@@ -40,7 +40,7 @@ struct TemaGraficas: Tema {
 
     let examen = Examen(
         titulo: "El mapa borrado", roto: "Las rectas del mapa se borraron.", reparado: "Mapa completo",
-        acciones: ["Dibuja y calcula", "El error de Vale", "La duda de Vale"],
+        acciones: ["Dibuja y calcula", "El error de Estela", "La duda de Estela"],
         logro: "ubicas puntos, dibujas rectas y sabes qué dice cada número.",
         arma: armar,
         corrige: { otroDistinto($0 == 0 ? [cambioElOrden, cambioLosNumeros] : [olvidoElSolo, confundioEmpezar, leyoAlReves, sumoAlBajar], de: $1) { $0.clase } },
@@ -95,7 +95,7 @@ struct TemaGraficas: Tema {
     private static func vale(_ clase: String, dice: String, dibujo: Valores? = nil, error: String, otras: [String], arregla: String, _ arreglo: Ejercicio.Tipo, porque: String, repaso: Int) -> Reactivo {
         Reactivo(
             clase: clase,
-            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: dice, dibujo: dibujo.map { ("graficas", $0) }, error: error, otras: otras, arregla: "Arréglalo: \(arregla)", arreglo,
                 guia: dibujo == nil ? "¡Eso fue! Escribe el resultado correcto." : "¡Eso fue! Ahora hazlo bien.")),
                 guia: "Solo hay un error. Tócalo.", casi: "Todavía no.", bien: "¡Correcto!"),

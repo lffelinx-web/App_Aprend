@@ -179,8 +179,8 @@ struct ExamenView: View {
                         .padding(16)
                         .background(.white, in: UnevenRoundedRectangle(topLeadingRadius: 20, bottomLeadingRadius: 4, bottomTrailingRadius: 20, topTrailingRadius: 20))
                     HStack(alignment: .bottom, spacing: 12) {
-                        Vale().frame(width: 130, height: 130)
-                        Text("Vale está en duda").font(.fuerte()).padding(.bottom, 18)
+                        Estela().frame(width: 130, height: 130)
+                        Text("Estela tiene una duda").font(.fuerte()).padding(.bottom, 18)
                     }
                 }
                 .padding([.horizontal, .top], 20)

@@ -53,7 +53,7 @@ struct TemaSignos: Tema {
 
     let examen = Examen(
         titulo: "La gran avería", roto: "El elevador se descompuso.", reparado: "Elevador reparado",
-        acciones: ["Resuelve las cuentas", "El error de Vale", "La duda de Vale"],
+        acciones: ["Resuelve las cuentas", "El error de Estela", "La duda de Estela"],
         logro: "los ordenas, haces las cuatro operaciones y sabes explicar por qué funcionan.",
         arma: armar,
         corrige: { otroDistinto($0 == 0 ? [globosPorPesas, ponerEnVezDeQuitar] : [restarAlReves, menosYMenosDaMas, bajarEnVezDeSubir, olvidarElSigno], de: $1) { $0.clase } },
@@ -84,14 +84,14 @@ struct TemaSignos: Tema {
 
     // MARK: Corrige
 
-    /// Vale resolvió `a + (−b)` o `a − (−b)` y le salió otra cosa.
+    /// Estela resolvió `a + (−b)` o `a − (−b)` y le salió otra cosa.
     private static func vale(_ clase: String, _ a: Int, suma: Bool, _ b: Int, salio: Int, dibujo: Valores? = nil, error: String, otras: [String], porque: String, repaso: Int) -> Reactivo {
         let bien = suma ? a - b : a + b, cuenta = "\(num(a)) \(suma ? "+" : "−") (−\(b))"
         let arreglo: Ejercicio.Tipo = dibujo == nil ? .escribir([Cuenta("\(cuenta) =", bien)])
             : .elevador(Elevador(inicio: a, meta: bien, rango: -6...6, pieza: .pesa, accion: suma ? .poner : .quitar, marca: false, escribe: false))
         return Reactivo(
             clase: clase,
-            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "Hice \(cuenta) y me salió \(num(salio)).", dibujo: dibujo.map { ("signos", $0) }, error: error, otras: otras,
                 arregla: "Ahora arréglalo: \(cuenta)", arreglo, guia: dibujo == nil ? "¡Eso fue! Escribe el resultado correcto." : "¡Eso fue! Hazlo bien y comprueba.")),
                 guia: "Solo hay un error. Tócalo.", casi: "Todavía no.", bien: "¡Correcto!"),
@@ -133,7 +133,7 @@ struct TemaSignos: Tema {
         let cuenta = iguales ? "−\(a) × (−\(b))" : "−\(a) × \(b)", bien = iguales ? a * b : -a * b
         return Reactivo(
             clase: "signo",
-            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "Hice \(cuenta) y me salió \(num(-bien)).", error: "Le puso el signo equivocado", otras: ["Sumó en vez de multiplicar", "Se equivocó en \(a) × \(b)"],
                 arregla: "Ahora arréglalo: \(cuenta)", .escribir([Cuenta("\(cuenta) =", bien)]), guia: "¡Eso fue! Escribe el resultado correcto.")),
                 guia: "Solo hay un error. Tócalo.", casi: "Todavía no.", bien: "¡Correcto!"),

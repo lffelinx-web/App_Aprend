@@ -839,7 +839,7 @@ private struct CuentaView: View {
 
 // MARK: Corregir
 
-/// Lo que hizo Vale y tres posibles errores. Al encontrarlo, la pantalla cambia para arreglarlo.
+/// Lo que hizo Estela y tres posibles errores. Al encontrarlo, la pantalla cambia para arreglarlo.
 private struct CorregirTactil: View {
     let correccion: Correccion
     @Binding var partida: Partida
@@ -848,7 +848,7 @@ private struct CorregirTactil: View {
         ScrollView {
             VStack(spacing: 10) {
                 HStack(alignment: .bottom, spacing: 10) {
-                    Vale().frame(width: 70)
+                    Estela().frame(width: 70)
                     FraseView(texto: correccion.dice, tam: 20)
                         .foregroundStyle(Color.tinta)
                         .frame(maxWidth: .infinity, alignment: .leading)

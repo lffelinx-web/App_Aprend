@@ -32,7 +32,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 0, marca: "+ 2",
                               bien: "¡Eso! 8 más 2 son 10.", casi: "Casi. Cada vez se suman 2. ¿Cuánto es 8 más 2?")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Con 2 mesas deberían ser 8 sillas, porque 4 y 4 son 8, ¿no?", [.texto("4 + 4 = 8", 171, 220, 72)], ve: "4 + 4 = 8."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -89,7 +89,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(48, 250), (130, 250), (212, 250), (294, 250)], correcto: 2, marca: "3.º",
                               bien: "¡Eso! En el lugar 3 está el 11.", casi: "Casi. Cuenta los lugares desde el principio: 1, 2, 3.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Y para 20 mesas tengo que escribir toda la tabla?", juntar(
                     [.texto("1  2  3  4  5  6", 171, 130, 40), .texto("7  8  9  …", 171, 200, 40, en: 0.5), .texto("20 ¿?", 171, 310, 72, .rosa, en: 1)]), ve: "1, 2, 3, 4, 5, 6, 7, 8, 9… hasta 20."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Hay atajo?"),
@@ -158,7 +158,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(280, 164), (280, 248), (280, 332)], correcto: 1, marca: "sí",
                               bien: "¡Eso! Va de 3 en 3, y antes del 8 iría un 5.", casi: "Casi. ¿De cuánto en cuánto va? ¿Y qué iría antes del 8?")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Con las mesas sumamos 2. ¿Entonces siempre se suma 2?", [.texto("+ 2", 171, 180, 96, .rosa), .texto("¿siempre?", 171, 290, 60, en: 0.6)], ve: "+ 2. ¿Siempre?"),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -210,7 +210,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 0, marca: "4.º",
                               bien: "¡Eso! 4 por 3 son 12, más 5 son 17.", casi: "Casi. Cambia la n por 4: 4 por 3, más 5.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Entonces la n puede valer lo que yo quiera? ¿Hasta 2.5?", [.texto("n = 2.5", 171, 200, 84, .rosa), .texto("¿?", 171, 320, 84, en: 0.6)], ve: "n = 2.5 y un signo de interrogación."),
             ], cara: .piensa, pose: .barbilla, boton: "Buena pregunta"),
             Paso(frases: [

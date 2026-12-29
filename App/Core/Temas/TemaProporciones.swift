@@ -36,7 +36,7 @@ struct TemaProporciones: Tema {
 
     let examen = Examen(
         titulo: "Precios revueltos", roto: "Los precios de la tienda se revolvieron.", reparado: "Tienda en orden",
-        acciones: ["Resuelve las compras", "El error de Vale", "La duda de Vale"],
+        acciones: ["Resuelve las compras", "El error de Estela", "La duda de Estela"],
         logro: "calculas precios y porcentajes, y sabes si una oferta conviene.",
         arma: armar,
         corrige: { otroDistinto($0 == 0 ? [pagoElDescuento, faltoUnKilo] : [sumoEnVez, porcentajeFijo, multiplicoMal, puntoMalPuesto, parteComoPorcentaje], de: $1) { $0.clase } },
@@ -84,7 +84,7 @@ struct TemaProporciones: Tema {
     private static func vale(_ clase: String, dice: String, dibujo: Valores? = nil, error: String, otras: [String], arregla: String, _ arreglo: Ejercicio.Tipo, porque: String, repaso: Int) -> Reactivo {
         Reactivo(
             clase: clase,
-            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: dice, dibujo: dibujo.map { ("proporciones", $0) }, error: error, otras: otras, arregla: "Arréglalo: \(arregla)", arreglo,
                 guia: dibujo == nil ? "¡Eso fue! Escribe el resultado correcto." : "¡Eso fue! Pinta y comprueba.")),
                 guia: "Solo hay un error. Tócalo.", casi: "Todavía no.", bien: "¡Correcto!"),

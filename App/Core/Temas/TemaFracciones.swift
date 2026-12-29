@@ -35,7 +35,7 @@ struct TemaFracciones: Tema {
 
     let examen = Examen(
         titulo: "La cocina descompuesta", roto: "La cocina se quedó sin medidas.", reparado: "Cocina reparada",
-        acciones: ["Resuelve dos ejercicios", "El error de Vale", "La duda de Vale"],
+        acciones: ["Resuelve dos ejercicios", "El error de Estela", "La duda de Estela"],
         logro: "los comparas, pasas de una forma a la otra y sabes explicar por qué son lo mismo.",
         arma: armar,
         corrige: { otroDistinto($0 == 0 ? [otrasPartes, faltaronPartes] : [pegarNumeros, dividirAlReves, decimalComoPartes, soloArriba, mixtaMal], de: $1) { $0.clase } },
@@ -84,7 +84,7 @@ struct TemaFracciones: Tema {
     private static func vale(_ clase: String, dice: String, dibujo: Valores? = nil, error: String, otras: [String], arregla: String, _ arreglo: Ejercicio.Tipo, porque: String, repaso: Int) -> Reactivo {
         Reactivo(
             clase: clase,
-            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: dice, dibujo: dibujo.map { ("fracciones", $0) }, error: error, otras: otras, arregla: arregla, arreglo,
                 guia: dibujo == nil ? "¡Eso fue! Escribe el resultado correcto." : "¡Eso fue! Hazlo bien y comprueba.")),
                 guia: "Solo hay un error. Tócalo.", casi: "Todavía no.", bien: "¡Correcto!"),

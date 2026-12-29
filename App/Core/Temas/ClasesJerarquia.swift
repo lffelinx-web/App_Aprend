@@ -30,7 +30,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(298, 68), (298, 200), (298, 332)], correcto: 0, marca: "7",
                               bien: "¡Eso! 1 suelta y 2 charolas de 3: son 7.", casi: "Casi. Busca 1 suelta y 2 charolas con 3 cada una.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿Y si voy en orden? 2 más 3 son 5, y 5 por 4 son 20.", [.texto("2 + 3 × 4", 171, 150, 64), .flecha(60, 200, 282, 200, .rosa, en: 0.7), .texto("5 × 4 = 20", 171, 290, 58, .rosa, en: 1.2)], ve: "2 + 3 × 4 con una flecha de izquierda a derecha. 5 × 4 = 20."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
@@ -91,7 +91,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(122, 262), (232, 262)], correcto: 1, marca: "1.º",
                               bien: "¡Eso! 2 por 6 son 12, y 20 menos 12 son 8.", casi: "Casi. Busca el signo que hace un paquete: × o ÷.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("¿No es más fácil ir siempre de izquierda a derecha?", [.texto("20 - 2 × 6", 171, 170, 66), .flecha(50, 230, 292, 230, .rosa, en: 0.7)], ve: "20 − 2 × 6 con una flecha de izquierda a derecha."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Se vale?"),
             Paso(frases: [
@@ -148,7 +148,7 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(98, 262), (226, 262)], correcto: 1, marca: "1.º",
                               bien: "¡Eso! 8 menos 2 son 6, y 3 por 6 son 18.", casi: "Casi. Primero va lo que está adentro del paréntesis.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Entonces le pongo paréntesis a todo, por si acaso, ¿no?", [.texto("(2 × 3) + 4", 171, 220, 62)], ve: "(2 × 3) + 4."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Se vale?"),
             Paso(frases: [
@@ -202,9 +202,9 @@ extension Leccion {
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(72, 262), (156, 262), (260, 262)], correcto: 2, marca: "1.º",
                               bien: "¡Eso! 5 menos 1 son 4; luego 2 por 4, 8; y 8 más 8, 16.", casi: "Casi. Primero busca si hay un paréntesis.")),
-            Paso(voz: .vale, frases: [
+            Paso(voz: .estela, frases: [
                 Frase("Yo escribo un renglón por cada paso. Así no me pierdo.", [.texto("2 × 5 + 3 × 4", 171, 110, 46), .texto("10 + 3 × 4", 171, 190, 46, en: 0.7), .texto("10 + 12", 171, 270, 46, en: 1.4), .texto("22", 171, 350, 52, .amarillo, en: 2.1)], ve: "Cuatro renglones: 2 × 5 + 3 × 4, 10 + 3 × 4, 10 + 12 y 22."),
-            ], cara: .sorpresa, pose: .baja, boton: "¡Buena idea!", valeSonrie: true),
+            ], cara: .sorpresa, pose: .baja, boton: "¡Buena idea!", estelaSonrie: true),
             Paso(frases: [
                 Frase("¡Así se hace! *Un renglón, una operación*.", [.texto("20 - (3 + 2) × 2", 171, 80, 42), .texto("20 - 5 × 2", 171, 140, 42, en: 0.6), .texto("20 - 10 = 10", 171, 200, 42, .amarillo, en: 1.2)], ve: "Tres renglones: 20 − (3 + 2) × 2, 20 − 5 × 2 y 20 − 10 = 10."),
                 Frase("Y el orden siempre es ~este~.", [.texto("(  )", 66, 326, 58, .rosa), .flecha(108, 308, 130, 308, en: 0.4), .texto("× ÷", 182, 326, 58, .rosa, en: 0.6), .flecha(232, 308, 254, 308, en: 1), .texto("+ -", 294, 324, 46, .rosa, en: 1.2)], ve: "Primero paréntesis, luego × y ÷, al final + y −."),
@@ -213,10 +213,10 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "Toca los signos en orden", tipo: .reducir(Reduccion("8 + 2 × (5 − 1)")),
                       guia: "Paréntesis, paquete y al final la suma.", casi: "Casi. ¿Hay algún paréntesis?", bien: "8 + 8 = 16."),
-            Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "Hice 2 + 3 × 4 y me salió 20.", dibujo: ("jerarquia", TemaJerarquia.v(2, 3, 4, TemaJerarquia.juntas)), error: "Sumó antes de multiplicar", otras: ["Se le olvidó sumar", "Multiplicó mal"],
                 arregla: "Ahora arréglalo: 2 + 3 × 4", .reducir(Reduccion("2 + 3 × 4")), guia: "¡Eso fue! Toca los signos en el orden correcto.")),
-                      guia: "Solo hay un error. ¿Cuántas charolas dibujó?", casi: "Casi. Fíjate qué hizo con las 2 sueltas.", bien: "2 + 12 = 14. Vale ya no se equivoca."),
+                      guia: "Solo hay un error. ¿Cuántas charolas dibujó?", casi: "Casi. Fíjate qué hizo con las 2 sueltas.", bien: "2 + 12 = 14. Estela ya no se equivoca."),
             Ejercicio(instruccion: "Resuelve paso a paso", tipo: .reducir(Reduccion("12 − (1 + 2) × 3")),
                       guia: "Paréntesis, luego × y al final −.", casi: "Casi. Busca primero el paréntesis; luego, el ×.", bien: "12 − 9 = 3. Tres renglones, sin perderte."),
             Ejercicio(instruccion: "Pagas 2 tacos de 15 con 50. ¿Qué te sobra?", tipo: .elegir(["50 − 2 × 15", "(50 − 2) × 15", "50 × 2 − 15"], correcta: 0),

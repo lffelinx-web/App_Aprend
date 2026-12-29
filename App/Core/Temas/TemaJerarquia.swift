@@ -46,7 +46,7 @@ struct TemaJerarquia: Tema {
 
     let examen = Examen(
         titulo: "Pedidos revueltos", roto: "Las cuentas de la panadería se revolvieron.", reparado: "Panadería en orden",
-        acciones: ["Resuelve las cuentas", "El error de Vale", "La duda de Vale"],
+        acciones: ["Resuelve las cuentas", "El error de Estela", "La duda de Estela"],
         logro: "sabes qué va primero, qué pasa si empatan y cuándo puedes cambiar el orden.",
         arma: armar,
         corrige: { otroDistinto($0 == 0 ? [sumarAntes, sinParentesis] : [restarAntes, empate, empateConPor, multiplicarAntes], de: $1) { $0.clase } },
@@ -74,7 +74,7 @@ struct TemaJerarquia: Tema {
     private static func vale(_ clase: String, _ cuenta: String, sale: Int, dibujo: Valores? = nil, error: String, otras: [String], porque: String, repaso: Int) -> Reactivo {
         Reactivo(
             clase: clase,
-            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
+            ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "Hice \(cuenta) y me salió \(num(sale)).", dibujo: dibujo.map { ("jerarquia", $0) }, error: error, otras: otras, arregla: "Ahora arréglalo: \(cuenta)",
                 dibujo == nil ? .escribir([Cuenta("\(cuenta) =", Expresion(cuenta).valor)]) : .reducir(Reduccion(cuenta)),
                 guia: dibujo == nil ? "¡Eso fue! Escribe el resultado correcto." : "¡Eso fue! Toca los signos en el orden correcto.")),

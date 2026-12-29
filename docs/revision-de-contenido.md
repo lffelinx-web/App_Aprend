@@ -60,7 +60,7 @@ Clases propuestas: 1. ¿De cuánto en cuánto? · 2. Una tabla · 3. Del + al ×
 | Falta | **Perímetros con letras**, que el programa pide aparte |
 | Falta | El camino de regreso, **de símbolos a español**: solo hay un ejercicio |
 | Va rápido | La primera clase presenta cuatro ideas: la 𝒙, 𝒙 + 3, cambiarla por un número y 2𝒙 |
-| Se estrena | **2(𝒙 + 5) = 2𝒙 + 10** solo sale como duda de Vale, y luego se pide |
+| Se estrena | **2(𝒙 + 5) = 2𝒙 + 10** solo sale como duda de Estela, y luego se pide |
 | Se estrena | **6𝒙 − 2𝒙** y **5(𝒙 − 1)** |
 | Falta | Que 𝒙 ÷ 2 también se escribe 𝒙/2 |
 
