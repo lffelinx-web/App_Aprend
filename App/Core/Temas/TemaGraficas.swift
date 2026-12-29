@@ -32,7 +32,7 @@ struct TemaGraficas: Tema {
         return "\(Recta(sube: v[.sube]!, empieza: v[.empieza]!).texto)"
     }
 
-    let clases: [Leccion] = [.dondeEsta, .deLaTablaALaRecta, .queTanRapidoSube, .dondeEmpieza]
+    let clases: [Leccion] = [Leccion.dondeEsta, Leccion.deLaTablaALaRecta, Leccion.queTanRapidoSube, Leccion.dondeEmpieza]
     let misionesDeCadaClase: [Set<Int>] = []
     let claseDeCadaRepaso: [Int] = []
 

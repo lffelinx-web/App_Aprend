@@ -27,8 +27,8 @@ struct TemaFracciones: Tema {
     func resultado(_ v: Valores) -> Double { Self.nivel(v) }
     func operacion(_ v: Valores, oculto: Bool) -> String { "\(v[.llenas]!)/\(v[.partes]!) = \(oculto ? "?" : decimal(Self.nivel(v)))" }
 
-    let clases: [Leccion] = [.queEsUnaFraccion, .cualEsMasGrande, .masDeUnEntero, .hazlaMasSimple, .loQueDiceElPunto,
-                             .diezOCien, .aDecimalDividiendo, .lasQueNoTerminan, .deDecimalAFraccion]
+    let clases: [Leccion] = [Leccion.queEsUnaFraccion, Leccion.cualEsMasGrande, Leccion.masDeUnEntero, Leccion.hazlaMasSimple, Leccion.loQueDiceElPunto,
+                             Leccion.diezOCien, Leccion.aDecimalDividiendo, Leccion.lasQueNoTerminan, Leccion.deDecimalAFraccion]
     let crecimientos = [2: [0, 1, 6, 8]]
     let misionesDeCadaClase: [Set<Int>] = [[0], [4, 5], [1, 2, 3], [6]]
     let claseDeCadaRepaso = [1, 2, 2]

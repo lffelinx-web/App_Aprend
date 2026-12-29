@@ -38,8 +38,8 @@ struct TemaJerarquia: Tema {
         return "\(e.texto) = \(oculto ? "?" : num(e.valor))"
     }
 
-    let clases: [Leccion] = [.charolasYSueltas, .repartirVaAntes, .queVaPrimero, .dosPaquetes, .losParentesisMandan,
-                             .empateSumaYResta, .empatePorYEntre, .cuentasLargas, .importaElOrden, .repartirElPor]
+    let clases: [Leccion] = [Leccion.charolasYSueltas, Leccion.repartirVaAntes, Leccion.queVaPrimero, Leccion.dosPaquetes, Leccion.losParentesisMandan,
+                             Leccion.empateSumaYResta, Leccion.empatePorYEntre, Leccion.cuentasLargas, Leccion.importaElOrden, Leccion.repartirElPor]
     let crecimientos = [4: [0, 2, 4, 7]]
     let misionesDeCadaClase: [Set<Int>] = []
     let claseDeCadaRepaso: [Int] = []

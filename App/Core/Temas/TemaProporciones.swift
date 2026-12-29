@@ -28,7 +28,7 @@ struct TemaProporciones: Tema {
         return "\(v[.unidad] == 1 ? "\(n * 10) % de $\(p * 10)" : "\(n) kg") = \(oculto ? "?" : "$\(n * p)")"
     }
 
-    let clases: [Leccion] = [.crecenJuntas, .elValorDeUno, .deCadaCien, .ofertasYAumentos]
+    let clases: [Leccion] = [Leccion.crecenJuntas, Leccion.elValorDeUno, Leccion.deCadaCien, Leccion.ofertasYAumentos]
     let misionesDeCadaClase: [Set<Int>] = []
     let claseDeCadaRepaso: [Int] = []
 

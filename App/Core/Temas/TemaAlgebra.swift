@@ -35,7 +35,7 @@ struct TemaAlgebra: Tema {
 
     func operacion(_ v: Valores, oculto: Bool) -> String { "\(Self.expresion(v)) = \(oculto ? "?" : num(Int(resultado(v))))" }
 
-    let clases: [Leccion] = [.elNumeroEscondido, .dePalabrasASimbolos, .elOrdenImporta, .juntarLasEquis]
+    let clases: [Leccion] = [Leccion.elNumeroEscondido, Leccion.dePalabrasASimbolos, Leccion.elOrdenImporta, Leccion.juntarLasEquis]
     let misionesDeCadaClase: [Set<Int>] = []
     let claseDeCadaRepaso: [Int] = []
 

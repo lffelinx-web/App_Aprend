@@ -129,7 +129,7 @@ extension Leccion {
                 Frase("¿Qué iría *antes del 2*? 2 menos 3…", juntar(
                     Trazo.recta(x: 100, cero: 214, paso: 56, -2...3).fijos,
                     [.encerrar(x: 70, y: 102, .amarillo, en: 0.9)],
-                    (0..<3).flatMap { Trazo.salto(x: 114, de: 102 + Double($0) * 56, a: 158 + Double($0) * 56, $0 + 1, en: 1.2 + Double($0) * 0.5) }), ve: "En la recta, tres saltos hacia abajo desde el 2."),
+                    Trazo.saltos(3, x: 114, desde: 102, paso: 56, en: 1.2, cada: 0.5)), ve: "En la recta, tres saltos hacia abajo desde el 2."),
                 Frase("…da ~menos 1~. ¡Queda abajo del cero!", [.encerrar(x: 70, y: 270, .rosa, en: 0), .texto("2 - 3", 246, 190, 54, en: 0.5), .texto("= -1", 246, 260, 64, .rosa, en: 0.9)], ve: "El −1 encerrado. 2 − 3 = −1."),
             ]),
             Paso(frases: [

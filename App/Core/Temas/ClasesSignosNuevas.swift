@@ -78,9 +78,9 @@ extension Leccion {
             Paso(frases: [
                 Frase("Salgo del −4 y subo. Los primeros 4 *pagan la deuda*…", juntar(
                     Trazo.recta(x: 100, cero: 154, paso: 50, -4...2).fijos,
-                    (0..<4).flatMap { Trazo.salto(x: 114, de: 354 - Double($0) * 50, a: 304 - Double($0) * 50, $0 + 1, en: 1.2 + Double($0) * 0.4) }), ve: "En la recta, cuatro saltos hacia arriba, del −4 al 0."),
+                    Trazo.saltos(4, x: 114, desde: 354, paso: -50, en: 1.2, cada: 0.4)), ve: "En la recta, cuatro saltos hacia arriba, del −4 al 0."),
                 Frase("…y con los otros 2 ~llego al 2~.", juntar(
-                    (0..<2).flatMap { Trazo.salto(x: 114, de: 154 - Double($0) * 50, a: 104 - Double($0) * 50, $0 + 5, en: Double($0) * 0.5) },
+                    Trazo.saltos(2, x: 114, desde: 154, paso: -50, cuenta: 5, cada: 0.5),
                     [.encerrar(x: 70, y: 54, .rosa, en: 1.1)]), ve: "Dos saltos más: llego al 2."),
             ]),
             Paso(frases: [
@@ -139,7 +139,7 @@ extension Leccion {
                     Trazo.recta(x: 100, cero: 114, paso: 60, -3...1).fijos,
                     Trazo.salto(x: 114, de: 54, a: 114, 1, en: 1.1)), ve: "En la recta, un salto del 1 al 0."),
                 Frase("…y ~me faltan 3~: los quedo a deber.", juntar(
-                    (0..<3).flatMap { Trazo.salto(x: 114, de: 114 + Double($0) * 60, a: 174 + Double($0) * 60, $0 + 2, en: Double($0) * 0.5) },
+                    Trazo.saltos(3, x: 114, desde: 114, paso: 60, cuenta: 2, cada: 0.5),
                     [.encerrar(x: 70, y: 294, .rosa, en: 1.6)]), ve: "Tres saltos más: llego al −3."),
             ]),
             Paso(frases: [
@@ -149,7 +149,7 @@ extension Leccion {
             Paso(frases: [
                 Frase("¿Y si ya debía 2 y gasto otros 3? *Bajo todavía más*.", juntar(
                     Trazo.recta(x: 84, cero: 60, paso: 56, -5...0).fijos,
-                    (0..<3).flatMap { Trazo.salto(x: 98, de: 172 + Double($0) * 56, a: 228 + Double($0) * 56, $0 + 1, en: 1.2 + Double($0) * 0.5) }), ve: "En la recta, tres saltos hacia abajo, del −2 al −5."),
+                    Trazo.saltos(3, x: 98, desde: 172, paso: 56, en: 1.2, cada: 0.5)), ve: "En la recta, tres saltos hacia abajo, del −2 al −5."),
                 Frase("Menos 2 menos 3 es ~menos 5~.", [.texto("-2 - 3", 246, 180, 54), .texto("= -5", 246, 250, 64, .rosa, en: 0.5)], ve: "−2 − 3 = −5."),
             ]),
             Paso(frases: [
@@ -203,7 +203,7 @@ extension Leccion {
             Paso(frases: [
                 Frase("En la recta son *3 saltos de 2*, hacia abajo.", juntar(
                     Trazo.recta(x: 110, cero: 50, paso: 50, -6...0).fijos,
-                    (0..<3).flatMap { Trazo.salto(x: 124, de: 50 + Double($0) * 100, a: 150 + Double($0) * 100, $0 + 1, en: 1.2 + Double($0) * 0.6) }), ve: "En la recta, tres saltos de 2 hacia abajo: del 0 al −6."),
+                    Trazo.saltos(3, x: 124, desde: 50, paso: 100, en: 1.2, cada: 0.6)), ve: "En la recta, tres saltos de 2 hacia abajo: del 0 al −6."),
             ]),
             Paso(frases: [
                 Frase("El orden no importa: *−2 × 3* también es −6.", [.texto("3 × (-2) = -6", 171, 130, 54), .texto("-2 × 3 = -6", 171, 214, 54, .amarillo, en: 0.6)], ve: "3 × (−2) = −6 y −2 × 3 = −6."),
@@ -384,9 +384,13 @@ extension Leccion {
 
     /// Recta acostada; el cero va en amarillo.
     private static func acostada(y: Double, de menor: Int = -4, a mayor: Int = 4) -> [Trazo] {
-        let paso = 300 / Double(mayor - menor), x = { (k: Int) in 171 + Double(k) * paso }
-        return [.linea("M12 \(y)H330")] + (menor...mayor).flatMap { k -> [Trazo] in
-            [.linea("M\(x(k)) \(y - 9)v18", grosor: k == 0 ? 6 : 4, en: 0.2 + Double(k - menor) * 0.06, dura: 0.15), .texto("\(k)", x(k), y + 42, 28, k == 0 ? .amarillo : .gis, en: 0.2 + Double(k - menor) * 0.06)]
+        let paso = 300 / Double(mayor - menor)
+        var r: [Trazo] = [.linea("M12 \(y)H330")]
+        for k in menor...mayor {
+            let x = 171 + Double(k) * paso, cuando = 0.2 + Double(k - menor) * 0.06
+            r.append(.linea("M\(x) \(y - 9)v18", grosor: k == 0 ? 6 : 4, en: cuando, dura: 0.15))
+            r.append(.texto("\(k)", x, y + 42, 28, k == 0 ? .amarillo : .gis, en: cuando))
         }
+        return r
     }
 }

@@ -158,6 +158,16 @@ struct Trazo {
          texto("\(cuenta)", x + 36, (y1 + y2) / 2 + 9, 26, .amarillo, en: inicio + 0.2)]
     }
 
+    /// Varios saltos iguales, uno detrás de otro. `paso` negativo va hacia arriba.
+    static func saltos(_ cuantos: Int, x: Double, desde y: Double, paso: Double, cuenta: Int = 1, en inicio: Double = 0, cada: Double) -> [Trazo] {
+        var r: [Trazo] = []
+        for i in 0..<cuantos {
+            let de = y + Double(i) * paso
+            r += salto(x: x, de: de, a: de + paso, i + cuenta, en: inicio + Double(i) * cada)
+        }
+        return r
+    }
+
     /// Encierra un número con un óvalo a mano.
     static func encerrar(x: Double, y: Double, _ tinta: Tinta, en inicio: Double) -> Trazo {
         linea("M\(x - 32) \(y)Q\(x - 34) \(y - 28) \(x) \(y - 26)Q\(x + 34) \(y - 24) \(x + 30) \(y + 2)Q\(x + 24) \(y + 28) \(x - 4) \(y + 26)Q\(x - 30) \(y + 24) \(x - 32) \(y)",

@@ -21,7 +21,7 @@ extension Leccion {
             Paso(frases: [
                 Frase("Salgo del 2 y *bajo 5 lugares*.", juntar(
                     Trazo.recta(x: 100, cero: 154, paso: 56, -3...2).fijos,
-                    (0..<5).flatMap { Trazo.salto(x: 114, de: 42 + Double($0) * 56, a: 98 + Double($0) * 56, $0 + 1, en: 1.1 + Double($0) * 0.45) }), ve: "En la recta, cinco saltos hacia abajo, desde el 2 hasta el −3."),
+                    Trazo.saltos(5, x: 114, desde: 42, paso: 56, en: 1.1, cada: 0.45)), ve: "En la recta, cinco saltos hacia abajo, desde el 2 hasta el −3."),
                 Frase("Llego a ~menos 3~: todavía debes 3 pesos.",
                       [.encerrar(x: 70, y: 322, .rosa, en: 0), .texto("2 + (-5)", 246, 236, 42, en: 0.6), .texto("= -3", 246, 296, 60, .rosa, en: 1.1)], ve: "El −3 encerrado. 2 + (−5) = −3."),
             ]),
@@ -30,7 +30,7 @@ extension Leccion {
                     Trazo.recta(x: 100, cero: 72, paso: 68, -4...0).fijos,
                     [Trazo.encerrar(x: 70, y: 140, .amarillo, en: 1), .texto("-1 + (-3)", 246, 190, 42, en: 1.5)]), ve: "En la recta, el −1 encerrado. −1 + (−3)."),
                 Frase("Bajo 3 más: ahora debo *4*.", juntar(
-                    (0..<3).flatMap { Trazo.salto(x: 114, de: 140 + Double($0) * 68, a: 208 + Double($0) * 68, $0 + 1, en: Double($0) * 0.5) },
+                    Trazo.saltos(3, x: 114, desde: 140, paso: 68, cada: 0.5),
                     [.texto("= -4", 246, 254, 60, .amarillo, en: 1.6)]), ve: "Tres saltos hacia abajo, del −1 al −4. −1 + (−3) = −4."),
             ]),
             Paso(frases: [
@@ -90,7 +90,7 @@ extension Leccion {
             Paso(frases: [
                 Frase("Debías 5. Quitar 3 de deuda te *sube 3 lugares*.", juntar(
                     Trazo.recta(x: 100, cero: 54, paso: 60, -5...0).fijos,
-                    (0..<3).flatMap { Trazo.salto(x: 114, de: 354 - Double($0) * 60, a: 294 - Double($0) * 60, $0 + 1, en: 1.2 + Double($0) * 0.7) }), ve: "En la recta, tres saltos hacia arriba, desde el −5 hasta el −2."),
+                    Trazo.saltos(3, x: 114, desde: 354, paso: -60, en: 1.2, cada: 0.7)), ve: "En la recta, tres saltos hacia arriba, desde el −5 hasta el −2."),
                 Frase("Llego a ~menos 2~: ahora solo debes 2.",
                       [.encerrar(x: 70, y: 174, .rosa, en: 0), .texto("-5 - (-3)", 246, 160, 42, en: 0.6), .texto("= -2", 246, 220, 60, .rosa, en: 1.1)], ve: "El −2 encerrado. −5 − (−3) = −2."),
             ]),

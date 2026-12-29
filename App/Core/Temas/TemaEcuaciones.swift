@@ -30,7 +30,7 @@ struct TemaEcuaciones: Tema {
         return "\(k == 1 ? "" : "\(k) × ")\(x)\(b == 0 ? "" : " + \(b)") = \(oculto ? "?" : num(Int(resultado(v))))"
     }
 
-    let clases: [Leccion] = [.laBalanza, .masDeUnaCaja, .deRegreso, .cajasEnLosDosLados]
+    let clases: [Leccion] = [Leccion.laBalanza, Leccion.masDeUnaCaja, Leccion.deRegreso, Leccion.cajasEnLosDosLados]
     let misionesDeCadaClase: [Set<Int>] = []
     let claseDeCadaRepaso: [Int] = []
 
