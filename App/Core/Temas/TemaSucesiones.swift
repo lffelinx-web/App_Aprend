@@ -58,13 +58,13 @@ struct TemaSucesiones: Tema {
             let r = regla()
             return Reactivo(
                 ejercicio: Ejercicio(instruccion: "Arma la regla de \(lista(r, 4))", tipo: .regla(r), guia: "Mueve los dos números y comprueba.", casi: "Todavía no.", bien: "¡Correcto!"),
-                porque: "Va de \(r.por) en \(r.por), y en el lugar 1 hay \(r.valor(1)): lugar × \(r.por) + \(r.mas).", repaso: 2)
+                porque: "Va de \(r.por) en \(r.por), y antes del \(r.valor(1)) iría un \(r.mas): lugar × \(r.por) + \(r.mas).", repaso: 2)
         }
         let r = regla(), n = [10, 20].randomElement()!
         return Reactivo(
             ejercicio: Ejercicio(instruccion: "Sigue la lista \(lista(r))…", tipo: .escribir([Cuenta("Lugar 4:", r.valor(4)), Cuenta("Lugar \(n):", r.valor(n))]),
-                                 guia: "Para el segundo conviene usar la regla.", casi: "Todavía no.", bien: "¡Correcto!"),
-            porque: "Lugar × \(r.por) + \(r.mas): en el 4 va \(r.valor(4)), y en el \(n), \(r.valor(n)).", repaso: 2)
+                                 guia: "¿De cuánto en cuánto va? ¿Qué iría antes del primero?", casi: "Todavía no.", bien: "¡Correcto!"),
+            porque: "Va de \(r.por) en \(r.por), y antes del \(r.valor(1)) iría un \(r.mas): lugar × \(r.por) + \(r.mas). En el \(n) da \(r.valor(n)).", repaso: 2)
     }
 
     // MARK: Corrige

@@ -95,14 +95,15 @@ struct LeccionView: View {
 
     private var apunte: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 12) {
                 ApunteView(apunte: leccion.apunte)
                 HStack(spacing: 12) {
-                    GisView(cara: .risa, pose: .saluda).frame(width: 92)
+                    GisView(cara: .risa, pose: .saluda).frame(width: 74)
                     Text(leccion.sigue).font(.fuerte(17))
                 }
             }
-            .padding(20)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 14)
         }
         .background(.white)
         .safeAreaInset(edge: .top, spacing: 0) {

@@ -179,9 +179,10 @@ final class RecorridoTests: PruebaDePantalla {
         abrir("-practicar", "-ir", "sucesiones", "2")
         tocar("Subir lo que multiplica")
         captura("16-regla-casi")
-        tocar("Subir lo que se suma", veces: 2)
+        tocar("Subir lo que multiplica")
+        tocar("Subir lo que se suma", veces: 4)
         tocar("Comprobar")
-        aparece("Lugar × 2 + 2: la regla de la fiesta.")
+        aparece("Va de 3 en 3, y antes del 7 iría un 4.")
 
         abrir("-practicar", "-ir", "algebra", "0")
         tocar("Subir el número de la caja", veces: 4)

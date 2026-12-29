@@ -111,6 +111,13 @@ final class LeccionTests: XCTestCase {
         }
     }
 
+    /// Si todas las reglas sumaran lo mismo, parecería que siempre es así.
+    func testLasReglasDeSucesionesSonDistintas() {
+        let sumas = TemaSucesiones().clases.flatMap(\.ejercicios).compactMap { e -> Int? in if case .regla(let r) = e.tipo { r.mas } else { nil } }
+        XCTAssertGreaterThan(sumas.count, 1)
+        XCTAssertEqual(Set(sumas).count, sumas.count)
+    }
+
     // MARK: Motor
 
     private func ejercicio(_ tipo: Ejercicio.Tipo) -> Partida { Partida(Ejercicio(instruccion: "x", tipo: tipo, guia: "guia", casi: "casi", bien: "bien")) }
