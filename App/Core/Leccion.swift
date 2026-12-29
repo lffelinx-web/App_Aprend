@@ -176,6 +176,12 @@ struct Ejercicio {
         case elegir([String], correcta: Int)
         /// Escribir el resultado con un teclado, sin dibujo.
         case escribir([Cuenta])
+        /// Tocar los signos en el orden correcto.
+        case reducir(Reduccion)
+        case mesas(Mesas)
+        case regla(Regla)
+        case caja(Caja)
+        case traducir(Traduccion)
         /// Encontrar en qué se equivocó Vale y después arreglarlo.
         indirect case corregir(Correccion)
     }
@@ -323,6 +329,15 @@ struct Apunte {
 
 extension [Trazo] {
     var fijos: [Trazo] { map(\.comoFijo) }
+    /// El mismo dibujo, pero empezando de inmediato.
+    var desdeCero: [Trazo] {
+        let primero = map(\.inicio).min() ?? 0
+        return map { t in
+            var t = t
+            t.inicio -= primero
+            return t
+        }
+    }
 }
 
 /// Une varios dibujos en uno. Es más rápido de compilar que sumar arreglos.

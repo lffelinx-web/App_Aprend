@@ -30,9 +30,11 @@ final class ProgresoTests: XCTestCase {
         XCTAssertEqual(p.estado(signos), .dominado)
         XCTAssertEqual(p.estado(fracciones), .abierto)
         XCTAssertEqual(p.actual(grado: 1)?.nombre, "Fracciones y decimales")
-        aprobar("fracciones", en: &p)
-        XCTAssertEqual(p.estado(Temario.grados[0][2]), .enPreparacion)
-        XCTAssertEqual(p.dominados(grado: 1), 2)
+        // Al aprobar todos los temas listos, el que sigue avisa que está en preparación.
+        let listos = Temario.grados[0].prefix { $0.tema != nil }
+        listos.dropFirst().forEach { aprobar($0.tema!.id, en: &p) }
+        XCTAssertEqual(p.estado(Temario.grados[0][listos.count]), .enPreparacion)
+        XCTAssertEqual(p.dominados(grado: 1), listos.count)
     }
 
     func testFallarReiniciaSoloEsaPiezaYAnotaElRepaso() {

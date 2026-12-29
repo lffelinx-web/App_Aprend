@@ -11,7 +11,7 @@ struct Parada {
 /// 12 temas por grado, basados en el Programa Sintético de la Fase 6 (SEP, Plan 2022).
 enum Temario {
     /// Para publicar un tema nuevo basta con agregarlo aquí; se une al camino por su nombre.
-    static let construidos: [any Tema] = [TemaSignos(), TemaFracciones()]
+    static let construidos: [any Tema] = [TemaSignos(), TemaFracciones(), TemaJerarquia(), TemaSucesiones(), TemaAlgebra()]
 
     private static let nombres = [
         ["Números con signo", "Fracciones y decimales", "Operaciones y jerarquía", "Sucesiones", "Del español al álgebra", "Ecuaciones lineales",

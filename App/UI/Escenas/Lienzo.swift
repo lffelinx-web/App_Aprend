@@ -154,6 +154,9 @@ private struct EscenaAnimada: View, Animatable {
             switch tema.id {
             case "signos": EscenaSignos.dibujar(l, valores, vista, meta, posicion)
             case "fracciones": EscenaFracciones.dibujar(l, valores, vista, meta, posicion)
+            case "jerarquia": EscenaJerarquia.dibujar(l, valores, vista)
+            case "sucesiones": EscenaSucesiones.dibujar(l, valores, vista)
+            case "algebra": EscenaAlgebra.dibujar(l, valores, vista)
             default: l.rect(0, 0, 600, 400, .azul)
             }
             if let aciertos { luces(l, aciertos) }

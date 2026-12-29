@@ -94,6 +94,12 @@ final class LeccionTests: XCTestCase {
                     XCTAssertNotEqual(numeros, p.orden, "ya viene ordenado")
                 }
                 if case let .elevador(el) = e.tipo { XCTAssertTrue(el.rango.contains(-1) && el.rango.contains(0) && el.rango.contains(el.inicio)) }
+                if case let .traducir(f) = e.tipo {
+                    XCTAssertEqual(Set(f.fichas).count, f.fichas.count, "fichas repetidas: \(f.fichas)")
+                    XCTAssertEqual(Set(f.simbolos.map(\.parte)).count, f.partes.count, "cada parte de la frase se traduce una vez")
+                    let lados = f.prueba.components(separatedBy: " = ")
+                    XCTAssertEqual(Expresion(lados[0]).valor, Int(lados[1]), f.prueba)
+                }
                 if case let .elegir(opciones, _) = e.tipo { XCTAssertEqual(Set(opciones).count, 3) }
             }
         }

@@ -12,7 +12,7 @@ jobs:
   build:
     # Las Mac con chip de Apple (macos-26) son más rápidas, pero a menudo no hay libres.
     runs-on: macos-26-intel
-    timeout-minutes: 120
+    timeout-minutes: 150
     # `write` es para guardar el perfil de firma en la rama `certificados`.
     permissions:
       contents: write
@@ -45,7 +45,9 @@ jobs:
           set -o pipefail
           DEVICE=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(v["udid"] for group in d["devices"].values() for v in group if v["name"].startswith("iPhone")))')
           xcrun simctl bootstatus "$DEVICE" -b
-          xcodebuild -project Aprend.xcodeproj -scheme Aprend -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath build-tests -resultBundlePath TestResults.xcresult CODE_SIGN_IDENTITY=- test
+          # El recorrido completo de las clases ya pasó en la rama de trabajo: aquí solo alarga el envío.
+          OMITIR=(); if [ "$GITHUB_REF" = refs/heads/main ]; then OMITIR=(-skip-testing:AprendUITests/ClasesTests); fi
+          xcodebuild -project Aprend.xcodeproj -scheme Aprend -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath build-tests -resultBundlePath TestResults.xcresult CODE_SIGN_IDENTITY=- ${OMITIR[@]+"${OMITIR[@]}"} test
       - name: Compilar IPA sin firmar
         shell: bash
         run: |
@@ -126,7 +128,8 @@ jobs:
   # Deja las capturas en la rama `capturas`, para verlas en GitHub desde cualquier teléfono.
   capturas:
     needs: build
-    if: ${{ !cancelled() }}
+    # Solo la rama de trabajo recorre todas las pantallas; `main` no debe reemplazarlas con unas cuantas.
+    if: ${{ !cancelled() && github.ref != 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

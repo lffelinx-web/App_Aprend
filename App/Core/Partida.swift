@@ -19,11 +19,27 @@ struct Partida {
     private(set) var partes = 1
     private(set) var llenas = 0
     private(set) var elegida: Int?
+    /// La cuenta larga como va, y los renglones que ya se resolvieron.
+    private(set) var expresion: Expresion?
+    private(set) var renglones: [Expresion] = []
+    /// Mesas juntas, números de la regla o lo que hay en la caja.
+    private(set) var perillas: [Int] = []
+    private var movio = false
 
     init(_ ejercicio: Ejercicio) {
         self.ejercicio = ejercicio
         tipo = ejercicio.tipo
-        if case let .jarra(j) = tipo { partes = j.partes }
+        preparar()
+    }
+
+    private mutating func preparar() {
+        switch tipo {
+        case let .jarra(j): partes = j.partes
+        case let .reducir(r): expresion = r.expresion
+        case .mesas, .caja: perillas = [1]
+        case .regla: perillas = [1, 0]
+        default: break
+        }
     }
 
     private var correccion: Correccion? {
@@ -45,8 +61,8 @@ struct Partida {
     var necesitaComprobar: Bool {
         switch tipo {
         case let .elevador(e): !e.marca
-        case .jarra, .escribir: true
-        case .ordenar, .comparar, .elegir, .corregir: false
+        case .jarra, .escribir, .mesas, .regla, .caja: true
+        case .ordenar, .comparar, .elegir, .corregir, .reducir, .traducir: false
         }
     }
 
@@ -56,6 +72,7 @@ struct Partida {
         case .elevador: return piezas > 0
         case .jarra: return llenas > 0
         case .escribir: return escrito.contains { $0.isNumber }
+        case .mesas, .regla, .caja: return movio
         default: return false
         }
     }
@@ -134,9 +151,47 @@ struct Partida {
             guard i == c.correcta else { return calificar(false) }
             tipo = c.arreglo
             estado = .jugando
-            if case let .jarra(j) = c.arreglo { partes = j.partes }
+            preparar()
         default: break
         }
+    }
+
+    // MARK: Cuentas largas
+
+    mutating func operar(_ i: Int) {
+        guard case .reducir = tipo, let actual = expresion, !actual.resuelta else { return }
+        guard actual.puede(i) else { return calificar(false) }
+        renglones.append(actual)
+        let nueva = actual.aplicar(i)
+        expresion = nueva
+        estado = nueva.resuelta ? .listo : .jugando
+    }
+
+    // MARK: Mesas, regla y caja
+
+    func rango(perilla i: Int) -> ClosedRange<Int> {
+        switch tipo {
+        case .mesas: 1...Mesas.maximo
+        case .regla: i == 0 ? 1...9 : 0...9
+        default: 0...12
+        }
+    }
+
+    mutating func girar(_ i: Int, _ cuanto: Int) {
+        guard perillas.indices.contains(i), estado != .listo, rango(perilla: i).contains(perillas[i] + cuanto) else { return }
+        perillas[i] += cuanto
+        movio = true
+        estado = .jugando
+    }
+
+    // MARK: Traducir
+
+    /// Pone la ficha en el siguiente hueco si es la que va.
+    mutating func ficha(_ t: String) {
+        guard case let .traducir(f) = tipo, hechos < f.simbolos.count else { return }
+        guard t == f.simbolos[hechos].texto else { return calificar(false) }
+        hechos += 1
+        estado = hechos == f.simbolos.count ? .listo : .jugando
     }
 
     // MARK: Escribir
@@ -167,6 +222,9 @@ struct Partida {
         switch tipo {
         case let .elevador(e): calificar(e.piso(piezas) == e.meta)
         case let .jarra(j): calificar(j.acepta(partes: partes, llenas: llenas))
+        case let .mesas(m): calificar(perillas == [m.mesas])
+        case let .regla(r): calificar(perillas == [r.por, r.mas])
+        case let .caja(c): calificar(perillas == [c.numero])
         case let .escribir(cuentas):
             guard let cuenta = cuentaActual, let valor = Double(escrito.replacingOccurrences(of: "−", with: "-")) else { return }
             guard igual(valor, cuenta.respuesta) else { return calificar(false) }
@@ -193,6 +251,11 @@ struct Partida {
         case .ordenar: orden.forEach { colocar($0) }
         case let .comparar(pares): pares.forEach { signo($0.signo) }
         case let .elegir(_, correcta): elegir(correcta)
+        case .reducir: while let i = expresion?.siguiente { operar(i) }
+        case let .mesas(m): llevar(a: [m.mesas])
+        case let .regla(r): llevar(a: [r.por, r.mas])
+        case let .caja(c): llevar(a: [c.numero])
+        case let .traducir(f): f.simbolos.forEach { ficha($0.texto) }
         case let .corregir(c):
             elegir(c.correcta)
             resolver()
@@ -202,5 +265,10 @@ struct Partida {
                 comprobar()
             }
         }
+    }
+
+    private mutating func llevar(a metas: [Int]) {
+        for (i, meta) in metas.enumerated() { while perillas[i] != meta { girar(i, meta > perillas[i] ? 1 : -1) } }
+        comprobar()
     }
 }

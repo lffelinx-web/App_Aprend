@@ -145,7 +145,7 @@ struct ExamenView: View {
         VStack(spacing: 0) {
             InstruccionView(partida: partida.wrappedValue).padding(12).background(Color.morado)
                 .overlay(alignment: .topTrailing) { BotonResolver(partida: partida) }
-            ContenidoEjercicio(partida: partida, bloqueado: respuesta != nil)
+            ContenidoEjercicio(partida: partida, bloqueado: respuesta != nil, examen: true)
             VStack(alignment: .leading, spacing: 10) {
                 if let respuesta {
                     Text(!respuesta.bien ? "Todavía no, y ya sabemos por qué" : avance.reparada(pieza.rawValue) ? "¡Pieza reparada!" : "¡Correcto! Falta uno más").font(.titulo(23)).accessibilityAddTraits(.isHeader)

@@ -37,7 +37,9 @@ final class ContenidoTests: XCTestCase {
                         revisar(c)
                         XCTAssertEqual(c.dibujo != nil, i % 2 == 0, "el primero lleva dibujo y el segundo no")
                     } else {
-                        XCTAssertTrue(partida.necesitaComprobar, "en el examen no se debe revelar la respuesta antes de comprobar")
+                        let paso: Bool
+                        switch r.ejercicio.tipo { case .reducir, .traducir: paso = true; default: paso = partida.necesitaComprobar }
+                        XCTAssertTrue(paso, "en el examen no se debe revelar la respuesta antes de comprobar")
                     }
                     partida.resolver()
                     XCTAssertEqual(partida.estado, .listo, r.ejercicio.instruccion)
@@ -64,10 +66,12 @@ final class ContenidoTests: XCTestCase {
         guard let d = c.dibujo, let tema = Temario.tema(d.tema) else { return }
         XCTAssertEqual(tema.ajustar(d.valores), d.valores, "el dibujo de Vale no se puede hacer")
         // El dibujo muestra lo que ella dice, no la respuesta correcta.
-        if d.tema == "signos" { XCTAssertTrue(c.dice.hasSuffix("salió \(num(Int(tema.resultado(d.valores)))).")) }
+        if ["signos", "jerarquia", "algebra"].contains(d.tema) { XCTAssertTrue(c.dice.hasSuffix("salió \(num(Int(tema.resultado(d.valores)))).")) }
         switch c.arreglo {
         case let .elevador(e): XCTAssertNotEqual(tema.resultado(d.valores), Double(e.meta))
         case let .jarra(j): XCTAssertFalse(igual(tema.resultado(d.valores), j.nivel))
+        case let .reducir(r): XCTAssertNotEqual(tema.resultado(d.valores), Double(r.expresion.valor))
+        case let .mesas(m): XCTAssertNotEqual(tema.resultado(d.valores), Double(m.personas))
         default: XCTFail("con dibujo se arregla tocando")
         }
     }

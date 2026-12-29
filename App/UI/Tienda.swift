@@ -13,9 +13,12 @@ enum Pruebas {
     static let activas = ProcessInfo.processInfo.arguments.contains("-pruebas")
     /// «-con-pizarron» deja que el pizarrón se dibuje a su ritmo.
     static let quietas = activas && !ProcessInfo.processInfo.arguments.contains("-con-pizarron")
+    /// «-practicar» entra directo a los ejercicios de la clase.
+    static let practicar = activas && ProcessInfo.processInfo.arguments.contains("-practicar")
     #else
     static let activas = false
     static let quietas = false
+    static let practicar = false
     #endif
 }
 
@@ -69,6 +72,11 @@ final class Tienda {
         if argumentos.contains("-signos-aprobado") {
             (0..<4).forEach { inicial.terminar($0, de: "signos") }
             for pieza in 0..<3 { for _ in 0..<2 { inicial.responder(pieza: pieza, bien: true, repaso: 0, de: "signos") } }
+        }
+        // «-examen jerarquia» abre el examen de ese tema con sus clases terminadas.
+        if let i = argumentos.firstIndex(of: "-examen"), argumentos.count > i + 1 {
+            (0..<4).forEach { inicial.terminar($0, de: argumentos[i + 1]) }
+            ruta = [.tema(argumentos[i + 1]), .examen(argumentos[i + 1])]
         }
         progreso = inicial
         // «-ir signos 1» abre directamente esa clase.

@@ -7,7 +7,7 @@ struct LeccionView: View {
     let tema: any Tema
     let indice: Int
     @Environment(Tienda.self) private var tienda
-    @State private var fase = Fase.portada
+    @State private var fase = Pruebas.practicar ? Fase.ejercicio(0) : .portada
     /// Hasta qué ejercicio llegó, para volver ahí si regresa a ver la clase.
     @State private var pendiente = 0
 

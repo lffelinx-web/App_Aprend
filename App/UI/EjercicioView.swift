@@ -108,6 +108,7 @@ struct ContenidoEjercicio: View {
     /// Dibujo de ayuda que aparece si se equivoca. En el examen no hay.
     var apunte: Apunte?
     var bloqueado = false
+    var examen = false
 
     private var ayuda: Apunte? { partida.estado == .casi ? apunte : nil }
 
@@ -120,6 +121,11 @@ struct ContenidoEjercicio: View {
             case .comparar(let pares): CompararTactil(pares: pares, ayuda: ayuda, partida: $partida)
             case .elegir(let opciones, let correcta): ElegirTactil(opciones: opciones, correcta: correcta, ayuda: ayuda, partida: $partida)
             case .escribir(let cuentas): EscribirTactil(cuentas: cuentas, teclado: !bloqueado, partida: $partida)
+            case .reducir(let r): ReducirTactil(reduccion: r, partida: $partida)
+            case .mesas(let m): MesasTactil(mesas: m, partida: $partida)
+            case .regla(let r): ReglaTactil(regla: r, examen: examen, partida: $partida)
+            case .caja(let c): CajaTactil(caja: c, partida: $partida)
+            case .traducir(let t): TraducirTactil(traduccion: t, partida: $partida)
             case .corregir(let c): CorregirTactil(correccion: c, partida: $partida)
             }
         }

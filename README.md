@@ -16,7 +16,10 @@ Está hecha en SwiftUI, sin dependencias externas. Funciona sin conexión, no pi
 |---|---|---|
 | 1.º · 1. Números con signo | Un elevador con globos y pesas | Listo |
 | 1.º · 2. Fracciones y decimales | Una jarra de 1 litro que se parte y se llena | Listo |
-| Los otros 34 | | En preparación |
+| 1.º · 3. Operaciones y jerarquía | Una panadería con conchas sueltas y charolas | Listo |
+| 1.º · 4. Sucesiones | Mesas de fiesta que se juntan en fila | Listo |
+| 1.º · 5. Del español al álgebra | Cajas que guardan un número y fichas sueltas | Listo |
+| Los otros 31 | | En preparación |
 
 ## Estructura
 
@@ -34,7 +37,7 @@ Para agregar un tema: escribir su archivo y sus 4 clases en `App/Core/Temas` sig
 
 ## Compilación
 
-El proyecto se genera con XcodeGen y se compila en GitHub Actions sobre macOS, sin necesidad de una Mac propia. Cada subida corre las pruebas y deja un IPA sin firmar. Las pantallas de la última versión se ven en la [rama `capturas`](../../tree/capturas).
+El proyecto se genera con XcodeGen y se compila en GitHub Actions sobre macOS, sin necesidad de una Mac propia. Cada subida corre las pruebas y deja un IPA sin firmar. Las ramas de trabajo recorren además todas las clases, así que un cambio pasa a `main` cuando su rama ya terminó bien. Las pantallas de la última versión se ven en la [rama `capturas`](../../tree/capturas).
 
 El proyecto, el identificador y el repositorio conservan el nombre interno `Aprend`. En una Mac: `brew install xcodegen && xcodegen generate && open Aprend.xcodeproj`. El núcleo también se prueba sin Xcode con `swift test`.
 

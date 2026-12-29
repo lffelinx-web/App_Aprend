@@ -45,4 +45,9 @@ Gis habla corto, no dice «mal» sino «casi», y siempre señala qué paso revi
 | `comparar` | Elegir <, > o = |
 | `elegir` | Una de tres respuestas |
 | `escribir` | Resolver sin dibujo, con teclado |
+| `reducir` | Tocar los signos de una cuenta en el orden correcto |
+| `mesas` | Juntar mesas hasta que quepan todos |
+| `regla` | Armar «lugar × 2 + 2» con dos perillas |
+| `caja` | Buscar qué número va en la caja |
+| `traducir` | Cambiar cada parte de una frase por su símbolo |
 | `corregir` | Encontrar el error de Vale y arreglarlo |

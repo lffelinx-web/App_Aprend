@@ -1,20 +1,20 @@
 import XCTest
 
-/// Recorre la app como lo haría un alumno y guarda capturas de cada pantalla.
-final class RecorridoTests: XCTestCase {
-    private var app: XCUIApplication!
+/// Lo que comparten las pruebas que tocan la pantalla.
+class PruebaDePantalla: XCTestCase {
+    var app: XCUIApplication!
 
     override func setUp() {
         continueAfterFailure = false
         app = XCUIApplication()
     }
 
-    private func abrir(_ argumentos: String...) {
+    func abrir(_ argumentos: String...) {
         app.launchArguments = ["-pruebas"] + argumentos
         app.launch()
     }
 
-    private func captura(_ nombre: String) {
+    func captura(_ nombre: String) {
         Thread.sleep(forTimeInterval: 0.5)
         let c = XCTAttachment(screenshot: app.screenshot())
         c.name = nombre
@@ -22,16 +22,19 @@ final class RecorridoTests: XCTestCase {
         add(c)
     }
 
-    private func tocar(_ texto: String, veces: Int = 1) {
+    func tocar(_ texto: String, veces: Int = 1) {
         let boton = app.buttons[texto].firstMatch
         XCTAssertTrue(boton.waitForExistence(timeout: 20), "No aparece «\(texto)»")
         for _ in 0..<veces { boton.tap() }
     }
 
-    private func aparece(_ texto: String) {
+    func aparece(_ texto: String) {
         XCTAssertTrue(app.staticTexts[texto].firstMatch.waitForExistence(timeout: 20), "No aparece «\(texto)»")
     }
+}
 
+/// Recorre la app como lo haría un alumno y guarda capturas de cada pantalla.
+final class RecorridoTests: PruebaDePantalla {
     /// La primera clase, tocando todo como un alumno.
     func testClaseConGis() {
         abrir()
@@ -151,39 +154,70 @@ final class RecorridoTests: XCTestCase {
         add(inicio)
     }
 
-    private func recorrer(_ tema: String, _ clases: ClosedRange<Int>, desde numero: Int) {
-        for clase in clases {
-            abrir("-signos-aprobado", "-ir", tema, "\(clase)")
-            tocar("Empezar la clase")
-            var paso = 1
-            while !app.buttons["resolver"].exists, paso < 20 {
-                if app.buttons["correcta"].exists { tocar("correcta") }
-                captura("\(numero + clase)-\(tema)-\(clase + 1)-paso-\(paso < 10 ? "0" : "")\(paso)")
-                let boton = ["Seguir", "¿Tiene razón?", "Explícame", "¿Se vale?", "¡A practicar!"].first { app.buttons[$0].exists }
-                XCTAssertNotNil(boton)
-                tocar(boton ?? "Seguir")
-                paso += 1
-            }
-            for ejercicio in 1...5 {
-                XCTAssertTrue(app.buttons["resolver"].waitForExistence(timeout: 20))
-                captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)")
-                if app.staticTexts["¿En qué se equivocó Vale?"].exists || app.otherElements["¿En qué se equivocó Vale?"].exists {
-                    XCTAssertTrue(app.buttons["Contó mal los pisos"].isHittable || app.buttons["Llenó partes de más"].isHittable)
-                    XCTAssertFalse(app.buttons["Seguir"].exists)
-                    tocar("correcta")
-                    captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)-arreglo")
-                }
-                tocar("resolver")
-                captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)-listo")
-                tocar("Seguir")
-            }
-            aparece("Tu apunte de hoy")
-            captura("\(numero + clase)-\(tema)-\(clase + 1)-z-apunte")
-        }
+    /// Los ejercicios de la 0.4, equivocándose y corrigiendo.
+    func testEjerciciosNuevosAMano() {
+        abrir("-practicar", "-ir", "jerarquia", "0")
+        tocar("Resolver el signo +")
+        aparece("Casi. Primero cuenta lo que hay en las charolas.")
+        captura("14-reducir-casi")
+        tocar("Resolver el signo ×")
+        tocar("Resolver el signo +")
+        aparece("¡14 conchas! Primero ×, después +.")
+        captura("14-reducir-listo")
+        tocar("Seguir")
+
+        abrir("-practicar", "-ir", "sucesiones", "0")
+        XCTAssertFalse(app.buttons["Comprobar"].isEnabled)
+        tocar("Juntar otra mesa")
+        tocar("Comprobar")
+        aparece("Casi. Tiene que haber justo una silla por persona.")
+        tocar("Juntar otra mesa")
+        tocar("Comprobar")
+        aparece("Con 3 mesas caben 8 personas.")
+        captura("15-mesas-listo")
+
+        abrir("-practicar", "-ir", "sucesiones", "2")
+        tocar("Subir lo que multiplica")
+        captura("16-regla-casi")
+        tocar("Subir lo que se suma", veces: 2)
+        tocar("Comprobar")
+        aparece("Lugar × 2 + 2: la regla de la fiesta.")
+
+        abrir("-practicar", "-ir", "algebra", "0")
+        tocar("Subir el número de la caja", veces: 4)
+        captura("17-caja")
+        tocar("Comprobar")
+        tocar("Seguir")
+
+        abrir("-practicar", "-ir", "algebra", "1")
+        tocar("𝑥")
+        aparece("Casi. Lee otra vez la parte marcada.")
+        ["2", "𝑥"].forEach { tocar($0) }
+        captura("18-traducir")
+        tocar("+ 3")
+        captura("18-traducir-listo")
+        tocar("Seguir")
     }
 
-    func testClasesDeSignos() { recorrer("signos", 1...3, desde: 30) }
-    func testClasesDeFracciones() { recorrer("fracciones", 0...3, desde: 40) }
+    /// Los exámenes de la 0.4, de principio a fin.
+    func testExamenesNuevos() {
+        for (i, (tema, final)) in [("jerarquia", "Panadería en orden"), ("sucesiones", "Fiesta lista"), ("algebra", "Traductor reparado")].enumerated() {
+            abrir("-examen", tema)
+            captura("6\(i)-examen-\(tema)-1")
+            tocar("Empezar")
+            for (pieza, siguiente) in [("arma", "Siguiente pieza: Corrige"), ("corrige", "Siguiente pieza: Explica"), ("explica", "Ver el resultado")] {
+                for vez in 1...2 {
+                    if pieza != "arma" { XCTAssertTrue(app.buttons["correcta"].firstMatch.waitForExistence(timeout: 20)) }
+                    captura("6\(i)-examen-\(tema)-\(pieza)-\(vez)")
+                    if pieza != "arma" { tocar("correcta") }
+                    if pieza != "explica" { tocar("resolver") }
+                    if vez == 2 || pieza == "explica" { captura("6\(i)-examen-\(tema)-\(pieza)-\(vez)-listo") }
+                    tocar(vez == 1 ? "Otro ejercicio" : siguiente)
+                }
+            }
+            aparece(final)
+        }
+    }
 
     func testExamenAbreElSiguienteTema() {
         abrir("-clases-signos")
