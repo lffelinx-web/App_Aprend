@@ -161,7 +161,7 @@ struct Perilla: View {
     var body: some View {
         VStack(spacing: 6) {
             boton("plus", "Subir \(nombre)", 1)
-            Text("\(sinSigno ? abs(valor) : valor)")
+            Text(num(sinSigno ? abs(valor) : valor))
                 .font(.titulo(38, .largeTitle))
                 .contentTransition(.numericText())
                 .frame(width: 74, height: 62)

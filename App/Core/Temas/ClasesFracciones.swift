@@ -127,7 +127,7 @@ extension Leccion {
                       guia: "Está partida en 6. ¿Cuántas partes son la mitad?", casi: "Casi. La mitad de 6 partes son 3.", bien: "3/6 = 1/2. El mismo nivel con otro nombre."),
             Ejercicio(instruccion: "Llena la mitad sin usar 2 partes", tipo: .jarra(Jarra(libreDesde: 3, meta: 1, de: 2, exacta: false, evita: 2)),
                       guia: "Cambia el número de partes hasta que se pueda.", casi: "Casi. ¿Con cuántas partes puedes llenar justo la mitad?", bien: "¡Eso! Es otra fracción que vale 1/2."),
-            Ejercicio(instruccion: "¿Qué signo va en medio?", tipo: .comparar([Par(.init(1, entre: 5), .init(1, entre: 2)), Par(.init(3, entre: 4), .init(1, entre: 4)), Par(.init(2, entre: 4), .init(1, entre: 2))]),
+            Ejercicio(instruccion: "¿Qué signo va en medio?", tipo: .comparar([Par(.init(1, entre: 5), .init(1, entre: 2)), Par(.init(1, entre: 3), .init(1, entre: 6)), Par(.init(2, entre: 4), .init(1, entre: 2))]),
                       guia: "Imagina las barras: ¿cuál llega más lejos?", casi: "Casi. Fíjate en el tamaño de cada pedazo.", bien: "¡Muy bien! La última era un empate."),
             Ejercicio(instruccion: "Ordénalas de menor a mayor", tipo: .ordenar([.init(1, entre: 3), .init(1, entre: 10), .init(1, entre: 2), .init(1, entre: 6)]),
                       guia: "Todas toman 1 pedazo. ¿Cuál es el más chico?", casi: "Casi. El pedazo más chico es el que tiene más partes.", bien: "1/10, 1/6, 1/3 y 1/2: menos partes, más grande."),
@@ -143,7 +143,7 @@ extension Leccion {
             descripcion: "Un medio, dos cuartos y cuatro octavos valen lo mismo.",
             ideas: [.init(titulo: "Más partes, pedazos más chicos.", detalle: "1/3 > 1/4"), .init(titulo: "Multiplica igual arriba y abajo.", detalle: "1/2 = 4/8")],
             errorComun: "Pensar que 1/8 es mayor que 1/4 porque 8 es mayor que 4."),
-        sigue: "Sigue: ¿por qué 3/4 es lo mismo que 0.75?")
+        sigue: "Sigue: ¿y si cambian los dos números?")
 
     // MARK: Dibujos
 

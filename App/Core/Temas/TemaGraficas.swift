@@ -32,7 +32,9 @@ struct TemaGraficas: Tema {
         return "\(Recta(sube: v[.sube]!, empieza: v[.empieza]!).texto)"
     }
 
-    let clases: [Leccion] = [Leccion.dondeEsta, Leccion.deLaTablaALaRecta, Leccion.queTanRapidoSube, Leccion.dondeEmpieza]
+    let clases: [Leccion] = [Leccion.dondeEsta, Leccion.elMapaCompleto, Leccion.deLaTablaALaRecta, Leccion.dosLetras, Leccion.leerUnaGrafica,
+                             Leccion.queTanRapidoSube, Leccion.dondeEmpieza, Leccion.esProporcionalONo, Leccion.rectasQueBajan]
+    let crecimientos = [9: [0, 2, 5, 6]]
     let misionesDeCadaClase: [Set<Int>] = []
     let claseDeCadaRepaso: [Int] = []
 
@@ -41,8 +43,8 @@ struct TemaGraficas: Tema {
         acciones: ["Dibuja y calcula", "El error de Vale", "La duda de Vale"],
         logro: "ubicas puntos, dibujas rectas y sabes qué dice cada número.",
         arma: armar,
-        corrige: { otroDistinto($0 == 0 ? [cambioElOrden, cambioLosNumeros] : [olvidoElSolo, confundioEmpezar, leyoAlReves], de: $1) { $0.clase } },
-        explica: { otroDistinto([mismoPunto, ganaSiempre, esProporcional], de: $0) { $0.clase } })
+        corrige: { otroDistinto($0 == 0 ? [cambioElOrden, cambioLosNumeros] : [olvidoElSolo, confundioEmpezar, leyoAlReves, sumoAlBajar], de: $1) { $0.clase } },
+        explica: { otroDistinto([mismoPunto, ganaSiempre, esProporcional, bajaPositiva], de: $0) { $0.clase } })
 
     /// Una recta que cabe en la cuadrícula y en la que no se confunden sus dos números.
     private static func otraRecta() -> Recta {
@@ -58,21 +60,34 @@ struct TemaGraficas: Tema {
 
     private static func armar(_ aciertos: Int) -> Reactivo {
         if aciertos == 0 {
-            if Bool.random() {
+            switch Int.random(in: 0..<4) {
+            case 0:
+                // Una recta que baja.
+                let baja = Int.random(in: 1...2), r = Recta(sube: -baja, empieza: Int.random(in: 6...9))
+                return Reactivo(
+                    ejercicio: Ejercicio(instruccion: "Haz la recta que pasa por los puntos", tipo: .recta(r), guia: "Mueve los dos números y comprueba.", casi: "Todavía no.", bien: "¡Correcto!"),
+                    porque: "Empieza en \(r.empieza) y en cada paso baja \(baja): \(r.texto).", repaso: 8)
+            case 1:
+                let p = Punto(-Int.random(in: 1...4), Bool.random() ? Int.random(in: 1...4) : -Int.random(in: 1...4))
+                return Reactivo(
+                    ejercicio: Ejercicio(instruccion: "Toca el punto \(p.texto)", tipo: .plano(Plano(rango: Plano.completo, puntos: [p])), guia: "Primero de lado; luego, arriba o abajo.", casi: "Todavía no.", bien: "¡Correcto!"),
+                    porque: "\(-p.x) a la izquierda y \(abs(p.y)) hacia \(p.y > 0 ? "arriba" : "abajo").", repaso: 1)
+            case 2:
                 let r = otraRecta()
                 return Reactivo(
                     ejercicio: Ejercicio(instruccion: "Haz la recta que pasa por los puntos", tipo: .recta(r), guia: "Mueve los dos números y comprueba.", casi: "Todavía no.", bien: "¡Correcto!"),
-                    porque: "Empieza en \(r.empieza) y en cada paso sube \(r.sube): \(r.texto).", repaso: 3)
+                    porque: "Empieza en \(r.empieza) y en cada paso sube \(r.sube): \(r.texto).", repaso: 6)
+            default: break
             }
             let r = Recta(sube: .random(in: 1...2), empieza: .random(in: 1...2)), xs = [0, 1, 3]
             return Reactivo(
                 ejercicio: Ejercicio(instruccion: "Toca los puntos de \(r.texto)", tipo: .plano(Plano(puntos: xs.map { Punto($0, r.y($0)) }, tabla: true)), guia: "Primero 𝒙, luego y.", casi: "Todavía no.", bien: "¡Correcto!"),
-                porque: "Los puntos son \(xs.map { Punto($0, r.y($0)).texto }.joined(separator: ", ")).", repaso: 1)
+                porque: "Los puntos son \(xs.map { Punto($0, r.y($0)).texto }.joined(separator: ", ")).", repaso: 3)
         }
         let r = Recta(sube: .random(in: 2...6), empieza: .random(in: 7...10)), x = Int.random(in: 3...6)
         return Reactivo(
             ejercicio: Ejercicio(instruccion: "Lee la regla: \(r.texto)", tipo: .escribir([Cuenta("Empieza en:", r.empieza), Cuenta("Si 𝒙 = \(x), y =", r.y(x))]), guia: "Un número va con la 𝒙 y el otro va solo.", casi: "Todavía no.", bien: "¡Correcto!"),
-            porque: "El \(r.empieza) va solo: ahí empieza. Y \(r.sube) × \(x) + \(r.empieza) = \(r.y(x)).", repaso: 3)
+            porque: "El \(r.empieza) va solo: ahí empieza. Y \(r.sube) × \(x) + \(r.empieza) = \(r.y(x)).", repaso: 6)
     }
 
     // MARK: Corrige
@@ -96,25 +111,31 @@ struct TemaGraficas: Tema {
     private static func cambioLosNumeros() -> Reactivo {
         let par = [(1, 2), (1, 3), (2, 1), (2, 3), (3, 1), (3, 2)].randomElement()!, r = Recta(sube: par.0, empieza: par.1)
         return vale("numeros", dice: "Dibujé \(r.texto) y me quedó así.", dibujo: recta(r.empieza, r.sube), error: "Cambió los dos números", otras: ["Se le olvidó el \(r.empieza)", "La dibujó acostada"],
-                    arregla: r.texto, .recta(r), porque: "El \(r.empieza) dice dónde empieza, y sube \(r.sube) en cada paso.", repaso: 3)
+                    arregla: r.texto, .recta(r), porque: "El \(r.empieza) dice dónde empieza, y sube \(r.sube) en cada paso.", repaso: 6)
     }
 
     private static func olvidoElSolo() -> Reactivo {
         let r = otraRecta(), x = Int.random(in: 4...8)
         return vale("solo", dice: "En \(r.texto), con 𝒙 = \(x), me salió y = \(r.sube * x).", error: "Se le olvidó sumar el \(r.empieza)", otras: ["Cambió los dos números", "Sumó dos veces el \(r.empieza)"],
-                    arregla: r.texto, .escribir([Cuenta("Si 𝒙 = \(x), y =", r.y(x))]), porque: "\(r.sube) × \(x) = \(r.sube * x), y falta sumar \(r.empieza): \(r.y(x)).", repaso: 3)
+                    arregla: r.texto, .escribir([Cuenta("Si 𝒙 = \(x), y =", r.y(x))]), porque: "\(r.sube) × \(x) = \(r.sube * x), y falta sumar \(r.empieza): \(r.y(x)).", repaso: 6)
     }
 
     private static func confundioEmpezar() -> Reactivo {
         let sube = Int.random(in: 2...6), r = Recta(sube: sube, empieza: (1...9).filter { $0 != sube }.randomElement()!)
         return vale("empezar", dice: "Dije que la recta \(r.texto) empieza en \(r.sube).", error: "Dijo lo que sube, no dónde empieza", otras: ["Sumó los dos números", "Leyó la recta al revés"],
-                    arregla: r.texto, .escribir([Cuenta("Empieza en:", r.empieza)]), porque: "El \(r.sube) va con la 𝒙: es lo que sube. Empieza en el que va solo: \(r.empieza).", repaso: 3)
+                    arregla: r.texto, .escribir([Cuenta("Empieza en:", r.empieza)]), porque: "El \(r.sube) va con la 𝒙: es lo que sube. Empieza en el que va solo: \(r.empieza).", repaso: 6)
     }
 
     private static func leyoAlReves() -> Reactivo {
         let p = otroPunto()
         return vale("alreves", dice: "En el punto \(p.texto) dije que 𝒙 vale \(p.y).", error: "Leyó el segundo número", otras: ["Sumó los dos números", "Contó un lugar de más"],
                     arregla: "el punto \(p.texto)", .escribir([Cuenta("𝒙 =", p.x), Cuenta("y =", p.y)]), porque: "Primero va la 𝒙, que es \(p.x), y luego la y, que es \(p.y).", repaso: 0)
+    }
+
+    private static func sumoAlBajar() -> Reactivo {
+        let k = Int.random(in: 2...4), x = Int.random(in: 2...4), b = k * x + Int.random(in: 1...8)
+        return vale("bajar", dice: "En y = \(b) − \(k)𝒙, con 𝒙 = \(x), me salió y = \(b + k * x).", error: "Sumó en vez de restar", otras: ["Cambió los dos números", "Se le olvidó el \(b)"],
+                    arregla: "y = \(b) − \(k)𝒙", .escribir([Cuenta("Si 𝒙 = \(x), y =", b - k * x)]), porque: "\(k) × \(x) = \(k * x), y se quita: \(b) − \(k * x) = \(b - k * x).", repaso: 8)
     }
 
     // MARK: Explica
@@ -131,7 +152,7 @@ struct TemaGraficas: Tema {
         .explica("gana", dice: "La recta que empieza más arriba es la que sube más rápido.",
                  correcta: "No: empezar arriba y subir rápido son cosas distintas.",
                  otras: ["Sí: si ya va ganando, siempre va a ganar.", "No: la que empieza más abajo siempre sube más rápido."],
-                 muestra: recta(1, 4), porque: "y = 𝒙 + 4 empieza en 4, pero solo sube 1 en cada paso. y = 3𝒙 la alcanza.", repaso: 3)
+                 muestra: recta(1, 4), porque: "y = 𝒙 + 4 empieza en 4, pero solo sube 1 en cada paso. y = 3𝒙 la alcanza.", repaso: 6)
     }
 
     private static func esProporcional() -> Pregunta {
@@ -139,6 +160,14 @@ struct TemaGraficas: Tema {
         return .explica("proporcional", dice: "\(r.texto) es proporcional, porque su gráfica es una recta.",
                         correcta: "No: también tendría que pasar por el cero.",
                         otras: ["Sí: todas las rectas son proporcionales.", "No: las rectas nunca son proporcionales."],
-                        muestra: recta(r.sube, r.empieza), porque: "Empieza en \(r.empieza), no en cero. Por eso el doble de 𝒙 no da el doble de y.", repaso: 3)
+                        muestra: recta(r.sube, r.empieza), porque: "Empieza en \(r.empieza), no en cero. Por eso el doble de 𝒙 no da el doble de y.", repaso: 7)
+    }
+
+    private static func bajaPositiva() -> Pregunta {
+        let k = Int.random(in: 2...4), b = Int.random(in: 6...9)
+        return .explica("pendiente", dice: "La recta y = \(b) − \(k)𝒙 tiene pendiente \(k), porque lleva un \(k) junto a la 𝒙.",
+                        correcta: "No: en cada paso baja \(k), así que su pendiente es −\(k).",
+                        otras: ["Sí: el signo no cuenta en la pendiente.", "No: su pendiente es \(b), porque ahí empieza."],
+                        muestra: nil, porque: "Empieza en \(b), y con 𝒙 = 1 ya va en \(b - k). Si baja, la pendiente es negativa.", repaso: 8)
     }
 }

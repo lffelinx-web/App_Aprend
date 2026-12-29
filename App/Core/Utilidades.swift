@@ -10,6 +10,7 @@ func plural(_ cantidad: Int, _ palabra: String) -> String {
 
 /// Decimal exacto si termina en 3 cifras o menos; si no, lo corta y pone puntos: 1/3 → 0.333…
 func decimal(_ x: Double) -> String {
+    if x < 0 { return "−" + decimal(-x) }
     let miles = Int((x * 1000).rounded())
     let exacto = abs(x * 1000 - Double(miles)) < 1e-9
     let cortado = exacto ? miles : Int((x * 1000).rounded(.down))

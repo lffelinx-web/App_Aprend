@@ -56,6 +56,9 @@ final class ExperimentosTests: XCTestCase {
         XCTAssertEqual(Regla(por: 3, mas: -1).lista, [2, 5, 8, 11])
         XCTAssertEqual(Regla(por: 3, mas: -1).texto, "lugar × 3 − 1")
         XCTAssertEqual(Regla(por: 7, mas: 0).texto, "lugar × 7")
+        XCTAssertEqual(Recta(sube: -2, empieza: 8).texto, "y = −2𝒙 + 8")
+        XCTAssertEqual(Recta(sube: -1, empieza: 6).texto, "y = −𝒙 + 6")
+        XCTAssertEqual(Recta(sube: -2, empieza: 8).puntos.count, 5)
         XCTAssertEqual(Caja(veces: 2, mas: 3, meta: 13).numero, 5)
         XCTAssertEqual(Caja(veces: 2, mas: 3, meta: 13).cuenta(4), "2 × 4 + 3 = 11")
     }

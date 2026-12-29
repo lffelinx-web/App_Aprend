@@ -221,7 +221,7 @@ final class RecorridoTests: PruebaDePantalla {
 
     /// La división paso a paso y las barras de más de un entero.
     func testCasitaYBarrasAMano() {
-        abrir("-practicar", "-ir", "fracciones", "2")
+        abrir("-practicar", "-ir", "fracciones", "3")
         tocar("Pedazo 4 de la barra 1")
         tocar("Comprobar")
         aparece("Casi. Cuenta los pedazos: deben ser 7.")
@@ -230,7 +230,7 @@ final class RecorridoTests: PruebaDePantalla {
         tocar("Comprobar")
         aparece("Una barra completa y 3 pedazos más.")
 
-        abrir("-practicar", "-ir", "fracciones", "6")
+        abrir("-practicar", "-ir", "fracciones", "7")
         tocar("5 ÷ 8")
         tocar("Seguir")
         aparece("¿Cuántas veces cabe el 4 en 30?")
@@ -287,7 +287,23 @@ final class RecorridoTests: PruebaDePantalla {
         tocar("(3, 5)")
         aparece("3 a la derecha y 5 arriba.")
 
-        abrir("-practicar", "-ir", "graficas", "3")
+        abrir("-practicar", "-ir", "graficas", "4")
+        tocar("(2, 6)")
+        aparece("Casi. Desde el 2, sube derechito hasta la línea.")
+        captura("19-leer-casi")
+        tocar("(2, 4)")
+        aparece("En el minuto 2 lleva 4 cuadras.")
+
+        abrir("-practicar", "-ir", "graficas", "8")
+        tocar("Subir el inicio de la recta", veces: 8)
+        tocar("Bajar lo que sube la recta")
+        captura("19-recta-baja-casi")
+        tocar("Bajar lo que sube la recta")
+        tocar("Comprobar")
+        aparece("y = −2𝒙 + 8: empieza en 8 y baja 2.")
+        captura("19-recta-baja-listo")
+
+        abrir("-practicar", "-ir", "graficas", "6")
         tocar("Subir el inicio de la recta", veces: 3)
         tocar("Subir lo que sube la recta")
         captura("19-recta-casi")

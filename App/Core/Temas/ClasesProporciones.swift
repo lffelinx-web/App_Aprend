@@ -1,6 +1,6 @@
 import Foundation
 
-// Proporciones y porcentajes, clases 1 a 4.
+// Proporciones y porcentajes: crecer juntas, el valor de uno, de cada cien y los descuentos. Las demás están en ClasesProporcionesNuevas.swift.
 extension Leccion {
     static let crecenJuntas = Leccion(
         titulo: "Crecen juntas",
@@ -47,15 +47,15 @@ extension Leccion {
                       guia: "Si una se duplica, ¿la otra también?", casi: "Casi. Piensa qué pasa si una se duplica.", bien: "El doble de kilos cuesta el doble."),
             Ejercicio(instruccion: "3 jugos cuestan $24", tipo: .escribir([Cuenta("6 jugos: $", 48), Cuenta("9 jugos: $", 72), Cuenta("30 jugos: $", 240)]),
                       guia: "6 es el doble de 3.", casi: "Casi. ¿Cuántas veces cabe 3?", bien: "$48, $72 y $240."),
-            Ejercicio(instruccion: "2 tazas de arroz llevan 4 de agua", tipo: .escribir([Cuenta("Para 4 de arroz:", 8), Cuenta("Para 6 de arroz:", 12), Cuenta("Para 1 de arroz:", 2)]),
-                      guia: "¿Cuántas tazas de agua? Multiplica las dos por lo mismo.", casi: "Casi. Si el arroz se duplica, el agua también.", bien: "¡Listo! 8, 12 y 2 tazas de agua."),
+            Ejercicio(instruccion: "2 tazas de arroz llevan 4 de agua", tipo: .escribir([Cuenta("Para 4 de arroz:", 8), Cuenta("Para 6 de arroz:", 12), Cuenta("Para 10 de arroz:", 20)]),
+                      guia: "¿Cuántas tazas de agua? Multiplica las dos por lo mismo.", casi: "Casi. Si el arroz se duplica, el agua también.", bien: "¡Listo! 8, 12 y 20 tazas de agua."),
         ],
         apunte: Apunte(
             trazos: [.texto("2 kg", 96, 50, 34), .texto("$30", 238, 50, 34), .texto("6 kg", 96, 116, 34, .amarillo), .texto("$90", 238, 116, 34, .amarillo), .flecha(40, 40, 40, 108, .rosa), .texto("× 3", 292, 84, 30, .rosa), .flecha(166, 104, 196, 104, .gis), .flecha(166, 38, 196, 38, .gis)],
             descripcion: "2 kilos cuestan 30 pesos. Por 3: 6 kilos cuestan 90.",
             ideas: [.init(titulo: "Si una se duplica, la otra también.", detalle: "2 kg, $30; 4 kg, $60"), .init(titulo: "Multiplica las dos por lo mismo.", detalle: "Por 3: 6 kg cuestan $90")],
             errorComun: "Sumar lo mismo en vez de multiplicar."),
-        sigue: "Sigue: ¿y si solo quieres una pieza?")
+        sigue: "Sigue: ¿y si quieres comprar menos?")
 
     static let elValorDeUno = Leccion(
         titulo: "El valor de uno",
@@ -165,12 +165,12 @@ extension Leccion {
             descripcion: "Una barra de 200 pesos en 10 partes. 3 partes son el 30 por ciento: 60 pesos.",
             ideas: [.init(titulo: "El 10 % es dividir entre 10.", detalle: "10 % de 200 = 20, y 30 % = 60"), .init(titulo: "50 % es la mitad; 25 %, un cuarto.", detalle: "50 % de 90 = 45")],
             errorComun: "Creer que 20 % siempre son 20 pesos."),
-        sigue: "Sigue: ¿conviene esa oferta?")
+        sigue: "Sigue: ¿y el 5 % o el 15 %?")
 
-    static let ofertasYAumentos = Leccion(
-        titulo: "Ofertas y aumentos",
+    static let losDescuentos = Leccion(
+        titulo: "Los descuentos",
         saludo: "Hoy vas a saber cuánto pagas de verdad en una oferta.",
-        promesa: "Vas a calcular precios con descuento y con aumento.",
+        promesa: "Vas a calcular cuánto te quitan y cuánto pagas.",
         idea: "Si quitan el 20 %, pagas el 80 %.",
         pasos: [
             Paso(frases: [
@@ -184,8 +184,8 @@ extension Leccion {
                 Frase("El atajo: si quitan 20, *pago el 80 %*.", [.texto("100 % - 20 %", 171, 150, 52), .texto("= 80 %", 171, 250, 78, .amarillo, en: 0.6)], ve: "100 por ciento menos 20 por ciento = 80 por ciento."),
             ]),
             Paso(frases: [
-                Frase("Si suben el 20 %, *se suma*.", [Trazo.texto("$500", 80, 150, 54).comoFijo, .texto("+ $100", 226, 150, 54, .amarillo, en: 0.6)], ve: "500 pesos más 100 pesos."),
-                Frase("Ahora cuestan ~600~: el 120 % de antes.", [.texto("$600", 171, 280, 84, .rosa)], ve: "600 pesos."),
+                Frase("Con *15 %* es igual. De $200 me quitan ~30~…", [Trazo.texto("15 % de 200", 171, 110, 52).comoFijo, .texto("= 30", 171, 180, 60, .rosa, en: 0.6)], ve: "15 por ciento de 200 = 30."),
+                Frase("…y pago *lo que queda*: 170.", [.texto("200 - 30 = 170", 171, 300, 52, .amarillo)], ve: "200 − 30 = 170."),
             ]),
             Paso(frases: [
                 Frase("Con *30 % de descuento*, ¿qué porcentaje pagas? Tócalo.", juntar(
@@ -195,11 +195,11 @@ extension Leccion {
                  toque: .init(lugares: [(250, 162), (250, 246), (250, 330)], correcto: 1, marca: "sí",
                               bien: "¡Eso! 100 menos 30 son 70: pagas el 70 %.", casi: "Casi. Quítale el 30 al 100.")),
             Paso(voz: .vale, frases: [
-                Frase("Si sube 10 % y luego baja 10 %, queda igual, ¿no?", [.texto("+ 10 %", 171, 160, 66), .texto("- 10 %", 171, 270, 66, .rosa, en: 0.5)], ve: "Más 10 por ciento. Menos 10 por ciento."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+                Frase("El 20 % de 500 son 100. ¡Entonces pago 100!", [.texto("20 % de 500", 171, 160, 54), .texto("¿pago $100?", 171, 280, 56, .rosa, en: 0.6)], ve: "20 por ciento de 500. ¿Pago 100 pesos?"),
+            ], cara: .sorpresa, pose: .baja, boton: "¿Tiene razón?"),
             Paso(frases: [
-                Frase("Con 100 pesos: sube 10 y queda en *110*.", [.texto("100 + 10 = 110", 171, 130, 50, .amarillo)], ve: "100 + 10 = 110."),
-                Frase("Ahora el 10 % ~es de 110~: son 11, y queda en 99.", [.texto("110 - 11 = 99", 171, 280, 50, .rosa)], ve: "110 − 11 = 99."),
+                Frase("Esos 100 son ~lo que te quitan~.", [.texto("quitan: $100", 171, 130, 54, .rosa)], ve: "Quitan: 100 pesos."),
+                Frase("Pagas *lo que queda*: 500 menos 100, 400.", [.texto("pagas: $400", 171, 260, 58, .amarillo), .texto("500 - 100", 171, 330, 46, en: 0.5)], ve: "Pagas: 400 pesos. 500 − 100."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [
@@ -213,15 +213,15 @@ extension Leccion {
                       guia: "Todo es el 100 %.", casi: "Casi. Quítale 15 al 100.", bien: "100 menos 15 son 85."),
             Ejercicio(instruccion: "Mochila de $300, con 20 % menos", tipo: .escribir([Cuenta("Te quitan: $", 60), Cuenta("Pagas: $", 240)]),
                       guia: "Primero, cuánto es el 20 % de 300.", casi: "Casi. El 10 % de 300 son 30.", bien: "Te quitan $60 y pagas $240."),
-            Ejercicio(instruccion: "Un boleto de $80 sube 25 %", tipo: .escribir([Cuenta("Aumenta: $", 20), Cuenta("Ahora cuesta: $", 100)]),
-                      guia: "25 % es la cuarta parte.", casi: "Casi. Calcula la cuarta parte y súmala.", bien: "¡Listo! Ya puedes con el examen."),
+            Ejercicio(instruccion: "Con descuento, ¿cuánto pagas?", tipo: .escribir([Cuenta("$80, menos 50 %: $", 40), Cuenta("$200, menos 15 %: $", 170), Cuenta("$60, menos 10 %: $", 54)]),
+                      guia: "Primero cuánto quitan; luego, réstalo.", casi: "Casi. Escribe lo que pagas, no lo que te quitan.", bien: "¡Listo! Ya sabes cuánto pagas de verdad."),
         ],
         apunte: Apunte(
-            trazos: [.texto("- 20 %", 66, 52, 34, .rosa), .flecha(124, 42, 148, 42, .gis), .texto("pagas 80 %", 240, 52, 30, .rosa), .texto("+ 20 %", 66, 114, 34, .amarillo), .flecha(124, 104, 148, 104, .gis), .texto("pagas 120 %", 242, 114, 30, .amarillo)],
-            descripcion: "Con 20 por ciento menos pagas el 80. Con 20 por ciento más, el 120.",
-            ideas: [.init(titulo: "Descuento: pagas lo que queda.", detalle: "Quitan 30 %: pagas el 70 %"), .init(titulo: "Aumento: se suma al precio.", detalle: "$80 + 25 % = 80 + 20 = $100")],
+            trazos: [.texto("$500 - 20 %", 167, 46, 40), .texto("quitan $100", 88, 98, 28, .rosa), .texto("pagas $400", 246, 98, 30, .amarillo), .texto("20 %", 88, 130, 24, .rosa), .texto("80 %", 246, 130, 24, .amarillo)],
+            descripcion: "500 pesos menos 20 por ciento: quitan 100 y pagas 400, el 80 por ciento.",
+            ideas: [.init(titulo: "Descuento: pagas lo que queda.", detalle: "Quitan 30 %: pagas el 70 %"), .init(titulo: "Primero cuánto quitan; luego, resta.", detalle: "15 % de 200 = 30, pagas 170")],
             errorComun: "Confundir lo que te quitan con lo que pagas."),
-        sigue: "Ya viste todo el tema. ¡Te espera el examen!")
+        sigue: "Sigue: ¿y si el precio sube?")
 
     // MARK: Dibujos
 

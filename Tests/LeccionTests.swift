@@ -103,6 +103,8 @@ final class LeccionTests: XCTestCase {
                 if case let .plano(plano) = e.tipo {
                     XCTAssertTrue(plano.puntos.allSatisfy { plano.rango.contains($0.x) && plano.rango.contains($0.y) }, "un punto no cabe en la cuadrícula")
                     XCTAssertEqual(Set(plano.puntos).count, plano.puntos.count)
+                    XCTAssertTrue(plano.camino.allSatisfy { plano.rango.contains($0.x) && plano.rango.contains($0.y) }, "la gráfica no cabe en la cuadrícula")
+                    if !plano.camino.isEmpty { XCTAssertTrue(plano.puntos.allSatisfy(plano.camino.contains), "el punto no está en la gráfica") }
                 }
                 if case let .recta(r) = e.tipo { XCTAssertGreaterThanOrEqual(r.puntos.count, 3, "se necesitan puntos para ver la recta") }
                 if case let .barra(b) = e.tipo { XCTAssertTrue((1...b.partes).contains(b.meta)) }

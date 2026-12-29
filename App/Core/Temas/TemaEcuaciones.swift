@@ -30,17 +30,19 @@ struct TemaEcuaciones: Tema {
         return "\(k == 1 ? "" : "\(k) × ")\(x)\(b == 0 ? "" : " + \(b)") = \(oculto ? "?" : num(Int(resultado(v))))"
     }
 
-    let clases: [Leccion] = [Leccion.laBalanza, Leccion.masDeUnaCaja, Leccion.deRegreso, Leccion.cajasEnLosDosLados]
+    let clases: [Leccion] = [Leccion.laBalanza, Leccion.masDeUnaCaja, Leccion.deRegreso, Leccion.deshacerUnaDivision, Leccion.dosPasosConResta,
+                             Leccion.cajasEnLosDosLados, Leccion.historiasConEquis, Leccion.respuestasInesperadas]
+    let crecimientos = [7: [0, 1, 2, 5]]
     let misionesDeCadaClase: [Set<Int>] = []
     let claseDeCadaRepaso: [Int] = []
 
     let examen = Examen(
         titulo: "La balanza chueca", roto: "La balanza perdió el equilibrio.", reparado: "Balanza en equilibrio",
-        acciones: ["Resuelve dos ecuaciones", "El error de Vale", "La duda de Vale"],
+        acciones: ["Resuelve las ecuaciones", "El error de Vale", "La duda de Vale"],
         logro: "resuelves ecuaciones, compruebas tu respuesta y explicas cada paso.",
         arma: armar,
-        corrige: { otroDistinto($0 == 0 ? [olvidoRepartir, sumoLasFichas] : [unSoloLado, restaMal, restoParaRepartir], de: $1) { $0.clase } },
-        explica: { otroDistinto([soloIzquierda, nadieSabe, quitarElTres], de: $0) { $0.clase } })
+        corrige: { otroDistinto($0 == 0 ? [olvidoRepartir, sumoLasFichas] : [unSoloLado, restaMal, restoParaRepartir, dividioOtraVez, volteoLaResta], de: $1) { $0.clase } },
+        explica: { otroDistinto([soloIzquierda, nadieSabe, quitarElTres, negativaEstaMal], de: $0) { $0.clase } })
 
     private static func armar(_ aciertos: Int) -> Reactivo {
         if aciertos == 0 {
@@ -53,13 +55,21 @@ struct TemaEcuaciones: Tema {
             let x = Int.random(in: 2...4), b = Int.random(in: 1...3), d = 2 * x + b
             return Reactivo(
                 ejercicio: Ejercicio(instruccion: "Deja sola una 𝒙", tipo: .balanza(Balanza(cajas: 3, fichas: b, igualA: d, cajasDerecha: 1)), guia: "Haz lo mismo de los dos lados.", casi: "Todavía no.", bien: "¡Correcto!"),
-                porque: "Quita una 𝒙 y \(b) de cada lado: 2𝒙 = \(2 * x). Reparte entre 2: 𝒙 = \(x).", repaso: 3)
+                porque: "Quita una 𝒙 y \(b) de cada lado: 2𝒙 = \(2 * x). Reparte entre 2: 𝒙 = \(x).", repaso: 5)
+        }
+        if Int.random(in: 0..<3) == 0 {
+            // Una con respuesta negativa y una división.
+            let t = Int.random(in: 1...5), b = t + Int.random(in: 2...6), n = Int.random(in: 2...5), m = Int.random(in: 3...9)
+            return Reactivo(
+                ejercicio: Ejercicio(instruccion: "¿Cuánto vale 𝒙?", tipo: .escribir([Cuenta("𝒙 + \(b) = \(t), 𝒙 =", t - b), Cuenta("𝒙 ÷ \(n) = \(m), 𝒙 =", n * m)]),
+                                     guia: "Usa la operación contraria.", casi: "Todavía no.", bien: "¡Correcto!"),
+                porque: "\(t) − \(b) = \(num(t - b)), y una división se deshace multiplicando: \(m) × \(n) = \(n * m).", repaso: 7)
         }
         let k = Int.random(in: 2...5), x = Int.random(in: 3...9), b = Int.random(in: 2...9), resta = Bool.random() && k * x > b, t = resta ? k * x - b : k * x + b
         return Reactivo(
             ejercicio: Ejercicio(instruccion: "Resuelve \(k)𝒙 \(resta ? "−" : "+") \(b) = \(t)", tipo: .escribir([Cuenta("\(k)𝒙 =", k * x), Cuenta("𝒙 =", x)]),
                                  guia: "Un paso por renglón.", casi: "Todavía no.", bien: "¡Correcto!"),
-            porque: "\(t) \(resta ? "+" : "−") \(b) = \(k * x), y \(k * x) ÷ \(k) = \(x).", repaso: resta ? 2 : 1)
+            porque: "\(t) \(resta ? "+" : "−") \(b) = \(k * x), y \(k * x) ÷ \(k) = \(x).", repaso: resta ? 4 : 1)
     }
 
     // MARK: Corrige
@@ -104,6 +114,18 @@ struct TemaEcuaciones: Tema {
                     arregla: "\(k)𝒙 = \(k * x)", .escribir([Cuenta("𝒙 =", x)]), porque: "\(k)𝒙 son \(k) cajas iguales: \(k * x) ÷ \(k) = \(x).", repaso: 1)
     }
 
+    private static func dividioOtraVez() -> Reactivo {
+        let k = Int.random(in: 2...4), t = k * Int.random(in: 2...4)
+        return vale("division", dice: "En 𝒙 ÷ \(k) = \(t) me salió 𝒙 = \(t / k).", error: "Volvió a dividir", otras: ["Restó en vez de dividir", "Se le olvidó el \(k)"],
+                    arregla: "𝒙 ÷ \(k) = \(t)", .escribir([Cuenta("𝒙 =", t * k)]), porque: "Una división se deshace multiplicando: \(t) × \(k) = \(t * k).", repaso: 3)
+    }
+
+    private static func volteoLaResta() -> Reactivo {
+        let t = Int.random(in: 1...4), b = t + Int.random(in: 2...6)
+        return vale("negativa", dice: "En 𝒙 + \(b) = \(t) me salió 𝒙 = \(b - t).", error: "Restó al revés: \(b) − \(t)", otras: ["Sumó en vez de restar", "Se le olvidó el \(b)"],
+                    arregla: "𝒙 + \(b) = \(t)", .escribir([Cuenta("𝒙 =", t - b)]), porque: "Se quitan \(b) de los dos lados: \(t) − \(b) = \(num(t - b)).", repaso: 7)
+    }
+
     // MARK: Explica
 
     private static func soloIzquierda() -> Pregunta {
@@ -128,5 +150,13 @@ struct TemaEcuaciones: Tema {
                         correcta: "No: 3𝒙 son 3 veces 𝒙, así que se divide entre 3.",
                         otras: ["Sí: siempre se resta el número que acompaña a la 𝒙.", "No: hay que sumar 3 de los dos lados."],
                         muestra: v(x, 3, 0, t), porque: "Son 3 cajas iguales que pesan \(t). Cada una vale \(t) ÷ 3 = \(x).", repaso: 1)
+    }
+
+    private static func negativaEstaMal() -> Pregunta {
+        let t = Int.random(in: 1...4), b = t + Int.random(in: 2...6)
+        return .explica("negativa", dice: "En 𝒙 + \(b) = \(t) me salió \(num(t - b)). Como es negativo, está mal.",
+                        correcta: "No: compruébalo. \(num(t - b)) + \(b) sí da \(t), así que está bien.",
+                        otras: ["Sí: la 𝒙 nunca puede ser negativa.", "Sí: hay que quitarle el signo menos."],
+                        muestra: nil, porque: "La 𝒙 puede guardar cualquier número: positivo, negativo o con punto.", repaso: 7)
     }
 }

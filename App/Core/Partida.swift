@@ -213,7 +213,7 @@ struct Partida {
         switch tipo {
         case .mesas: 1...Mesas.maximo
         case .regla: i == 0 ? 1...9 : -9...9
-        case .recta: i == 0 ? 0...4 : 0...6
+        case .recta: i == 0 ? -3...4 : 0...10
         default: 0...12
         }
     }

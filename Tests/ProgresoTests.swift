@@ -75,7 +75,7 @@ final class ProgresoTests: XCTestCase {
         XCTAssertEqual(p.estado(signos), .dominado)
         XCTAssertEqual(p.estado(fracciones), .abierto)
         XCTAssertEqual(p["fracciones"].hechas, [0])
-        XCTAssertEqual(p["fracciones"].repasar, [1, 6])
+        XCTAssertEqual(p["fracciones"].repasar, [1, 7])
         XCTAssertEqual(p["fracciones"].aciertos, [1, 0, 0])
         XCTAssertEqual(try JSONDecoder().decode(Progreso.self, from: JSONEncoder().encode(p)), p, "no se convierte dos veces")
     }
@@ -85,28 +85,41 @@ final class ProgresoTests: XCTestCase {
         let anterior = #"{"grado":1,"temas":{"fracciones":{"hechas":[0,1,2,3],"aciertos":[2,2,2],"aprobado":true,"repasar":[3],"formato":2},"algebra":{"hechas":[0,1],"aciertos":[0,0,0],"aprobado":false,"repasar":[1],"formato":2}}}"#
         let p = try JSONDecoder().decode(Progreso.self, from: Data(anterior.utf8))
         XCTAssertTrue(p["fracciones"].aprobado, "no hay que repetir el examen")
-        XCTAssertEqual(p["fracciones"].hechas, [0, 1, 6, 8])
-        XCTAssertEqual(p["fracciones"].repasar, [8])
-        XCTAssertTrue((0..<9).allSatisfy { p.puedeAbrir($0, de: TemaFracciones()) }, "las clases nuevas quedan abiertas")
+        XCTAssertEqual(p["fracciones"].hechas, [0, 1, 7, 9])
+        XCTAssertEqual(p["fracciones"].repasar, [9])
+        XCTAssertTrue((0..<11).allSatisfy { p.puedeAbrir($0, de: TemaFracciones()) }, "las clases nuevas quedan abiertas")
         XCTAssertEqual(p["algebra"].hechas, [0, 2])
         XCTAssertEqual(p["algebra"].repasar, [2])
     }
 
     /// Números con signo pasó de 4 a 10 clases en la 0.6. Lo de Fracciones ya venía convertido.
-    func testSignosCreceSinTocarFracciones() throws {
+    func testLosDemasTemasTambienCrecen() throws {
         let anterior = #"{"grado":1,"temas":{"signos":{"hechas":[0,1,2,3],"aciertos":[2,2,2],"aprobado":true,"repasar":[2],"formato":3},"fracciones":{"hechas":[0,1,2,8],"aciertos":[0,0,0],"aprobado":false,"repasar":[8],"formato":3},"jerarquia":{"hechas":[0,1,2,3],"aciertos":[2,2,2],"aprobado":true,"repasar":[2],"formato":4},"sucesiones":{"hechas":[0,1,2],"aciertos":[0,0,0],"aprobado":false,"repasar":[3],"formato":5}}}"#
         let p = try JSONDecoder().decode(Progreso.self, from: Data(anterior.utf8))
         XCTAssertEqual(p["signos"].hechas, [0, 3, 5, 9])
         XCTAssertEqual(p["signos"].repasar, [5])
         XCTAssertTrue((0..<10).allSatisfy { p.puedeAbrir($0, de: TemaSignos()) }, "las clases nuevas quedan abiertas")
-        XCTAssertEqual(p["fracciones"].hechas, [0, 1, 2, 8])
+        XCTAssertEqual(p["fracciones"].hechas, [0, 1, 3, 9])
         XCTAssertEqual(p["jerarquia"].hechas, [0, 2, 4, 7])
         XCTAssertEqual(p["jerarquia"].repasar, [4])
         XCTAssertTrue(p["jerarquia"].aprobado)
         XCTAssertEqual(p["sucesiones"].hechas, [0, 1, 3])
         XCTAssertEqual(p["sucesiones"].repasar, [7])
         XCTAssertEqual(p.siguienteClase(TemaSucesiones()), 2, "sigue la clase nueva")
-        XCTAssertEqual(p["fracciones"].repasar, [8])
+        XCTAssertEqual(p["fracciones"].repasar, [9])
         XCTAssertEqual(try JSONDecoder().decode(Progreso.self, from: JSONEncoder().encode(p)), p)
+    }
+
+    /// Quien tenía todo dominado en la 0.5 no pierde nada: ni exámenes ni clases.
+    func testTodosLosTemasCrecenSinPerderNada() throws {
+        let ids = Temario.construidos.map(\.id)
+        let temas = ids.map { "\"\($0)\":{\"hechas\":[0,1,2,3],\"aciertos\":[2,2,2],\"aprobado\":true,\"repasar\":[3],\"formato\":3}" }.joined(separator: ",")
+        let p = try JSONDecoder().decode(Progreso.self, from: Data("{\"grado\":1,\"temas\":{\(temas)}}".utf8))
+        for tema in Temario.construidos {
+            XCTAssertTrue(p[tema.id].aprobado, tema.id)
+            XCTAssertEqual(p[tema.id].hechas.count, 4, "\(tema.id): se perdió una clase")
+            XCTAssertTrue(p[tema.id].hechas.union(p[tema.id].repasar).allSatisfy(tema.clases.indices.contains), tema.id)
+            for lugares in tema.crecimientos.values { XCTAssertEqual(Set(lugares).count, lugares.count, "dos clases no pueden caer en el mismo lugar") }
+        }
     }
 }

@@ -231,6 +231,8 @@ struct PlanoTactil: View {
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(plano.camino.isEmpty ? "Cuadrícula" : "Gráfica que pasa por \(plano.camino.map(\.texto).joined(separator: ", "))")
         .sensoryFeedback(.selection, trigger: partida.marcados.count)
     }
 
@@ -238,6 +240,9 @@ struct PlanoTactil: View {
         ZStack(alignment: .topLeading) {
             Canvas { gc, _ in
                 c.dibujar(gc)
+                for (a, b) in zip(plano.camino, plano.camino.dropFirst()) {
+                    c.recta(gc, de: c.lugar(Double(a.x), Double(a.y)), a: c.lugar(Double(b.x), Double(b.y)), .azul)
+                }
                 if completo, plano.tabla, let a = plano.puntos.first, let b = plano.puntos.last {
                     c.recta(gc, de: c.lugar(Double(a.x), Double(a.y)), a: c.lugar(Double(b.x), Double(b.y)), .azul)
                 }

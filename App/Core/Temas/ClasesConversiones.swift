@@ -424,14 +424,14 @@ extension Leccion {
             Ejercicio(instruccion: "Junta 3/4 de litro con vasos de 0.25", tipo: .jarra(Jarra(libreDesde: 1, meta: 3, de: 4)),
                       guia: "0.25 es 1/4. ¿Cuántos vasos caben en 1 litro?", casi: "Casi. En 1 litro caben 4 vasos de 0.25.", bien: "Con 3 vasos de 0.25 tienes 3/4 de litro."),
             Ejercicio(instruccion: "Con enteros, a la más simple", tipo: .escribir([Cuenta("1.5 = 1", 1, "/2"), Cuenta("2.25 = 2", 1, "/4"), Cuenta("3.2 = 3", 1, "/5")]),
-                      guia: "El entero se queda. Convierte solo lo que va después del punto.", casi: "Casi. 0.2 son 2/10. ¿Y más simple?", bien: "¡Listo! Ya puedes con el examen."),
+                      guia: "El entero se queda. Convierte solo lo que va después del punto.", casi: "Casi. 0.2 son 2/10. ¿Y más simple?", bien: "¡Listo! Ya conviertes de ida y de regreso."),
         ],
         apunte: Apunte(
             trazos: juntar([.texto("0.6", 48, 68, 44), .texto("=", 100, 64, 34)], Trazo.fraccion(6, 10, x: 146, y: 54, 40, .amarillo), [.texto("=", 196, 64, 34)], Trazo.fraccion(3, 5, x: 236, y: 54, 40, .rosa), [.texto("léelo", 48, 124, 24), .texto("escríbelo", 144, 124, 24, .amarillo), .texto("simplifica", 262, 124, 24, .rosa)]),
             descripcion: "0.6 = 6/10 = 3/5: léelo, escríbelo y simplifícalo.",
             ideas: [.init(titulo: "Léelo y escríbelo como suena.", detalle: "0.35: 35 centésimos, 35/100"), .init(titulo: "Los enteros se quedan aparte.", detalle: "1.5 es 1 entero y 5/10: 1 y 1/2")],
             errorComun: "Usar la cifra como número de partes: 0.4 no es 1/4."),
-        sigue: "Ya viste todo el tema. ¡Te espera el examen!")
+        sigue: "Sigue: números en medio de otros números.")
 
     // MARK: Dibujos
 

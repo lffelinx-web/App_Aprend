@@ -20,7 +20,7 @@ Hay tres tipos de hallazgo:
 
 Clases propuestas: 1. Abajo del cero · 2. ¿Cuál es mayor? (<, > y opuestos) · 3. Sumar empezando bajo cero · 4. Sumar un negativo · 5. Restar un positivo · 6. Restar un negativo · 7. Multiplicar: positivo por negativo · 8. Negativo por negativo · 9. Dividir con signos · 10. En la vida real
 
-## 2. Fracciones y decimales (de 9 a 11 clases)
+## 2. Fracciones y decimales (de 9 a 11 clases) — hecho en la 0.6
 
 | Tipo | Qué pasa |
 |---|---|
@@ -66,7 +66,7 @@ Clases propuestas: 1. ¿De cuánto en cuánto? · 2. Una tabla · 3. Del + al ×
 
 Clases propuestas: 1. El número escondido · 2. Varias cajas iguales · 3. De palabras a símbolos · 4. «Menos que» y «la mitad» · 5. De símbolos a palabras · 6. Paréntesis: el orden importa · 7. Abrir el paréntesis · 8. Cajas con cajas (sumar y restar) · 9. El perímetro con letras
 
-## 6. Ecuaciones lineales (de 4 a 8 clases)
+## 6. Ecuaciones lineales (de 4 a 8 clases) — hecho en la 0.6
 
 | Tipo | Qué pasa |
 |---|---|
@@ -77,7 +77,7 @@ Clases propuestas: 1. El número escondido · 2. Varias cajas iguales · 3. De p
 
 Clases propuestas: 1. La balanza · 2. Más de una caja · 3. Deshacer una resta · 4. Deshacer una división · 5. Dos pasos con resta · 6. 𝒙 en los dos lados · 7. De la historia a la ecuación · 8. Cuando 𝒙 es negativa o lleva punto
 
-## 7. Proporciones y porcentajes (de 4 a 8 clases)
+## 7. Proporciones y porcentajes (de 4 a 9 clases) — hecho en la 0.6
 
 | Tipo | Qué pasa |
 |---|---|
@@ -87,9 +87,9 @@ Clases propuestas: 1. La balanza · 2. Más de una caja · 3. Deshacer una resta
 | Falta | **¿Qué porcentaje es?** (12 de 40) |
 | Va rápido | Descuento y aumento en la misma clase |
 
-Clases propuestas: 1. Crecen juntas · 2. Multiplicar o dividir los dos · 3. El valor de uno · 4. De cada cien · 5. 5 %, 15 % y los demás · 6. Porcentaje, fracción y decimal · 7. ¿Qué porcentaje es? · 8. Descuentos y aumentos
+Clases propuestas: 1. Crecen juntas · 2. Multiplicar o dividir los dos · 3. El valor de uno · 4. De cada cien · 5. 5 %, 15 % y los demás · 6. Porcentaje, fracción y decimal · 7. ¿Qué porcentaje es? · 8. Descuentos · 9. Aumentos
 
-## 8. Gráficas y rectas (de 4 a 9 clases)
+## 8. Gráficas y rectas (de 4 a 9 clases) — hecho en la 0.6
 
 | Tipo | Qué pasa |
 |---|---|
@@ -111,6 +111,6 @@ Clases propuestas: 1. ¿Dónde está? · 2. El mapa completo, con negativos · 3
 | Sucesiones | 4 | 9 |
 | Del español al álgebra | 4 | 9 |
 | Ecuaciones lineales | 4 | 8 |
-| Proporciones y porcentajes | 4 | 8 |
+| Proporciones y porcentajes | 4 | 9 |
 | Gráficas y rectas | 4 | 9 |
-| **Total** | **37** | **74** |
+| **Total** | **37** | **75** |

@@ -1,6 +1,6 @@
 import Foundation
 
-// Gráficas y rectas, clases 1 a 4.
+// Gráficas y rectas: el mapa, la tabla, la pendiente y dónde empieza. Las demás están en ClasesGraficasNuevas.swift.
 extension Leccion {
     static let dondeEsta = Leccion(
         titulo: "¿Dónde está?",
@@ -21,8 +21,8 @@ extension Leccion {
                 Frase("El segundo es ~la y~: va parada.", [.linea("M50 350V74", .rosa, grosor: 8), .texto("y", 82, 92, 50, .rosa, en: 0.5)], ve: "El eje parado, con una y."),
             ]),
             Paso(frases: [
-                Frase("Los negativos van *a la izquierda*…", juntar(completo.trazos(cadaY: 1, numeros: false), [completo.flecha((0, 0), (-2, 0), en: 0.8), .texto("-2", 74, 174, 40, .amarillo, en: 1.1)]).fijos, ve: "Los ejes se cruzan en el centro. Una flecha va 2 a la izquierda."),
-                Frase("…y ~hacia abajo~. Este es el (−2, −3).", [completo.flecha((-2, 0), (-2, -2.8), .rosa), completo.punto(-2, -3, .rosa, r: 12, en: 0.6), .texto("-3", 44, 290, 40, .rosa, en: 0.8)], ve: "Otra flecha baja 3 y llega a un punto."),
+                Frase("Todo empieza aquí: el *origen*, o (0, 0).", juntar(mapa.trazos(cadaY: 1).fijos, [mapa.punto(0, 0, r: 13, en: 0.9), .texto("origen", 124, 320, 36, .amarillo, en: 1.2)]), ve: "Un punto donde se cruzan los ejes: el origen."),
+                Frase("El ~(0, 3)~ no se mueve a la derecha: solo sube 3.", [mapa.flecha((0, 0), (0, 2.8), .rosa), mapa.punto(0, 3, .rosa, r: 13, en: 0.5), .texto("(0, 3)", 124, 190, 40, .rosa, en: 0.7)], ve: "Un punto en el 3, justo arriba del origen."),
             ]),
             Paso(frases: [
                 Frase("¿Cuál es el *(4, 2)*? Tócalo.", mapa.trazos(cadaY: 1), ve: "Los ejes con tres lugares para tocar: 2 y 4, 4 y 2, y 2 y 2."),
@@ -42,19 +42,19 @@ extension Leccion {
                       guia: "Primero 3 a la derecha, luego 5 hacia arriba.", casi: "Casi. Empieza en el cero: derecha y luego arriba.", bien: "3 a la derecha y 5 arriba."),
             Ejercicio(instruccion: "Toca el (6, 2) y el (2, 6)", tipo: .plano(Plano(puntos: [Punto(6, 2), Punto(2, 6)])),
                       guia: "Tienen los mismos números, pero en otro orden.", casi: "Casi. El primero siempre es hacia la derecha.", bien: "Mismos números, lugares distintos."),
-            Ejercicio(instruccion: "Toca el punto (−3, 2)", tipo: .plano(Plano(rango: Plano.completo, puntos: [Punto(-3, 2)])),
-                      guia: "El −3 va hacia la izquierda.", casi: "Casi. Desde el cero: 3 a la izquierda y 2 arriba.", bien: "3 a la izquierda y 2 arriba."),
+            Ejercicio(instruccion: "Toca el punto (0, 4)", tipo: .plano(Plano(puntos: [Punto(0, 4)])),
+                      guia: "El 0 quiere decir que a la derecha no te mueves.", casi: "Casi. Quédate en la raya parada y sube 4.", bien: "Nada a la derecha y 4 arriba."),
             Ejercicio(instruccion: "Estoy 5 a la derecha y 1 arriba", tipo: .elegir(["(1, 5)", "(5, 1)", "(6, 0)"], correcta: 1),
                       guia: "¿Qué número va primero?", casi: "Casi. Primero se escribe lo de la derecha.", bien: "Derecha 5, arriba 1: (5, 1)."),
-            Ejercicio(instruccion: "Toca (0, −4), (−2, −1) y (4, 0)", tipo: .plano(Plano(rango: Plano.completo, puntos: [Punto(0, -4), Punto(-2, -1), Punto(4, 0)])),
-                      guia: "El 0 quiere decir que hacia ese lado no te mueves.", casi: "Casi. Fíjate en los signos y en el orden.", bien: "¡Listo! Ya encuentras cualquier punto."),
+            Ejercicio(instruccion: "Toca (1, 7), (7, 0) y (4, 4)", tipo: .plano(Plano(puntos: [Punto(1, 7), Punto(7, 0), Punto(4, 4)])),
+                      guia: "Uno por uno: derecha y luego arriba.", casi: "Casi. El primero es a la derecha.", bien: "¡Listo! Ya sabes leer el mapa."),
         ],
         apunte: Apunte(
             trazos: juntar(chico.trazos(numeros: false), [chico.flecha((0, 0), (3, 0)), chico.flecha((3, 0), (3, 1.7), .rosa), chico.punto(3, 2, .rosa, r: 8), .texto("(3, 2)", 246, 62, 44), .texto("derecha", 214, 112, 24, .amarillo), .texto("arriba", 290, 112, 24, .rosa)]),
             descripcion: "El punto 3 coma 2: 3 a la derecha y 2 hacia arriba.",
-            ideas: [.init(titulo: "Primero 𝒙, luego y.", detalle: "(3, 2): 3 a la derecha y 2 arriba"), .init(titulo: "Los negativos, izquierda y abajo.", detalle: "(−2, −3): 2 a la izquierda y 3 abajo")],
+            ideas: [.init(titulo: "Primero 𝒙, luego y.", detalle: "(3, 2): 3 a la derecha y 2 arriba"), .init(titulo: "Se empieza en el origen: (0, 0).", detalle: "(0, 3): solo 3 hacia arriba")],
             errorComun: "Cambiar el orden: (3, 4) no es (4, 3)."),
-        sigue: "Sigue: convertir una tabla en un dibujo.")
+        sigue: "Sigue: el otro lado del cero.")
 
     static let deLaTablaALaRecta = Leccion(
         titulo: "De la tabla a la recta",
@@ -75,10 +75,6 @@ extension Leccion {
                 Frase("Sale ~del cero~: sin tiempo no hay agua.", [ejes.punto(0, 0, .rosa, r: 12)], ve: "Un punto en el cero."),
             ]),
             Paso(frases: [
-                Frase("Los litros son 2 veces los minutos. Se escribe *así*.", [.texto("y = 2𝒙", 171, 170, 96, .amarillo)], ve: "y = 2x."),
-                Frase("La 𝒙 son los minutos, y ~la y~, los litros.", [.texto("litros", 82, 270, 38, .rosa), .texto("minutos", 246, 270, 38, en: 0.4)], ve: "Litros y minutos."),
-            ]),
-            Paso(frases: [
                 Frase("¿Dónde va *el minuto 3*? Tócalo.", juntar(ejes.trazos(), [ejes.punto(1, 2, en: 0.6), ejes.punto(2, 4, en: 0.8)]), ve: "Los ejes con dos puntos: 1 y 2, 2 y 4. Arriba del 3 hay tres lugares para tocar."),
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [ejes.en(3, 8), ejes.en(3, 6), ejes.en(3, 4)], correcto: 1, marca: "6",
@@ -93,22 +89,22 @@ extension Leccion {
         ],
         ejercicios: [
             Ejercicio(instruccion: "Toca los puntos de la tabla", tipo: .plano(Plano(puntos: [Punto(1, 2), Punto(2, 4), Punto(3, 6), Punto(4, 8)], tabla: true)),
-                      guia: "Cada columna es un punto: primero 𝒙, luego y.", casi: "Casi. 𝒙 va a la derecha; y, hacia arriba.", bien: "Quedaron en fila: y = 2𝒙."),
-            Ejercicio(instruccion: "En y = 3𝒙, ¿cuánto vale y?", tipo: .escribir([Cuenta("Si 𝒙 = 2, y =", 6), Cuenta("Si 𝒙 = 4, y =", 12), Cuenta("Si 𝒙 = 0, y =", 0)]),
-                      guia: "Cambia la 𝒙 por su número.", casi: "Casi. 3𝒙 es 3 por lo que vale 𝒙.", bien: "6, 12 y 0."),
-            Ejercicio(instruccion: "Toca los puntos de y = 𝒙", tipo: .plano(Plano(puntos: [Punto(0, 0), Punto(2, 2), Punto(5, 5), Punto(7, 7)], tabla: true)),
-                      guia: "Aquí los dos números son iguales.", casi: "Casi. Mira la tabla: 𝒙 y y valen lo mismo.", bien: "También es una recta, y pasa por el cero."),
-            Ejercicio(instruccion: "¿Qué punto está en y = 2𝒙?", tipo: .elegir(["(3, 5)", "(4, 8)", "(6, 3)"], correcta: 1),
-                      guia: "El segundo número debe ser el doble del primero.", casi: "Casi. ¿El segundo es el doble del primero?", bien: "8 es el doble de 4."),
+                      guia: "Cada columna es un punto: primero 𝒙, luego y.", casi: "Casi. 𝒙 va a la derecha; y, hacia arriba.", bien: "Quedaron en fila: forman una recta."),
+            Ejercicio(instruccion: "Caen 2 litros por minuto. ¿Cuántos hay?", tipo: .escribir([Cuenta("En 5 min, litros:", 10), Cuenta("En 7 min, litros:", 14), Cuenta("En 0 min, litros:", 0)]),
+                      guia: "Son 2 por los minutos.", casi: "Casi. Multiplica los minutos por 2.", bien: "10, 14 y 0."),
+            Ejercicio(instruccion: "Otra llave: toca los puntos de su tabla", tipo: .plano(Plano(puntos: [Punto(0, 0), Punto(2, 2), Punto(4, 4), Punto(6, 6)], tabla: true)),
+                      guia: "Esta echa 1 litro por minuto.", casi: "Casi. Mira la tabla: 𝒙 y y valen lo mismo.", bien: "También es una recta, y sale del cero."),
+            Ejercicio(instruccion: "Caen 2 litros por minuto. ¿Qué punto va?", tipo: .elegir(["(3, 5)", "(4, 8)", "(6, 3)"], correcta: 1),
+                      guia: "Primero los minutos, luego los litros.", casi: "Casi. Los litros deben ser el doble de los minutos.", bien: "En 4 minutos, 8 litros."),
             Ejercicio(instruccion: "Un coche va a 60 km por hora", tipo: .escribir([Cuenta("En 2 horas, km:", 120), Cuenta("En 5 horas, km:", 300), Cuenta("En media hora, km:", 30)]),
-                      guia: "La regla es y = 60𝒙.", casi: "Casi. Multiplica las horas por 60.", bien: "¡Listo! De la tabla a la recta."),
+                      guia: "Son 60 por cada hora.", casi: "Casi. Multiplica las horas por 60.", bien: "¡Listo! De la tabla a la recta."),
         ],
         apunte: Apunte(
-            trazos: juntar(chico.trazos(numeros: false), [chico.recta((0, 0), (3.4, 3.4)), chico.punto(1, 1, .rosa, r: 7), chico.punto(2, 2, .rosa, r: 7), chico.punto(3, 3, .rosa, r: 7), .texto("y = 2𝒙", 250, 64, 44, .amarillo), .texto("pasa por el cero", 246, 112, 24)]),
-            descripcion: "Una recta con tres puntos en fila que sale del cero: y = 2x.",
+            trazos: juntar(chico.trazos(numeros: false), [chico.recta((0, 0), (3.4, 3.4)), chico.punto(1, 1, .rosa, r: 7), chico.punto(2, 2, .rosa, r: 7), chico.punto(3, 3, .rosa, r: 7), .texto("en fila", 246, 64, 44, .amarillo), .texto("sale del cero", 246, 112, 26)]),
+            descripcion: "Una recta con tres puntos en fila que sale del cero.",
             ideas: [.init(titulo: "Cada pareja de la tabla es un punto.", detalle: "1 minuto, 2 litros: (1, 2)"), .init(titulo: "Si es proporcional, sale una recta.", detalle: "Y siempre pasa por el cero")],
             errorComun: "Poner los litros en 𝒙 y los minutos en y."),
-        sigue: "Sigue: rectas que suben más rápido.")
+        sigue: "Sigue: la regla de una recta.")
 
     static let queTanRapidoSube = Leccion(
         titulo: "¿Qué tan rápido sube?",
@@ -182,10 +178,6 @@ extension Leccion {
                 Frase("¿Te acuerdas de las mesas? *Es la misma regla*.", [.texto("lugar × 2 + 2", 171, 150, 52), .texto("y = 2𝒙 + 2", 171, 270, 68, .amarillo, en: 0.7)], ve: "Lugar × 2 + 2. Abajo, y = 2x + 2."),
             ]),
             Paso(frases: [
-                Frase("Esta recta *no pasa por el cero*.", juntar(ejes.trazos().fijos, [ejes.recta((0, 3), (3, 9), en: 0.9), ejes.punto(0, 0, .gis, r: 10, en: 1.6)]), ve: "La recta empieza en el 3. En el cero hay un punto solo."),
-                Frase("Por eso ~no es proporcional~: el doble no da el doble.", [.texto("1 min: 5", 246, 276, 32, .rosa), .texto("2 min: 7", 246, 318, 32, .rosa, en: 0.4)], ve: "1 minuto, 5 litros. 2 minutos, 7 litros."),
-            ]),
-            Paso(frases: [
                 Frase("¿Cuál recta es *y = 𝒙 + 4*? Tócala.", juntar(ejes.trazos(), [ejes.recta((0, 0), (2, 8), .gis, en: 0.6), ejes.recta((0, 4), (4, 8), .gis, en: 0.9), ejes.recta((0, 0), (5, 5), .gis, en: 1.2)]), ve: "Tres rectas: dos salen del cero y una del 4. Hay un lugar para tocar en cada punta."),
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [ejes.en(2, 8), ejes.en(4, 8), ejes.en(5, 5)], correcto: 1, marca: "sí",
@@ -210,14 +202,14 @@ extension Leccion {
             Ejercicio(instruccion: "Un taxi cobra $10 más $5 por km", tipo: .elegir(["y = 10𝒙 + 5", "y = 5𝒙 + 10", "y = 15𝒙"], correcta: 1),
                       guia: "¿Cuánto cobra antes de avanzar?", casi: "Casi. Lo que se cobra por km va junto a la 𝒙.", bien: "Empieza en 10 y sube 5 por cada km."),
             Ejercicio(instruccion: "Toca los puntos de y = 𝒙 + 3", tipo: .plano(Plano(puntos: [Punto(0, 3), Punto(1, 4), Punto(2, 5), Punto(5, 8)], tabla: true)),
-                      guia: "Usa la tabla: primero 𝒙, luego y.", casi: "Casi. 𝒙 va a la derecha; y, hacia arriba.", bien: "¡Listo! Ya puedes con el examen."),
+                      guia: "Usa la tabla: primero 𝒙, luego y.", casi: "Casi. 𝒙 va a la derecha; y, hacia arriba.", bien: "¡Listo! Ya lees los dos números."),
         ],
         apunte: Apunte(
             trazos: juntar(chico.trazos(numeros: false), [chico.recta((0, 1), (3, 3.6), .gis), chico.punto(0, 1, r: 9), .texto("y = 2𝒙 + 3", 236, 58, 40), .texto("sube", 206, 106, 26, .rosa), .texto("empieza", 282, 106, 26, .amarillo), .linea("M208 68H250", .rosa), .linea("M290 68H314", .amarillo)]),
             descripcion: "y = 2x + 3: el 2 es lo que sube y el 3 donde empieza.",
             ideas: [.init(titulo: "El número solo: dónde empieza.", detalle: "y = 2𝒙 + 3 empieza en 3"), .init(titulo: "El que va con 𝒙: cuánto sube.", detalle: "y = 2𝒙 + 3 sube 2 en cada paso")],
             errorComun: "Cambiar los dos números de lugar."),
-        sigue: "Ya viste todo el tema. ¡Te espera el examen!")
+        sigue: "Sigue: ¿cuáles rectas son proporcionales?")
 
     // MARK: Dibujos
 
@@ -225,8 +217,6 @@ extension Leccion {
     private static let ejes = Trazo.Ejes()
     /// El mapa del tesoro.
     private static let mapa = Trazo.Ejes(x: 50, y: 350, pasoX: 56, pasoY: 56, derecha: 4, arriba: 5)
-    /// Los cuatro cuadrantes.
-    private static let completo = Trazo.Ejes(x: 171, y: 200, pasoX: 48, pasoY: 48, derecha: 3, arriba: 3, izquierda: 3, abajo: 3)
     /// Para los apuntes.
     private static let chico = Trazo.Ejes(x: 24, y: 120, pasoX: 38, pasoY: 27, derecha: 3, arriba: 3)
 

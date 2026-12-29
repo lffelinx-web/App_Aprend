@@ -261,6 +261,8 @@ struct Plano {
     let puntos: [Punto]
     /// Muestra la tabla de los puntos y al final los une con una recta.
     var tabla = false
+    /// Una gráfica ya dibujada, para leerla.
+    var camino: [Punto] = []
 }
 
 /// «y = 2𝒙 + 3»: cuánto sube en cada paso y dónde empieza.
@@ -275,7 +277,7 @@ struct Recta: Equatable {
 
     /// «y = 2𝒙 + 3»
     var texto: String {
-        let equises = sube == 0 ? "" : sube == 1 ? equis : "\(sube)\(equis)"
+        let equises = sube == 0 ? "" : sube == 1 ? equis : sube == -1 ? "−\(equis)" : "\(num(sube))\(equis)"
         if equises.isEmpty { return "y = \(empieza)" }
         return "y = \(equises)\(empieza == 0 ? "" : " + \(empieza)")"
     }
