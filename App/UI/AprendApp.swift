@@ -21,17 +21,19 @@ struct Raiz: View {
     var body: some View {
         @Bindable var tienda = tienda
         TabView(selection: $tienda.pestana) {
-            NavigationStack(path: $tienda.ruta) {
-                CaminoView()
-                    .navigationDestination(for: Ruta.self) { destino($0).id($0) }
-            }
-            .tabItem { Label("Camino", systemImage: "point.topleft.down.to.point.bottomright.curvepath.fill") }
-            .tag(Pestana.camino)
-
-            CuadernoView()
-                .tabItem { Label("Cuaderno", systemImage: "book.closed.fill") }
-                .tag(Pestana.cuaderno)
+            seccion(.inicio, "Inicio", "house.fill") { InicioView() }
+            seccion(.materias, "Materias", "book.fill") { MateriasView() }
+            seccion(.camino, "Camino", "point.topleft.down.to.point.bottomright.curvepath.fill") { CaminoView() }
+            seccion(.cuaderno, "Cuaderno", "book.closed.fill") { CuadernoView() }
         }
+    }
+
+    private func seccion<Contenido: View>(_ pestana: Pestana, _ nombre: String, _ icono: String, @ViewBuilder contenido: () -> Contenido) -> some View {
+        NavigationStack(path: Binding(get: { tienda.rutas[pestana] ?? [] }, set: { tienda.rutas[pestana] = $0 })) {
+            contenido().navigationDestination(for: Ruta.self) { destino($0).id($0) }
+        }
+        .tabItem { Label(nombre, systemImage: icono) }
+        .tag(pestana)
     }
 
     @ViewBuilder
@@ -41,6 +43,8 @@ struct Raiz: View {
         case .clase(let id, let i): if let tema = Temario.tema(id) { LeccionView(tema: tema, indice: i) }
         case .libre(let id): if let tema = Temario.tema(id) { LibreView(tema: tema) }
         case .examen(let id): if let tema = Temario.tema(id) { ExamenView(tema: tema) }
+        case .practica: PracticaView()
+        case .experimentos: ExperimentosView()
         }
     }
 }

@@ -122,4 +122,49 @@ final class ProgresoTests: XCTestCase {
             for lugares in tema.crecimientos.values { XCTAssertEqual(Set(lugares).count, lugares.count, "dos clases no pueden caer en el mismo lugar") }
         }
     }
+
+    func testElInicioCuentaClasesYRecomiendaElPrimerRepaso() {
+        var p = Progreso()
+        XCTAssertEqual(p.clasesHechas(grado: 1), 0)
+        XCTAssertTrue(p.repasos.isEmpty)
+        (0..<3).forEach { p.terminar($0, de: "signos") }
+        p.terminar(0, de: "fracciones")
+        XCTAssertEqual(p.clasesHechas(grado: 1), 4)
+        XCTAssertEqual(p.clasesHechas(grado: 2), 0)
+        p.responder(pieza: 0, bien: false, repaso: 1, de: "fracciones")
+        p.responder(pieza: 0, bien: false, repaso: 2, de: "signos")
+        XCTAssertEqual(p.repasos.map(\.tema.id), ["signos", "fracciones"])
+        XCTAssertEqual(p.repasos.first?.clase, 2)
+    }
+
+    // MARK: Práctica
+
+    func testSinClasesNoHayPractica() {
+        XCTAssertTrue(Practica.retos(Progreso()).isEmpty)
+    }
+
+    /// Solo salen ejercicios de clases terminadas, completos y sin repetirse.
+    func testLaPracticaSoloUsaClasesTerminadas() {
+        for hechas in [1, 2, 7] {
+            var p = Progreso()
+            (0..<hechas).forEach { p.terminar($0, de: "signos") }
+            for _ in 0..<50 {
+                let retos = Practica.retos(p)
+                XCTAssertEqual(retos.count, Practica.cuantos)
+                XCTAssertTrue(retos.allSatisfy { $0.tema.id == "signos" && $0.clase < hechas && $0.leccion.ejercicios.indices.contains($0.ejercicio) })
+                XCTAssertEqual(Set(retos.map { [$0.clase, $0.ejercicio] }).count, retos.count, "no se repite un ejercicio")
+                if hechas == 7 { XCTAssertEqual(Set(retos.map(\.clase)).count, retos.count, "cada uno de una clase distinta") }
+            }
+        }
+    }
+
+    func testLaPracticaIncluyeLoQueCostoTrabajo() {
+        var p = Progreso()
+        for tema in Temario.construidos { tema.clases.indices.forEach { p.terminar($0, de: tema.id) } }
+        [1, 3, 5].forEach { p.responder(pieza: 0, bien: false, repaso: $0, de: "fracciones") }
+        for _ in 0..<50 {
+            let deRepaso = Practica.retos(p).filter { $0.tema.id == "fracciones" && [1, 3, 5].contains($0.clase) }
+            XCTAssertEqual(deRepaso.count, Practica.deRepaso)
+        }
+    }
 }

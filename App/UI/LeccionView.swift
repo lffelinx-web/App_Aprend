@@ -49,7 +49,7 @@ struct LeccionView: View {
     private var portada: some View {
         VStack(spacing: 0) {
             HStack(spacing: 12) {
-                BotonBarra(icono: "chevron.left", nombre: "Volver al tema", accion: salir)
+                BotonBarra(icono: "chevron.left", nombre: tienda.anterior == .practica ? "Volver a practicar" : "Volver al tema", accion: salir)
                 Text("\(tema.nombre) · Clase \(indice + 1) de \(tema.clases.count)").font(.fuerte(16)).lineLimit(1).minimumScaleFactor(0.75)
                 Spacer()
             }
@@ -123,7 +123,8 @@ struct LeccionView: View {
     }
 
     private var siguiente: (texto: String, accion: () -> Void) {
-        if tienda.vieneDelExamen { return ("Volver al examen", salir) }
+        if case .examen = tienda.anterior { return ("Volver al examen", salir) }
+        if case .practica = tienda.anterior { return ("Volver a practicar", salir) }
         if let proxima = tienda.progreso.siguienteClase(tema) { return ("Siguiente clase", { tienda.reemplazar(por: .clase(tema.id, proxima)) }) }
         if tienda.progreso[tema.id].aprobado { return ("Volver al tema", { tienda.ruta = [.tema(tema.id)] }) }
         return ("Ir al examen", { tienda.reemplazar(por: .examen(tema.id)) })

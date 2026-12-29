@@ -4,6 +4,8 @@ import SwiftUI
 struct GisView: View {
     var cara = Cara.feliz
     var pose = Pose.gis
+    /// Solo la cabeza, dentro de su casco de astronauta. Para el camino.
+    var casco = false
     @Environment(\.accessibilityReduceMotion) private var sinMovimiento
 
     var body: some View {
@@ -12,12 +14,17 @@ struct GisView: View {
             let t = quieto ? 0 : linea.date.timeIntervalSinceReferenceDate
             Canvas { gc, tam in
                 var c = gc
-                c.scaleBy(x: tam.width / 248, y: tam.width / 248)
-                c.translateBy(x: 4, y: -12 + sin(t * 2) * 2)
-                dibujar(Lienzo(gc: c), t)
+                if casco {
+                    c.scaleBy(x: tam.width / 200, y: tam.width / 200)
+                    conCasco(Lienzo(gc: c), t)
+                } else {
+                    c.scaleBy(x: tam.width / 248, y: tam.width / 248)
+                    c.translateBy(x: 4, y: -12 + sin(t * 2) * 2)
+                    dibujar(Lienzo(gc: c), t)
+                }
             }
         }
-        .aspectRatio(248.0 / 240, contentMode: .fit)
+        .aspectRatio(casco ? 1 : 248.0 / 240, contentMode: .fit)
         .accessibilityHidden(true)
     }
 
@@ -29,10 +36,7 @@ struct GisView: View {
         typealias G = GisView
         l.forma("M140 214Q206 238 226 186Q236 150 206 132Q216 164 190 180Q166 192 142 180z", G.sombra)
         l.linea("M150 206Q202 218 214 180Q216 164 212 152", G.branquia.opacity(0.7), 6, redonda: true)
-        for (x, y, giro) in [(190.0, 62.0, -34.0), (196, 88, 2), (190, 112, 30)] {
-            branquia(l, x, y, giro: giro, espejo: false)
-            branquia(l, 240 - x, y, giro: -giro, espejo: true)
-        }
+        branquias(l)
         l.elipse(98, 240, 20, 10, G.sombra)
         l.elipse(144, 240, 20, 10, G.sombra)
         if pose == .arriba {
@@ -46,6 +50,16 @@ struct GisView: View {
 
         l.forma("M80 140Q66 232 98 240H142Q174 232 160 140z", G.violeta)
         l.forma("M120 156Q148 158 146 204Q142 232 120 232Q98 232 94 204Q92 158 120 156z", G.claro)
+        cabeza(l, t)
+
+        l.forma("M78 142Q120 162 162 142L166 156Q120 178 74 156z", .amarillo)
+        l.forma("M108 162L120 192L134 162z", .amarillo)
+        for (x, y) in [(112.0, 162.0), (96, 157), (130, 162), (146, 156), (120, 174)] { l.elipse(x, y, 2.5, 2.5, .white) }
+        if pose == .barbilla { brazoDerecho(l, t) }
+    }
+
+    private func cabeza(_ l: Lienzo, _ t: Double) {
+        typealias G = GisView
         l.gc.fill(Path(ellipseIn: CGRect(x: 37, y: 29, width: 166, height: 116)), with: .linearGradient(
             Gradient(stops: [.init(color: G.brillo, location: 0), .init(color: G.violeta, location: 0.62), .init(color: G.sombra, location: 1)]),
             startPoint: CGPoint(x: 120, y: 28), endPoint: CGPoint(x: 120, y: 146)))
@@ -54,11 +68,26 @@ struct GisView: View {
         l.elipse(177, 105, 12, 7.6, G.chapa)
         ojos(l, cerrados: t.truncatingRemainder(dividingBy: 4.2) > 4.05)
         boca(l)
+    }
 
-        l.forma("M78 142Q120 162 162 142L166 156Q120 178 74 156z", .amarillo)
-        l.forma("M108 162L120 192L134 162z", .amarillo)
-        for (x, y) in [(112.0, 162.0), (96, 157), (130, 162), (146, 156), (120, 174)] { l.elipse(x, y, 2.5, 2.5, .white) }
-        if pose == .barbilla { brazoDerecho(l, t) }
+    private func conCasco(_ l: Lienzo, _ t: Double) {
+        l.elipse(104, 184, 70, 11, Color(hex: 0x8A0B36).opacity(0.3))
+        l.elipse(100, 96, 86, 86, Color(hex: 0x2C5BB5))
+        l.linea("M42 168H158", Color(hex: 0xB9C9E8), 22, redonda: true)
+        l.linea("M38 161H162", .white, 12, redonda: true)
+        l.aro(100, 96, 86, Color(hex: 0xDCE9FF), 6)
+        l.en(4, 36.4 + sin(t * 2) * 1.5, escala: 0.8) {
+            branquias($0)
+            cabeza($0, t)
+        }
+        l.linea("M38 70Q48 32 84 22", .white.opacity(0.95), 10, redonda: true)
+    }
+
+    private func branquias(_ l: Lienzo) {
+        for (x, y, giro) in [(190.0, 62.0, -34.0), (196, 88, 2), (190, 112, 30)] {
+            branquia(l, x, y, giro: giro, espejo: false)
+            branquia(l, 240 - x, y, giro: -giro, espejo: true)
+        }
     }
 
     /// Una branquia con forma de coral, dibujada hacia la derecha.

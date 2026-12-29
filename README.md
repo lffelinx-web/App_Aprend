@@ -6,8 +6,10 @@ Está hecha en SwiftUI, sin dependencias externas. Funciona sin conexión, no pi
 
 ## Cómo funciona
 
+- **Inicio:** seguir donde se quedó, practicar ejercicios mezclados, jugar con los experimentos y repasar lo que costó trabajo.
+- **Materias:** Matemáticas de los tres grados. Física y Química vienen después.
 - **Camino:** 12 temas por grado (1.º, 2.º y 3.º), basados en el Programa Sintético de la Fase 6 de la SEP (Plan 2022).
-- **Tema:** un solo experimento y 4 clases con Gis, un ajolote que enseña en un pizarrón animado. Primero se dibuja cada idea y, cuando termina, Gis la explica.
+- **Tema:** un solo experimento y de 8 a 11 clases con Gis, un ajolote que enseña en un pizarrón animado. Primero se dibuja cada idea y, cuando termina, Gis la explica.
 - **Clase:** primero enseña, después vienen 5 ejercicios que se resuelven tocando el dibujo, con cada vez menos ayuda, y al final queda un apunte.
 - **Examen obligatorio:** abre el siguiente tema. No tiene reloj ni calificación: se reparan tres piezas con dos aciertos seguidos cada una. *Arma* (resolver, primero tocando y luego sin dibujo), *Corrige* (ver qué hizo mal Vale y arreglarlo) y *Explica* (ayudar a alguien confundido).
 - **Cuaderno:** guarda el apunte de cada clase y señala cuáles conviene repasar.
@@ -19,7 +21,10 @@ Está hecha en SwiftUI, sin dependencias externas. Funciona sin conexión, no pi
 | 1.º · 3. Operaciones y jerarquía | Una panadería con conchas sueltas y charolas | Listo |
 | 1.º · 4. Sucesiones | Mesas de fiesta que se juntan en fila | Listo |
 | 1.º · 5. Del español al álgebra | Cajas que guardan un número y fichas sueltas | Listo |
-| Los otros 31 | | En preparación |
+| 1.º · 6. Ecuaciones lineales | Una balanza con cajas y fichas | Listo |
+| 1.º · 7. Proporciones y porcentajes | Una barra doble para precios y ofertas | Listo |
+| 1.º · 8. Gráficas y rectas | Una cubeta que se llena y dibuja su recta | Listo |
+| Los otros 28 | | En preparación |
 
 ## Estructura
 
@@ -29,11 +34,11 @@ Está hecha en SwiftUI, sin dependencias externas. Funciona sin conexión, no pi
 | `App/Core/Temas` | Los temas y sus clases, como datos |
 | `App/Core/Partida.swift` | Las reglas de cada tipo de ejercicio |
 | `App/UI` | Pantallas en SwiftUI |
-| `App/UI/Escenas` | El dibujo de cada experimento |
+| `App/UI/Escenas` | El dibujo de cada experimento, las rocas del camino y los íconos |
 | `Tests` | Revisa que el contenido cumpla la ficha y que todo ejercicio tenga solución |
 | `UITests` | Recorre la app y toma capturas |
 
-Para agregar un tema: escribir su archivo y sus 4 clases en `App/Core/Temas` siguiendo la [ficha de contenido](docs/ficha-de-contenido.md), agregarlo a `Temario.construidos`, dibujar su escena y conectarla en `EscenaAnimada`.
+Para agregar un tema: escribir su archivo y sus clases en `App/Core/Temas` siguiendo la [ficha de contenido](docs/ficha-de-contenido.md), agregarlo a `Temario.construidos`, dibujar su escena y conectarla en `EscenaAnimada`.
 
 ## Compilación
 

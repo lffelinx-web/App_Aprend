@@ -83,6 +83,11 @@ struct Progreso: Codable, Equatable {
         Temario.grados[grado - 1].first { estado($0) != .dominado }
     }
 
+    /// Clases terminadas de un grado, contando todos sus temas.
+    func clasesHechas(grado: Int) -> Int {
+        Temario.grados[grado - 1].compactMap(\.tema).reduce(0) { $0 + self[$1.id].hechas.count }
+    }
+
     // MARK: Clases
 
     func siguienteClase(_ tema: any Tema) -> Int? {
@@ -93,6 +98,11 @@ struct Progreso: Codable, Equatable {
     func puedeAbrir(_ clase: Int, de tema: any Tema) -> Bool {
         let avance = self[tema.id]
         return avance.aprobado || avance.hechas.contains(clase) || avance.repasar.contains(clase) || siguienteClase(tema) == clase
+    }
+
+    /// Las clases que el examen señaló, en el orden del camino. La primera es la que se recomienda.
+    var repasos: [(tema: any Tema, clase: Int)] {
+        Temario.construidos.flatMap { tema in self[tema.id].repasar.sorted().map { (tema, $0) } }
     }
 
     mutating func terminar(_ clase: Int, de id: String) {

@@ -38,6 +38,8 @@ final class RecorridoTests: PruebaDePantalla {
     /// La primera clase, tocando todo como un alumno.
     func testClaseConGis() {
         abrir()
+        captura("01-inicio")
+        app.tabBars.buttons["Camino"].tap()
         captura("01-camino")
         app.buttons["parada-2"].tap()
         XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 20))
@@ -334,6 +336,91 @@ final class RecorridoTests: PruebaDePantalla {
         }
     }
 
+    /// Inicio, Materias y el camino de quien ya lleva tres temas dominados.
+    func testInicioYSecciones() {
+        abrir("-avanzado")
+        aparece("3 de 12 temas dominados · 40 clases")
+        captura("02-inicio-avanzado")
+
+        app.tabBars.buttons["Materias"].tap()
+        aparece("Matemáticas")
+        captura("02-materias")
+        tocar("grado-1")
+        XCTAssertTrue(app.buttons["parada-4"].waitForExistence(timeout: 20))
+        captura("02-camino-1-actual")
+        app.swipeDown()
+        captura("02-camino-2-arriba")
+        app.swipeDown()
+        captura("02-camino-3-final")
+        for grado in 2...3 {
+            app.tabBars.buttons["Materias"].tap()
+            tocar("grado-\(grado)")
+            aparece("Más temas en preparación")
+            captura("02-camino-grado-\(grado)-a")
+            app.swipeDown()
+            captura("02-camino-grado-\(grado)-b")
+            app.swipeDown()
+            captura("02-camino-grado-\(grado)-c")
+        }
+        app.tabBars.buttons["Inicio"].tap()
+        captura("02-inicio-sin-temas")
+        app.tabBars.buttons["Materias"].tap()
+        tocar("grado-1")
+
+        // El repaso se abre desde Inicio y al salir se vuelve ahí.
+        app.tabBars.buttons["Inicio"].tap()
+        tocar("repaso")
+        aparece("¿Cuál es más grande?")
+        tocar("Volver al tema")
+        app.navigationBars.buttons.firstMatch.tap()
+
+        tocar("Experimentar")
+        captura("02-experimentos")
+        tocar("experimento-jerarquia")
+        aparece("Modo libre")
+        captura("02-experimento-libre")
+        app.navigationBars.buttons.firstMatch.tap()
+        app.navigationBars.buttons.firstMatch.tap()
+
+        tocar("Ajustes")
+        aparece("Tu avance se guarda solo en este teléfono.")
+        captura("02-ajustes")
+        tocar("Borrar mi avance")
+        captura("02-ajustes-borrar")
+        app.buttons.matching(NSPredicate(format: "label == 'Borrar mi avance'")).allElementsBoundByIndex.last?.tap()
+        aparece("0 de 12 temas dominados · 0 clases")
+        XCTAssertTrue(app.buttons["Empezar"].exists)
+    }
+
+    /// Una vuelta de práctica completa, pasando por la clase de uno de los ejercicios.
+    func testPracticar() {
+        abrir()
+        tocar("Practicar")
+        aparece("Primero, una clase")
+        captura("03-practica-vacia")
+        tocar("Volver")
+
+        abrir("-avanzado")
+        tocar("Practicar")
+        aparece("Práctica 1 de 5")
+        tocar("Ver la clase")
+        XCTAssertTrue(app.buttons["Empezar la clase"].waitForExistence(timeout: 20))
+        tocar("Volver a practicar")
+        for i in 1...5 {
+            aparece("Práctica \(i) de 5")
+            captura("03-practica-\(i)")
+            if app.staticTexts["¿En qué se equivocó Vale?"].exists || app.otherElements["¿En qué se equivocó Vale?"].exists { tocar("correcta") }
+            tocar("resolver")
+            tocar("Seguir")
+        }
+        aparece("¡Buena práctica!")
+        captura("03-practica-final")
+        tocar("Otros 5 ejercicios")
+        aparece("Práctica 1 de 5")
+        tocar("Salir de la práctica")
+        aparece("Tu progreso")
+    }
+
     func testExamenAbreElSiguienteTema() {
         abrir("-clases-signos")
         tocar("Continuar")
@@ -376,5 +463,7 @@ final class RecorridoTests: PruebaDePantalla {
         tocar("Abrir Fracciones y decimales")
         aparece("El mismo pedazo, escrito de dos formas.")
         captura("29-fracciones")
+        app.navigationBars.buttons.firstMatch.tap()
+        aparece("1 de 12 temas dominados · 10 clases")
     }
 }

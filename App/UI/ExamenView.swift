@@ -288,9 +288,9 @@ private struct SuperadoView: View {
         .pie(fondo: .amarillo) {
             if let otro = siguiente?.tema {
                 Button("Abrir \(otro.nombre)") { tienda.ruta = [.tema(otro.id)] }.buttonStyle(BotonGrande())
-                Button("Ver el camino") { tienda.ruta = [] }.buttonStyle(BotonGrande(fondo: .crema, letra: .tinta))
+                Button("Ver el camino") { tienda.irAlCamino() }.buttonStyle(BotonGrande(fondo: .crema, letra: .tinta))
             } else {
-                Button("Ver el camino") { tienda.ruta = [] }.buttonStyle(BotonGrande())
+                Button("Ver el camino") { tienda.irAlCamino() }.buttonStyle(BotonGrande())
             }
         }
         .onAppear { withAnimation(sinMovimiento ? nil : .bouncy(duration: 0.9).delay(0.4)) { abierta = true } }

@@ -4,6 +4,9 @@ import SwiftUI
 struct EjercicioView: View {
     let leccion: Leccion
     let indice: Int
+    let titulo: String
+    /// En la práctica, el tema del que salió.
+    let detalle: String?
     let salir: () -> Void
     let verClase: () -> Void
     let seguir: () -> Void
@@ -12,9 +15,11 @@ struct EjercicioView: View {
     @State private var leida = false
     @Environment(\.accessibilityReduceMotion) private var sinMovimiento
 
-    init(leccion: Leccion, indice: Int, salir: @escaping () -> Void, verClase: @escaping () -> Void, seguir: @escaping () -> Void) {
+    init(leccion: Leccion, indice: Int, titulo: String? = nil, detalle: String? = nil, salir: @escaping () -> Void, verClase: @escaping () -> Void, seguir: @escaping () -> Void) {
         self.leccion = leccion
         self.indice = indice
+        self.titulo = titulo ?? "Ejercicio \(indice + 1) de \(leccion.ejercicios.count)"
+        self.detalle = detalle
         self.salir = salir
         self.verClase = verClase
         self.seguir = seguir
@@ -24,8 +29,11 @@ struct EjercicioView: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 12) {
-                BotonBarra(icono: "xmark", nombre: "Salir de la clase", accion: salir)
-                Text("Ejercicio \(indice + 1) de \(leccion.ejercicios.count)").font(.fuerte(16))
+                BotonBarra(icono: "xmark", nombre: detalle == nil ? "Salir de la clase" : "Salir de la práctica", accion: salir)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(titulo).font(.fuerte(16))
+                    if let detalle { Text(detalle).font(.texto(13, .caption)).lineLimit(1).minimumScaleFactor(0.8) }
+                }
                 Spacer()
                 BotonResolver(partida: $partida)
                 Button(action: verClase) { Label("Ver la clase", systemImage: "play.rectangle.fill").font(.fuerte(15, .subheadline)).frame(minHeight: 44) }

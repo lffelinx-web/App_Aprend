@@ -12,6 +12,12 @@ extension Color {
     static let azul = Color(hex: 0x1B5CC0)
     static let azulOscuro = Color(hex: 0x12438F)
     static let morado = Color(hex: 0x4A3764)
+    static let violeta = Color(hex: 0x8656C4)
+    static let lila = Color(hex: 0xEFE6FB)
+    /// El cielo del camino.
+    static let noche = Color(hex: 0x12306E)
+    /// Contornos y tramos vacíos.
+    static let linea = Color(hex: 0xDEDAE8)
 }
 
 extension Font {
@@ -119,6 +125,11 @@ extension View {
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbarColorScheme(clara ? .dark : .light, for: .navigationBar)
             .toolbar(.hidden, for: .tabBar)
+    }
+
+    /// La barra de Inicio, Materias, Camino y Cuaderno, siempre sobre blanco.
+    func barraDeSecciones() -> some View {
+        toolbarBackground(.white, for: .tabBar).toolbarBackground(.visible, for: .tabBar)
     }
 
     /// Zona fija de abajo, al alcance del pulgar.

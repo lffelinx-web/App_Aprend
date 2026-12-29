@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Portada de un tema: sus 7 misiones y el examen que abre el siguiente.
+/// Portada de un tema: sus clases y el examen que abre el siguiente.
 struct TemaView: View {
     let tema: any Tema
     @Environment(Tienda.self) private var tienda
@@ -34,7 +34,7 @@ struct TemaView: View {
                     .buttonStyle(BotonGrande())
             } else {
                 Button(avance.aprobado ? "Volver al camino" : "Hacer el examen") {
-                    if avance.aprobado { tienda.ruta = [] } else { tienda.ruta.append(.examen(tema.id)) }
+                    if avance.aprobado { tienda.irAlCamino() } else { tienda.ruta.append(.examen(tema.id)) }
                 }
                 .buttonStyle(BotonGrande())
             }

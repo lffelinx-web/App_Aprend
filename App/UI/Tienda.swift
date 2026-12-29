@@ -5,6 +5,8 @@ enum Ruta: Hashable {
     case clase(String, Int)
     case libre(String)
     case examen(String)
+    case practica
+    case experimentos
 }
 
 /// Las pruebas de interfaz corren sin movimiento continuo, para que terminen pronto.
@@ -22,7 +24,7 @@ enum Pruebas {
     #endif
 }
 
-enum Pestana: Hashable { case camino, cuaderno }
+enum Pestana: Hashable { case inicio, materias, camino, cuaderno }
 
 /// Estado de la app: el progreso guardado y en qué pantalla está.
 @Observable
@@ -30,8 +32,14 @@ final class Tienda {
     private static let llave = "progreso.v1"
 
     var progreso: Progreso { didSet { guardar() } }
-    var pestana = Pestana.camino
-    var ruta: [Ruta] = []
+    var pestana = Pestana.inicio
+    /// Cada sección recuerda sus pantallas: al salir de una clase se vuelve a donde se abrió.
+    var rutas: [Pestana: [Ruta]] = [:]
+    /// Las de la sección que se está viendo.
+    var ruta: [Ruta] {
+        get { rutas[pestana] ?? [] }
+        set { rutas[pestana] = newValue }
+    }
 
     init() {
         let datos = UserDefaults.standard.data(forKey: Self.llave)
@@ -47,8 +55,19 @@ final class Tienda {
 
     func borrarTodo() {
         progreso = Progreso()
+        rutas = [:]
+        pestana = .inicio
+    }
+
+    func irAlCamino() {
         ruta = []
         pestana = .camino
+        ruta = []
+    }
+
+    /// Abre la clase que sigue o, si ya no hay, el examen.
+    func continuar(_ tema: any Tema) {
+        ruta = [.tema(tema.id), progreso.siguienteClase(tema).map { .clase(tema.id, $0) } ?? .examen(tema.id)]
     }
 
     /// Cambia la pantalla actual por otra, sin apilarlas.
@@ -56,11 +75,8 @@ final class Tienda {
         if ruta.isEmpty { ruta = [nueva] } else { ruta[ruta.count - 1] = nueva }
     }
 
-    /// Verdadero si se llegó a repasar desde el examen.
-    var vieneDelExamen: Bool {
-        guard ruta.count > 1, case .examen = ruta[ruta.count - 2] else { return false }
-        return true
-    }
+    /// La pantalla desde la que se abrió esta.
+    var anterior: Ruta? { ruta.count > 1 ? ruta[ruta.count - 2] : nil }
 
     #if DEBUG
     /// Las pruebas de interfaz arrancan con un progreso conocido.
@@ -72,6 +88,15 @@ final class Tienda {
         if argumentos.contains("-signos-aprobado") {
             TemaSignos().clases.indices.forEach { inicial.terminar($0, de: "signos") }
             for pieza in 0..<3 { for _ in 0..<2 { inicial.responder(pieza: pieza, bien: true, repaso: 0, de: "signos") } }
+        }
+        // «-avanzado»: tres temas dominados, el cuarto en su examen y algo que repasar.
+        if argumentos.contains("-avanzado") {
+            for id in ["signos", "fracciones", "jerarquia", "sucesiones"] {
+                Temario.tema(id)?.clases.indices.forEach { inicial.terminar($0, de: id) }
+                if id == "sucesiones" { continue }
+                for pieza in 0..<3 { for _ in 0..<2 { inicial.responder(pieza: pieza, bien: true, repaso: 0, de: id) } }
+            }
+            inicial.responder(pieza: 0, bien: false, repaso: 1, de: "fracciones")
         }
         // «-examen jerarquia» abre el examen de ese tema con sus clases terminadas.
         if let i = argumentos.firstIndex(of: "-examen"), argumentos.count > i + 1 {

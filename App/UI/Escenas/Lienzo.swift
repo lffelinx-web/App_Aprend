@@ -26,6 +26,16 @@ struct Lienzo {
                   style: StrokeStyle(lineWidth: ancho, lineCap: redonda ? .round : .butt, lineJoin: .round, dash: guiones))
     }
 
+    /// Figura de lados rectos. El borde, del mismo color, le redondea las esquinas.
+    func poligono(_ puntos: [CGPoint], _ color: Color, borde: CGFloat) {
+        let p = Path { p in
+            p.addLines(puntos)
+            p.closeSubpath()
+        }
+        gc.fill(p, with: .color(color))
+        gc.stroke(p, with: .color(color), style: StrokeStyle(lineWidth: borde, lineJoin: .round))
+    }
+
     func rect(_ x: Double, _ y: Double, _ w: Double, _ h: Double, _ color: Color, radio: Double = 0) {
         gc.fill(Path(roundedRect: CGRect(x: x, y: y, width: w, height: h), cornerRadius: radio), with: .color(color))
     }
