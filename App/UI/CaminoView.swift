@@ -5,23 +5,32 @@ struct CaminoView: View {
     @Environment(Tienda.self) private var tienda
     @State private var cerrada: Parada?
 
+    /// Las esquinas redondas de la tarjeta, por donde se asoma el mapa.
+    private static let esquina: CGFloat = 22
+
     private var progreso: Progreso { tienda.progreso }
 
     var body: some View {
-        GeometryReader { g in
-            ScrollViewReader { lector in
-                ScrollView {
-                    Mapa(paradas: Temario.grados[progreso.grado - 1], progreso: progreso, ancho: g.size.width, tocar: tocar)
+        // El mapa termina donde empieza la tarjeta: así, debajo de la barra de secciones solo hay blanco
+        // y el cristal no se oscurece con el cielo.
+        VStack(spacing: -Self.esquina) {
+            GeometryReader { g in
+                ScrollViewReader { lector in
+                    ScrollView {
+                        Mapa(paradas: Temario.grados[progreso.grado - 1], progreso: progreso, ancho: g.size.width, tocar: tocar)
+                    }
+                    .contentMargins(.bottom, Self.esquina, for: .scrollContent)
+                    .scrollBounceBehavior(.basedOnSize)
+                    .defaultScrollAnchor(.bottom)
+                    .onAppear { centrar(lector) }
+                    .onChange(of: progreso.grado) { centrar(lector) }
                 }
-                .scrollBounceBehavior(.basedOnSize)
-                .defaultScrollAnchor(.bottom)
-                .onAppear { centrar(lector) }
-                .onChange(of: progreso.grado) { centrar(lector) }
             }
+            .background(Color.noche, ignoresSafeAreaEdges: [])
+            continuar
         }
-        .background(Color.noche)
+        .background(.white)
         .safeAreaInset(edge: .top, spacing: 0) { cabecera }
-        .safeAreaInset(edge: .bottom, spacing: 0) { continuar }
         .toolbar(.hidden, for: .navigationBar)
         .barraDeSecciones()
         .alert(cerrada?.nombre ?? "", isPresented: .init(get: { cerrada != nil }, set: { if !$0 { cerrada = nil } }), presenting: cerrada) { _ in
@@ -79,7 +88,7 @@ struct CaminoView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
-        .background { UnevenRoundedRectangle(topLeadingRadius: 22, topTrailingRadius: 22).fill(.white).ignoresSafeArea(edges: .bottom) }
+        .background { UnevenRoundedRectangle(topLeadingRadius: Self.esquina, topTrailingRadius: Self.esquina).fill(.white).ignoresSafeArea(edges: .bottom) }
     }
 
     private func sigue(_ tema: any Tema, _ clase: Int?) -> some View {

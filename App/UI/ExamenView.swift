@@ -260,7 +260,7 @@ struct ExamenView: View {
 
     /// Al fallar, los aciertos de esa pieza vuelven a cero: hay que decirlo.
     private var aviso: some View {
-        Text("Cada pieza se repara con \(Progreso.aciertosPorPieza) aciertos seguidos. Vas en 0.").font(.texto(14, .footnote)).fixedSize(horizontal: false, vertical: true)
+        Text("Necesitas \(Progreso.aciertosPorPieza) aciertos seguidos. Vas en 0.").font(.texto(14, .footnote)).fixedSize(horizontal: false, vertical: true)
     }
 
     /// Qué hacer después de cada respuesta.

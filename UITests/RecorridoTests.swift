@@ -441,7 +441,7 @@ final class RecorridoTests: PruebaDePantalla {
         tocar(pon)
         tocar("Comprobar")
         aparece("Esta vez no salió")
-        XCTAssertTrue(app.staticTexts["Cada pieza se repara con 2 aciertos seguidos. Vas en 0."].exists)
+        XCTAssertTrue(app.staticTexts["Necesitas 2 aciertos seguidos. Vas en 0."].exists)
         captura("22-todavia-no")
         tocar("Intentar con otros números")
         resolver()
