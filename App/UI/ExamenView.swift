@@ -4,7 +4,7 @@ import SwiftUI
 struct ExamenView: View {
     private enum Paso: Equatable { case taller, ejercicio(Pieza), superado }
 
-    private struct Respuesta { let bien: Bool, porque: String, repaso: Int }
+    private struct Respuesta { let bien: Bool, porque: String, repaso: Int, elegida: Int? }
 
     let tema: any Tema
     @Environment(Tienda.self) private var tienda
@@ -124,9 +124,9 @@ struct ExamenView: View {
         partida = Partida(nuevo.ejercicio)
     }
 
-    private func calificar(_ pieza: Pieza, bien: Bool, porque: String, repaso: Int) {
+    private func calificar(_ pieza: Pieza, bien: Bool, porque: String, repaso: Int, elegida: Int? = nil) {
         tienda.progreso.responder(pieza: pieza.rawValue, bien: bien, repaso: repaso, de: tema.id)
-        respuesta = Respuesta(bien: bien, porque: porque, repaso: repaso)
+        respuesta = Respuesta(bien: bien, porque: porque, repaso: repaso, elegida: elegida)
     }
 
     @ViewBuilder
@@ -148,9 +148,9 @@ struct ExamenView: View {
             ContenidoEjercicio(partida: partida, bloqueado: respuesta != nil, examen: true)
             VStack(alignment: .leading, spacing: 10) {
                 if let respuesta {
-                    Text(!respuesta.bien ? "Todavía no, y ya sabemos por qué" : avance.reparada(pieza.rawValue) ? "¡Pieza reparada!" : "¡Correcto! Falta uno más").font(.titulo(23)).accessibilityAddTraits(.isHeader)
+                    Text(!respuesta.bien ? "Esta vez no salió" : avance.reparada(pieza.rawValue) ? "¡Pieza reparada!" : "¡Correcto! Falta uno más").font(.titulo(23)).accessibilityAddTraits(.isHeader)
                     Text(respuesta.porque.pegado).accessibilityLabel(respuesta.porque).fixedSize(horizontal: false, vertical: true)
-                    if !respuesta.bien { Text("La idea que falta: \(tema.clases[respuesta.repaso].idea)").font(.fuerte(16)).fixedSize(horizontal: false, vertical: true) }
+                    if !respuesta.bien { aviso }
                     acciones(pieza, respuesta)
                 } else {
                     Text(partida.wrappedValue.mensaje.pegado).accessibilityLabel(partida.wrappedValue.mensaje).font(.fuerte(16)).fixedSize(horizontal: false, vertical: true)
@@ -191,7 +191,7 @@ struct ExamenView: View {
                     ForEach(q.opciones.indices, id: \.self) { i in
                         Button(q.opciones[i].pegado) {
                             valores = q.muestra
-                            calificar(.explica, bien: i == q.correcta, porque: q.porque, repaso: q.repaso)
+                            calificar(.explica, bien: i == q.correcta, porque: q.porque, repaso: q.repaso, elegida: i)
                         }
                         .buttonStyle(BotonOpcion())
                         .accessibilityLabel(q.opciones[i])
@@ -204,42 +204,76 @@ struct ExamenView: View {
         .background(.white)
     }
 
+    /// La pregunta y las respuestas siguen a la vista, para saber de qué se está hablando.
     private func resultado(_ pieza: Pieza, _ r: Respuesta) -> some View {
-        let reparada = avance.reparada(pieza.rawValue)
-        return ScrollView {
-            if let valores { Escena(tema: tema, valores: valores) }
-            VStack(alignment: .leading, spacing: 14) {
-                Text(!r.bien ? "Todavía no, y ya sabemos por qué" : reparada ? "¡Pieza reparada!" : "¡Correcto! Falta uno más")
-                    .font(.titulo(28, .title)).accessibilityAddTraits(.isHeader)
-                Text(r.porque.pegado).accessibilityLabel(r.porque).font(.texto(17))
-                if !r.bien {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("La idea que falta").font(.fuerte(14, .footnote))
-                        Text(tema.clases[r.repaso].idea).font(.titulo(22))
+        ScrollView {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(!r.bien ? "No era esa" : avance.reparada(pieza.rawValue) ? "¡Pieza reparada!" : "¡Correcto! Falta uno más")
+                    .font(.titulo(30, .title)).accessibilityAddTraits(.isHeader)
+                if let q = pregunta {
+                    HStack(spacing: 12) {
+                        Estela(sonrie: r.bien).frame(width: 48, height: 48)
+                        dicho("Estela dijo", q.dice)
                     }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 11)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(16)
-                    .background(Color.crema, in: .rect(cornerRadius: 18))
+                    .background(Color.amarillo, in: .rect(cornerRadius: 18))
+                    if let elegida = r.elegida, !r.bien { opcion("Tú elegiste", q.opciones[elegida], bien: false) }
+                    opcion(r.bien ? "Tú le respondiste" : "La respuesta era", q.opciones[q.correcta], bien: true)
                 }
+                Text("¿Por qué?").font(.titulo(21)).padding(.top, 6).accessibilityAddTraits(.isHeader)
+                Text(r.porque.pegado).accessibilityLabel(r.porque).font(.texto(17))
+                if let valores { Escena(tema: tema, valores: valores).clipShape(.rect(cornerRadius: 18)).padding(.top, 4) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(20)
         }
         .background(.white)
-        .pie { acciones(pieza, r) }
+        .pie {
+            if !r.bien { aviso.multilineTextAlignment(.center) }
+            acciones(pieza, r)
+        }
+    }
+
+    private func dicho(_ quien: String, _ texto: String) -> some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(quien).font(.fuerte(14, .footnote))
+            Text(texto.pegado).accessibilityLabel(texto).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func opcion(_ quien: String, _ texto: String, bien: Bool) -> some View {
+        HStack(alignment: .top, spacing: 11) {
+            Image(systemName: bien ? "checkmark.circle.fill" : "xmark.circle.fill")
+                .font(.system(size: 25, weight: .bold))
+                .foregroundStyle(bien ? Color.verde : .rosa)
+                .accessibilityHidden(true)
+            dicho(quien, texto)
+        }
+        .padding(.horizontal, 13)
+        .padding(.vertical, 11)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(bien ? Color(hex: 0xE6F5EC) : Color(hex: 0xFDEEF3), in: .rect(cornerRadius: 16))
+        .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(bien ? Color.verde : Color(hex: 0xF3B4C8), lineWidth: 2) }
+    }
+
+    /// Al fallar, los aciertos de esa pieza vuelven a cero: hay que decirlo.
+    private var aviso: some View {
+        Text("Cada pieza se repara con \(Progreso.aciertosPorPieza) aciertos seguidos. Vas en 0.").font(.texto(14, .footnote)).fixedSize(horizontal: false, vertical: true)
     }
 
     /// Qué hacer después de cada respuesta.
     @ViewBuilder
     private func acciones(_ pieza: Pieza, _ r: Respuesta) -> some View {
         if !r.bien {
-            Button("Repasar la clase \(r.repaso + 1)") {
+            Button("Repasar «\(tema.clases[r.repaso].titulo)»") {
                 paso = .taller
                 respuesta = nil
                 tienda.ruta.append(.clase(tema.id, r.repaso))
             }
             .buttonStyle(BotonGrande())
-            Button("Intentar con otros números") { empezar(pieza) }.buttonStyle(BotonGrande(fondo: .crema, letra: .tinta))
+            Button(pieza == .explica ? "Intentar otra pregunta" : "Intentar con otros números") { empezar(pieza) }.buttonStyle(BotonGrande(fondo: .crema, letra: .tinta))
         } else if !avance.reparada(pieza.rawValue) {
             Button("Otro ejercicio") { empezar(pieza) }.buttonStyle(BotonGrande())
         } else if let i = avance.siguientePieza, let proxima = Pieza(rawValue: i) {

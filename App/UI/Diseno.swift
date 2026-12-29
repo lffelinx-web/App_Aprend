@@ -12,6 +12,7 @@ extension Color {
     static let azul = Color(hex: 0x1B5CC0)
     static let azulOscuro = Color(hex: 0x12438F)
     static let morado = Color(hex: 0x4A3764)
+    static let verde = Color(hex: 0x1F7A4D)
     static let violeta = Color(hex: 0x8656C4)
     static let lila = Color(hex: 0xEFE6FB)
     /// El cielo del camino.

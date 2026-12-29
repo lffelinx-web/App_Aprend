@@ -440,7 +440,8 @@ final class RecorridoTests: PruebaDePantalla {
         let pon = app.buttons["Poner una pesa"].exists ? "Poner una pesa" : "Quitar una pesa"
         tocar(pon)
         tocar("Comprobar")
-        aparece("Todavía no, y ya sabemos por qué")
+        aparece("Esta vez no salió")
+        XCTAssertTrue(app.staticTexts["Cada pieza se repara con 2 aciertos seguidos. Vas en 0."].exists)
         captura("22-todavia-no")
         tocar("Intentar con otros números")
         resolver()
@@ -461,7 +462,15 @@ final class RecorridoTests: PruebaDePantalla {
         captura("26-corrige-5-reparada")
         tocar("Siguiente pieza: Explica")
         captura("27-explica")
+        // Fallar también aquí: la pregunta y las dos respuestas siguen a la vista.
+        let opciones = app.scrollViews.buttons.allElementsBoundByIndex.filter { $0.identifier != "correcta" }
+        opciones.first?.tap()
+        aparece("No era esa")
+        for texto in ["Estela dijo", "Tú elegiste", "La respuesta era", "¿Por qué?"] { aparece(texto) }
+        captura("27-explica-2-no-era-esa")
+        tocar("Intentar otra pregunta")
         tocar("correcta")
+        captura("27-explica-3-correcto")
         tocar("Otro ejercicio")
         tocar("correcta")
         tocar("Ver el resultado")
