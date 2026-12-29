@@ -30,7 +30,7 @@ Clases propuestas: 1. Abajo del cero · 2. ¿Cuál es mayor? (<, > y opuestos) �
 
 Clases propuestas: se agregan «¿Y si cambian los dos números?» después de la 2, y «Entre dos números siempre hay otro» al final.
 
-## 3. Operaciones y jerarquía (de 4 a 10 clases) — hecho en la 0.7
+## 3. Operaciones y jerarquía (de 4 a 10 clases) — hecho en la 0.6
 
 | Tipo | Qué pasa |
 |---|---|
@@ -42,7 +42,7 @@ Clases propuestas: se agregan «¿Y si cambian los dos números?» después de l
 
 Clases propuestas: 1. Charolas y sueltas · 2. Repartir también va antes · 3. ¿Qué va primero? (la regla) · 4. Dos paquetes juntos · 5. Los paréntesis mandan · 6. Empates: + y − · 7. Empates: × y ÷ · 8. Cuentas largas · 9. ¿Importa el orden? (conmutativa y asociativa) · 10. Repartir el × (distributiva)
 
-## 4. Sucesiones (de 4 a 9 clases) — hecho en la 0.8
+## 4. Sucesiones (de 4 a 9 clases) — hecho en la 0.6
 
 | Tipo | Qué pasa |
 |---|---|
