@@ -131,6 +131,6 @@ struct TemaSucesiones: Tema {
         return .explica("alcanza", dice: "No se puede saber si \(s) está en 4, 6, 8, 10… sin hacer toda la lista.",
                         correcta: "Sí se puede: le quitas 2 y ves si se reparte de 2 en 2.",
                         otras: ["Es cierto: hay que escribirlos todos.", "Sí se puede: \(s) no está, porque es muy grande."],
-                        muestra: v(6), porque: "\(s) − 2 = \(s - 2), y \(s - 2) ÷ 2 = \(n): está en el lugar \(n).", repaso: 3)
+                        muestra: nil, porque: "\(s) − 2 = \(s - 2), y \(s - 2) ÷ 2 = \(n): está en el lugar \(n).", repaso: 3)
     }
 }

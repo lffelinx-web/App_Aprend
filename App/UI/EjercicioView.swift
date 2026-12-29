@@ -819,6 +819,7 @@ private struct CuentaView: View {
                     hueco
                     if !cuenta.despues.isEmpty { Text(cuenta.despues).font(.titulo(tam)) }
                 }
+                .fixedSize()
             }
         }
         .foregroundStyle(Color.tinta)

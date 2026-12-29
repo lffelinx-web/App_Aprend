@@ -12,7 +12,7 @@ struct ExamenView: View {
     @State private var reactivo: Reactivo?
     @State private var partida: Partida?
     @State private var pregunta: Pregunta?
-    @State private var valores: Valores = [:]
+    @State private var valores: Valores?
     @State private var respuesta: Respuesta?
 
     private var examen: Examen { tema.examen }
@@ -205,7 +205,7 @@ struct ExamenView: View {
     private func resultado(_ pieza: Pieza, _ r: Respuesta) -> some View {
         let reparada = avance.reparada(pieza.rawValue)
         return ScrollView {
-            Escena(tema: tema, valores: valores)
+            if let valores { Escena(tema: tema, valores: valores) }
             VStack(alignment: .leading, spacing: 14) {
                 Text(!r.bien ? "Todavía no, y ya sabemos por qué" : reparada ? "¡Pieza reparada!" : "¡Correcto! Falta uno más")
                     .font(.titulo(28, .title)).accessibilityAddTraits(.isHeader)

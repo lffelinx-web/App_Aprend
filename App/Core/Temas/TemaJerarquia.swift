@@ -133,6 +133,6 @@ struct TemaJerarquia: Tema {
         return .explica("empate", dice: "En \(a) − \(b) + \(c) la suma va antes que la resta.",
                         correcta: "No: + y − empatan, así que va de izquierda a derecha.",
                         otras: ["Sí: sumar siempre va antes que restar.", "No: restar siempre va antes que sumar."],
-                        muestra: TemaJerarquia().libre, porque: "Primero \(a) − \(b) = \(a - b), y luego \(a - b) + \(c) = \(a - b + c).", repaso: 3)
+                        muestra: nil, porque: "Primero \(a) − \(b) = \(a - b), y luego \(a - b) + \(c) = \(a - b + c).", repaso: 3)
     }
 }

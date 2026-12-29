@@ -51,7 +51,7 @@ final class ContenidoTests: XCTestCase {
                 XCTAssertEqual(Set(p.opciones).count, 3)
                 XCTAssertTrue(p.opciones.indices.contains(p.correcta))
                 cabe(p.porque, 130, "porqué")
-                XCTAssertEqual(tema.ajustar(p.muestra), p.muestra)
+                if let muestra = p.muestra { XCTAssertEqual(tema.ajustar(muestra), muestra) }
                 XCTAssertTrue(tema.clases.indices.contains(p.repaso))
             }
         }

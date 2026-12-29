@@ -32,14 +32,14 @@ struct Pregunta {
     let dice: String
     let opciones: [String]
     let correcta: Int
-    /// Valores con los que el experimento muestra la respuesta.
-    let muestra: Valores
+    /// Valores con los que el experimento muestra la respuesta. `nil` si el dibujo no puede mostrarla.
+    let muestra: Valores?
     let porque: String
     let repaso: Int
 
     /// Mezcla la respuesta correcta con las otras y recuerda dónde quedó.
     static func explica(_ clase: String, dice: String, correcta: String, otras: [String],
-                        muestra: Valores, porque: String, repaso: Int) -> Pregunta {
+                        muestra: Valores?, porque: String, repaso: Int) -> Pregunta {
         let opciones = ([correcta] + otras).shuffled()
         return Pregunta(clase: clase, dice: dice, opciones: opciones, correcta: opciones.firstIndex(of: correcta)!, muestra: muestra, porque: porque, repaso: repaso)
     }
