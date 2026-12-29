@@ -9,16 +9,31 @@ concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  # Elige qué clases se recorren: solo las de los temas que cambiaron. La vuelta completa se pide con «Run workflow».
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matriz: ${{ steps.plan.outputs.matriz }}
+      completa: ${{ steps.plan.outputs.completa }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - id: plan
+        run: python3 .github/plan.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
   build:
+    needs: plan
     # Las Mac con chip de Apple (macos-26) son más rápidas, pero a menudo no hay libres.
     runs-on: macos-26-intel
     timeout-minutes: 150
-    # Las pruebas se reparten en cuatro Mac a la vez. En `main` solo corre `recorrido`, que además firma y envía:
-    # las clases completas ya pasaron en la rama de trabajo.
+    # `recorrido` corre siempre; en `main` es la única, y además firma y envía: las clases ya pasaron en la rama de trabajo.
     strategy:
       fail-fast: false
       matrix:
-        parte: ${{ fromJSON(github.ref == 'refs/heads/main' && '["recorrido"]' || '["recorrido", "clases-1", "clases-2", "clases-3", "clases-4"]') }}
+        include: ${{ fromJSON(needs.plan.outputs.matriz) }}
     # `write` es para guardar el perfil de firma en la rama `certificados`.
     permissions:
       contents: write
@@ -51,15 +66,11 @@ jobs:
           set -o pipefail
           DEVICE=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(v["udid"] for group in d["devices"].values() for v in group if v["name"].startswith("iPhone")))')
           xcrun simctl bootstatus "$DEVICE" -b
-          # `clases-4` toma todo lo que no está en las otras, así un tema nuevo nunca se queda sin probar.
-          CLASES=AprendUITests/ClasesTests; UNA=(testClasesDeSignos testClasesDeJerarquia); DOS=(testClasesDeFracciones testClasesDeEcuaciones); TRES=(testClasesDeSucesiones testClasesDeProporciones); YA=("${UNA[@]}" "${DOS[@]}" "${TRES[@]}")
-          case '${{ matrix.parte }}' in
-            recorrido) PRUEBAS=("-skip-testing:$CLASES") ;;
-            clases-1) PRUEBAS=("${UNA[@]/#/-only-testing:$CLASES/}") ;;
-            clases-2) PRUEBAS=("${DOS[@]/#/-only-testing:$CLASES/}") ;;
-            clases-3) PRUEBAS=("${TRES[@]/#/-only-testing:$CLASES/}") ;;
-            clases-4) PRUEBAS=("-only-testing:$CLASES" "${YA[@]/#/-skip-testing:$CLASES/}") ;;
-          esac
+          PRUEBAS=("-skip-testing:AprendUITests/ClasesTests")
+          if [ '${{ matrix.parte }}' != recorrido ]; then
+            PRUEBAS=()
+            for prueba in ${{ matrix.pruebas }}; do PRUEBAS+=("-only-testing:AprendUITests/ClasesTests/$prueba"); done
+          fi
           xcodebuild -project Aprend.xcodeproj -scheme Aprend -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath build-tests -resultBundlePath TestResults.xcresult CODE_SIGN_IDENTITY=- "${PRUEBAS[@]}" test
       - name: Compilar IPA sin firmar
         if: matrix.parte == 'recorrido'
@@ -142,9 +153,9 @@ jobs:
         run: echo "::notice::Compilación ${{ github.run_number }}${{ github.run_attempt }} enviada a App Store Connect. Aparecerá en TestFlight cuando Apple termine de procesarla."
   # Deja las capturas en la rama `capturas`, para verlas en GitHub desde cualquier teléfono.
   capturas:
-    needs: build
+    needs: [plan, build]
     # Solo la rama de trabajo recorre todas las pantallas; `main` no debe reemplazarlas con unas cuantas.
-    if: ${{ !cancelled() && github.ref != 'refs/heads/main' }}
+    if: ${{ !cancelled() && needs.build.result != 'skipped' && github.ref != 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -158,21 +169,24 @@ jobs:
         shell: bash
         env:
           TOKEN: ${{ github.token }}
+          COMPLETA: ${{ needs.plan.outputs.completa }}
         run: |
-          mkdir salida && python3 - <<'PY'
+          # Si solo se recorrieron unos temas, las capturas de los demás se quedan como estaban.
+          mkdir salida
+          if [ "$COMPLETA" != true ]; then git clone -q --depth 1 -b capturas "https://github.com/$GITHUB_REPOSITORY.git" salida && rm -rf salida/.git || true; mkdir -p salida; fi
+          python3 - <<'PY'
           import glob, json, os, re, shutil
-          filas = []
           for indice in glob.glob('origen/**/manifest.json', recursive=True):
               carpeta = os.path.dirname(indice)
               for prueba in json.load(open(indice)):
                   for a in prueba['attachments']:
                       m = re.match(r'(\d\d\d?-[a-z0-9-]+?)_\d+_', a['suggestedHumanReadableName'])
                       if m:
-                          filas.append(m[1])
                           shutil.copy(os.path.join(carpeta, a['exportedFileName']), f'salida/{m[1]}.png')
           with open('salida/README.md', 'w') as f:
               f.write('# Capturas de Axonauta\n\nSe actualizan solas con cada versión.\n\n')
-              f.writelines(f'### {n}\n<img src="{n}.png" width="300">\n\n' for n in sorted(filas))
+              nombres = sorted(os.path.basename(x)[:-4] for x in glob.glob('salida/*.png'))
+              f.writelines(f'### {n}\n<img src="{n}.png" width="300">\n\n' for n in nombres)
           PY
           cd salida && git init -q -b capturas && git add -A
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Capturas de ${GITHUB_REF_NAME} (${GITHUB_SHA::7})"
