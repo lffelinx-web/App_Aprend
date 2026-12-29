@@ -67,6 +67,7 @@ final class LeccionTests: XCTestCase {
                 }
             }
             for toque in l.pasos.compactMap(\.toque) {
+                XCTAssertGreaterThanOrEqual(toque.separacion, 52, "\(l.titulo): los círculos se enciman")
                 XCTAssertTrue(toque.lugares.indices.contains(toque.correcto))
                 XCTAssertTrue(toque.lugares.allSatisfy { (26...316).contains($0.x) && (26...384).contains($0.y) }, l.titulo)
                 for (a, b) in zip(toque.lugares, toque.lugares.dropFirst()) { XCTAssertGreaterThanOrEqual(hypot(a.x - b.x, a.y - b.y), 50, "lugares encimados") }
@@ -177,5 +178,32 @@ final class LeccionTests: XCTestCase {
         p.comprobar()
         XCTAssertEqual(p.estado, .listo)
         XCTAssertFalse(p.fallo)
+    }
+
+    /// La respuesta no puede estar siempre en el mismo lugar: se contestaría sin pensar.
+    func testLaRespuestaCambiaDeLugar() {
+        var total = [0, 0, 0]
+        for tema in Temario.construidos {
+            let puestos = tema.clases.flatMap { $0.pasos.compactMap(\.toque) }.filter { $0.lugares.count == 3 }.map(\.puesto)
+            for p in 0..<3 {
+                let veces = puestos.filter { $0 == p }.count
+                total[p] += veces
+                XCTAssertLessThanOrEqual(veces * 2, puestos.count + 1, "\(tema.nombre): la respuesta está \(veces) veces en el lugar \(p + 1): \(puestos)")
+            }
+            for i in puestos.indices.dropFirst(2) { XCTAssertFalse(puestos[i] == puestos[i - 1] && puestos[i] == puestos[i - 2], "\(tema.nombre): tres seguidas en el mismo lugar: \(puestos)") }
+        }
+        XCTAssertTrue(total.allSatisfy { $0 * 4 > total.reduce(0, +) }, "mal repartidas: \(total)")
+    }
+
+    func testLasOpcionesSeMezclan() {
+        let e = Ejercicio(instruccion: "", tipo: .elegir(["a", "b", "c"], correcta: 1), guia: "", casi: "", bien: "")
+        var lugares: Set<Int> = []
+        for _ in 0..<100 {
+            guard case let .elegir(opciones, correcta) = Partida(e).tipo else { return XCTFail() }
+            XCTAssertEqual(opciones[correcta], "b")
+            XCTAssertEqual(opciones.sorted(), ["a", "b", "c"])
+            lugares.insert(correcta)
+        }
+        XCTAssertEqual(lugares, [0, 1, 2])
     }
 }

@@ -35,10 +35,10 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("Sales del *1*. ¿Dónde termina 1 + (−4)? Toca el lugar.", juntar(
-                    Trazo.recta(x: 130, cero: 104, paso: 62, -4...1, sin: [-2, -3, -4]),
-                    [.encerrar(x: 100, y: 42, .amarillo, en: 1.1), .texto("1 + (-4)", 246, 206, 46, .amarillo, en: 1.7)]), ve: "Una recta con 1, 0, −1 y tres lugares vacíos más abajo. El 1 está encerrado."),
+                    Trazo.recta(x: 130, cero: 104, paso: 62, -4...1, sin: [-1, -2, -3]),
+                    [.encerrar(x: 100, y: 42, .amarillo, en: 1.1), .texto("1 + (-4)", 246, 206, 46, .amarillo, en: 1.7)]), ve: "Una recta con 1, 0, tres lugares vacíos y −4. El 1 está encerrado."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(130, 228), (130, 290), (130, 352)], correcto: 1, marca: "-3",
+                 toque: .init(lugares: [(130, 166), (130, 228), (130, 290)], correcto: 2, marca: "-3",
                               bien: "¡Eso! Bajaste 4 lugares desde el 1 y llegaste a menos 3.", casi: "Casi. Empieza en el 1 y baja 4 lugares, uno por uno.")),
             Paso(voz: .vale, frases: [
                 Frase("Si veo un signo más, el resultado siempre sube, ¿no?", [.texto("+", 110, 262, 170, .amarillo), .flecha(236, 290, 236, 120, .rosa, en: 0.6)], ve: "Un signo más y una flecha hacia arriba."),
@@ -96,10 +96,10 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("Sales del *menos 4*. ¿Dónde termina −4 − (−2)? Toca el lugar.", juntar(
-                    Trazo.recta(x: 130, cero: 48, paso: 62, -5...0, sin: [-1, -2, -3]),
-                    [.encerrar(x: 100, y: 296, .amarillo, en: 1.1), .texto("-4 - (-2)", 246, 180, 42, .amarillo, en: 1.7)]), ve: "Una recta con 0, tres lugares vacíos, −4 y −5. El −4 está encerrado."),
+                    Trazo.recta(x: 130, cero: 48, paso: 62, -5...0, sin: [-2, -3, -5]),
+                    [.encerrar(x: 100, y: 296, .amarillo, en: 1.1), .texto("-4 - (-2)", 246, 180, 42, .amarillo, en: 1.7)]), ve: "Una recta con 0, −1, dos lugares vacíos, −4 y otro lugar vacío. El −4 está encerrado."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(130, 110), (130, 172), (130, 234)], correcto: 1, marca: "-2",
+                 toque: .init(lugares: [(130, 172), (130, 234), (130, 358)], correcto: 0, marca: "-2",
                               bien: "¡Eso! Quitaste 2 pesas y subiste a menos 2.", casi: "Casi. Quitar pesas sube: desde menos 4, sube 2 lugares.")),
             Paso(voz: .vale, frases: [
                 Frase("¿Cómo va a crecer un número si le estoy restando?", [.texto("restar", 171, 130, 64), .flecha(171, 320, 171, 170, .rosa, en: 0.6)], ve: "La palabra restar y una flecha hacia arriba."),
@@ -158,10 +158,10 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("El buzo va en *menos 1* y baja 5. Toca el lugar donde quedó.", juntar(
-                    Trazo.recta(x: 130, cero: 28, paso: 50, -7...0, sin: [-5, -6, -7]),
-                    [.encerrar(x: 100, y: 78, .amarillo, en: 1.3), .texto("-1 - 5", 250, 190, 52, .amarillo, en: 1.9)]), ve: "Una recta con 0, −1, −2, −3, −4 y tres lugares vacíos más abajo. El −1 está encerrado."),
+                    Trazo.recta(x: 130, cero: 34, paso: 56, -6...0, sin: [-4, -5, -6]),
+                    [.encerrar(x: 100, y: 90, .amarillo, en: 1.3), .texto("-1 - 5", 250, 190, 52, .amarillo, en: 1.9)]), ve: "Una recta con 0, −1, −2, −3 y tres lugares vacíos más abajo. El −1 está encerrado."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(130, 278), (130, 328), (130, 378)], correcto: 1, marca: "-6",
+                 toque: .init(lugares: [(130, 258), (130, 314), (130, 370)], correcto: 2, marca: "-6",
                               bien: "¡Eso! El buzo quedó a 6 metros bajo el mar.", casi: "Casi. Sal de menos 1 y baja 5 lugares.")),
             Paso(voz: .vale, frases: [
                 Frase("¿Y si junto primero los cambios? *Subir 3 y bajar 5* es bajar 2.", [.texto("+3 - 5 = -2", 171, 150, 56, .amarillo), .texto("-4 - 2 = ?", 171, 270, 56, en: 1)], ve: "3 − 5 = −2. Después, −4 − 2."),

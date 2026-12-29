@@ -93,10 +93,10 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("Sales del *−3*. ¿Dónde termina −3 + 5? Toca el lugar.", juntar(
-                    Trazo.recta(x: 130, cero: 214, paso: 52, -3...3, sin: [1, 2, 3]),
-                    [.encerrar(x: 100, y: 370, .amarillo, en: 1.1), .texto("-3 + 5", 250, 300, 50, .amarillo, en: 1.6)]), ve: "Una recta del −3 al 3, con tres lugares vacíos arriba del cero. El −3 está encerrado."),
+                    Trazo.recta(x: 130, cero: 214, paso: 52, -3...3, sin: [2, 1, -1]),
+                    [.encerrar(x: 100, y: 370, .amarillo, en: 1.1), .texto("-3 + 5", 250, 300, 50, .amarillo, en: 1.6)]), ve: "Una recta del −3 al 3, con lugares vacíos en vez del 2, el 1 y el −1. El −3 está encerrado."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(130, 58), (130, 110), (130, 162)], correcto: 1, marca: "2",
+                 toque: .init(lugares: [(130, 110), (130, 162), (130, 266)], correcto: 0, marca: "2",
                               bien: "¡Eso! 3 para llegar al cero y 2 más.", casi: "Casi. Sube 5 lugares desde el −3, uno por uno.")),
             Paso(voz: .vale, frases: [
                 Frase("−4 + 6… Veo un más. ¿No son 10?", [.texto("-4 + 6 = 10", 171, 220, 66, .rosa)], ve: "−4 + 6 = 10."),
@@ -154,10 +154,10 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("Sales del *1*. ¿Dónde termina 1 − 5? Toca el lugar.", juntar(
-                    Trazo.recta(x: 130, cero: 100, paso: 56, -5...1, sin: [-3, -4, -5]),
-                    [.encerrar(x: 100, y: 44, .amarillo, en: 1.1), .texto("1 - 5", 250, 200, 50, .amarillo, en: 1.6)]), ve: "Una recta del 1 al −5, con tres lugares vacíos abajo. El 1 está encerrado."),
+                    Trazo.recta(x: 130, cero: 100, paso: 56, -5...1, sin: [-2, -3, -4]),
+                    [.encerrar(x: 100, y: 44, .amarillo, en: 1.1), .texto("1 - 5", 250, 200, 50, .amarillo, en: 1.6)]), ve: "Una recta del 1 al −5, con tres lugares vacíos entre el −1 y el −5. El 1 está encerrado."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(130, 268), (130, 324), (130, 380)], correcto: 1, marca: "-4",
+                 toque: .init(lugares: [(130, 212), (130, 268), (130, 324)], correcto: 2, marca: "-4",
                               bien: "¡Eso! 1 para llegar al cero y 4 más abajo.", casi: "Casi. Baja 5 lugares desde el 1, uno por uno.")),
             Paso(voz: .vale, frases: [
                 Frase("4 − 1 y 1 − 4 tienen los mismos números. Dan lo mismo, ¿no?", [.texto("4 - 1", 171, 160, 76), .texto("1 - 4", 171, 280, 76, .rosa, en: 0.5)], ve: "4 − 1 y 1 − 4."),
@@ -265,9 +265,9 @@ extension Leccion {
                 Frase("Y dos signos distintos dan ~negativo~.", juntar([.linea("M40 205H302", .tenue, dura: 0.3)], parDeSignos(true, false, y: 266, en: 0.3), parDeSignos(false, true, y: 344, en: 1.1)), ve: "Positivo por negativo da negativo. Negativo por positivo da negativo."),
             ]),
             Paso(frases: [
-                Frase("¿Cuánto es *−4 × (−3)*? Tócalo.", opciones(.texto("-4 × (-3)", 171, 78, 54, .amarillo), ["-12", "12", "-7"]), ve: "−4 × (−3). Abajo, −12, 12 y −7."),
+                Frase("¿Cuánto es *−4 × (−3)*? Tócalo.", opciones(.texto("-4 × (-3)", 171, 78, 54, .amarillo), ["12", "-12", "-7"]), ve: "−4 × (−3). Abajo, 12, −12 y −7."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 0, marca: "sí",
                               bien: "¡Eso! 4 por 3 son 12, y los signos son iguales.", casi: "Casi. Multiplica, y luego mira si los signos son iguales.")),
             Paso(voz: .vale, frases: [
                 Frase("Entonces −4 + (−3) también da positivo: menos y menos, más.", [.texto("-4 + (-3) = 7", 171, 220, 60, .rosa)], ve: "−4 + (−3) = 7."),
@@ -319,9 +319,9 @@ extension Leccion {
                 Frase("…y ~distintos: negativo~.", [.texto("-12 ÷ 3 = -4", 171, 290, 52, .rosa), .texto("12 ÷ (-3) = -4", 171, 360, 52, .rosa, en: 0.5)], ve: "−12 ÷ 3 = −4 y 12 ÷ (−3) = −4."),
             ]),
             Paso(frases: [
-                Frase("¿Cuánto es *15 ÷ (−5)*? Tócalo.", opciones(.texto("15 ÷ (-5)", 171, 78, 54, .amarillo), ["3", "-3", "-10"]), ve: "15 ÷ (−5). Abajo, 3, −3 y −10."),
+                Frase("¿Cuánto es *15 ÷ (−5)*? Tócalo.", opciones(.texto("15 ÷ (-5)", 171, 78, 54, .amarillo), ["3", "-10", "-3"]), ve: "15 ÷ (−5). Abajo, 3, −10 y −3."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 2, marca: "sí",
                               bien: "¡Eso! −5 por −3 sí da 15.", casi: "Casi. ¿−5 por cuánto da 15?")),
             Paso(voz: .vale, frases: [
                 Frase("Siempre dudo del signo. ¿Cómo sé si me equivoqué?", [.texto("-20 ÷ (-4)", 171, 160, 64), .texto("¿5 o -5?", 171, 280, 64, .rosa, en: 0.6)], ve: "−20 ÷ (−4). ¿5 o −5?"),

@@ -23,12 +23,12 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("¿Cuál dibujo es *1 + 2 × 3*? Tócalo.", juntar(
-                    Trazo.charolas(3, de: 3, x: 26, y: 36, lado: 64, paso: 74),
-                    Trazo.bolitas(1, x: 48, y: 200, r: 14, .rosa, en: 0.5), Trazo.charolas(2, de: 3, x: 100, y: 168, lado: 64, paso: 74, en: 0.6),
+                    Trazo.bolitas(1, x: 48, y: 68, r: 14, .rosa), Trazo.charolas(2, de: 3, x: 100, y: 36, lado: 64, paso: 74, en: 0.1),
+                    Trazo.charolas(3, de: 3, x: 26, y: 168, lado: 64, paso: 74, en: 0.6),
                     Trazo.bolitas(2, x: 42, y: 332, r: 14, .rosa, en: 1.1), Trazo.charolas(1, de: 3, x: 137, y: 300, lado: 64, en: 1.2)),
-                      ve: "Tres dibujos: 3 charolas de 3; 1 suelta y 2 charolas de 3; 2 sueltas y 1 charola de 3."),
+                      ve: "Tres dibujos: 1 suelta y 2 charolas de 3; 3 charolas de 3; 2 sueltas y 1 charola de 3."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(298, 68), (298, 200), (298, 332)], correcto: 1, marca: "7",
+                 toque: .init(lugares: [(298, 68), (298, 200), (298, 332)], correcto: 0, marca: "7",
                               bien: "¡Eso! 1 suelta y 2 charolas de 3: son 7.", casi: "Casi. Busca 1 suelta y 2 charolas con 3 cada una.")),
             Paso(voz: .vale, frases: [
                 Frase("¿Y si voy en orden? 2 más 3 son 5, y 5 por 4 son 20.", [.texto("2 + 3 × 4", 171, 150, 64), .flecha(60, 200, 282, 200, .rosa, en: 0.7), .texto("5 × 4 = 20", 171, 290, 58, .rosa, en: 1.2)], ve: "2 + 3 × 4 con una flecha de izquierda a derecha. 5 × 4 = 20."),

@@ -189,9 +189,9 @@ extension Leccion {
                 Frase("…y ~pasa por el cero~. Hacen falta las dos cosas.", [.texto("2.", 60, 250, 54, .rosa), .texto("sale del cero", 206, 250, 42, .rosa, en: 0.3)], ve: "2: sale del cero."),
             ]),
             Paso(frases: [
-                Frase("¿Cuál regla es *proporcional*? Tócala.", opciones(["y = 𝒙 + 2", "y = 4𝒙", "y = 6"], tam: 52, x: 126), ve: "y = x + 2, y = 4x y y = 6."),
+                Frase("¿Cuál regla es *proporcional*? Tócala.", opciones(["y = 𝒙 + 2", "y = 6", "y = 4𝒙"], tam: 52, x: 126), ve: "y = x + 2, y = 6 y y = 4x."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(270, 162), (270, 246), (270, 330)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(270, 162), (270, 246), (270, 330)], correcto: 2, marca: "sí",
                               bien: "¡Eso! No hay nada suelto: empieza en cero.", casi: "Casi. Pon 𝒙 = 0. ¿Cuál da 0?")),
             Paso(voz: .vale, frases: [
                 Frase("¿Y si sale del cero, pero va chueca?", juntar(ejes.trazos(numeros: false), [curva]), ve: "Una curva que sale del cero."),
@@ -243,9 +243,9 @@ extension Leccion {
                 Frase("En el minuto 4: ~8 menos 2 por 4~, 0.", [.texto("8 - 2 × 4 = 0", 214, 60, 34, .rosa)], ve: "8 − 2 × 4 = 0."),
             ]),
             Paso(frases: [
-                Frase("¿Cuál recta es *y = 6 − 𝒙*? Tócala.", juntar(ejes.trazos(), [ejes.recta((0, 0), (4, 8), .gis, en: 0.6), ejes.recta((0, 6), (5, 1), .gis, en: 0.9), ejes.recta((0, 8), (3, 0), .gis, en: 1.2)]), ve: "Tres rectas: una sube desde el cero, otra baja despacio desde el 6 y otra baja rápido desde el 8."),
+                Frase("¿Cuál recta es *y = 6 − 𝒙*? Tócala.", juntar(ejes.trazos(), [ejes.recta((0, 0), (4, 8), .gis, en: 0.6), ejes.recta((0, 8), (3, 2), .gis, en: 0.9), ejes.recta((0, 6), (5, 1), .gis, en: 1.2)]), ve: "Tres rectas: una sube desde el cero, otra baja rápido desde el 8 y otra baja despacio desde el 6."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [ejes.en(4, 8), ejes.en(5, 1), ejes.en(3, 0)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [ejes.en(4, 8), ejes.en(3, 2), ejes.en(5, 1)], correcto: 2, marca: "sí",
                               bien: "¡Eso! Empieza en 6 y baja 1 en cada paso.", casi: "Casi. Busca la que empieza en 6 y baja.")),
             Paso(voz: .vale, frases: [
                 Frase("Si baja, su pendiente es chiquita, ¿no?", juntar(ejes.trazos(numeros: false), [ejes.recta((0, 8), (4, 0), .rosa, en: 0.7)]), ve: "Una recta que baja."),

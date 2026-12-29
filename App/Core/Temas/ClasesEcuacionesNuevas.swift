@@ -25,9 +25,9 @@ extension Leccion {
                 Frase("A veces viene ~como fracción~. Es lo mismo.", [.texto("𝒙", 110, 300, 60, .rosa), .linea("M74 316h72", .rosa, grosor: 5, en: 0.3, dura: 0.3), .texto("3", 110, 376, 60, .rosa, en: 0.5), .texto("= 5", 226, 338, 60, .rosa, en: 0.8)], ve: "x sobre 3 = 5."),
             ]),
             Paso(frases: [
-                Frase("En *𝒙 ÷ 4 = 2*, ¿cuánto vale 𝒙? Tócalo.", juntar([.texto("𝒙 ÷ 4 = 2", 171, 78, 56, .amarillo)], opciones(["6", "8", "2"])), ve: "x ÷ 4 = 2. Abajo, 6, 8 y 2."),
+                Frase("En *𝒙 ÷ 4 = 2*, ¿cuánto vale 𝒙? Tócalo.", juntar([.texto("𝒙 ÷ 4 = 2", 171, 78, 56, .amarillo)], opciones(["6", "2", "8"])), ve: "x ÷ 4 = 2. Abajo, 6, 2 y 8."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 1, marca: "𝒙",
+                 toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 2, marca: "𝒙",
                               bien: "¡Eso! 2 por 4 son 8, y 8 entre 4 son 2.", casi: "Casi. Junta 4 montones de 2.")),
             Paso(voz: .vale, frases: [
                 Frase("Ahí dice entre 3. Entonces yo divido 5 entre 3, ¿no?", [.texto("𝒙 ÷ 3 = 5", 171, 160, 72), .texto("5 ÷ 3 = 1.666…", 171, 280, 50, .rosa, en: 0.6)], ve: "x ÷ 3 = 5. Abajo, 5 ÷ 3 = 1.666…"),
@@ -80,9 +80,9 @@ extension Leccion {
                 Frase("Compruebo: *2 por 7* son 14, ~menos 3~, 11.", [.texto("2 × 7", 82, 190, 50, .amarillo), .texto("- 3", 184, 190, 50, .rosa, en: 0.5), .texto("= 11", 278, 190, 50, en: 0.9), .palomita(171, 300, en: 1.3)], ve: "2 × 7 − 3 = 11, con una palomita."),
             ]),
             Paso(frases: [
-                Frase("En *3𝒙 − 6 = 9*, ¿qué haces primero? Tócalo.", juntar([.texto("3𝒙 - 6 = 9", 171, 78, 56, .amarillo)], opciones(["÷ 3", "+ 6", "- 6"])), ve: "3x − 6 = 9. Abajo, entre 3, más 6 y menos 6."),
+                Frase("En *3𝒙 − 6 = 9*, ¿qué haces primero? Tócalo.", juntar([.texto("3𝒙 - 6 = 9", 171, 78, 56, .amarillo)], opciones(["+ 6", "÷ 3", "- 6"])), ve: "3x − 6 = 9. Abajo, más 6, entre 3 y menos 6."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 1, marca: "1.º",
+                 toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 0, marca: "1.º",
                               bien: "¡Eso! Queda 3𝒙 = 15, y la 𝒙 vale 5.", casi: "Casi. ¿Qué fue lo último que pasó? Deshazlo.")),
             Paso(voz: .vale, frases: [
                 Frase("¿Y si primero divido entre 2? 11 entre 2 me da 5.5…", [.texto("2𝒙 - 3 = 11", 171, 150, 64), .texto("11 ÷ 2 = 5.5", 171, 270, 58, .rosa, en: 0.6)], ve: "2x − 3 = 11. 11 ÷ 2 = 5.5."),
@@ -138,9 +138,9 @@ extension Leccion {
                 Frase("…y con el pan, ~40~. ¡Sí es lo que pagaste!", [.texto("30 + 10 = 40", 171, 230, 58, .rosa), .palomita(171, 310, en: 0.7)], ve: "30 + 10 = 40, con una palomita."),
             ]),
             Paso(frases: [
-                Frase("Ana tiene 𝒙 años y *en 5 años tendrá 17*. ¿Cuál es? Tócala.", juntar([.texto("en 5 años: 17", 171, 78, 48, .amarillo)], opciones(["𝒙 - 5 = 17", "𝒙 + 5 = 17", "5𝒙 = 17"], tam: 46, x: 126)), ve: "En 5 años: 17. Abajo, x − 5 = 17, x + 5 = 17 y 5x = 17."),
+                Frase("Ana tiene 𝒙 años y *en 5 años tendrá 17*. ¿Cuál es? Tócala.", juntar([.texto("en 5 años: 17", 171, 78, 48, .amarillo)], opciones(["𝒙 + 5 = 17", "𝒙 - 5 = 17", "5𝒙 = 17"], tam: 46, x: 126)), ve: "En 5 años: 17. Abajo, x + 5 = 17, x − 5 = 17 y 5x = 17."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(276, 164), (276, 248), (276, 332)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(276, 164), (276, 248), (276, 332)], correcto: 0, marca: "sí",
                               bien: "¡Eso! Su edad más 5 son 17: tiene 12.", casi: "Casi. En 5 años va a tener 5 más.")),
             Paso(voz: .vale, frases: [
                 Frase("¿Y por qué la 𝒙 no es el total?", [.texto("¿𝒙 = 40?", 171, 220, 84, .rosa)], ve: "¿x = 40?"),
@@ -195,9 +195,9 @@ extension Leccion {
                 Frase("Y si reparto *una deuda*, sigue siendo deuda.", [Trazo.texto("2𝒙 = -8", 171, 120, 72).comoFijo, .texto("𝒙 = -4", 171, 240, 80, .amarillo, en: 0.7)], ve: "2x = −8. Abajo, x = −4."),
             ]),
             Paso(frases: [
-                Frase("En *𝒙 + 7 = 4*, ¿cuánto vale 𝒙? Tócalo.", juntar([.texto("𝒙 + 7 = 4", 171, 78, 56, .amarillo)], opciones(["11", "-3", "3"])), ve: "x + 7 = 4. Abajo, 11, −3 y 3."),
+                Frase("En *𝒙 + 7 = 4*, ¿cuánto vale 𝒙? Tócalo.", juntar([.texto("𝒙 + 7 = 4", 171, 78, 56, .amarillo)], opciones(["11", "3", "-3"])), ve: "x + 7 = 4. Abajo, 11, 3 y −3."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 1, marca: "𝒙",
+                 toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 2, marca: "𝒙",
                               bien: "¡Eso! 4 menos 7 son −3, y −3 más 7 son 4.", casi: "Casi. Es 4 menos 7. ¿Cruzas el cero?")),
             Paso(voz: .vale, frases: [
                 Frase("Me salió 𝒙 = −2. Seguro me equivoqué, ¿verdad?", [.texto("𝒙 = -2", 171, 200, 90, .rosa), .texto("¿mal?", 171, 310, 60, en: 0.6)], ve: "x = −2. ¿Mal?"),

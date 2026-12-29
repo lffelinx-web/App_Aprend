@@ -292,9 +292,9 @@ extension Leccion {
                 Frase("Se llama ~propiedad distributiva~.", [.texto("distributiva", 171, 340, 54, .rosa)], ve: "Distributiva."),
             ]),
             Paso(frases: [
-                Frase("¿Cuál vale lo mismo que *5 × (2 + 3)*? Tócala.", juntar([.texto("5 × (2 + 3)", 171, 74, 52, .amarillo)], respuestas(["5 × 2 + 3", "5 × 2 + 5 × 3", "5 + 2 × 3"], tam: 36, x: 140)), ve: "5 × (2 + 3). Abajo, 5 × 2 + 3, 5 × 2 + 5 × 3 y 5 + 2 × 3."),
+                Frase("¿Cuál vale lo mismo que *5 × (2 + 3)*? Tócala.", juntar([.texto("5 × (2 + 3)", 171, 74, 52, .amarillo)], respuestas(["5 × 2 + 5 × 3", "5 × 2 + 3", "5 + 2 × 3"], tam: 36, x: 140)), ve: "5 × (2 + 3). Abajo, 5 × 2 + 5 × 3, 5 × 2 + 3 y 5 + 2 × 3."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(296, 162), (296, 246), (296, 330)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(296, 162), (296, 246), (296, 330)], correcto: 0, marca: "sí",
                               bien: "¡Eso! El 5 le toca al 2 y también al 3: son 25.", casi: "Casi. El 5 les toca a los dos de adentro.")),
             Paso(voz: .vale, frases: [
                 Frase("¿Y para qué lo reparto, si el paréntesis ya funciona?", [.texto("3 × (2 + 4)", 171, 160, 58), .texto("¿?", 171, 290, 84, .rosa, en: 0.6)], ve: "3 × (2 + 4) y un signo de interrogación."),

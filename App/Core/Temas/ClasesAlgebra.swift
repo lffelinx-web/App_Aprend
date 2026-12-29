@@ -27,9 +27,9 @@ extension Leccion {
             Paso(frases: [
                 Frase("Si *𝒙 = 4*, ¿cuánto es 𝒙 + 3? Tócalo.", juntar(
                     [.texto("𝒙 = 4", 171, 78, 56, .amarillo)],
-                    zip([43, 7, 12], 0...).map { .texto("\($0)", 110, 180 + Double($1) * 84, 58, en: 0.5 + Double($1) * 0.2) }), ve: "x = 4. Abajo, 43, 7 y 12."),
+                    zip([43, 12, 7], 0...).map { .texto("\($0)", 110, 180 + Double($1) * 84, 58, en: 0.5 + Double($1) * 0.2) }), ve: "x = 4. Abajo, 43, 12 y 7."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 2, marca: "sí",
                               bien: "¡Eso! Cambias la 𝒙 por 4: 4 más 3 son 7.", casi: "Casi. Quita la 𝒙, pon un 4 y suma.")),
             Paso(voz: .vale, frases: [
                 Frase("Hace rato 𝒙 valía 5 y ahora 4. ¿No valía siempre 5?", [.texto("𝒙 = 5", 171, 150, 72), .texto("𝒙 = 4", 171, 270, 72, .rosa, en: 0.6)], ve: "x = 5 y x = 4."),
@@ -202,9 +202,9 @@ extension Leccion {
             Paso(frases: [
                 Frase("¿Cómo queda más corta *4𝒙 + 2 + 3𝒙*? Tócala.", juntar(
                     [.texto("4𝒙 + 2 + 3𝒙", 171, 78, 50, .amarillo)],
-                    zip(["9𝒙", "7𝒙 + 2", "7𝒙 + 5"], 0...).map { .texto($0, 122, 180 + Double($1) * 84, 52, en: 0.5 + Double($1) * 0.2) }), ve: "4x + 2 + 3x. Abajo, 9x, 7x + 2 y 7x + 5."),
+                    zip(["9𝒙", "7𝒙 + 5", "7𝒙 + 2"], 0...).map { .texto($0, 122, 180 + Double($1) * 84, 52, en: 0.5 + Double($1) * 0.2) }), ve: "4x + 2 + 3x. Abajo, 9x, 7x + 5 y 7x + 2."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(262, 162), (262, 246), (262, 330)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(262, 162), (262, 246), (262, 330)], correcto: 2, marca: "sí",
                               bien: "¡Eso! 4 y 3 cajas son 7, y las 2 fichas van aparte.", casi: "Casi. Junta solo las que llevan 𝒙.")),
             Paso(voz: .vale, frases: [
                 Frase("Entonces 3𝒙 + 3 son 6𝒙, ¿no? Porque 3 y 3 son 6.", [.texto("3𝒙 + 3", 171, 160, 84), .texto("6𝒙", 171, 300, 96, .rosa, en: 0.6)], ve: "3x + 3. Abajo, 6x."),

@@ -77,7 +77,7 @@ extension Leccion {
             Paso(frases: [
                 Frase("¿Dónde va *el minuto 3*? Tócalo.", juntar(ejes.trazos(), [ejes.punto(1, 2, en: 0.6), ejes.punto(2, 4, en: 0.8)]), ve: "Los ejes con dos puntos: 1 y 2, 2 y 4. Arriba del 3 hay tres lugares para tocar."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [ejes.en(3, 8), ejes.en(3, 6), ejes.en(3, 4)], correcto: 1, marca: "6",
+                 toque: .init(lugares: [ejes.en(3, 6), ejes.en(3, 4), ejes.en(3, 2)], correcto: 0, marca: "6",
                               bien: "¡Eso! 3 minutos por 2 litros son 6.", casi: "Casi. Cada minuto caen 2 litros.")),
             Paso(voz: .vale, frases: [
                 Frase("¿Y se puede saber cuánta agua hay al minuto y medio?", [.texto("1.5 min", 171, 170, 72), .texto("¿?", 171, 290, 84, .rosa, en: 0.5)], ve: "1.5 minutos, y un signo de interrogación."),
@@ -129,9 +129,9 @@ extension Leccion {
                 Frase("No sube nada: su pendiente es ~cero~.", [.texto("0", 178, 150, 84, .rosa)], ve: "Un cero."),
             ]),
             Paso(frases: [
-                Frase("¿Cuál recta es *y = 2𝒙*? Tócala.", juntar(ejes.trazos(), [ejes.recta((0, 0), (3, 9), .gis, en: 0.6), ejes.recta((0, 0), (4, 8), .gis, en: 0.9), ejes.recta((0, 0), (5, 5), .gis, en: 1.2)]), ve: "Tres rectas que salen del cero, con un lugar para tocar en cada punta."),
+                Frase("¿Cuál recta es *y = 2𝒙*? Tócala.", juntar(ejes.trazos(), [ejes.recta((0, 0), (4, 8), .gis, en: 0.6), ejes.recta((0, 0), (5, 5), .gis, en: 0.9), ejes.recta((0, 0), (4, 2), .gis, en: 1.2)]), ve: "Tres rectas que salen del cero, con un lugar para tocar en cada punta."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [ejes.en(3, 9), ejes.en(4, 8), ejes.en(5, 5)], correcto: 1, marca: "2𝒙",
+                 toque: .init(lugares: [ejes.en(4, 8), ejes.en(5, 5), ejes.en(4, 2)], correcto: 0, marca: "2𝒙",
                               bien: "¡Eso! En cada paso a la derecha sube 2.", casi: "Casi. Da un paso a la derecha y cuenta cuánto sube.")),
             Paso(voz: .vale, frases: [
                 Frase("La recta más larga es la que sube más, ¿no?", juntar(ejes.trazos(numeros: false), [ejes.recta((0, 0), (5, 5), .gis, en: 0.7), ejes.recta((0, 0), (1, 3), .rosa, en: 1.2)]), ve: "Una recta larga que sube despacio y una corta muy parada."),

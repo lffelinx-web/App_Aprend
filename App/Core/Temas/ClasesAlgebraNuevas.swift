@@ -25,9 +25,9 @@ extension Leccion {
                 Frase("Si 𝒙 es 4: ~primero el paquete~, 2 por 4. Luego más 3.", [.texto("2 × 4 + 3", 171, 300, 54, .rosa), .texto("= 8 + 3 = 11", 171, 370, 54, .rosa, en: 0.7)], ve: "2 × 4 + 3 = 8 + 3 = 11."),
             ]),
             Paso(frases: [
-                Frase("Si *𝒙 = 4*, ¿cuánto es 2𝒙? Tócalo.", juntar([.texto("𝒙 = 4", 171, 78, 56, .amarillo)], opciones(["24", "8", "6"], tam: 58, x: 110)), ve: "x = 4. Abajo, 24, 8 y 6."),
+                Frase("Si *𝒙 = 4*, ¿cuánto es 2𝒙? Tócalo.", juntar([.texto("𝒙 = 4", 171, 78, 56, .amarillo)], opciones(["8", "24", "6"], tam: 58, x: 110)), ve: "x = 4. Abajo, 8, 24 y 6."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 1, marca: "2𝒙",
+                 toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 0, marca: "2𝒙",
                               bien: "¡Eso! 2𝒙 es 2 por 4: son 8.", casi: "Casi. 2𝒙 quiere decir 2 veces lo que hay en la caja.")),
             Paso(voz: .vale, frases: [
                 Frase("Si 𝒙 es 4, yo digo que 2𝒙 es 24. Nomás los junto, ¿no?", [.texto("2𝒙", 100, 230, 92), .flecha(160, 204, 200, 204, en: 0.5), .texto("24", 266, 230, 92, .rosa, en: 0.8)], ve: "2x, una flecha y 24."),
@@ -79,9 +79,9 @@ extension Leccion {
                 Frase("A la 𝒙 ~le quitas 5~.", [.texto("𝒙 - 5", 171, 280, 96, .rosa)], ve: "x − 5."),
             ]),
             Paso(frases: [
-                Frase("¿Cuál es *3 menos que el doble* de un número? Tócalo.", juntar([.texto("3 menos que el doble", 171, 78, 36, .amarillo)], opciones(["3 - 2𝒙", "2𝒙 - 3", "2𝒙 + 3"], tam: 54, x: 120)), ve: "3 menos que el doble. Abajo, 3 − 2x, 2x − 3 y 2x + 3."),
+                Frase("¿Cuál es *3 menos que el doble* de un número? Tócalo.", juntar([.texto("3 menos que el doble", 171, 78, 36, .amarillo)], opciones(["2𝒙 - 3", "3 - 2𝒙", "2𝒙 + 3"], tam: 54, x: 120)), ve: "3 menos que el doble. Abajo, 2x − 3, 3 − 2x y 2x + 3."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(262, 162), (262, 246), (262, 330)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(262, 162), (262, 246), (262, 330)], correcto: 0, marca: "sí",
                               bien: "¡Eso! Al doble, que es 2𝒙, le quitas 3.", casi: "Casi. ¿A quién se le quitan los 3?")),
             Paso(voz: .vale, frases: [
                 Frase("«5 menos que un número» empieza con 5. ¿No es 5 menos 𝒙?", [.texto("5 - 𝒙", 171, 230, 96, .rosa)], ve: "5 − x."),
@@ -132,9 +132,9 @@ extension Leccion {
                 Frase("2 boletos de 𝒙 pesos, y ~3 pesos más~ de dulces.", Trazo.bolitas(3, x: 121, y: 320, r: 17, paso: 50, .rosa), ve: "Tres monedas."),
             ]),
             Paso(frases: [
-                Frase("¿Qué dice *𝒙 − 6*? Tócalo.", juntar([.texto("𝒙 - 6", 171, 78, 60, .amarillo)], opciones(["6 menos 𝒙", "6 menos que 𝒙", "6 más que 𝒙"], tam: 34, x: 134)), ve: "x − 6. Abajo, 6 menos x, 6 menos que x y 6 más que x."),
+                Frase("¿Qué dice *𝒙 − 6*? Tócalo.", juntar([.texto("𝒙 - 6", 171, 78, 60, .amarillo)], opciones(["6 menos 𝒙", "6 más que 𝒙", "6 menos que 𝒙"], tam: 34, x: 134)), ve: "x − 6. Abajo, 6 menos x, 6 más que x y 6 menos que x."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(296, 164), (296, 248), (296, 332)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(296, 164), (296, 248), (296, 332)], correcto: 2, marca: "sí",
                               bien: "¡Eso! A la 𝒙 se le quitan 6: 6 menos que 𝒙.", casi: "Casi. ¿A quién se le quitan los 6?")),
             Paso(voz: .vale, frases: [
                 Frase("Yo dije «un número por 2, más 3». ¿También está bien?", [.texto("un número por 2,", 171, 180, 40), .texto("más 3", 171, 236, 40), .texto("2𝒙 + 3", 171, 350, 64, .amarillo, en: 0.7)], ve: "Un número por 2, más 3. 2x + 3."),
@@ -190,9 +190,9 @@ extension Leccion {
                 Frase("Queda ~3𝒙 menos 6~.", [.texto("= 3𝒙 - 6", 171, 270, 76, .rosa)], ve: "= 3x − 6."),
             ]),
             Paso(frases: [
-                Frase("¿Cuál vale lo mismo que *4(𝒙 + 2)*? Tócala.", juntar([.texto("4(𝒙 + 2)", 171, 78, 56, .amarillo)], opciones(["4𝒙 + 2", "4𝒙 + 8", "𝒙 + 8"], tam: 54, x: 120)), ve: "4(x + 2). Abajo, 4x + 2, 4x + 8 y x + 8."),
+                Frase("¿Cuál vale lo mismo que *4(𝒙 + 2)*? Tócala.", juntar([.texto("4(𝒙 + 2)", 171, 78, 56, .amarillo)], opciones(["4𝒙 + 8", "4𝒙 + 2", "𝒙 + 8"], tam: 54, x: 120)), ve: "4(x + 2). Abajo, 4x + 8, 4x + 2 y x + 8."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(262, 162), (262, 246), (262, 330)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(262, 162), (262, 246), (262, 330)], correcto: 0, marca: "sí",
                               bien: "¡Eso! 4 por 𝒙, y 4 por 2.", casi: "Casi. El 4 les toca a los dos de adentro.")),
             Paso(voz: .vale, frases: [
                 Frase("Yo puse 2(𝒙 + 3) = 2𝒙 + 3. ¿Qué me faltó?", [.texto("2(𝒙 + 3)", 171, 170, 68), .texto("= 2𝒙 + 3", 171, 280, 64, .rosa, en: 0.6)], ve: "2(x + 3) = 2x + 3."),

@@ -34,10 +34,10 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("Toca el lugar donde va el *menos 4*.", juntar(
-                    Trazo.recta(x: 130, cero: 54, paso: 62, -5...0, sin: [-3, -4, -5]),
-                    [.texto("-4", 250, 206, 76, .amarillo, en: 1)]), ve: "Una recta con 0, −1, −2 y tres lugares vacíos más abajo."),
+                    Trazo.recta(x: 130, cero: 34, paso: 56, -6...0, sin: [-4, -5, -6]),
+                    [.texto("-4", 250, 206, 76, .amarillo, en: 1)]), ve: "Una recta con 0, −1, −2, −3 y tres lugares vacíos más abajo."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(130, 240), (130, 302), (130, 364)], correcto: 1, marca: "-4",
+                 toque: .init(lugares: [(130, 258), (130, 314), (130, 370)], correcto: 0, marca: "-4",
                               bien: "¡Eso! Cuatro pasos abajo del cero: ahí vive el menos 4.",
                               casi: "Casi. Cuenta los pasos desde el cero hacia abajo: uno, dos, tres…")),
             Paso(voz: .vale, frases: [

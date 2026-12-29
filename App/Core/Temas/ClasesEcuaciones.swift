@@ -27,9 +27,9 @@ extension Leccion {
             Paso(frases: [
                 Frase("En *𝒙 + 2 = 9*, ¿cuánto vale 𝒙? Tócalo.", juntar(
                     [.texto("𝒙 + 2 = 9", 171, 78, 56, .amarillo)],
-                    zip([11, 7, 2], 0...).map { .texto("\($0)", 110, 180 + Double($1) * 84, 58, en: 0.5 + Double($1) * 0.2) }), ve: "x + 2 = 9. Abajo, 11, 7 y 2."),
+                    zip([7, 11, 2], 0...).map { .texto("\($0)", 110, 180 + Double($1) * 84, 58, en: 0.5 + Double($1) * 0.2) }), ve: "x + 2 = 9. Abajo, 7, 11 y 2."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 1, marca: "𝒙",
+                 toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 0, marca: "𝒙",
                               bien: "¡Eso! Quito 2 de cada lado: 9 menos 2 son 7.", casi: "Casi. Quita 2 de los dos lados.")),
             Paso(voz: .vale, frases: [
                 Frase("¿Y cómo sé que está bien, si no puedo abrir la caja?", juntar(Trazo.caja(x: 116, y: 90, lado: 110, "𝒙"), [.texto("¿5?", 171, 320, 90, .rosa, en: 0.7)]), ve: "La caja cerrada. Abajo, 5 entre signos de pregunta."),
@@ -82,9 +82,9 @@ extension Leccion {
             Paso(frases: [
                 Frase("En *3𝒙 + 2 = 14*, ¿qué se quita primero? Tócalo.", juntar(
                     [.texto("3𝒙 + 2 = 14", 171, 78, 56, .amarillo)],
-                    zip(["el 3", "el 2", "el 14"], 0...).map { .texto($0, 110, 180 + Double($1) * 84, 54, en: 0.5 + Double($1) * 0.2) }), ve: "3x + 2 = 14. Abajo, el 3, el 2 y el 14."),
+                    zip(["el 3", "el 14", "el 2"], 0...).map { .texto($0, 110, 180 + Double($1) * 84, 54, en: 0.5 + Double($1) * 0.2) }), ve: "3x + 2 = 14. Abajo, el 3, el 14 y el 2."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 1, marca: "1.º",
+                 toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 2, marca: "1.º",
                               bien: "¡Eso! Queda 3𝒙 = 12, y cada 𝒙 vale 4.", casi: "Casi. Primero se quita lo que está suelto.")),
             Paso(voz: .vale, frases: [
                 Frase("2𝒙 = 8. ¿Le quito el 2 y me queda 𝒙 = 6?", [.texto("2𝒙 = 8", 171, 160, 76), .texto("𝒙 = 6", 171, 280, 84, .rosa, en: 0.6)], ve: "2x = 8. Abajo, x = 6."),

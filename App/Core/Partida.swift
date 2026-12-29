@@ -38,6 +38,11 @@ struct Partida {
     init(_ ejercicio: Ejercicio) {
         self.ejercicio = ejercicio
         tipo = ejercicio.tipo
+        // Las opciones salen en otro orden cada vez: la respuesta no se adivina por su lugar.
+        if case let .elegir(opciones, correcta) = tipo {
+            let orden = opciones.indices.shuffled()
+            tipo = .elegir(orden.map { opciones[$0] }, correcta: orden.firstIndex(of: correcta)!)
+        }
         preparar()
     }
 

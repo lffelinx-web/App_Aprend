@@ -30,8 +30,10 @@ struct PizarronView: View {
                 // Un segundo de más distingue «terminado» del final normal, y así la animación en curso se corta.
                 DibujoGis(trazos: trazos, ancho: ancho, tiempo: completo || terminado ? fin + 1 : tiempo)
                 if let toque {
+                    // Un poco más chicos si están muy juntos, para que no se encimen.
+                    let tam = min(50, toque.separacion * k - 3)
                     ForEach(toque.lugares.indices, id: \.self) { i in
-                        Button { tocar(i) } label: { lugar(i, toque) }
+                        Button { tocar(i) } label: { lugar(i, toque, tam: tam) }
                             .buttonStyle(.plain)
                             .accessibilityLabel("Lugar vacío \(i + 1), de arriba abajo")
                             .marcaCorrecta(i == toque.correcto)
@@ -53,7 +55,7 @@ struct PizarronView: View {
         }
     }
 
-    private func lugar(_ i: Int, _ toque: Paso.Toque) -> some View {
+    private func lugar(_ i: Int, _ toque: Paso.Toque, tam: Double) -> some View {
         let puesto = elegido == i
         return Text(puesto ? toque.marca : " ")
             .font(.gis(30))
@@ -61,7 +63,7 @@ struct PizarronView: View {
             .lineLimit(1)
             .minimumScaleFactor(0.5)
             .padding(.horizontal, 5)
-            .frame(width: 50, height: 50)
+            .frame(width: tam, height: tam)
             .background(puesto ? (i == toque.correcto ? Color.amarillo : Color(hex: 0xFF8FAB)) : Color.white.opacity(0.001), in: .circle)
             .overlay { Circle().strokeBorder(Color.amarillo, style: StrokeStyle(lineWidth: 3, dash: [7, 5])) }
             .contentShape(.circle)

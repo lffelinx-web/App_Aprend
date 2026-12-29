@@ -61,6 +61,21 @@ struct Paso {
         let marca: String
         let bien: String
         let casi: String
+
+        /// Distancia entre los dos lugares más cercanos.
+        var separacion: Double {
+            var menor = Double.infinity
+            for i in lugares.indices { for j in lugares.indices where j > i { menor = min(menor, hypot(lugares[i].x - lugares[j].x, lugares[i].y - lugares[j].y)) } }
+            return menor
+        }
+
+        /// En qué lugar se ve la respuesta, leyendo de arriba abajo y de izquierda a derecha.
+        var puesto: Int {
+            lugares.indices.filter { i in
+                let a = lugares[i], b = lugares[correcto]
+                return abs(a.y - b.y) > 1 ? a.y < b.y : a.x < b.x
+            }.count
+        }
     }
 
     var voz = Voz.gis

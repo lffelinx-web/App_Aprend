@@ -25,9 +25,9 @@ extension Leccion {
                 Frase("Si va ~de 5 en 5~, lleva por 5.", [.texto("+ 5", 80, 260, 60, .rosa), .flecha(136, 242, 186, 242, .gis, en: 0.4), .texto("× 5", 250, 260, 60, .rosa, en: 0.7)], ve: "+ 5 se vuelve × 5."),
             ]),
             Paso(frases: [
-                Frase("¿Cuál es la regla de *4, 8, 12, 16*? Tócala.", juntar([.texto("4  8  12  16", 171, 78, 54, .amarillo)], opciones(["lugar + 4", "lugar × 4", "lugar × 8"])), ve: "4, 8, 12 y 16. Abajo, lugar + 4, lugar × 4 y lugar × 8."),
+                Frase("¿Cuál es la regla de *4, 8, 12, 16*? Tócala.", juntar([.texto("4  8  12  16", 171, 78, 54, .amarillo)], opciones(["lugar + 4", "lugar × 8", "lugar × 4"])), ve: "4, 8, 12 y 16. Abajo, lugar + 4, lugar × 8 y lugar × 4."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(284, 164), (284, 248), (284, 332)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(284, 164), (284, 248), (284, 332)], correcto: 2, marca: "sí",
                               bien: "¡Eso! Va de 4 en 4: 1 × 4, 2 × 4, 3 × 4…", casi: "Casi. ¿De cuánto en cuánto va? Eso multiplica.")),
             Paso(voz: .vale, frases: [
                 Frase("5, 8, 11 también va de 3 en 3. ¿Es lugar × 3?", [.texto("5  8  11", 171, 160, 72), .texto("¿lugar × 3?", 171, 280, 56, .rosa, en: 0.6)], ve: "5, 8 y 11. ¿Lugar × 3?"),
@@ -84,9 +84,9 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("Triángulos: *3, 5, 7* palitos. ¿Cuál es la regla? Tócala.", juntar(
-                    Trazo.triangulos(3, x: 86, y: 24, lado: 72), opciones(["× 3", "× 2 + 1", "× 2 + 3"])), ve: "Tres triángulos pegados. Abajo, × 3, × 2 + 1 y × 2 + 3."),
+                    Trazo.triangulos(3, x: 86, y: 24, lado: 72), opciones(["× 2 + 1", "× 3", "× 2 + 3"])), ve: "Tres triángulos pegados. Abajo, × 2 + 1, × 3 y × 2 + 3."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(284, 164), (284, 248), (284, 332)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(284, 164), (284, 248), (284, 332)], correcto: 0, marca: "sí",
                               bien: "¡Eso! Cada triángulo pone 2, y hay 1 en la orilla.", casi: "Casi. ¿Cuántos palitos agrega cada triángulo?")),
             Paso(voz: .vale, frases: [
                 Frase("Yo conté 4 del primero, y 3 por cada uno de los otros.", juntar(Trazo.palitos(1, x: 40, y: 90, lado: 74, orilla: .amarillo, .amarillo), Trazo.palitos(2, x: 114, y: 90, lado: 74, orilla: nil, .rosa, en: 0.6), [.texto("4 + 3 + 3", 171, 290, 66, en: 1.3)]), ve: "Un cuadrado completo y dos más de otro color. 4 + 3 + 3."),
@@ -141,9 +141,9 @@ extension Leccion {
                 Frase("En el lugar 4: ~12 menos 1, 11~. ¡Sí da!", [.texto("4 × 3 - 1 = 11", 171, 230, 54, .rosa), .palomita(171, 320, en: 0.8)], ve: "4 × 3 − 1 = 11, con una palomita."),
             ]),
             Paso(frases: [
-                Frase("¿Cuál es la regla de *3, 8, 13, 18*? Tócala.", juntar([.texto("3  8  13  18", 171, 78, 54, .amarillo)], opciones(["× 5 + 2", "× 5 - 2", "× 3 + 5"])), ve: "3, 8, 13 y 18. Abajo, × 5 + 2, × 5 − 2 y × 3 + 5."),
+                Frase("¿Cuál es la regla de *3, 8, 13, 18*? Tócala.", juntar([.texto("3  8  13  18", 171, 78, 54, .amarillo)], opciones(["× 5 + 2", "× 3 + 5", "× 5 - 2"])), ve: "3, 8, 13 y 18. Abajo, × 5 + 2, × 3 + 5 y × 5 − 2."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(284, 164), (284, 248), (284, 332)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(284, 164), (284, 248), (284, 332)], correcto: 2, marca: "sí",
                               bien: "¡Eso! Va de 5 en 5, y antes del 3 iría un −2.", casi: "Casi. ¿Qué iría antes del 3? Quítale 5.")),
             Paso(voz: .vale, frases: [
                 Frase("¿Una regla puede restar? Yo creí que siempre se sumaba.", [.texto("+", 100, 220, 110, .amarillo), .texto("-", 240, 220, 110, .rosa, en: 0.5)], ve: "Un signo más y un signo menos."),
@@ -253,9 +253,9 @@ extension Leccion {
                 Frase("Compruébalo de ida: *11 por 4, más 1*, son 45.", [.texto("11 × 4 + 1 = 45", 171, 170, 50, .amarillo), .palomita(171, 270, en: 0.9)], ve: "11 × 4 + 1 = 45, con una palomita."),
             ]),
             Paso(frases: [
-                Frase("Con *n × 3 + 2*, ¿en qué lugar está el 20? Tócalo.", juntar([.texto("n × 3 + 2 = 20", 171, 78, 48, .amarillo)], opciones(["n = 3", "n = 6", "n = 9"], tam: 52)), ve: "n × 3 + 2 = 20. Abajo, n = 3, n = 6 y n = 9."),
+                Frase("Con *n × 3 + 2*, ¿en qué lugar está el 20? Tócalo.", juntar([.texto("n × 3 + 2 = 20", 171, 78, 48, .amarillo)], opciones(["n = 3", "n = 9", "n = 6"], tam: 52)), ve: "n × 3 + 2 = 20. Abajo, n = 3, n = 9 y n = 6."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(260, 164), (260, 248), (260, 332)], correcto: 1, marca: "6.º",
+                 toque: .init(lugares: [(260, 164), (260, 248), (260, 332)], correcto: 2, marca: "6.º",
                               bien: "¡Eso! 20 menos 2 son 18, y 18 entre 3 son 6.", casi: "Casi. Primero quita 2 y después divide entre 3.")),
             Paso(voz: .vale, frases: [
                 Frase("Con las mesas siempre salen pares. ¡25 sillas no puede ser!", [.texto("4  6  8  10  12", 171, 140, 46), .texto("¿25?", 171, 280, 84, .rosa, en: 0.7)], ve: "4, 6, 8, 10 y 12. ¿25?"),

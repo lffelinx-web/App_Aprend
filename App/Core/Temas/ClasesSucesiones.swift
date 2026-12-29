@@ -28,9 +28,9 @@ extension Leccion {
             Paso(frases: [
                 Frase("¿Qué número sigue en *4, 6, 8*? Tócalo.", juntar(
                     [.texto("4", 60, 78, 58, .amarillo), .texto("6", 140, 78, 58, .amarillo), .texto("8", 220, 78, 58, .amarillo), .texto("?", 294, 78, 58, .rosa)],
-                    zip([9, 10, 12], 0...).map { .texto("\($0)", 110, 180 + Double($1) * 84, 58, en: 0.5 + Double($1) * 0.2) }), ve: "4, 6, 8 y un signo de interrogación. Abajo, 9, 10 y 12."),
+                    zip([10, 9, 12], 0...).map { .texto("\($0)", 110, 180 + Double($1) * 84, 58, en: 0.5 + Double($1) * 0.2) }), ve: "4, 6, 8 y un signo de interrogación. Abajo, 10, 9 y 12."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 1, marca: "+ 2",
+                 toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 0, marca: "+ 2",
                               bien: "¡Eso! 8 más 2 son 10.", casi: "Casi. Cada vez se suman 2. ¿Cuánto es 8 más 2?")),
             Paso(voz: .vale, frases: [
                 Frase("Con 2 mesas deberían ser 8 sillas, porque 4 y 4 son 8, ¿no?", [.texto("4 + 4 = 8", 171, 220, 72)], ve: "4 + 4 = 8."),
@@ -206,9 +206,9 @@ extension Leccion {
             Paso(frases: [
                 Frase("La regla es *n × 3 + 5*. ¿Qué hay en el lugar 4? Tócalo.", juntar(
                     [.texto("n × 3 + 5", 171, 78, 56, .amarillo)],
-                    zip([12, 17, 35], 0...).map { .texto("\($0)", 110, 180 + Double($1) * 84, 58, en: 0.5 + Double($1) * 0.2) }), ve: "n × 3 + 5. Abajo, 12, 17 y 35."),
+                    zip([17, 12, 35], 0...).map { .texto("\($0)", 110, 180 + Double($1) * 84, 58, en: 0.5 + Double($1) * 0.2) }), ve: "n × 3 + 5. Abajo, 17, 12 y 35."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 1, marca: "4.º",
+                 toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 0, marca: "4.º",
                               bien: "¡Eso! 4 por 3 son 12, más 5 son 17.", casi: "Casi. Cambia la n por 4: 4 por 3, más 5.")),
             Paso(voz: .vale, frases: [
                 Frase("¿Entonces la n puede valer lo que yo quiera? ¿Hasta 2.5?", [.texto("n = 2.5", 171, 200, 84, .rosa), .texto("¿?", 171, 320, 84, en: 0.6)], ve: "n = 2.5 y un signo de interrogación."),

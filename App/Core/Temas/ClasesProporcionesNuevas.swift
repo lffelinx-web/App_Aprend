@@ -26,9 +26,9 @@ extension Leccion {
                 Frase("Entonces, ~60 por 3: 180 pesos~.", [.texto("60 × 3 = 180", 171, 350, 50, .rosa)], ve: "60 × 3 = 180."),
             ]),
             Paso(frases: [
-                Frase("10 boletos son $200. ¿Cuánto son *5*? Tócalo.", juntar([.texto("10: $200", 110, 78, 44), .texto("5: ¿?", 270, 78, 44, .amarillo, en: 0.3)], opciones(["$195", "$100", "$400"])), ve: "10 boletos, 200 pesos. 5 boletos. Abajo, 195, 100 y 400 pesos."),
+                Frase("10 boletos son $200. ¿Cuánto son *5*? Tócalo.", juntar([.texto("10: $200", 110, 78, 44), .texto("5: ¿?", 270, 78, 44, .amarillo, en: 0.3)], opciones(["$100", "$195", "$400"])), ve: "10 boletos, 200 pesos. 5 boletos. Abajo, 100, 195 y 400 pesos."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(246, 162), (246, 246), (246, 330)], correcto: 1, marca: "÷ 2",
+                 toque: .init(lugares: [(246, 162), (246, 246), (246, 330)], correcto: 0, marca: "÷ 2",
                               bien: "¡Eso! 5 es la mitad de 10, y 100 es la mitad de 200.", casi: "Casi. Si divides los boletos entre 2, ¿el precio?")),
             Paso(voz: .vale, frases: [
                 Frase("De 6 a 2 kilos quité 4. Entonces 90 menos 4: $86.", juntar(renglones(["6 kg", "2 kg"], ["$90", "$86"]), [.texto("- 4", 44, 146, 34, .rosa, en: 1), .texto("- 4", 302, 146, 34, .rosa, en: 1.2)]), ve: "6 kilos, 90 pesos. 2 kilos, 86 pesos. De un renglón a otro, menos 4."),
@@ -133,9 +133,9 @@ extension Leccion {
                 Frase("…son ~60~. Así lo hace la calculadora.", [.texto("= 60", 171, 270, 90, .rosa)], ve: "= 60."),
             ]),
             Paso(frases: [
-                Frase("¿Cómo se escribe *el 7 %* con punto? Tócalo.", juntar([.texto("7 %", 171, 78, 60, .amarillo)], opciones(["0.7", "0.07", "7.0"])), ve: "7 por ciento. Abajo, 0.7, 0.07 y 7.0."),
+                Frase("¿Cómo se escribe *el 7 %* con punto? Tócalo.", juntar([.texto("7 %", 171, 78, 60, .amarillo)], opciones(["0.07", "0.7", "7.0"])), ve: "7 por ciento. Abajo, 0.07, 0.7 y 7.0."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(246, 162), (246, 246), (246, 330)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(246, 162), (246, 246), (246, 330)], correcto: 0, marca: "sí",
                               bien: "¡Eso! 7 de cada 100: 7 centésimos.", casi: "Casi. Son 7 centésimos: ¿cuántos lugares lleva?")),
             Paso(voz: .vale, frases: [
                 Frase("Nomás le pongo el punto adelante: 7 % es 0.7, ¿no?", [.texto("7 %", 90, 220, 76), .flecha(150, 196, 196, 196, .gis, en: 0.4), .texto("0.7", 264, 220, 76, .rosa, en: 0.7)], ve: "7 por ciento, una flecha y 0.7."),
@@ -189,9 +189,9 @@ extension Leccion {
                 Frase("La cuarta parte: ~el 25 %~.", [.texto("25 %", 171, 320, 90, .rosa)], ve: "25 por ciento."),
             ]),
             Paso(frases: [
-                Frase("Metiste *8 de 10* tiros. ¿Qué porcentaje es? Tócalo.", juntar([.texto("8 de 10", 171, 78, 56, .amarillo)], opciones(["8 %", "80 %", "18 %"])), ve: "8 de 10. Abajo, 8, 80 y 18 por ciento."),
+                Frase("Metiste *8 de 10* tiros. ¿Qué porcentaje es? Tócalo.", juntar([.texto("8 de 10", 171, 78, 56, .amarillo)], opciones(["8 %", "18 %", "80 %"])), ve: "8 de 10. Abajo, 8, 18 y 80 por ciento."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(246, 162), (246, 246), (246, 330)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(246, 162), (246, 246), (246, 330)], correcto: 2, marca: "sí",
                               bien: "¡Eso! 8 entre 10 son 0.8: el 80 %.", casi: "Casi. Si fueran 100 tiros, ¿cuántos meterías?")),
             Paso(voz: .vale, frases: [
                 Frase("Son 12 alumnos. ¿No es el 12 %?", [.texto("12 alumnos", 171, 160, 56), .texto("¿12 %?", 171, 280, 76, .rosa, en: 0.6)], ve: "12 alumnos. ¿12 por ciento?"),

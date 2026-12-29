@@ -34,9 +34,9 @@ extension Leccion {
             Paso(frases: [
                 Frase("¿Cuánto es *5/2* en número mixto? Tócalo.", juntar(
                     [.texto("5/2", 171, 72, 56, .amarillo)],
-                    mixto(5, 1, 2, x: 90, y: 150, 46, en: 0.5), mixto(2, 1, 2, x: 90, y: 236, 46, en: 0.7), mixto(1, 2, 5, x: 90, y: 322, 46, en: 0.9)), ve: "5/2. Abajo: 5 enteros y 1/2, 2 enteros y 1/2, 1 entero y 2/5."),
+                    mixto(5, 1, 2, x: 90, y: 150, 46, en: 0.5), mixto(1, 2, 5, x: 90, y: 236, 46, en: 0.7), mixto(2, 1, 2, x: 90, y: 322, 46, en: 0.9)), ve: "5/2. Abajo: 5 enteros y 1/2, 1 entero y 2/5, 2 enteros y 1/2."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(236, 150), (236, 236), (236, 322)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(236, 150), (236, 236), (236, 322)], correcto: 2, marca: "sí",
                               bien: "¡Eso! El 2 cabe 2 veces en 5, y sobra 1.", casi: "Casi. ¿Cuántas veces cabe el 2 en 5? ¿Y cuánto sobra?")),
             Paso(voz: .vale, frases: [
                 Frase("¿Y 4/4? Tiene 4 arriba y 4 abajo. ¿Pasa de un entero?", juntar(Trazo.fraccion(4, 4, x: 171, y: 170, 90), [.texto("¿?", 171, 344, 72, .rosa, en: 0.7)]), ve: "4/4 y un signo de interrogación."),
@@ -94,9 +94,9 @@ extension Leccion {
             Paso(frases: [
                 Frase("¿Cuál es *4/10* con números más chicos? Tócalo.", juntar(
                     [.texto("4/10", 171, 72, 56, .amarillo)],
-                    Trazo.fraccion(4, 5, x: 104, y: 150, 42, en: 0.5), Trazo.fraccion(2, 5, x: 104, y: 238, 42, en: 0.7), Trazo.fraccion(1, 10, x: 104, y: 326, 42, en: 0.9)), ve: "4/10. Abajo, 4/5, 2/5 y 1/10."),
+                    Trazo.fraccion(2, 5, x: 104, y: 150, 42, en: 0.5), Trazo.fraccion(4, 5, x: 104, y: 238, 42, en: 0.7), Trazo.fraccion(1, 10, x: 104, y: 326, 42, en: 0.9)), ve: "4/10. Abajo, 2/5, 4/5 y 1/10."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(236, 150), (236, 238), (236, 326)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(236, 150), (236, 238), (236, 326)], correcto: 0, marca: "sí",
                               bien: "¡Eso! 4 entre 2 y 10 entre 2.", casi: "Casi. Divide los dos entre el mismo número.")),
             Paso(voz: .vale, frases: [
                 Frase("¿Y 3/5? Busco y busco, y nada cabe en los dos.", juntar(Trazo.fraccion(3, 5, x: 171, y: 170, 90), [.texto("¿?", 171, 344, 72, .rosa, en: 0.7)]), ve: "3/5 y un signo de interrogación."),
@@ -219,9 +219,9 @@ extension Leccion {
             Paso(frases: [
                 Frase("Para que *2/5* tenga un 10 abajo, ¿por cuánto va? Tócalo.", juntar(
                     [.texto("2/5", 171, 78, 56, .amarillo)],
-                    zip(["× 5", "× 2", "× 10"], 0...).map { .texto($0, 116, 180 + Double($1) * 84, 54, en: 0.5 + Double($1) * 0.2) }), ve: "2/5. Abajo, por 5, por 2 y por 10."),
+                    zip(["× 5", "× 10", "× 2"], 0...).map { .texto($0, 116, 180 + Double($1) * 84, 54, en: 0.5 + Double($1) * 0.2) }), ve: "2/5. Abajo, por 5, por 10 y por 2."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(240, 162), (240, 246), (240, 330)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(240, 162), (240, 246), (240, 330)], correcto: 2, marca: "sí",
                               bien: "¡Eso! 2/5 es lo mismo que 4/10: 0.4.", casi: "Casi. ¿Por cuánto multiplicas 5 para llegar a 10?")),
             Paso(voz: .vale, frases: [
                 Frase("¿Y 1/3? Ningún número por 3 da 10. ¡Ni 100!", [.texto("3 × 3 = 9", 171, 150, 58), .texto("3 × 4 = 12", 171, 240, 58, .rosa, en: 0.5)], ve: "3 × 3 = 9. 3 × 4 = 12."),
@@ -337,9 +337,9 @@ extension Leccion {
             Paso(frases: [
                 Frase("¿Cuál de estas *nunca termina*? Tócala.", juntar(
                     [.texto("¿sin fin?", 171, 72, 50, .amarillo)],
-                    Trazo.fraccion(3, 4, x: 104, y: 150, 42, en: 0.5), Trazo.fraccion(2, 3, x: 104, y: 238, 42, en: 0.7), Trazo.fraccion(1, 5, x: 104, y: 326, 42, en: 0.9)), ve: "Abajo, 3/4, 2/3 y 1/5."),
+                    Trazo.fraccion(2, 3, x: 104, y: 150, 42, en: 0.5), Trazo.fraccion(3, 4, x: 104, y: 238, 42, en: 0.7), Trazo.fraccion(1, 5, x: 104, y: 326, 42, en: 0.9)), ve: "Abajo, 2/3, 3/4 y 1/5."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(236, 150), (236, 238), (236, 326)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(236, 150), (236, 238), (236, 326)], correcto: 0, marca: "sí",
                               bien: "¡Eso! 2 entre 3 es 0.666… y no acaba.", casi: "Casi. ¿Cuál no puede llegar a 10 ni a 100?")),
             Paso(voz: .vale, frases: [
                 Frase("Para no escribir tanto, pongo que 1/3 es 0.3 y ya, ¿no?", [.texto("1/3 = 0.3", 171, 220, 76, .rosa)], ve: "1/3 = 0.3."),
@@ -400,9 +400,9 @@ extension Leccion {
             Paso(frases: [
                 Frase("¿Qué fracción es *0.08*? Tócala.", juntar(
                     [.texto("0.08", 171, 72, 56, .amarillo)],
-                    Trazo.fraccion(8, 10, x: 104, y: 150, 42, en: 0.5), Trazo.fraccion(8, 100, x: 104, y: 238, 42, en: 0.7), Trazo.fraccion(1, 8, x: 104, y: 326, 42, en: 0.9)), ve: "0.08. Abajo, 8/10, 8/100 y 1/8."),
+                    Trazo.fraccion(8, 10, x: 104, y: 150, 42, en: 0.5), Trazo.fraccion(1, 8, x: 104, y: 238, 42, en: 0.7), Trazo.fraccion(8, 100, x: 104, y: 326, 42, en: 0.9)), ve: "0.08. Abajo, 8/10, 1/8 y 8/100."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(236, 150), (236, 238), (236, 326)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(236, 150), (236, 238), (236, 326)], correcto: 2, marca: "sí",
                               bien: "¡Eso! El 8 está en los centésimos.", casi: "Casi. ¿En qué lugar después del punto está el 8?")),
             Paso(voz: .vale, frases: [
                 Frase("0.4 lleva un 4. Entonces es 1/4, ¿no?", [.texto("0.4 = 1/4", 171, 220, 78, .rosa)], ve: "0.4 = 1/4."),

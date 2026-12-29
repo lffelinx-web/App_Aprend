@@ -50,7 +50,7 @@ final class RecorridoTests: PruebaDePantalla {
         captura("03-clase-portada")
         tocar("Empezar la clase")
         tocar("Seguir", veces: 7)
-        tocar("Lugar vacío 1, de arriba abajo")
+        tocar("Lugar vacío 3, de arriba abajo")
         XCTAssertFalse(app.buttons["Seguir"].isEnabled)
         tocar("correcta")
         tocar("Seguir")

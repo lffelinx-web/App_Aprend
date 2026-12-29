@@ -26,9 +26,9 @@ extension Leccion {
             Paso(frases: [
                 Frase("2 kilos cuestan $30. ¿Cuánto cuestan *8 kilos*? Tócalo.", juntar(
                     [.texto("2 kg:", 64, 78, 42), .texto("$30", 154, 78, 42), .texto("8 kg", 274, 78, 46, .amarillo, en: 0.3)],
-                    zip(["$36", "$120", "$240"], 0...).map { .texto($0, 116, 180 + Double($1) * 84, 54, en: 0.6 + Double($1) * 0.2) }), ve: "2 kilos, 30 pesos. 8 kilos. Abajo, 36, 120 y 240 pesos."),
+                    zip(["$36", "$240", "$120"], 0...).map { .texto($0, 116, 180 + Double($1) * 84, 54, en: 0.6 + Double($1) * 0.2) }), ve: "2 kilos, 30 pesos. 8 kilos. Abajo, 36, 240 y 120 pesos."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(246, 162), (246, 246), (246, 330)], correcto: 1, marca: "× 4",
+                 toque: .init(lugares: [(246, 162), (246, 246), (246, 330)], correcto: 2, marca: "× 4",
                               bien: "¡Eso! 8 kilos son 4 veces 2: 30 por 4 son 120.", casi: "Casi. ¿Cuántas veces caben 2 kilos en 8?")),
             Paso(voz: .vale, frases: [
                 Frase("De 2 a 4 kilos sumé 2. Entonces, 30 más 2: ¿32 pesos?", juntar(tabla(["2 kg", "4 kg"], ["$30", "$32"]), [.texto("+ 2", 46, 146, 34, .rosa, en: 1), .texto("+ 2", 300, 146, 34, .rosa, en: 1.2)]), ve: "2 kilos, 30 pesos. 4 kilos, 32 pesos. De un renglón a otro, más 2."),
@@ -136,9 +136,9 @@ extension Leccion {
             Paso(frases: [
                 Frase("¿Cuánto es *el 10 % de 80*? Tócalo.", juntar(
                     [.texto("10 % de 80", 171, 78, 54, .amarillo)],
-                    zip(["10", "8", "70"], 0...).map { .texto($0, 116, 180 + Double($1) * 84, 58, en: 0.5 + Double($1) * 0.2) }), ve: "10 por ciento de 80. Abajo, 10, 8 y 70."),
+                    zip(["10", "70", "8"], 0...).map { .texto($0, 116, 180 + Double($1) * 84, 58, en: 0.5 + Double($1) * 0.2) }), ve: "10 por ciento de 80. Abajo, 10, 70 y 8."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 2, marca: "sí",
                               bien: "¡Eso! 80 entre 10 son 8.", casi: "Casi. Parte el 80 en 10 pedazos iguales.")),
             Paso(voz: .vale, frases: [
                 Frase("Entonces el 20 % siempre son 20 pesos, ¿no?", [.texto("20 % = $20", 171, 220, 58, .rosa)], ve: "20 por ciento = 20 pesos."),
@@ -190,9 +190,9 @@ extension Leccion {
             Paso(frases: [
                 Frase("Con *30 % de descuento*, ¿qué porcentaje pagas? Tócalo.", juntar(
                     [.texto("- 30 %", 171, 78, 58, .amarillo)],
-                    zip(["30 %", "70 %", "130 %"], 0...).map { .texto($0, 116, 180 + Double($1) * 84, 54, en: 0.5 + Double($1) * 0.2) }), ve: "Menos 30 por ciento. Abajo, 30, 70 y 130 por ciento."),
+                    zip(["70 %", "30 %", "130 %"], 0...).map { .texto($0, 116, 180 + Double($1) * 84, 54, en: 0.5 + Double($1) * 0.2) }), ve: "Menos 30 por ciento. Abajo, 70, 30 y 130 por ciento."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(250, 162), (250, 246), (250, 330)], correcto: 1, marca: "sí",
+                 toque: .init(lugares: [(250, 162), (250, 246), (250, 330)], correcto: 0, marca: "sí",
                               bien: "¡Eso! 100 menos 30 son 70: pagas el 70 %.", casi: "Casi. Quítale el 30 al 100.")),
             Paso(voz: .vale, frases: [
                 Frase("El 20 % de 500 son 100. ¡Entonces pago 100!", [.texto("20 % de 500", 171, 160, 54), .texto("¿pago $100?", 171, 280, 56, .rosa, en: 0.6)], ve: "20 por ciento de 500. ¿Pago 100 pesos?"),
