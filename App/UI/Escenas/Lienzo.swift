@@ -180,14 +180,14 @@ private struct EscenaAnimada: View, Animatable {
     private func luces(_ l: Lienzo, _ aciertos: [Int]) {
         let apagada = Color(hex: 0x6D5A82)
         // Un solo fondo oscuro, para que los nombres se lean sobre cualquier dibujo.
-        l.rect(282, 246, 312, 120, .tinta, radio: 16)
+        l.rect(260, 246, 332, 120, .tinta, radio: 16)
         for (i, nombre) in Pieza.allCases.map(\.nombre).enumerated() {
-            let x = 338 + Double(i) * 104, lista = aciertos[i] >= Progreso.aciertosPorPieza
+            let x = 317 + Double(i) * 109, lista = aciertos[i] >= Progreso.aciertosPorPieza
             l.rect(x - 22, 258, 44, 62, .morado, radio: 8)
             l.elipse(x, 284, 14, 14, lista ? .amarillo : apagada)
             if lista { l.aro(x, 284, 21, .amarillo, 3) }
             for j in 0..<2 { l.elipse(x - 7 + Double(j) * 14, 309, 4, 4, aciertos[i] > j ? .amarillo : apagada) }
-            l.texto(nombre, x, 344, 24, .white)
+            l.texto(nombre, x, 344, 23, .white)
         }
     }
 }
