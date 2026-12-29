@@ -157,6 +157,9 @@ private struct EscenaAnimada: View, Animatable {
             case "jerarquia": EscenaJerarquia.dibujar(l, valores, vista)
             case "sucesiones": EscenaSucesiones.dibujar(l, valores, vista)
             case "algebra": EscenaAlgebra.dibujar(l, valores, vista)
+            case "ecuaciones": EscenaEcuaciones.dibujar(l, valores, vista, posicion)
+            case "proporciones": EscenaProporciones.dibujar(l, valores, vista)
+            case "graficas": EscenaGraficas.dibujar(l, valores, vista, posicion)
             default: l.rect(0, 0, 600, 400, .azul)
             }
             if let aciertos { luces(l, aciertos) }

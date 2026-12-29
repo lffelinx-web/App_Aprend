@@ -96,7 +96,7 @@ extension String {
     /// Une cada signo con sus números para que una cuenta no se parta entre dos renglones.
     /// Las fracciones se dejan igual, porque se dibujan con su raya.
     var pegado: String {
-        contains("/") ? self : "+−×÷=".reduce(self) {
+        contains("/") ? self : "+−×÷=".reduce(replacingOccurrences(of: " %", with: "\u{A0}%")) {
             $0.replacingOccurrences(of: " \($1)", with: "\u{A0}\($1)").replacingOccurrences(of: "\($1) ", with: "\($1)\u{A0}")
         }
     }

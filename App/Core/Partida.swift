@@ -22,7 +22,16 @@ struct Partida {
     /// La cuenta larga como va, y los renglones que ya se resolvieron.
     private(set) var expresion: Expresion?
     private(set) var renglones: [Expresion] = []
-    /// Mesas juntas, números de la regla o lo que hay en la caja.
+    /// La balanza como va, y los renglones de cada paso.
+    private(set) var balanza: Balanza?
+    private(set) var pasos: [Balanza] = []
+    /// Se quitó algo de un solo lado y la balanza se fue de lado.
+    private(set) var volcada = false
+    private var ultimaAccion: Balanza.Accion?
+    /// Puntos que ya están en su lugar, y el último que se tocó mal.
+    private(set) var marcados: [Punto] = []
+    private(set) var desviado: Punto?
+    /// Mesas juntas, números de la regla o la recta, o lo que hay en la caja.
     private(set) var perillas: [Int] = []
     private var movio = false
 
@@ -35,9 +44,12 @@ struct Partida {
     private mutating func preparar() {
         switch tipo {
         case let .jarra(j): partes = j.partes
+        case let .barra(b): partes = b.partes
         case let .reducir(r): expresion = r.expresion
+        case let .balanza(b): balanza = b
         case .mesas, .caja: perillas = [1]
         case .regla: perillas = [1, 0]
+        case .recta: perillas = [0, 0]
         default: break
         }
     }
@@ -61,8 +73,8 @@ struct Partida {
     var necesitaComprobar: Bool {
         switch tipo {
         case let .elevador(e): !e.marca
-        case .jarra, .escribir, .mesas, .regla, .caja: true
-        case .ordenar, .comparar, .elegir, .corregir, .reducir, .traducir: false
+        case .jarra, .barra, .escribir, .mesas, .regla, .recta, .caja: true
+        case .ordenar, .comparar, .elegir, .corregir, .reducir, .traducir, .balanza, .plano: false
         }
     }
 
@@ -70,9 +82,9 @@ struct Partida {
         guard estado != .listo else { return false }
         switch tipo {
         case .elevador: return piezas > 0
-        case .jarra: return llenas > 0
+        case .jarra, .barra: return llenas > 0
         case .escribir: return escrito.contains { $0.isNumber }
-        case .mesas, .regla, .caja: return movio
+        case .mesas, .regla, .recta, .caja: return movio
         default: return false
         }
     }
@@ -104,11 +116,12 @@ struct Partida {
         if e.piso(n) == e.meta { calificar(true) } else if (e.piso(n) > e.meta) == e.sube { calificar(false) }
     }
 
-    // MARK: Jarra
+    // MARK: Jarra y barra
 
     /// Tocar una parte llena hasta ahí; tocar la última llena la vacía.
     mutating func tocarParte(_ i: Int) {
-        guard case .jarra = tipo, estado != .listo, (1...partes).contains(i) else { return }
+        guard estado != .listo, (1...partes).contains(i) else { return }
+        switch tipo { case .jarra, .barra: break; default: return }
         llenas = i == llenas ? i - 1 : i
         estado = .jugando
     }
@@ -167,12 +180,39 @@ struct Partida {
         estado = nueva.resuelta ? .listo : .jugando
     }
 
-    // MARK: Mesas, regla y caja
+    // MARK: Balanza
+
+    mutating func pesar(_ a: Balanza.Accion) {
+        guard case .balanza = tipo, estado != .listo, let actual = balanza else { return }
+        volcada = a == .soloIzquierda
+        guard let nueva = actual.hacer(a) else { return calificar(false) }
+        // Quitar varias fichas seguidas es un solo paso.
+        if a != ultimaAccion { pasos.append(actual) }
+        ultimaAccion = a
+        balanza = nueva
+        estado = nueva.resuelta ? .listo : .jugando
+    }
+
+    // MARK: Plano
+
+    mutating func marcar(_ p: Punto) {
+        guard case let .plano(plano) = tipo, estado != .listo, !marcados.contains(p) else { return }
+        guard plano.puntos.contains(p) else {
+            desviado = p
+            return calificar(false)
+        }
+        desviado = nil
+        marcados.append(p)
+        estado = marcados.count == plano.puntos.count ? .listo : .jugando
+    }
+
+    // MARK: Mesas, regla, recta y caja
 
     func rango(perilla i: Int) -> ClosedRange<Int> {
         switch tipo {
         case .mesas: 1...Mesas.maximo
         case .regla: i == 0 ? 1...9 : 0...9
+        case .recta: i == 0 ? 0...4 : 0...6
         default: 0...12
         }
     }
@@ -223,7 +263,9 @@ struct Partida {
         case let .elevador(e): calificar(e.piso(piezas) == e.meta)
         case let .jarra(j): calificar(j.acepta(partes: partes, llenas: llenas))
         case let .mesas(m): calificar(perillas == [m.mesas])
+        case let .barra(b): calificar(llenas == b.meta)
         case let .regla(r): calificar(perillas == [r.por, r.mas])
+        case let .recta(r): calificar(perillas == [r.sube, r.empieza])
         case let .caja(c): calificar(perillas == [c.numero])
         case let .escribir(cuentas):
             guard let cuenta = cuentaActual, let valor = Double(escrito.replacingOccurrences(of: "−", with: "-")) else { return }
@@ -254,6 +296,15 @@ struct Partida {
         case .reducir: while let i = expresion?.siguiente { operar(i) }
         case let .mesas(m): llevar(a: [m.mesas])
         case let .regla(r): llevar(a: [r.por, r.mas])
+        case let .recta(r): llevar(a: [r.sube, r.empieza])
+        case let .barra(b):
+            tocarParte(b.meta)
+            comprobar()
+        case let .plano(p): p.puntos.forEach { marcar($0) }
+        case .balanza:
+            while let b = balanza, b.izquierda.fichas > 0 { pesar(.ficha) }
+            while let b = balanza, b.derecha.cajas > 0 { pesar(.caja) }
+            if let b = balanza, b.izquierda.cajas > 1 { pesar(.repartir(b.izquierda.cajas)) }
         case let .caja(c): llevar(a: [c.numero])
         case let .traducir(f): f.simbolos.forEach { ficha($0.texto) }
         case let .corregir(c):

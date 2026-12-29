@@ -66,4 +66,59 @@ final class ExperimentosTests: XCTestCase {
         XCTAssertEqual(p.estado, .listo)
         XCTAssertTrue(p.fallo)
     }
+
+    func testBalanza() {
+        let b = Balanza(cajas: 3, fichas: 1, igualA: 7, cajasDerecha: 1)
+        XCTAssertEqual(b.texto, "3𝒙 + 1 = 𝒙 + 7")
+        XCTAssertEqual(b.numero, 3)
+        XCTAssertNil(b.hacer(.repartir(2)), "3 cajas no se reparten entre 2")
+        XCTAssertEqual(b.hacer(.caja)?.texto, "2𝒙 + 1 = 7")
+        // Repartir antes de quitar también se vale si sale exacto.
+        XCTAssertEqual(Balanza(cajas: 2, fichas: 4, igualA: 10).hacer(.repartir(2))?.texto, "𝒙 + 2 = 5")
+
+        var p = jugar(.balanza(Balanza(cajas: 1, fichas: 2, igualA: 6)))
+        p.pesar(.soloIzquierda)
+        XCTAssertTrue(p.volcada)
+        XCTAssertEqual(p.estado, .casi)
+        XCTAssertEqual(p.balanza?.texto, "𝒙 + 2 = 6", "si se va de lado no avanza")
+        p.pesar(.ficha)
+        XCTAssertFalse(p.volcada)
+        p.pesar(.ficha)
+        XCTAssertEqual(p.estado, .listo)
+        XCTAssertEqual(p.pasos.map(\.texto), ["𝒙 + 2 = 6"], "quitar 2 fichas es un solo paso")
+    }
+
+    /// Lo que se puede hacer nunca cambia el valor de la 𝒙.
+    func testNingunPasoDeLaBalanzaCambiaLaRespuesta() {
+        for x in 1...6 { for k in 1...3 { for b in 0...4 { for d in 0..<k {
+            let inicio = Balanza(cajas: k, fichas: b, igualA: (k - d) * x + b, cajasDerecha: d)
+            for a in [Balanza.Accion.ficha, .caja, .repartir(2), .repartir(3)] { if let otra = inicio.hacer(a) { XCTAssertEqual(otra.numero, x, inicio.texto) } }
+        } } } }
+    }
+
+    func testBarraPlanoYRecta() {
+        let barra = BarraDoble(partes: 5, arriba: .kilos, porArriba: 2, porAbajo: 30, meta: 3)
+        XCTAssertEqual([barra.textoArriba(3), barra.textoAbajo(3)], ["6 kg", "$90"])
+        var p = jugar(.barra(barra))
+        XCTAssertFalse(p.puedeComprobar)
+        p.tocarParte(5)
+        p.comprobar()
+        XCTAssertEqual(p.estado, .casi)
+        p.tocarParte(3)
+        p.comprobar()
+        XCTAssertEqual(p.estado, .listo)
+
+        p = jugar(.plano(Plano(puntos: [Punto(1, 2), Punto(2, 4)])))
+        p.marcar(Punto(2, 1))
+        XCTAssertEqual(p.desviado, Punto(2, 1))
+        XCTAssertEqual(p.estado, .casi)
+        p.marcar(Punto(2, 4))
+        XCTAssertNil(p.desviado)
+        p.marcar(Punto(1, 2))
+        XCTAssertEqual(p.estado, .listo, "el orden no importa")
+
+        XCTAssertEqual([Recta(sube: 2, empieza: 3), Recta(sube: 1, empieza: 0), Recta(sube: 0, empieza: 4)].map(\.texto), ["y = 2𝒙 + 3", "y = 𝒙", "y = 4"])
+        XCTAssertEqual(Recta(sube: 3, empieza: 2).puntos, [Punto(0, 2), Punto(1, 5), Punto(2, 8)], "los que caben en la cuadrícula")
+        XCTAssertEqual(Punto(-3, 2).texto, "(−3, 2)")
+    }
 }

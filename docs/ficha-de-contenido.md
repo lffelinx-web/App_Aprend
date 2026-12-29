@@ -50,4 +50,8 @@ Gis habla corto, no dice «mal» sino «casi», y siempre señala qué paso revi
 | `regla` | Armar «lugar × 2 + 2» con dos perillas |
 | `caja` | Buscar qué número va en la caja |
 | `traducir` | Cambiar cada parte de una frase por su símbolo |
+| `balanza` | Hacer lo mismo de los dos lados hasta que la 𝒙 quede sola |
+| `barra` | Pintar partes de una barra que vale kilos o porcentaje, y pesos |
+| `plano` | Tocar puntos en una cuadrícula |
+| `recta` | Mover «y = 2𝒙 + 3» con dos perillas hasta pasar por los puntos |
 | `corregir` | Encontrar el error de Vale y arreglarlo |

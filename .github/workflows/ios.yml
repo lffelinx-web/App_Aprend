@@ -13,12 +13,12 @@ jobs:
     # Las Mac con chip de Apple (macos-26) son más rápidas, pero a menudo no hay libres.
     runs-on: macos-26-intel
     timeout-minutes: 150
-    # Las pruebas se reparten en tres Mac a la vez. En `main` solo corre `recorrido`, que además firma y envía:
+    # Las pruebas se reparten en cuatro Mac a la vez. En `main` solo corre `recorrido`, que además firma y envía:
     # las clases completas ya pasaron en la rama de trabajo.
     strategy:
       fail-fast: false
       matrix:
-        parte: ${{ fromJSON(github.ref == 'refs/heads/main' && '["recorrido"]' || '["recorrido", "clases-1", "clases-2"]') }}
+        parte: ${{ fromJSON(github.ref == 'refs/heads/main' && '["recorrido"]' || '["recorrido", "clases-1", "clases-2", "clases-3"]') }}
     # `write` es para guardar el perfil de firma en la rama `certificados`.
     permissions:
       contents: write
@@ -51,12 +51,13 @@ jobs:
           set -o pipefail
           DEVICE=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(v["udid"] for group in d["devices"].values() for v in group if v["name"].startswith("iPhone")))')
           xcrun simctl bootstatus "$DEVICE" -b
-          # `clases-2` toma todo lo que no está en `clases-1`, así un tema nuevo nunca se queda sin probar.
-          CLASES=AprendUITests/ClasesTests; LARGAS=(testClasesDeAlgebra testClasesDeJerarquia)
+          # `clases-3` toma todo lo que no está en las otras, así un tema nuevo nunca se queda sin probar.
+          CLASES=AprendUITests/ClasesTests; UNA=(testClasesDeAlgebra testClasesDeJerarquia); DOS=(testClasesDeSignos testClasesDeFracciones testClasesDeSucesiones); AMBAS=("${UNA[@]}" "${DOS[@]}")
           case '${{ matrix.parte }}' in
             recorrido) PRUEBAS=("-skip-testing:$CLASES") ;;
-            clases-1) PRUEBAS=("${LARGAS[@]/#/-only-testing:$CLASES/}") ;;
-            clases-2) PRUEBAS=("-only-testing:$CLASES" "${LARGAS[@]/#/-skip-testing:$CLASES/}") ;;
+            clases-1) PRUEBAS=("${UNA[@]/#/-only-testing:$CLASES/}") ;;
+            clases-2) PRUEBAS=("${DOS[@]/#/-only-testing:$CLASES/}") ;;
+            clases-3) PRUEBAS=("-only-testing:$CLASES" "${AMBAS[@]/#/-skip-testing:$CLASES/}") ;;
           esac
           xcodebuild -project Aprend.xcodeproj -scheme Aprend -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath build-tests -resultBundlePath TestResults.xcresult CODE_SIGN_IDENTITY=- "${PRUEBAS[@]}" test
       - name: Compilar IPA sin firmar

@@ -282,7 +282,7 @@ private struct ClaseView: View {
     private func dicho(_ texto: String, titulo: String) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(titulo).font(.titulo(15, .subheadline)).foregroundStyle(paso.voz == .vale ? Color(hex: 0xB3124A) : .morado)
-            Text(Self.marcado(texto)).font(.texto(19, .title3)).foregroundStyle(Color.tinta).lineSpacing(3)
+            Text(Self.marcado(texto.pegado)).font(.texto(19, .title3)).foregroundStyle(Color.tinta).lineSpacing(3)
         }
         .fixedSize(horizontal: false, vertical: true)
     }

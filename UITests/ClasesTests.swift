@@ -20,7 +20,7 @@ final class ClasesTests: PruebaDePantalla {
                 XCTAssertTrue(app.buttons["resolver"].waitForExistence(timeout: 20))
                 captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)")
                 if app.staticTexts["¿En qué se equivocó Vale?"].exists || app.otherElements["¿En qué se equivocó Vale?"].exists {
-                    XCTAssertTrue(["Contó mal los pisos", "Llenó partes de más", "Se le olvidó sumar", "Usó mesas largas", "Se le olvidó el 3"].contains { app.buttons[$0].isHittable })
+                    XCTAssertTrue(["Contó mal los pisos", "Llenó partes de más", "Se le olvidó sumar", "Usó mesas largas", "Se le olvidó el 3", "Se le olvidó quitar el 3", "Sumó el descuento", "Se le olvidó el 1"].contains { app.buttons[$0].isHittable })
                     XCTAssertFalse(app.buttons["Seguir"].exists)
                     tocar("correcta")
                     captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)-arreglo")
@@ -39,4 +39,7 @@ final class ClasesTests: PruebaDePantalla {
     func testClasesDeJerarquia() { recorrer("jerarquia", 0...3, desde: 50) }
     func testClasesDeSucesiones() { recorrer("sucesiones", 0...3, desde: 70) }
     func testClasesDeAlgebra() { recorrer("algebra", 0...3, desde: 80) }
+    func testClasesDeEcuaciones() { recorrer("ecuaciones", 0...3, desde: 84) }
+    func testClasesDeProporciones() { recorrer("proporciones", 0...3, desde: 90) }
+    func testClasesDeGraficas() { recorrer("graficas", 0...3, desde: 94) }
 }

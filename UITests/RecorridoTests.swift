@@ -199,9 +199,55 @@ final class RecorridoTests: PruebaDePantalla {
         tocar("Seguir")
     }
 
-    /// Los exámenes de la 0.4, de principio a fin.
+    /// Los ejercicios de la 0.5, equivocándose y corrigiendo.
+    func testBalanzaBarraYPlanoAMano() {
+        abrir("-practicar", "-ir", "ecuaciones", "0")
+        tocar("Quitar 1 ficha solo de la izquierda")
+        aparece("Casi. Si quitas de un lado, quita también del otro.")
+        captura("19-balanza-casi")
+        tocar("Quitar 1 ficha de los dos lados", veces: 3)
+        aparece("𝒙 = 5. Quitaste 3 de cada lado.")
+        captura("19-balanza-listo")
+
+        abrir("-practicar", "-ir", "ecuaciones", "1")
+        tocar("Repartir entre 2")
+        aparece("Casi. ¿Todavía hay fichas sueltas con las cajas?")
+        tocar("Quitar 1 ficha de los dos lados", veces: 3)
+        captura("19-balanza-dos-pasos")
+        tocar("Repartir entre 2")
+        aparece("2𝒙 = 8, y 𝒙 = 4.")
+
+        abrir("-practicar", "-ir", "proporciones", "0")
+        XCTAssertFalse(app.buttons["Comprobar"].isEnabled)
+        tocar("Parte 5 de 5")
+        tocar("Comprobar")
+        aparece("Casi. Cuenta de 30 en 30.")
+        captura("19-barra-casi")
+        tocar("Parte 3 de 5")
+        tocar("Comprobar")
+        aparece("Con $90 compras 6 kilos.")
+
+        abrir("-practicar", "-ir", "graficas", "0")
+        tocar("(5, 3)")
+        aparece("Casi. Empieza en el cero: derecha y luego arriba.")
+        captura("19-plano-casi")
+        tocar("(3, 5)")
+        aparece("3 a la derecha y 5 arriba.")
+
+        abrir("-practicar", "-ir", "graficas", "3")
+        tocar("Subir el inicio de la recta", veces: 3)
+        tocar("Subir lo que sube la recta")
+        captura("19-recta-casi")
+        tocar("Subir lo que sube la recta")
+        tocar("Comprobar")
+        aparece("y = 2𝒙 + 3: empieza en 3 y sube 2.")
+        captura("19-recta-listo")
+    }
+
+    /// Los exámenes de jerarquía en adelante, de principio a fin.
     func testExamenesNuevos() {
-        for (i, (tema, final)) in [("jerarquia", "Panadería en orden"), ("sucesiones", "Fiesta lista"), ("algebra", "Traductor reparado")].enumerated() {
+        for (i, (tema, final)) in [("jerarquia", "Panadería en orden"), ("sucesiones", "Fiesta lista"), ("algebra", "Traductor reparado"),
+                                      ("ecuaciones", "Balanza en equilibrio"), ("proporciones", "Tienda en orden"), ("graficas", "Mapa completo")].enumerated() {
             abrir("-examen", tema)
             captura("6\(i)-examen-\(tema)-1")
             tocar("Empezar")

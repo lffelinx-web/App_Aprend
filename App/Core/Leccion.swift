@@ -182,6 +182,10 @@ struct Ejercicio {
         case regla(Regla)
         case caja(Caja)
         case traducir(Traduccion)
+        case balanza(Balanza)
+        case barra(BarraDoble)
+        case plano(Plano)
+        case recta(Recta)
         /// Encontrar en qué se equivocó Vale y después arreglarlo.
         indirect case corregir(Correccion)
     }

@@ -100,6 +100,12 @@ final class LeccionTests: XCTestCase {
                     let lados = f.prueba.components(separatedBy: " = ")
                     XCTAssertEqual(Expresion(lados[0]).valor, Int(lados[1]), f.prueba)
                 }
+                if case let .plano(plano) = e.tipo {
+                    XCTAssertTrue(plano.puntos.allSatisfy { plano.rango.contains($0.x) && plano.rango.contains($0.y) }, "un punto no cabe en la cuadrícula")
+                    XCTAssertEqual(Set(plano.puntos).count, plano.puntos.count)
+                }
+                if case let .recta(r) = e.tipo { XCTAssertGreaterThanOrEqual(r.puntos.count, 3, "se necesitan puntos para ver la recta") }
+                if case let .barra(b) = e.tipo { XCTAssertTrue((1...b.partes).contains(b.meta)) }
                 if case let .elegir(opciones, _) = e.tipo { XCTAssertEqual(Set(opciones).count, 3) }
             }
         }

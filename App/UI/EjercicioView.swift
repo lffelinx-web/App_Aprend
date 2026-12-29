@@ -126,6 +126,10 @@ struct ContenidoEjercicio: View {
             case .mesas(let m): MesasTactil(mesas: m, partida: $partida)
             case .regla(let r): ReglaTactil(regla: r, examen: examen, partida: $partida)
             case .caja(let c): CajaTactil(caja: c, partida: $partida)
+            case .balanza(let b): BalanzaTactil(balanza: b, partida: $partida)
+            case .barra(let b): BarraTactil(barra: b, examen: examen, partida: $partida)
+            case .plano(let p): PlanoTactil(plano: p, partida: $partida)
+            case .recta(let r): RectaTactil(recta: r, examen: examen, partida: $partida)
             case .traducir(let t): TraducirTactil(traduccion: t, partida: $partida)
             case .corregir(let c): CorregirTactil(correccion: c, partida: $partida)
             }
@@ -716,13 +720,16 @@ private struct ElegirTactil: View {
     let ayuda: Apunte?
     @Binding var partida: Partida
 
+    /// Las respuestas largas van con letra más chica, todas igual.
+    private var tam: CGFloat { (opciones.map(\.count).max() ?? 0) > 18 ? 25 : 34 }
+
     var body: some View {
         VStack(spacing: 14) {
             Spacer(minLength: 0)
             ForEach(opciones.indices, id: \.self) { i in
                 let elegida = partida.elegida == i
                 Button { partida.elegir(i) } label: {
-                    NumeroView(texto: opciones[i], tam: 34)
+                    NumeroView(texto: opciones[i], tam: tam)
                         .foregroundStyle(elegida ? .white : Color.tinta)
                         .frame(maxWidth: .infinity, minHeight: 88)
                         .background(elegida ? (i == correcta ? Color.azul : .rosa) : .crema, in: .rect(cornerRadius: 18))

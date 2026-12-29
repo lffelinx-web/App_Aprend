@@ -148,7 +148,7 @@ struct MesasTactil: View {
 // MARK: Perillas
 
 /// Un número grande con sus botones para subir y bajar.
-private struct Perilla: View {
+struct Perilla: View {
     let nombre: String
     let i: Int
     let fondo: Color

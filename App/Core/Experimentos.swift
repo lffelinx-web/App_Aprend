@@ -1,6 +1,6 @@
 import Foundation
 
-// Los ejercicios que se tocan en Operaciones, Sucesiones y Álgebra.
+// Los ejercicios que se tocan, de Operaciones en adelante.
 
 /// La letra de álgebra, en cursiva para que no se confunda con el signo ×.
 let equis = "𝒙"
@@ -162,4 +162,122 @@ struct Traduccion {
         (self.partes, self.simbolos, self.prueba) = (partes, simbolos.map { (texto: $0.0, parte: $0.1) }, prueba)
         fichas = (simbolos.map(\.0) + otras).shuffled()
     }
+}
+
+/// Cajas y fichas en los dos lados de una balanza: «3𝒙 + 1 = 𝒙 + 7».
+struct Balanza: Equatable {
+    struct Lado: Equatable {
+        var cajas: Int
+        var fichas: Int
+
+        var texto: String {
+            let c = cajas == 0 ? "" : cajas == 1 ? equis : "\(cajas)\(equis)"
+            if c.isEmpty { return "\(fichas)" }
+            return fichas == 0 ? c : "\(c) + \(fichas)"
+        }
+    }
+
+    enum Accion: Hashable { case soloIzquierda, ficha, caja, repartir(Int) }
+
+    var izquierda: Lado
+    var derecha: Lado
+
+    init(cajas: Int, fichas: Int, igualA derecha: Int, cajasDerecha: Int = 0) {
+        izquierda = Lado(cajas: cajas, fichas: fichas)
+        self.derecha = Lado(cajas: cajasDerecha, fichas: derecha)
+    }
+
+    var texto: String { "\(izquierda.texto) = \(derecha.texto)" }
+    var numero: Int { (derecha.fichas - izquierda.fichas) / (izquierda.cajas - derecha.cajas) }
+    var resuelta: Bool { izquierda == Lado(cajas: 1, fichas: 0) && derecha.cajas == 0 }
+
+    /// Los botones que se ofrecen. Quitar de un solo lado siempre desequilibra.
+    var acciones: [Accion] {
+        if izquierda.cajas == 1 { return [.soloIzquierda, .ficha] }
+        return (derecha.cajas > 0 ? [.ficha, .caja] : [.ficha]) + [.repartir(izquierda.cajas - derecha.cajas)]
+    }
+
+    /// Hace lo mismo de los dos lados, o `nil` si no se puede.
+    func hacer(_ a: Accion) -> Balanza? {
+        var b = self
+        switch a {
+        case .soloIzquierda: return nil
+        case .ficha:
+            guard izquierda.fichas > 0, derecha.fichas > 0 else { return nil }
+            b.izquierda.fichas -= 1
+            b.derecha.fichas -= 1
+        case .caja:
+            guard izquierda.cajas > 1, derecha.cajas > 0 else { return nil }
+            b.izquierda.cajas -= 1
+            b.derecha.cajas -= 1
+        case .repartir(let n):
+            guard n > 1, izquierda.cajas > 1, [izquierda.cajas, izquierda.fichas, derecha.cajas, derecha.fichas].allSatisfy({ $0.isMultiple(of: n) }) else { return nil }
+            b.izquierda = Lado(cajas: izquierda.cajas / n, fichas: izquierda.fichas / n)
+            b.derecha = Lado(cajas: derecha.cajas / n, fichas: derecha.fichas / n)
+        }
+        return b
+    }
+}
+
+/// Una barra partida en partes iguales que vale dos cosas a la vez: kilos y pesos, o porcentaje y pesos.
+struct BarraDoble {
+    enum Arriba { case kilos, piezas, porciento }
+
+    var partes = 10
+    let arriba: Arriba
+    /// Cuánto vale cada parte en cada lado.
+    let porArriba: Int
+    let porAbajo: Int
+    /// Partes que hay que pintar.
+    let meta: Int
+
+    func textoArriba(_ n: Int) -> String {
+        switch arriba {
+        case .kilos: "\(n * porArriba) kg"
+        case .piezas: "\(n * porArriba)"
+        case .porciento: "\(n * porArriba) %"
+        }
+    }
+
+    func textoAbajo(_ n: Int) -> String { "$\(n * porAbajo)" }
+}
+
+struct Punto: Hashable {
+    let x: Int
+    let y: Int
+    init(_ x: Int, _ y: Int) { (self.x, self.y) = (x, y) }
+    /// «(−3, 2)»
+    var texto: String { "(\(num(x)), \(num(y)))" }
+}
+
+/// Marcar puntos en una cuadrícula.
+struct Plano {
+    static let positivo = 0...8
+    static let completo = -4...4
+
+    var rango = positivo
+    let puntos: [Punto]
+    /// Muestra la tabla de los puntos y al final los une con una recta.
+    var tabla = false
+}
+
+/// «y = 2𝒙 + 3»: cuánto sube en cada paso y dónde empieza.
+struct Recta: Equatable {
+    static let anchos = 0...5
+    static let altos = 0...10
+
+    let sube: Int
+    let empieza: Int
+
+    func y(_ x: Int) -> Int { sube * x + empieza }
+
+    /// «y = 2𝒙 + 3»
+    var texto: String {
+        let equises = sube == 0 ? "" : sube == 1 ? equis : "\(sube)\(equis)"
+        if equises.isEmpty { return "y = \(empieza)" }
+        return "y = \(equises)\(empieza == 0 ? "" : " + \(empieza)")"
+    }
+
+    /// Los puntos que se ven en la cuadrícula.
+    var puntos: [Punto] { Self.anchos.map { Punto($0, y($0)) }.filter { Self.altos.contains($0.y) } }
 }
