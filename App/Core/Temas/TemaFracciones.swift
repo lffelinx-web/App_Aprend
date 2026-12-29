@@ -110,7 +110,7 @@ struct TemaFracciones: Tema {
     }
 
     private static func dividirAlReves() -> Reactivo {
-        let (a, b) = [(4, 5), (2, 5), (1, 4), (1, 2)].randomElement()!, bien = Double(a) / Double(b)
+        let (a, b) = [(4, 5), (1, 5), (1, 4), (1, 2)].randomElement()!, bien = Double(a) / Double(b)
         return vale("reves", dice: "Pasé \(a)/\(b) a decimal y me salió \(decimal(1 / bien)).", error: "Dividió \(b) entre \(a)", otras: ["Pegó los números", "Movió el punto un lugar"],
                     arregla: "Ahora arréglalo: \(a)/\(b)", .escribir([Cuenta("\(a)/\(b) =", decimal: bien)]), porque: "Es el de arriba entre el de abajo: \(a) ÷ \(b) = \(decimal(bien)).", repaso: 7)
     }

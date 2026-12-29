@@ -127,7 +127,7 @@ struct TemaGraficas: Tema {
     }
 
     private static func leyoAlReves() -> Reactivo {
-        let p = otroPunto()
+        let x = Int.random(in: 1...7), p = Punto(x, (1...7).filter { $0 != x && $0 != x + 1 }.randomElement()!)
         return vale("alreves", dice: "En el punto \(p.texto) dije que 𝒙 vale \(p.y).", error: "Leyó el segundo número", otras: ["Sumó los dos números", "Contó un lugar de más"],
                     arregla: "el punto \(p.texto)", .escribir([Cuenta("𝒙 =", p.x), Cuenta("y =", p.y)]), porque: "Primero va la 𝒙, que es \(p.x), y luego la y, que es \(p.y).", repaso: 0)
     }

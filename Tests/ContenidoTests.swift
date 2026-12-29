@@ -104,6 +104,35 @@ final class ContenidoTests: XCTestCase {
         }, "se practica en clase antes del examen")
     }
 
+    /// Con ciertos números, dos explicaciones distintas dan el mismo resultado y las dos serían ciertas.
+    func testElErrorDeValeTieneUnaSolaExplicacion() {
+        // Recibe los números de lo que dice Vale, en orden, y calcula lo que daría cada una de las otras opciones.
+        let otras: [String: ([Int]) -> [Int]] = [
+            "repartir": { n in [n[2] % n[0] == 0 ? n[2] / n[0] : -1, (n[2] + n[1]) / n[0]] },
+            "sumo": { n in [n[2] - n[1]] },
+            "division": { n in [n[1] - n[0], n[1]] },
+            "negativa": { n in [n[0] + n[1], n[1]] },
+            "alreves": { n in [n[0] + n[1], n[0] + 1] },
+            "restar": { n in [n[0] + n[1] * n[2]] },
+            "empate": { n in [n[0] - n[1] * n[2]] },
+            "fijo": { n in [n[1] * (n[0] + 10) / 100] },
+            "parte": { n in [n[1] % n[0] == 0 ? n[1] / n[0] : -1] },
+            "signo": { n in [n[0] + n[1]] },
+        ]
+        var vistas: Set<String> = []
+        for tema in Temario.construidos {
+            for i in 0..<2000 {
+                let r = tema.examen.corrige(i % 2, nil)
+                guard let calcula = otras[r.clase], case let .corregir(c) = r.ejercicio.tipo, ["ecuaciones", "graficas", "jerarquia", "proporciones", "signos"].contains(tema.id) else { continue }
+                let n = c.dice.split { !$0.isNumber }.compactMap { Int($0) }
+                guard n.count > 2 else { XCTFail(c.dice); continue }
+                vistas.insert(r.clase)
+                XCTAssertFalse(calcula(n).contains(n.last!), "dos respuestas ciertas: \(c.dice)")
+            }
+        }
+        XCTAssertEqual(vistas, Set(otras.keys))
+    }
+
     func testDosEjerciciosSeguidosNoSonDeLaMismaClase() {
         for tema in Temario.construidos {
             var anterior: String?

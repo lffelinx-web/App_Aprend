@@ -110,9 +110,9 @@ struct TemaProporciones: Tema {
     }
 
     private static func porcentajeFijo() -> Reactivo {
-        let q = [10, 20, 30].randomElement()!, total = [50, 60, 150, 200].randomElement()!, bien = total * q / 100
+        let q = [10, 20, 30].randomElement()!, total = [60, 80, 150, 200].randomElement()!, bien = total * q / 100
         return vale("fijo", dice: "Dije que el \(q) % de $\(total) son $\(q).", error: "Creyó que \(q) % son $\(q)", otras: ["Calculó el \(q + 10) %", "Se le olvidó un cero"],
-                    arregla: "el \(q) % de $\(total)", .escribir([Cuenta("\(q) % de \(total) =", bien)]), porque: "El 10 % de \(total) son \(total / 10). El \(q) % son \(bien).", repaso: 3)
+                    arregla: "el \(q) % de $\(total)", .escribir([Cuenta("\(q) % de \(total) =", bien)]), porque: "El 10 % de \(total) son \(total / 10)\(q == 10 ? ", no 10" : ". El \(q) % son \(bien)").", repaso: 3)
     }
 
     private static func multiplicoMal() -> Reactivo {
@@ -128,7 +128,7 @@ struct TemaProporciones: Tema {
     }
 
     private static func parteComoPorcentaje() -> Reactivo {
-        let total = [20, 25, 50].randomElement()!, parte = Int.random(in: 3...9), q = parte * 100 / total
+        let total = [20, 25, 50].randomElement()!, parte = (3...9).filter { $0 * $0 != total }.randomElement()!, q = parte * 100 / total
         return vale("parte", dice: "Acerté \(parte) de \(total). Dije que es el \(parte) %.", error: "Creyó que \(parte) aciertos son \(parte) %", otras: ["Dividió al revés", "Contó un acierto de más"],
                     arregla: "\(parte) de \(total)", .escribir([Cuenta("\(parte) de \(total) =", q, "%")]), porque: "\(parte) de \(total) es como \(q) de 100: el \(q) %.", repaso: 6)
     }

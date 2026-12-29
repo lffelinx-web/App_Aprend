@@ -85,13 +85,14 @@ struct TemaEcuaciones: Tema {
     }
 
     private static func olvidoRepartir() -> Reactivo {
-        let x = Int.random(in: 2...4), b = Int.random(in: 1...4), t = 2 * x + b
+        // Con 𝒙 = b o b = 2𝒙, otro error daría el mismo número.
+        let x = Int.random(in: 2...4), b = (1...4).filter { $0 != x && $0 != 2 * x }.randomElement()!, t = 2 * x + b
         return vale("repartir", dice: "En \(ecuacion(2, b, t)) me salió 𝒙 = \(2 * x).", dibujo: v(2 * x, 2, b, t), error: "Se le olvidó repartir entre 2", otras: ["Se le olvidó quitar el \(b)", "Sumó en vez de restar"],
                     arregla: "deja sola una 𝒙", .balanza(Balanza(cajas: 2, fichas: b, igualA: t)), porque: "\(2 * x) es lo que pesan las 2 cajas. Cada una vale \(x): 2 × \(x) + \(b) = \(t).", repaso: 1)
     }
 
     private static func sumoLasFichas() -> Reactivo {
-        let x = Int.random(in: 2...4), b = Int.random(in: 1...4), t = 2 * x + b, mal = x + b
+        let x = Int.random(in: 2...4), b = (1...4).filter { $0 != x }.randomElement()!, t = 2 * x + b, mal = x + b
         return vale("sumo", dice: "En \(ecuacion(2, b, t)) me salió 𝒙 = \(mal).", dibujo: v(mal, 2, b, t), error: "Sumó el \(b) en vez de quitarlo", otras: ["Se le olvidó repartir entre 2", "Quitó una caja de más"],
                     arregla: "deja sola una 𝒙", .balanza(Balanza(cajas: 2, fichas: b, igualA: t)), porque: "Las \(b) sueltas se quitan: \(t) − \(b) = \(2 * x). Entre 2 cajas, \(x) para cada una.", repaso: 1)
     }
@@ -115,13 +116,13 @@ struct TemaEcuaciones: Tema {
     }
 
     private static func dividioOtraVez() -> Reactivo {
-        let k = Int.random(in: 2...4), t = k * Int.random(in: 2...4)
+        let k = Int.random(in: 2...4), t = k * Int.random(in: (k == 2 ? 3 : 2)...4) // 4 ÷ 2 y 4 − 2 dan lo mismo
         return vale("division", dice: "En 𝒙 ÷ \(k) = \(t) me salió 𝒙 = \(t / k).", error: "Volvió a dividir", otras: ["Restó en vez de dividir", "Se le olvidó el \(k)"],
                     arregla: "𝒙 ÷ \(k) = \(t)", .escribir([Cuenta("𝒙 =", t * k)]), porque: "Una división se deshace multiplicando: \(t) × \(k) = \(t * k).", repaso: 3)
     }
 
     private static func volteoLaResta() -> Reactivo {
-        let t = Int.random(in: 1...4), b = t + Int.random(in: 2...6)
+        let t = Int.random(in: 1...4), b = t + (2...6).filter { $0 != t }.randomElement()!
         return vale("negativa", dice: "En 𝒙 + \(b) = \(t) me salió 𝒙 = \(b - t).", error: "Restó al revés: \(b) − \(t)", otras: ["Sumó en vez de restar", "Se le olvidó el \(b)"],
                     arregla: "𝒙 + \(b) = \(t)", .escribir([Cuenta("𝒙 =", t - b)]), porque: "Se quitan \(b) de los dos lados: \(t) − \(b) = \(num(t - b)).", repaso: 7)
     }

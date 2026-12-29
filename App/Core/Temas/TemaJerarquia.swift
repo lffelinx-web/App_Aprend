@@ -95,13 +95,15 @@ struct TemaJerarquia: Tema {
     }
 
     private static func restarAntes() -> Reactivo {
-        let b = Int.random(in: 2...4), c = Int.random(in: 2...5), a = b * c + Int.random(in: 1...9)
+        let b = Int.random(in: 2...4), c = Int.random(in: 2...5)
+        // Que «sumó en vez de restar» no dé el mismo resultado.
+        let a = (b * c + 1...b * c + 9).filter { ($0 - b) * c != $0 + b * c }.randomElement()!
         return vale("restar", "\(a) − \(b) × \(c)", sale: (a - b) * c, error: "Restó antes de multiplicar", otras: ["Sumó en vez de restar", "Se le olvidó restar"],
                     porque: "Primero \(b) × \(c) = \(b * c), y luego \(a) − \(b * c) = \(a - b * c).", repaso: 2)
     }
 
     private static func empate() -> Reactivo {
-        let b = Int.random(in: 2...5), c = Int.random(in: 2...5), a = b + c + Int.random(in: 1...9)
+        let b = Int.random(in: 2...5), c = Int.random(in: (b == 2 ? 3 : 2)...5), a = b + c + Int.random(in: 1...9)
         return vale("empate", "\(a) − \(b) + \(c)", sale: a - b - c, error: "Sumó antes de restar", otras: ["Se le olvidó restar", "Multiplicó en vez de sumar"],
                     porque: "Empatan, así que va de izquierda a derecha: \(a - b) + \(c) = \(a - b + c).", repaso: 5)
     }

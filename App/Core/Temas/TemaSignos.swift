@@ -129,7 +129,7 @@ struct TemaSignos: Tema {
     }
 
     private static func olvidarElSigno() -> Reactivo {
-        let a = Int.random(in: 2...9), b = Int.random(in: 2...9), iguales = Bool.random()
+        let a = Int.random(in: 2...9), b = Int.random(in: (a == 2 ? 3 : 2)...9), iguales = Bool.random()
         let cuenta = iguales ? "−\(a) × (−\(b))" : "−\(a) × \(b)", bien = iguales ? a * b : -a * b
         return Reactivo(
             clase: "signo",
