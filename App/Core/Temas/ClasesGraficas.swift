@@ -160,7 +160,7 @@ extension Leccion {
         apunte: Apunte(
             trazos: juntar(chico.trazos(numeros: false), [chico.recta((0, 0), (1.25, 3.75), .gis), chico.flecha((0, 0), (1, 0)), chico.flecha((1, 0), (1, 2.8), .rosa), .texto("y = 3𝒙", 250, 56, 44), .texto("un paso: sube 3", 242, 108, 26, .rosa)]),
             descripcion: "Una recta con un paso a la derecha y lo que sube: 3. y = 3x.",
-            ideas: [.init(titulo: "La pendiente es lo que sube en un paso.", detalle: "y = 3𝒙 sube 3 en cada paso"), .init(titulo: "Más pendiente, más parada.", detalle: "y = 5𝒙 sube más rápido que y = 2𝒙")],
+            ideas: [.init(titulo: "Pendiente: lo que sube en un paso.", detalle: "y = 3𝒙 sube 3 en cada paso"), .init(titulo: "Más pendiente, más parada.", detalle: "y = 5𝒙 sube más rápido que y = 2𝒙")],
             errorComun: "Fijarse en qué tan larga es la recta."),
         sigue: "Sigue: rectas que no salen del cero.")
 

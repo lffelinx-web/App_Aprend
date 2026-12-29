@@ -62,12 +62,12 @@ struct BalanzaTactil: View {
         let (arriba, abajo) = texto(a)
         return Button { partida.pesar(a) } label: {
             VStack(spacing: 1) {
-                Text(arriba).font(.fuerte(16))
+                Text(arriba).font(.fuerte(16)).lineLimit(1)
                 Text(abajo).font(.texto(14, .footnote))
             }
             .multilineTextAlignment(.center)
             .minimumScaleFactor(0.8)
-            .padding(.horizontal, 4)
+            .padding(.horizontal, 7)
             .frame(maxWidth: .infinity, minHeight: 62)
             .background(Color.crema, in: .rect(cornerRadius: 14))
             .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Color.amarillo, lineWidth: 3) }
@@ -151,7 +151,7 @@ struct BarraTactil: View {
             .frame(height: 196)
             HStack(spacing: 10) {
                 Dato(nombre: "Cada parte", valor: "\(barra.textoArriba(1)) · \(barra.textoAbajo(1))")
-                if !examen { Dato(nombre: "Llevas", valor: llenas == 0 ? "Toca la barra" : "\(barra.textoArriba(llenas)) · \(barra.textoAbajo(llenas))", oscuro: true) }
+                if !examen { Dato(nombre: llenas == 0 ? "Para empezar" : "Llevas", valor: llenas == 0 ? "Toca la barra" : "\(barra.textoArriba(llenas)) · \(barra.textoAbajo(llenas))", oscuro: true) }
             }
             Spacer(minLength: 0)
         }
@@ -295,7 +295,7 @@ struct RectaTactil: View {
             GeometryReader { g in
                 GraficaDibujo(puntos: recta.puntos, sube: Double(sube), empieza: Double(empieza), conRecta: !examen,
                               cuadricula: Cuadricula(anchos: Recta.anchos, altos: Recta.altos,
-                                                     paso: CGSize(width: g.size.width / CGFloat(Recta.anchos.count), height: g.size.height / CGFloat(Recta.altos.count)), cadaY: 2))
+                                                     paso: CGSize(width: g.size.width / CGFloat(Recta.anchos.count), height: (g.size.height - 14) / CGFloat(Recta.altos.count)), cadaY: 2))
                     .animation(sinMovimiento ? nil : .snappy(duration: 0.35), value: partida.perillas)
             }
             .accessibilityElement()

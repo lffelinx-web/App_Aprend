@@ -172,7 +172,8 @@ struct ExamenView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text(q.dice)
+                    Text(q.dice.pegado)
+                        .accessibilityLabel(q.dice)
                         .font(.titulo(22))
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(16)
@@ -188,11 +189,12 @@ struct ExamenView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("¿Qué le respondes?").font(.titulo(25, .title)).accessibilityAddTraits(.isHeader)
                     ForEach(q.opciones.indices, id: \.self) { i in
-                        Button(q.opciones[i]) {
+                        Button(q.opciones[i].pegado) {
                             valores = q.muestra
                             calificar(.explica, bien: i == q.correcta, porque: q.porque, repaso: q.repaso)
                         }
                         .buttonStyle(BotonOpcion())
+                        .accessibilityLabel(q.opciones[i])
                         .marcaCorrecta(i == q.correcta)
                     }
                 }

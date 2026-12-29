@@ -106,7 +106,7 @@ extension Leccion {
                       guia: "Reparte el precio entre las piezas.", casi: "Casi. Divide el precio entre las piezas.", bien: "¡Listo! Ya sabes comparar precios."),
         ],
         apunte: Apunte(
-            trazos: [.texto("5 conchas: $40", 167, 40, 32), .texto("40 ÷ 5 = 8", 90, 88, 32, .amarillo), .texto("una", 90, 124, 26, .amarillo), .texto("3 × 8 = 24", 262, 88, 32, .rosa), .texto("tres", 262, 124, 26, .rosa)],
+            trazos: [.texto("5 conchas: $40", 167, 40, 32), .texto("40 ÷ 5 = 8", 88, 88, 30, .amarillo), .texto("una", 90, 124, 26, .amarillo), .texto("3 × 8 = 24", 250, 88, 30, .rosa), .texto("tres", 250, 124, 26, .rosa)],
             descripcion: "5 conchas cuestan 40 pesos. Una: 40 ÷ 5 = 8. Tres: 3 × 8 = 24.",
             ideas: [.init(titulo: "Primero busca cuánto vale uno.", detalle: "5 cuestan $40: uno, 40 ÷ 5 = $8"), .init(titulo: "Para comparar, usa el precio de uno.", detalle: "6 por $48 es más caro que 8 por $56")],
             errorComun: "Comparar paquetes sin ver cuántas piezas traen."),
@@ -219,7 +219,7 @@ extension Leccion {
         apunte: Apunte(
             trazos: [.texto("- 20 %", 66, 52, 34, .rosa), .flecha(124, 42, 148, 42, .gis), .texto("pagas 80 %", 240, 52, 30, .rosa), .texto("+ 20 %", 66, 114, 34, .amarillo), .flecha(124, 104, 148, 104, .gis), .texto("pagas 120 %", 242, 114, 30, .amarillo)],
             descripcion: "Con 20 por ciento menos pagas el 80. Con 20 por ciento más, el 120.",
-            ideas: [.init(titulo: "Descuento: pagas lo que falta para 100.", detalle: "Quitan 30 %: pagas el 70 %"), .init(titulo: "Aumento: se suma al precio.", detalle: "$80 + 25 % = 80 + 20 = $100")],
+            ideas: [.init(titulo: "Descuento: pagas lo que queda.", detalle: "Quitan 30 %: pagas el 70 %"), .init(titulo: "Aumento: se suma al precio.", detalle: "$80 + 25 % = 80 + 20 = $100")],
             errorComun: "Confundir lo que te quitan con lo que pagas."),
         sigue: "Ya viste todo el tema. ¡Te espera el examen!")
 
