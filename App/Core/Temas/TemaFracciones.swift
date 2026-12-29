@@ -27,7 +27,9 @@ struct TemaFracciones: Tema {
     func resultado(_ v: Valores) -> Double { Self.nivel(v) }
     func operacion(_ v: Valores, oculto: Bool) -> String { "\(v[.llenas]!)/\(v[.partes]!) = \(oculto ? "?" : decimal(Self.nivel(v)))" }
 
-    let clases: [Leccion] = [.queEsUnaFraccion, .cualEsMasGrande, .deFraccionADecimal, .deDecimalAFraccion]
+    let clases: [Leccion] = [.queEsUnaFraccion, .cualEsMasGrande, .masDeUnEntero, .hazlaMasSimple, .loQueDiceElPunto,
+                             .diezOCien, .aDecimalDividiendo, .lasQueNoTerminan, .deDecimalAFraccion]
+    let clasesDeAntes = [0, 1, 6, 8]
     let misionesDeCadaClase: [Set<Int>] = [[0], [4, 5], [1, 2, 3], [6]]
     let claseDeCadaRepaso = [1, 2, 2]
 
@@ -36,13 +38,20 @@ struct TemaFracciones: Tema {
         acciones: ["Resuelve dos ejercicios", "El error de Vale", "La duda de Vale"],
         logro: "los comparas, pasas de una forma a la otra y sabes explicar por qué son lo mismo.",
         arma: armar,
-        corrige: { otroDistinto($0 == 0 ? [otrasPartes, faltaronPartes] : [pegarNumeros, dividirAlReves, decimalComoPartes], de: $1) { $0.clase } },
+        corrige: { otroDistinto($0 == 0 ? [otrasPartes, faltaronPartes] : [pegarNumeros, dividirAlReves, decimalComoPartes, soloArriba, mixtaMal], de: $1) { $0.clase } },
         explica: { otroDistinto([masCifras, masPartes, exacto], de: $0) { $0.clase } })
 
     private static let nombres = [4: "cuartos", 5: "quintos", 6: "sextos", 8: "octavos", 9: "novenos", 10: "décimos"]
 
     private static func armar(_ aciertos: Int) -> Reactivo {
         if aciertos == 0 {
+            if Int.random(in: 0..<3) == 0 {
+                let p = Int.random(in: 3...5), resto = Int.random(in: 1..<p), mixto = Bool.random()
+                return Reactivo(
+                    ejercicio: Ejercicio(instruccion: mixto ? "Llena 1 entero y \(resto)/\(p)" : "Llena \(p + resto)/\(p)", tipo: .barras(Barras(partes: p, meta: p + resto)),
+                                         guia: "Cada barra es un entero.", casi: "Todavía no.", bien: "¡Correcto!"),
+                    porque: "1 entero son \(p) de \(p). Con \(plural(resto, "parte")) más, son \(p + resto)/\(p).", repaso: 2)
+            }
             let decimales = Bool.random(), titulo: String, llenas: Int, partes: Int, porque: String
             if decimales {
                 partes = [4, 5].randomElement()!
@@ -59,15 +68,15 @@ struct TemaFracciones: Tema {
             return Reactivo(
                 ejercicio: Ejercicio(instruccion: "Llena \(titulo) de la jarra", tipo: .jarra(Jarra(partes: partes, meta: llenas)),
                                      guia: "Está partida en \(nombres[partes]!). Llénala y comprueba.", casi: "Todavía no.", bien: "¡Correcto!"),
-                porque: porque, repaso: decimales ? 2 : 1)
+                porque: porque, repaso: decimales ? 5 : 1)
         }
-        let (f, valor) = [("1/2", 0.5), ("1/4", 0.25), ("3/4", 0.75), ("2/5", 0.4), ("3/5", 0.6), ("1/5", 0.2)].randomElement()!
-        let (d, b, a) = [("0.5", 2, 1), ("0.25", 4, 1), ("0.75", 4, 3), ("0.3", 10, 3), ("0.8", 5, 4)].filter { $0.0 != decimal(valor) }.randomElement()!
+        let (f, valor) = [("1/2", 0.5), ("1/4", 0.25), ("3/4", 0.75), ("2/5", 0.4), ("3/5", 0.6), ("1/5", 0.2), ("5/4", 1.25), ("3/2", 1.5), ("7/20", 0.35)].randomElement()!
+        let (d, b, a) = [("0.5", 2, 1), ("0.25", 4, 1), ("0.75", 4, 3), ("0.6", 5, 3), ("0.8", 5, 4), ("0.05", 20, 1)].filter { $0.0 != decimal(valor) }.randomElement()!
         return Reactivo(
             ejercicio: Ejercicio(instruccion: "Resuelve sin dibujo", tipo: .escribir([
                 Cuenta("\(f) =", decimal: valor), Cuenta("\(d) =", a, "/\(b)"),
             ]), guia: "Primero el decimal y después la fracción.", casi: "Todavía no.", bien: "¡Correcto!"),
-            porque: "\(f) = \(decimal(valor)) y \(d) = \(a)/\(b).", repaso: 3)
+            porque: "\(f) = \(decimal(valor)) y \(d) = \(a)/\(b).", repaso: 8)
     }
 
     // MARK: Corrige
@@ -97,19 +106,31 @@ struct TemaFracciones: Tema {
     private static func pegarNumeros() -> Reactivo {
         let b = [2, 4, 5].randomElement()!, bien = 1 / Double(b)
         return vale("pegar", dice: "Pasé 1/\(b) a decimal y me salió 1.\(b).", error: "Pegó los números en vez de dividir", otras: ["Dividió al revés", "Movió el punto un lugar"],
-                    arregla: "Ahora arréglalo: 1/\(b)", .escribir([Cuenta("1/\(b) =", decimal: bien)]), porque: "La raya divide: 1 ÷ \(b) = \(decimal(bien)).", repaso: 2)
+                    arregla: "Ahora arréglalo: 1/\(b)", .escribir([Cuenta("1/\(b) =", decimal: bien)]), porque: "La raya divide: 1 ÷ \(b) = \(decimal(bien)).", repaso: 6)
     }
 
     private static func dividirAlReves() -> Reactivo {
         let (a, b) = [(4, 5), (2, 5), (1, 4), (1, 2)].randomElement()!, bien = Double(a) / Double(b)
         return vale("reves", dice: "Pasé \(a)/\(b) a decimal y me salió \(decimal(1 / bien)).", error: "Dividió \(b) entre \(a)", otras: ["Pegó los números", "Movió el punto un lugar"],
-                    arregla: "Ahora arréglalo: \(a)/\(b)", .escribir([Cuenta("\(a)/\(b) =", decimal: bien)]), porque: "Es el de arriba entre el de abajo: \(a) ÷ \(b) = \(decimal(bien)).", repaso: 2)
+                    arregla: "Ahora arréglalo: \(a)/\(b)", .escribir([Cuenta("\(a)/\(b) =", decimal: bien)]), porque: "Es el de arriba entre el de abajo: \(a) ÷ \(b) = \(decimal(bien)).", repaso: 6)
     }
 
     private static func decimalComoPartes() -> Reactivo {
         let d = [3, 4, 6, 7, 9].randomElement()!
         return vale("decimos", dice: "Pasé 0.\(d) a fracción y me salió 1/\(d).", error: "Usó el \(d) como número de partes", otras: ["Dividió al revés", "Le faltó un cero al decimal"],
-                    arregla: "Ahora arréglalo: 0.\(d)", .escribir([Cuenta("0.\(d) =", d, "/10")]), porque: "El \(d) está en los décimos: son \(d) de 10 partes, \(d)/10.", repaso: 3)
+                    arregla: "Ahora arréglalo: 0.\(d)", .escribir([Cuenta("0.\(d) =", d, "/10")]), porque: "El \(d) está en los décimos: son \(d) de 10 partes, \(d)/10.", repaso: 4)
+    }
+
+    private static func soloArriba() -> Reactivo {
+        let (a, b, k) = [(3, 4, 2), (2, 3, 3), (1, 2, 4), (2, 5, 2), (3, 5, 2)].randomElement()!
+        return vale("simple", dice: "Hice más simple \(a * k)/\(b * k) y me quedó \(a)/\(b * k).", error: "Solo dividió el de arriba", otras: ["Solo dividió el de abajo", "Multiplicó en vez de dividir"],
+                    arregla: "Ahora arréglalo: \(a * k)/\(b * k)", .escribir([Cuenta("\(a * k)/\(b * k) =", a, "/\(b)")]), porque: "Los dos se dividen entre \(k): queda \(a)/\(b).", repaso: 3)
+    }
+
+    private static func mixtaMal() -> Reactivo {
+        let e = Int.random(in: 2...3), b = Int.random(in: 3...5), a = Int.random(in: 1..<b)
+        return vale("mixta", dice: "Pasé \(e) \(a)/\(b) a una sola fracción y me salió \(e + a)/\(b).", error: "Contó cada entero como un pedazo", otras: ["Cambió el número de abajo", "Se le olvidaron los enteros"],
+                    arregla: "Ahora arréglalo: \(e) \(a)/\(b)", .escribir([Cuenta("\(e) \(a)/\(b) =", e * b + a, "/\(b)")]), porque: "Cada entero tiene \(b) pedazos: \(e) × \(b) + \(a) = \(e * b + a).", repaso: 2)
     }
 
     // MARK: Explica
@@ -120,7 +141,7 @@ struct TemaFracciones: Tema {
         return .explica("cifras", dice: "0.\(chico) es mayor que 0.\(grande), porque \(chico) es mayor que \(grande).",
                         correcta: "No: primero comparas los décimos, y \(grande) es más que \(chico.first!).",
                         otras: ["Sí: el que tiene más cifras siempre es mayor.", "No: son iguales, porque los dos empiezan con cero."],
-                        muestra: muestra, porque: "En la regla, 0.\(grande) queda más arriba que 0.\(chico). Tener más cifras no lo hace mayor.", repaso: 3)
+                        muestra: muestra, porque: "En la regla, 0.\(grande) queda más arriba que 0.\(chico). Tener más cifras no lo hace mayor.", repaso: 4)
     }
 
     private static func masPartes() -> Pregunta {
@@ -137,6 +158,6 @@ struct TemaFracciones: Tema {
         return .explica("exacto", dice: "\(caso.fraccion) es exactamente \(caso.decimal).",
                         correcta: "No: al dividir siempre sobra algo, y el decimal nunca termina.",
                         otras: ["Sí: todas las fracciones dan un decimal con una sola cifra.", "No: \(caso.fraccion) no se puede escribir de ninguna forma con decimales."],
-                        muestra: caso.muestra, porque: "\(caso.fraccion) = \(decimal(nivel(caso.muestra))) y sigue sin terminar. \(caso.decimal) se queda un poco corto.", repaso: 2)
+                        muestra: caso.muestra, porque: "\(caso.fraccion) = \(decimal(nivel(caso.muestra))) y sigue sin terminar. \(caso.decimal) se queda un poco corto.", repaso: 7)
     }
 }

@@ -14,7 +14,7 @@ final class ContenidoTests: XCTestCase {
             XCTAssertNotNil(Temario.parada(tema.id), "\(tema.nombre) no está en el camino")
             cabe(tema.nombre, 28, "nombre")
             cabe(tema.lema, 80, "lema")
-            XCTAssertEqual(tema.clases.count, 4, tema.nombre)
+            XCTAssertGreaterThanOrEqual(tema.clases.count, 4, tema.nombre)
             XCTAssertEqual(tema.ajustar(tema.libre), tema.libre)
         }
     }

@@ -75,8 +75,20 @@ final class ProgresoTests: XCTestCase {
         XCTAssertEqual(p.estado(signos), .dominado)
         XCTAssertEqual(p.estado(fracciones), .abierto)
         XCTAssertEqual(p["fracciones"].hechas, [0])
-        XCTAssertEqual(p["fracciones"].repasar, [1, 2])
+        XCTAssertEqual(p["fracciones"].repasar, [1, 6])
         XCTAssertEqual(p["fracciones"].aciertos, [1, 0, 0])
         XCTAssertEqual(try JSONDecoder().decode(Progreso.self, from: JSONEncoder().encode(p)), p, "no se convierte dos veces")
+    }
+
+    /// Fracciones pasó de 4 a 9 clases en la 0.5.
+    func testAlCrecerUnTemaSeConservaElAvance() throws {
+        let anterior = #"{"grado":1,"temas":{"fracciones":{"hechas":[0,1,2,3],"aciertos":[2,2,2],"aprobado":true,"repasar":[3],"formato":2},"algebra":{"hechas":[0,1],"aciertos":[0,0,0],"aprobado":false,"repasar":[1],"formato":2}}}"#
+        let p = try JSONDecoder().decode(Progreso.self, from: Data(anterior.utf8))
+        XCTAssertTrue(p["fracciones"].aprobado, "no hay que repetir el examen")
+        XCTAssertEqual(p["fracciones"].hechas, [0, 1, 6, 8])
+        XCTAssertEqual(p["fracciones"].repasar, [8])
+        XCTAssertTrue((0..<9).allSatisfy { p.puedeAbrir($0, de: TemaFracciones()) }, "las clases nuevas quedan abiertas")
+        XCTAssertEqual(p["algebra"].hechas, [0, 1])
+        XCTAssertEqual(try JSONDecoder().decode(Progreso.self, from: JSONEncoder().encode(p)), p)
     }
 }

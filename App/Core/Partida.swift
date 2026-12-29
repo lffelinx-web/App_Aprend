@@ -45,6 +45,7 @@ struct Partida {
         switch tipo {
         case let .jarra(j): partes = j.partes
         case let .barra(b): partes = b.partes
+        case let .barras(b): partes = b.partes * b.cuantas
         case let .reducir(r): expresion = r.expresion
         case let .balanza(b): balanza = b
         case .mesas, .caja: perillas = [1]
@@ -73,7 +74,7 @@ struct Partida {
     var necesitaComprobar: Bool {
         switch tipo {
         case let .elevador(e): !e.marca
-        case .jarra, .barra, .escribir, .mesas, .regla, .recta, .caja: true
+        case .jarra, .barra, .barras, .casita, .escribir, .mesas, .regla, .recta, .caja: true
         case .ordenar, .comparar, .elegir, .corregir, .reducir, .traducir, .balanza, .plano: false
         }
     }
@@ -82,8 +83,8 @@ struct Partida {
         guard estado != .listo else { return false }
         switch tipo {
         case .elevador: return piezas > 0
-        case .jarra, .barra: return llenas > 0
-        case .escribir: return escrito.contains { $0.isNumber }
+        case .jarra, .barra, .barras: return llenas > 0
+        case .escribir, .casita: return escrito.contains { $0.isNumber }
         case .mesas, .regla, .recta, .caja: return movio
         default: return false
         }
@@ -121,7 +122,7 @@ struct Partida {
     /// Tocar una parte llena hasta ahí; tocar la última llena la vacía.
     mutating func tocarParte(_ i: Int) {
         guard estado != .listo, (1...partes).contains(i) else { return }
-        switch tipo { case .jarra, .barra: break; default: return }
+        switch tipo { case .jarra, .barra, .barras: break; default: return }
         llenas = i == llenas ? i - 1 : i
         estado = .jugando
     }
@@ -243,8 +244,13 @@ struct Partida {
         return cuentas[hechos]
     }
 
+    private var seEscribe: Bool {
+        if case .casita = tipo { return estado != .listo }
+        return cuentaActual != nil
+    }
+
     mutating func tecla(_ t: String) {
-        guard cuentaActual != nil else { return }
+        guard seEscribe else { return }
         estado = .jugando
         switch t {
         case Self.borrar: escrito = String(escrito.dropLast())
@@ -264,6 +270,13 @@ struct Partida {
         case let .jarra(j): calificar(j.acepta(partes: partes, llenas: llenas))
         case let .mesas(m): calificar(perillas == [m.mesas])
         case let .barra(b): calificar(llenas == b.meta)
+        case let .barras(b): calificar(llenas == b.meta)
+        case let .casita(c):
+            guard hechos < c.preguntas.count, let valor = Int(escrito) else { return }
+            guard valor == c.preguntas[hechos].respuesta else { return calificar(false) }
+            hechos += 1
+            escrito = ""
+            estado = hechos == c.preguntas.count ? .listo : .jugando
         case let .regla(r): calificar(perillas == [r.por, r.mas])
         case let .recta(r): calificar(perillas == [r.sube, r.empieza])
         case let .caja(c): calificar(perillas == [c.numero])
@@ -300,6 +313,14 @@ struct Partida {
         case let .barra(b):
             tocarParte(b.meta)
             comprobar()
+        case let .barras(b):
+            tocarParte(b.meta)
+            comprobar()
+        case let .casita(c):
+            for p in c.preguntas {
+                "\(p.respuesta)".forEach { tecla(String($0)) }
+                comprobar()
+            }
         case let .plano(p): p.puntos.forEach { marcar($0) }
         case .balanza:
             while let b = balanza, b.izquierda.fichas > 0 { pesar(.ficha) }

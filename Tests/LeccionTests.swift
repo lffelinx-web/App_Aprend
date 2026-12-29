@@ -15,7 +15,7 @@ final class LeccionTests: XCTestCase {
             cabe(l.promesa, 80, "promesa")
             cabe(l.idea, 50, "idea")
             cabe(l.sigue, 60, "sigue")
-            XCTAssertTrue((6...7).contains(l.pasos.count), l.titulo)
+            XCTAssertTrue((6...9).contains(l.pasos.count), l.titulo)
             XCTAssertEqual(l.pasos.filter { $0.toque != nil }.count, 1, "\(l.titulo): cada clase tiene un «te toca»")
             XCTAssertEqual(l.pasos.filter { $0.voz == .vale }.count, 1, "\(l.titulo): Vale participa una vez")
             for p in l.pasos {

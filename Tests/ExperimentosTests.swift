@@ -121,4 +121,49 @@ final class ExperimentosTests: XCTestCase {
         XCTAssertEqual(Recta(sube: 3, empieza: 2).puntos, [Punto(0, 2), Punto(1, 5), Punto(2, 8)], "los que caben en la cuadrícula")
         XCTAssertEqual(Punto(-3, 2).texto, "(−3, 2)")
     }
+
+    func testLaCasitaVaPasoAPaso() {
+        let c = Casita(3, entre: 4)
+        XCTAssertEqual(c.pasos.map(\.queda), [3, 30, 20])
+        XCTAssertEqual(c.preguntas.map(\.respuesta), [7, 2, 5, 0])
+        XCTAssertEqual(c.preguntas[0].texto, "¿Cuántas veces cabe el 4 en 30?")
+        XCTAssertEqual(c.cociente(0), [0: "0"], "el 0 ya viene puesto")
+        XCTAssertEqual(c.cociente(4), [0: "0", 1: "7", 2: "5"])
+        XCTAssertEqual(c.ceros(0), 1)
+        XCTAssertEqual(c.ceros(2), 2)
+        XCTAssertEqual(c.renglones(2), [.init(texto: "− 28", columna: 1, raya: true), .init(texto: "20", columna: 2)])
+        XCTAssertEqual(c.renglones(4).last, .init(texto: "0", columna: 2))
+        XCTAssertEqual(c.hueco(0)?.columna, 1)
+        XCTAssertEqual(c.hueco(1)?.arriba, false)
+        XCTAssertNil(c.hueco(4))
+
+        let mas = Casita(7, entre: 4)
+        XCTAssertEqual(mas.preguntas.map(\.respuesta), [1, 3, 7, 2, 5, 0])
+        XCTAssertEqual(mas.cociente(0), [:])
+        XCTAssertEqual(Casita(1, entre: 3).pasos.count, 4, "si no termina, se detiene en 3 cifras")
+
+        for a in 1...12 { for b in 2...10 {
+            let c = Casita(a, entre: b), final = c.cociente(c.preguntas.count)
+            let texto = (0..<c.columnas).map { ($0 == c.enterosDelNumero ? "." : "") + (final[$0] ?? "") }.joined()
+            XCTAssertEqual(Double(texto)!, (Double(a) / Double(b) * 1000).rounded(.down) / 1000, accuracy: 1e-9, "\(a) ÷ \(b)")
+        } }
+
+        var p = jugar(.casita(c))
+        p.tecla("8")
+        p.comprobar()
+        XCTAssertEqual(p.estado, .casi, "8 por 4 se pasa de 30")
+        p.tecla(Partida.borrar)
+        p.tecla("7")
+        p.comprobar()
+        XCTAssertEqual(p.hechos, 1)
+        XCTAssertEqual(p.estado, .jugando)
+    }
+
+    func testBarrasDeMasDeUnEntero() {
+        var p = jugar(.barras(Barras(partes: 4, meta: 7)))
+        XCTAssertEqual(p.partes, 8)
+        p.tocarParte(7)
+        p.comprobar()
+        XCTAssertEqual(p.estado, .listo)
+    }
 }

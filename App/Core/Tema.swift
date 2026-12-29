@@ -83,9 +83,12 @@ protocol Tema {
     var misionesDeCadaClase: [Set<Int>] { get }
     /// A qué clase corresponde el repaso de cada misión anterior de «descubre».
     var claseDeCadaRepaso: [Int] { get }
+    /// Dónde quedó cada clase de las versiones 0.3 y 0.4, si el tema creció después. Vacío si no cambió.
+    var clasesDeAntes: [Int] { get }
 }
 
 extension Tema {
+    var clasesDeAntes: [Int] { [] }
     func ajustar(_ v: Valores) -> Valores { v }
     func rango(_ control: Control, _ v: Valores) -> ClosedRange<Int> { control.rango }
     func salida(_ v: Valores) -> Double { 0 }

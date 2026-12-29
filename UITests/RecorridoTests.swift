@@ -200,6 +200,39 @@ final class RecorridoTests: PruebaDePantalla {
         tocar("Seguir")
     }
 
+    /// La división paso a paso y las barras de más de un entero.
+    func testCasitaYBarrasAMano() {
+        abrir("-practicar", "-ir", "fracciones", "2")
+        tocar("Pedazo 4 de la barra 1")
+        tocar("Comprobar")
+        aparece("Casi. Cuenta los pedazos: deben ser 7.")
+        captura("39-barras-casi")
+        tocar("Pedazo 3 de la barra 2")
+        tocar("Comprobar")
+        aparece("Una barra completa y 3 pedazos más.")
+
+        abrir("-practicar", "-ir", "fracciones", "6")
+        tocar("5 ÷ 8")
+        tocar("Seguir")
+        aparece("¿Cuántas veces cabe el 4 en 30?")
+        captura("39-casita-1")
+        tocar("8")
+        tocar("Comprobar")
+        aparece("Casi. Que no se pase, y que ya no quepa otra vez.")
+        captura("39-casita-2-casi")
+        tocar("Borrar")
+        for (tecla, pregunta) in [("7", "30 − 28. ¿Cuánto sobra?"), ("2", "¿Cuántas veces cabe el 4 en 20?"), ("5", "20 − 20. ¿Cuánto sobra?")] {
+            tocar(tecla)
+            tocar("Comprobar")
+            aparece(pregunta)
+            captura("39-casita-3-\(tecla)")
+        }
+        tocar("0")
+        tocar("Comprobar")
+        aparece("3/4 = 0.75. ¡Paso a paso!")
+        captura("39-casita-4-listo")
+    }
+
     /// Los ejercicios de la 0.5, equivocándose y corrigiendo.
     func testBalanzaBarraYPlanoAMano() {
         abrir("-practicar", "-ir", "ecuaciones", "0")

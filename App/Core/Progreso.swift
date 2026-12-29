@@ -8,8 +8,8 @@ struct AvanceTema: Codable, Equatable {
     var aprobado = false
     /// Clases cuya idea costó trabajo.
     var repasar: Set<Int> = []
-    /// 1: temas de 7 misiones. 2: temas de clases con Gis.
-    fileprivate(set) var formato = 2
+    /// 1: temas de 7 misiones. 2: temas de 4 clases con Gis. 3: temas con las clases que hagan falta.
+    fileprivate(set) var formato = 3
 
     init() {}
 
@@ -22,13 +22,19 @@ struct AvanceTema: Codable, Equatable {
         formato = try c.decodeIfPresent(Int.self, forKey: .formato) ?? 1
     }
 
-    /// Pasa el avance por misiones a clases. El examen y las piezas reparadas no cambian.
+    /// Pasa el avance de versiones anteriores a las clases de ahora. El examen y las piezas reparadas no cambian.
     fileprivate mutating func convertir(_ tema: any Tema) {
-        guard formato == 1 else { return }
-        let misiones = hechas
-        hechas = Set(tema.misionesDeCadaClase.indices.filter { tema.misionesDeCadaClase[$0].isSubset(of: misiones) })
-        repasar = Set(repasar.compactMap { tema.claseDeCadaRepaso.indices.contains($0) ? tema.claseDeCadaRepaso[$0] : nil })
-        formato = 2
+        if formato == 1 {
+            let misiones = hechas
+            hechas = Set(tema.misionesDeCadaClase.indices.filter { tema.misionesDeCadaClase[$0].isSubset(of: misiones) })
+            repasar = Set(repasar.compactMap { tema.claseDeCadaRepaso.indices.contains($0) ? tema.claseDeCadaRepaso[$0] : nil })
+        }
+        if formato < 3, !tema.clasesDeAntes.isEmpty {
+            let nueva = { (i: Int) in tema.clasesDeAntes.indices.contains(i) ? tema.clasesDeAntes[i] : nil }
+            hechas = Set(hechas.compactMap(nueva))
+            repasar = Set(repasar.compactMap(nueva))
+        }
+        formato = 3
     }
 
     func reparada(_ pieza: Int) -> Bool { aciertos[pieza] >= Progreso.aciertosPorPieza }

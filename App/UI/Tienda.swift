@@ -75,7 +75,7 @@ final class Tienda {
         }
         // «-examen jerarquia» abre el examen de ese tema con sus clases terminadas.
         if let i = argumentos.firstIndex(of: "-examen"), argumentos.count > i + 1 {
-            (0..<4).forEach { inicial.terminar($0, de: argumentos[i + 1]) }
+            Temario.tema(argumentos[i + 1])?.clases.indices.forEach { inicial.terminar($0, de: argumentos[i + 1]) }
             ruta = [.tema(argumentos[i + 1]), .examen(argumentos[i + 1])]
         }
         progreso = inicial

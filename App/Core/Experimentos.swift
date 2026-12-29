@@ -281,3 +281,104 @@ struct Recta: Equatable {
     /// Los puntos que se ven en la cuadrícula.
     var puntos: [Punto] { Self.anchos.map { Punto($0, y($0)) }.filter { Self.altos.contains($0.y) } }
 }
+
+/// Varias barras iguales partidas en las mismas partes, para llenar más de un entero.
+struct Barras {
+    let partes: Int
+    var cuantas = 2
+    let meta: Int
+}
+
+/// Una división hecha paso a paso, como en la libreta: «3 ÷ 4 = 0.75».
+struct Casita {
+    struct Paso: Equatable {
+        /// Lo que se está repartiendo.
+        let queda: Int
+        let cabe: Int
+        let quita: Int
+        let sobra: Int
+    }
+
+    /// Un número escrito debajo de la casita. `columna` es donde termina.
+    struct Renglon: Equatable {
+        let texto: String
+        let columna: Int
+        var raya = false
+    }
+
+    static let maximoDeCifras = 3
+
+    let arriba: Int
+    let abajo: Int
+
+    init(_ arriba: Int, entre abajo: Int) { (self.arriba, self.abajo) = (arriba, abajo) }
+
+    /// El primer paso es el de los enteros; los demás, los de cada cifra después del punto.
+    var pasos: [Paso] {
+        var lista: [Paso] = [], queda = arriba
+        repeat {
+            let cabe = queda / abajo
+            lista.append(Paso(queda: queda, cabe: cabe, quita: cabe * abajo, sobra: queda - cabe * abajo))
+            queda = lista.last!.sobra * 10
+        } while queda > 0 && lista.count <= Self.maximoDeCifras
+        return lista
+    }
+
+    /// Si no alcanza ni para uno, el 0 y el punto ya vienen puestos.
+    var alcanza: Bool { arriba >= abajo }
+    private var primero: Int { alcanza ? 0 : 1 }
+
+    var preguntas: [(texto: String, respuesta: Int)] {
+        pasos.dropFirst(primero).flatMap { p in
+            [("¿Cuántas veces cabe el \(abajo) en \(p.queda)?", p.cabe), ("\(p.queda) − \(p.quita). ¿Cuánto sobra?", p.sobra)]
+        }
+    }
+
+    // MARK: Cómo va quedando
+
+    private var enteros: Int { "\(arriba)".count }
+    /// Columnas que ocupa la división terminada.
+    var columnas: Int { enteros + pasos.count - 1 }
+    private func columna(_ paso: Int) -> Int { enteros - 1 + paso }
+    /// El paso y la mitad del paso que toca después de contestar `hechas` preguntas.
+    private func donde(_ hechas: Int) -> (paso: Int, sobra: Bool) { (primero + hechas / 2, hechas % 2 == 1) }
+
+    /// Las cifras de arriba de la casita, por columna.
+    func cociente(_ hechas: Int) -> [Int: String] {
+        var cifras: [Int: String] = alcanza ? [:] : [columna(0): "0"]
+        for k in pasos.indices where k >= primero && (k - primero) * 2 < hechas {
+            for (i, c) in "\(pasos[k].cabe)".reversed().enumerated() { cifras[columna(k) - i] = String(c) }
+        }
+        return cifras
+    }
+
+    /// Ceros que ya se agregaron después del punto.
+    func ceros(_ hechas: Int) -> Int { min(donde(hechas).paso, pasos.count - 1) }
+
+    /// Lo que está escrito abajo: lo que se quita y lo que sobra de cada paso.
+    func renglones(_ hechas: Int) -> [Renglon] {
+        var r: [Renglon] = []
+        for k in pasos.indices where k >= primero {
+            let i = (k - primero) * 2
+            if hechas > i { r.append(Renglon(texto: "− \(pasos[k].quita)", columna: columna(k), raya: true)) }
+            // Al bajar el cero, lo que sobra se lee junto con él: 2 y 0 son 20.
+            if hechas > i + 1 { r.append(k + 1 < pasos.count ? Renglon(texto: "\(pasos[k + 1].queda)", columna: columna(k + 1)) : Renglon(texto: "\(pasos[k].sobra)", columna: columna(k))) }
+        }
+        return r
+    }
+
+    /// Dónde se escribe la respuesta que falta: arriba de la casita o abajo.
+    func hueco(_ hechas: Int) -> (columna: Int, arriba: Bool)? {
+        guard hechas < preguntas.count else { return nil }
+        let d = donde(hechas)
+        return (columna(d.paso), !d.sobra)
+    }
+
+    var enterosDelNumero: Int { enteros }
+
+    /// Lo que va del resultado, para leerlo en voz alta.
+    func escrito(_ hechas: Int) -> String {
+        let c = cociente(hechas), t = (0..<columnas).compactMap { i in c[i].map { (i == enteros ? "." : "") + $0 } }.joined()
+        return t.isEmpty ? "nada todavía" : t
+    }
+}

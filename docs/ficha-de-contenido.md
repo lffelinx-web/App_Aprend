@@ -4,6 +4,7 @@ Todos los temas llenan estos mismos espacios. Si algo no cabe, se simplifica el 
 
 ## Reglas
 
+0. **Que se aprenda de verdad.** No se salta ningún paso ni se da nada por sabido: si una clase necesita una idea, antes hay una clase que la enseña. Un tema lleva las clases que hagan falta.
 1. **Un tema, un experimento.** El mismo objeto acompaña desde la primera clase hasta el examen.
 2. **Primero enseñar, luego pedir.** Ningún ejercicio usa algo que la clase no haya mostrado.
 3. **Primero ver, luego la regla.** El nombre formal aparece después de haberlo visto funcionar.
@@ -18,7 +19,7 @@ Todos los temas llenan estos mismos espacios. Si algo no cabe, se simplifica el 
 | Parte | Qué lleva | Límite (letras) |
 |---|---|---|
 | Portada | Nombre y para qué sirve | 28 y 80 |
-| Clases | 4 | |
+| Clases | Las que hagan falta, al menos 4. Cada una agrega un solo paso | |
 | Examen: Arma | Un ejercicio que se toca y otro sin dibujo, con números al azar | 45 |
 | Examen: Corrige | Algo que Vale hizo mal, con un solo error, y su arreglo. El primero con dibujo y el segundo solo con números. Al menos 2 y 3 variantes | 60 lo que dice, 36 por opción |
 | Examen: Explica | Una confusión común y 3 respuestas. Al menos 3 variantes | 90 y 85 |
@@ -29,7 +30,7 @@ Todos los temas llenan estos mismos espacios. Si algo no cabe, se simplifica el 
 |---|---|---|
 | Título e idea central | | 25 y 50 |
 | Portada | Saludo de Gis y qué se va a aprender | 70 y 80 |
-| Pizarrón (6 o 7 pasos) | Un problema real, resolverlo juntos, el nombre y la regla, un «te toca», la duda de Vale y su respuesta | De 1 a 3 frases por paso, 70 letras cada una; dibujo de 3.6 segundos como máximo por frase |
+| Pizarrón (de 6 a 9 pasos) | Un problema real, resolverlo juntos, el nombre y la regla, un «te toca», la duda de Vale y su respuesta | De 1 a 3 frases por paso, 70 letras cada una; dibujo de 3.6 segundos como máximo por frase |
 | Ejercicios (5) | Instrucción y tres mensajes de Gis: guía, casi y bien | 45 y 75 |
 | Apunte | Un dibujo, 2 ideas y el error común | 50 por idea, 60 el error |
 
@@ -41,6 +42,8 @@ Gis habla corto, no dice «mal» sino «casi», y siempre señala qué paso revi
 |---|---|
 | `elevador` | Poner o quitar globos y pesas |
 | `jarra` | Partir una jarra y tocar sus partes para llenarla |
+| `barras` | Llenar pedazos de varias barras, para pasar de un entero |
+| `casita` | Hacer una división paso a paso, contestando una pregunta a la vez |
 | `ordenar` | Tocar números de menor a mayor |
 | `comparar` | Elegir <, > o = |
 | `elegir` | Una de tres respuestas |

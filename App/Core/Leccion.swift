@@ -186,6 +186,8 @@ struct Ejercicio {
         case barra(BarraDoble)
         case plano(Plano)
         case recta(Recta)
+        case barras(Barras)
+        case casita(Casita)
         /// Encontrar en qué se equivocó Vale y después arreglarlo.
         indirect case corregir(Correccion)
     }

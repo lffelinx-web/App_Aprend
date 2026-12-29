@@ -126,6 +126,8 @@ struct ContenidoEjercicio: View {
             case .mesas(let m): MesasTactil(mesas: m, partida: $partida)
             case .regla(let r): ReglaTactil(regla: r, examen: examen, partida: $partida)
             case .caja(let c): CajaTactil(caja: c, partida: $partida)
+            case .barras(let b): BarrasTactil(barras: b, examen: examen, partida: $partida)
+            case .casita(let c): CasitaTactil(casita: c, teclado: !bloqueado, partida: $partida)
             case .balanza(let b): BalanzaTactil(balanza: b, partida: $partida)
             case .barra(let b): BarraTactil(barra: b, examen: examen, partida: $partida)
             case .plano(let p): PlanoTactil(plano: p, partida: $partida)
@@ -777,26 +779,7 @@ private struct EscribirTactil: View {
         case .enteros: "−"
         case .decimales: "."
         }
-        return Grid(horizontalSpacing: 8, verticalSpacing: 8) {
-            ForEach([["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], [extra, "0", Partida.borrar]], id: \.self) { fila in
-                GridRow {
-                    ForEach(fila, id: \.self) { t in
-                        if t.isEmpty { Color.clear.frame(height: 48) } else { tecla(t) }
-                    }
-                }
-            }
-        }
-    }
-
-    private func tecla(_ t: String) -> some View {
-        Button { partida.tecla(t) } label: {
-            Group { if t == Partida.borrar { Image(systemName: "delete.left.fill").font(.system(size: 20, weight: .bold)) } else { Text(t).font(.titulo(27)) } }
-                .foregroundStyle(Color.tinta)
-                .frame(maxWidth: .infinity, minHeight: 48)
-                .background(Color.crema, in: .rect(cornerRadius: 13))
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(t == Partida.borrar ? "Borrar" : t == "−" ? "Signo menos" : t == "." ? "Punto" : t)
+        return Teclado(filas: [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], [extra, "0", Partida.borrar]], partida: $partida)
     }
 }
 
