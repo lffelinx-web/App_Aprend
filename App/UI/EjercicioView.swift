@@ -57,7 +57,8 @@ struct EjercicioView: View {
         return VStack(spacing: 10) {
             HStack(spacing: 10) {
                 GisView(cara: listo ? .risa : .anima, pose: listo ? .arriba : .baja).frame(width: 84)
-                Text(partida.mensaje)
+                Text(partida.mensaje.pegado)
+                    .accessibilityLabel(partida.mensaje)
                     .font(.fuerte(17))
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -186,6 +187,7 @@ struct InstruccionView: View {
             pendientes.append((num(e.inicio), .salida))
             if e.marca { pendientes.append((num(e.meta), .llegada)) }
         }
+        if pendientes.isEmpty { return partida.instruccion.pegado.split(separator: " ").map { (String($0), .texto) } }
         return partida.instruccion.split(separator: " ").map { palabra in
             guard let i = pendientes.firstIndex(where: { $0.0 == palabra }) else { return (String(palabra), .texto) }
             return (String(palabra), pendientes.remove(at: i).1)
@@ -242,7 +244,7 @@ struct FraseView: View {
 
     var body: some View {
         RenglonesLayout(espacio: tam * 0.27, entreRenglones: 3) {
-            ForEach(Array(texto.split(separator: " ").enumerated()), id: \.offset) { _, p in PalabraView(texto: String(p), tam: tam) }
+            ForEach(Array(texto.pegado.split(separator: " ").enumerated()), id: \.offset) { _, p in PalabraView(texto: String(p), tam: tam) }
         }
         .accessibilityElement()
         .accessibilityLabel(texto)
@@ -813,7 +815,10 @@ private struct CuentaView: View {
             if cuenta.despues.hasPrefix("/") {
                 FraccionView(tam: tam) { hueco } abajo: { Text(cuenta.despues.dropFirst()) }
             } else if !cuenta.antes.hasSuffix("/") {
-                hueco
+                HStack(spacing: 4) {
+                    hueco
+                    if !cuenta.despues.isEmpty { Text(cuenta.despues).font(.titulo(tam)) }
+                }
             }
         }
         .foregroundStyle(Color.tinta)

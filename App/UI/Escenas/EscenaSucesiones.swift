@@ -23,9 +23,9 @@ enum EscenaSucesiones {
     static func dibujar(_ l: Lienzo, _ v: Valores, _ vista: Vista) {
         let n = v[.mesas]!
         l.rect(0, 0, 600, 400, Color(hex: 0x8FD1A5))
-        l.linea("M0 14Q150 44 300 14T600 14", .white, 3)
+        l.linea("M0 12Q150 42 300 12Q450 42 600 12", .white, 3)
         for i in 0..<10 {
-            let x = 30 + Double(i) * 60, y = 24 + sin((x - 0) / 300 * .pi) * 12 * (x < 300 ? 1 : -1)
+            let x = 30 + Double(i) * 60, y = 12 + abs(sin(x / 300 * .pi)) * 15
             l.rect(x - 17, y, 34, 26, [Color.rosa, .amarillo, .azul][i % 3], radio: 3)
         }
         fila(l, mesas: n, larga: v[.tamano] == 1, separadas: v[.juntas] == 1, x: 300, y: 158, ancho: 580)

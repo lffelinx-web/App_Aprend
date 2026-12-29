@@ -21,11 +21,11 @@ struct TemaAlgebra: Tema {
 
     static func v(_ equis: Int, _ veces: Int, _ mas: Int, grupos: Bool = false) -> Valores { [.equis: equis, .veces: veces, .mas: mas, .forma: grupos ? 1 : 0] }
 
-    /// «2𝑥 + 3» o «2(𝑥 + 3)»
+    /// «2𝒙 + 3» o «2(𝒙 + 3)»
     static func expresion(_ v: Valores) -> String {
         let k = v[.veces]!, b = v[.mas]!, coeficiente = k == 1 ? "" : "\(k)"
-        if b == 0 { return "\(coeficiente)𝑥" }
-        return v[.forma] == 1 && k > 1 ? "\(k)(𝑥 + \(b))" : "\(coeficiente)𝑥 + \(b)"
+        if b == 0 { return "\(coeficiente)𝒙" }
+        return v[.forma] == 1 && k > 1 ? "\(k)(𝒙 + \(b))" : "\(coeficiente)𝒙 + \(b)"
     }
 
     func resultado(_ v: Valores) -> Double {
@@ -54,21 +54,21 @@ struct TemaAlgebra: Tema {
             switch Int.random(in: 0..<3) {
             case 0:
                 traduccion = Traduccion([veces, "un número,", "más \(b)"], [("\(k)", 0), (equis, 1), ("+ \(b)", 2)], otras: ["\(b)", "+ \(k)", "− \(b)"], prueba: "\(k) × \(x) + \(b) = \(k * x + b)")
-                (escrita, repaso) = ("\(k)𝑥 + \(b)", 1)
+                (escrita, repaso) = ("\(k)𝒙 + \(b)", 1)
             case 1:
-                traduccion = Traduccion([veces, "la suma de un número y \(b)"], [("\(k)", 0), ("(𝑥 + \(b))", 1)], otras: ["𝑥 + \(b)", "\(b)", "(𝑥 − \(b))"], prueba: "\(k) × (\(x) + \(b)) = \(k * (x + b))")
-                (escrita, repaso) = ("\(k)(𝑥 + \(b))", 2)
+                traduccion = Traduccion([veces, "la suma de un número y \(b)"], [("\(k)", 0), ("(𝒙 + \(b))", 1)], otras: ["𝒙 + \(b)", "\(b)", "(𝒙 − \(b))"], prueba: "\(k) × (\(x) + \(b)) = \(k * (x + b))")
+                (escrita, repaso) = ("\(k)(𝒙 + \(b))", 2)
             default:
                 let menos = Int.random(in: 4...7)
                 traduccion = Traduccion(["\(menos) menos que", veces.lowercased(), "un número"], [("\(k)", 1), (equis, 2), ("− \(menos)", 0)], otras: ["\(menos)", "+ \(k)", "÷ \(k)"], prueba: "\(k) × \(x) − \(menos) = \(k * x - menos)")
-                (escrita, repaso) = ("\(k)𝑥 − \(menos)", 1)
+                (escrita, repaso) = ("\(k)𝒙 − \(menos)", 1)
             }
             return Reactivo(
                 ejercicio: Ejercicio(instruccion: "Traduce la frase a símbolos", tipo: .traducir(traduccion), guia: "Toca el símbolo de la parte marcada.", casi: "Todavía no.", bien: "¡Correcto!"),
                 porque: "Se escribe \(escrita). Con el \(x): \(traduccion.prueba).", repaso: repaso)
         }
         return Reactivo(
-            ejercicio: Ejercicio(instruccion: "Si 𝑥 = \(x), ¿cuánto es?", tipo: .escribir([Cuenta("\(k)𝑥 + \(b) =", k * x + b), Cuenta("\(k)(𝑥 + \(b)) =", k * (x + b))]),
+            ejercicio: Ejercicio(instruccion: "Si 𝒙 = \(x), ¿cuánto es?", tipo: .escribir([Cuenta("\(k)𝒙 + \(b) =", k * x + b), Cuenta("\(k)(𝒙 + \(b)) =", k * (x + b))]),
                                  guia: "Fíjate dónde está el paréntesis.", casi: "Todavía no.", bien: "¡Correcto!"),
             porque: "\(k) × \(x) + \(b) = \(k * x + b), y \(k) × (\(x) + \(b)) = \(k * (x + b)).", repaso: 2)
     }
@@ -87,57 +87,57 @@ struct TemaAlgebra: Tema {
 
     private static func soloLaEquis() -> Reactivo {
         let x = Int.random(in: 2...8), k = Int.random(in: 2...3), b = Int.random(in: 1...5)
-        return vale("equis", dice: "Con 𝑥 = \(x), hice \(k)(𝑥 + \(b)) y me salió \(k * x + b).", dibujo: v(x, k, b), error: "Solo multiplicó la 𝑥", otras: ["Se le olvidó el \(b)", "Puso otro número en la 𝑥"],
+        return vale("equis", dice: "Con 𝒙 = \(x), hice \(k)(𝒙 + \(b)) y me salió \(k * x + b).", dibujo: v(x, k, b), error: "Solo multiplicó la 𝒙", otras: ["Se le olvidó el \(b)", "Puso otro número en la 𝒙"],
                     arregla: "\(k) × (\(x) + \(b))", .reducir(Reduccion("\(k) × (\(x) + \(b))")), porque: "El \(k) multiplica a todo el paréntesis: \(k) × \(x + b) = \(k * (x + b)).", repaso: 2)
     }
 
     private static func tambienLasFichas() -> Reactivo {
         let x = Int.random(in: 2...8), k = Int.random(in: 2...3), b = Int.random(in: 1...5)
-        return vale("fichas", dice: "Con 𝑥 = \(x), hice \(k)𝑥 + \(b) y me salió \(k * (x + b)).", dibujo: v(x, k, b, grupos: true), error: "También multiplicó el \(b)", otras: ["Se le olvidó el \(b)", "Puso otro número en la 𝑥"],
-                    arregla: "\(k) × \(x) + \(b)", .reducir(Reduccion("\(k) × \(x) + \(b)")), porque: "Sin paréntesis, el \(k) solo multiplica a la 𝑥: \(k * x) + \(b) = \(k * x + b).", repaso: 2)
+        return vale("fichas", dice: "Con 𝒙 = \(x), hice \(k)𝒙 + \(b) y me salió \(k * (x + b)).", dibujo: v(x, k, b, grupos: true), error: "También multiplicó el \(b)", otras: ["Se le olvidó el \(b)", "Puso otro número en la 𝒙"],
+                    arregla: "\(k) × \(x) + \(b)", .reducir(Reduccion("\(k) × \(x) + \(b)")), porque: "Sin paréntesis, el \(k) solo multiplica a la 𝒙: \(k * x) + \(b) = \(k * x + b).", repaso: 2)
     }
 
     private static func pegar() -> Reactivo {
         let x = Int.random(in: 3...9), k = Int.random(in: 2...5)
-        return vale("pegar", dice: "Con 𝑥 = \(x), calculé \(k)𝑥 y me salió \(k)\(x).", error: "Pegó los números", otras: ["Sumó en vez de multiplicar", "Puso otro número en la 𝑥"],
-                    arregla: "si 𝑥 = \(x)", .escribir([Cuenta("\(k)𝑥 =", k * x)]), porque: "\(k)𝑥 quiere decir \(k) veces 𝑥: \(k) × \(x) = \(k * x).", repaso: 0)
+        return vale("pegar", dice: "Con 𝒙 = \(x), calculé \(k)𝒙 y me salió \(k)\(x).", error: "Pegó los números", otras: ["Sumó en vez de multiplicar", "Puso otro número en la 𝒙"],
+                    arregla: "si 𝒙 = \(x)", .escribir([Cuenta("\(k)𝒙 =", k * x)]), porque: "\(k)𝒙 quiere decir \(k) veces 𝒙: \(k) × \(x) = \(k * x).", repaso: 0)
     }
 
     private static func juntarTodo() -> Reactivo {
         let a = Int.random(in: 2...5), b = Int.random(in: 2...5), x = Int.random(in: 2...4)
-        return vale("juntar", dice: "Hice más corta \(a)𝑥 + \(b) y me quedó \(a + b)𝑥.", error: "Juntó cajas con fichas", otras: ["Pegó los números", "Se le olvidó la 𝑥"],
-                    arregla: "si 𝑥 = \(x)", .escribir([Cuenta("\(a)𝑥 + \(b) =", a * x + b)]), porque: "\(a)𝑥 + \(b) = \(a * x + b), pero \(a + b)𝑥 daría \((a + b) * x). El \(b) va aparte.", repaso: 3)
+        return vale("juntar", dice: "Hice más corta \(a)𝒙 + \(b) y me quedó \(a + b)𝒙.", error: "Juntó cajas con fichas", otras: ["Pegó los números", "Se le olvidó la 𝒙"],
+                    arregla: "si 𝒙 = \(x)", .escribir([Cuenta("\(a)𝒙 + \(b) =", a * x + b)]), porque: "\(a)𝒙 + \(b) = \(a * x + b), pero \(a + b)𝒙 daría \((a + b) * x). El \(b) va aparte.", repaso: 3)
     }
 
     private static func restaAlReves() -> Reactivo {
         let b = Int.random(in: 3...6), x = b + Int.random(in: 2...6)
-        return vale("resta", dice: "Traduje «\(b) menos que un número» como \(b) − 𝑥.", error: "Puso la resta al revés", otras: ["Restó en vez de sumar", "Se le olvidó la 𝑥"],
-                    arregla: "el número es \(x)", .escribir([Cuenta("\(b) menos que \(x):", x - b)]), porque: "Los \(b) se le quitan al número: 𝑥 − \(b). Con el \(x) da \(x - b).", repaso: 1)
+        return vale("resta", dice: "Traduje «\(b) menos que un número» como \(b) − 𝒙.", error: "Puso la resta al revés", otras: ["Restó en vez de sumar", "Se le olvidó la 𝒙"],
+                    arregla: "el número es \(x)", .escribir([Cuenta("\(b) menos que \(x):", x - b)]), porque: "Los \(b) se le quitan al número: 𝒙 − \(b). Con el \(x) da \(x - b).", repaso: 1)
     }
 
     // MARK: Explica
 
     private static func valeSiempreIgual() -> Pregunta {
         let a = Int.random(in: 2...4), b = Int.random(in: 5...8)
-        return .explica("siempre", dice: "En la cuenta de ayer 𝑥 valía \(a). Entonces 𝑥 siempre vale \(a).",
-                        correcta: "No: en cada problema 𝑥 puede guardar un número distinto.",
-                        otras: ["Sí: cada letra tiene un número fijo.", "No: 𝑥 siempre vale 1, porque está sola."],
-                        muestra: v(b, 1, 3), porque: "𝑥 es una caja. Ayer guardaba un \(a), y hoy puede guardar un \(b).", repaso: 0)
+        return .explica("siempre", dice: "En la cuenta de ayer 𝒙 valía \(a). Entonces 𝒙 siempre vale \(a).",
+                        correcta: "No: en cada problema 𝒙 puede guardar un número distinto.",
+                        otras: ["Sí: cada letra tiene un número fijo.", "No: 𝒙 siempre vale 1, porque está sola."],
+                        muestra: v(b, 1, 3), porque: "𝒙 es una caja. Ayer guardaba un \(a), y hoy puede guardar un \(b).", repaso: 0)
     }
 
     private static func sinParentesis() -> Pregunta {
         let b = Int.random(in: 2...5)
-        return .explica("parentesis", dice: "El doble de la suma de un número y \(b) se escribe 2𝑥 + \(b).",
+        return .explica("parentesis", dice: "El doble de la suma de un número y \(b) se escribe 2𝒙 + \(b).",
                         correcta: "No: «la suma» va junta, así que lleva paréntesis.",
-                        otras: ["Sí: el doble es 2𝑥, y luego se suma \(b).", "No: se escribe \(b)𝑥 + 2."],
-                        muestra: v(4, 2, b, grupos: true), porque: "Es 2(𝑥 + \(b)). Con el 4 da \(2 * (4 + b)); en cambio, 2𝑥 + \(b) da \(8 + b).", repaso: 2)
+                        otras: ["Sí: el doble es 2𝒙, y luego se suma \(b).", "No: se escribe \(b)𝒙 + 2."],
+                        muestra: v(4, 2, b, grupos: true), porque: "Es 2(𝒙 + \(b)). Con el 4 da \(2 * (4 + b)); en cambio, 2𝒙 + \(b) da \(8 + b).", repaso: 2)
     }
 
     private static func seJuntan() -> Pregunta {
         let a = Int.random(in: 2...3), b = Int.random(in: 2...5)
-        return .explica("juntan", dice: "\(a)𝑥 + \(b) se puede acortar a \(a + b)𝑥.",
+        return .explica("juntan", dice: "\(a)𝒙 + \(b) se puede acortar a \(a + b)𝒙.",
                         correcta: "No: el \(b) son fichas sueltas y no se junta con las cajas.",
-                        otras: ["Sí: siempre se suman todos los números que ves.", "No: se acorta a \(a * b)𝑥, porque se multiplican."],
-                        muestra: v(5, a, b), porque: "Con un 5 en la caja, \(a)𝑥 + \(b) da \(a * 5 + b), y \(a + b)𝑥 da \((a + b) * 5).", repaso: 3)
+                        otras: ["Sí: siempre se suman todos los números que ves.", "No: se acorta a \(a * b)𝒙, porque se multiplican."],
+                        muestra: v(5, a, b), porque: "Con un 5 en la caja, \(a)𝒙 + \(b) da \(a * 5 + b), y \(a + b)𝒙 da \((a + b) * 5).", repaso: 3)
     }
 }

@@ -149,11 +149,11 @@ struct ExamenView: View {
             VStack(alignment: .leading, spacing: 10) {
                 if let respuesta {
                     Text(!respuesta.bien ? "Todavía no, y ya sabemos por qué" : avance.reparada(pieza.rawValue) ? "¡Pieza reparada!" : "¡Correcto! Falta uno más").font(.titulo(23)).accessibilityAddTraits(.isHeader)
-                    Text(respuesta.porque).fixedSize(horizontal: false, vertical: true)
+                    Text(respuesta.porque.pegado).accessibilityLabel(respuesta.porque).fixedSize(horizontal: false, vertical: true)
                     if !respuesta.bien { Text("La idea que falta: \(tema.clases[respuesta.repaso].idea)").font(.fuerte(16)).fixedSize(horizontal: false, vertical: true) }
                     acciones(pieza, respuesta)
                 } else {
-                    Text(partida.wrappedValue.mensaje).font(.fuerte(16)).fixedSize(horizontal: false, vertical: true)
+                    Text(partida.wrappedValue.mensaje.pegado).accessibilityLabel(partida.wrappedValue.mensaje).font(.fuerte(16)).fixedSize(horizontal: false, vertical: true)
                     if partida.wrappedValue.necesitaComprobar { BotonComprobar(partida: partida) }
                 }
             }
@@ -205,11 +205,11 @@ struct ExamenView: View {
     private func resultado(_ pieza: Pieza, _ r: Respuesta) -> some View {
         let reparada = avance.reparada(pieza.rawValue)
         return ScrollView {
-            Escena(tema: tema, valores: valores, aciertos: avance.aciertos)
+            Escena(tema: tema, valores: valores)
             VStack(alignment: .leading, spacing: 14) {
                 Text(!r.bien ? "Todavía no, y ya sabemos por qué" : reparada ? "¡Pieza reparada!" : "¡Correcto! Falta uno más")
                     .font(.titulo(28, .title)).accessibilityAddTraits(.isHeader)
-                Text(r.porque).font(.texto(17))
+                Text(r.porque.pegado).accessibilityLabel(r.porque).font(.texto(17))
                 if !r.bien {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("La idea que falta").font(.fuerte(14, .footnote))

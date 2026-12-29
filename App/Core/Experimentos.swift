@@ -3,7 +3,7 @@ import Foundation
 // Los ejercicios que se tocan en Operaciones, Sucesiones y Álgebra.
 
 /// La letra de álgebra, en cursiva para que no se confunda con el signo ×.
-let equis = "𝑥"
+let equis = "𝒙"
 
 /// Una cuenta larga que se resuelve un signo a la vez: «2 + 3 × 4».
 struct Expresion: Equatable {

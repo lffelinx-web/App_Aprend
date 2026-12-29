@@ -190,9 +190,9 @@ final class RecorridoTests: PruebaDePantalla {
         tocar("Seguir")
 
         abrir("-practicar", "-ir", "algebra", "1")
-        tocar("𝑥")
+        tocar("𝒙")
         aparece("Casi. Lee otra vez la parte marcada.")
-        ["2", "𝑥"].forEach { tocar($0) }
+        ["2", "𝒙"].forEach { tocar($0) }
         captura("18-traducir")
         tocar("+ 3")
         captura("18-traducir-listo")

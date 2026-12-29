@@ -12,12 +12,26 @@ struct ReducirTactil: View {
 
     private var actual: Expresion { partida.expresion ?? reduccion.expresion }
 
+    /// Lo que ocupará la cuenta ya resuelta. Se aparta desde el principio para que nada brinque.
+    private var alto: CGFloat {
+        let signos = reduccion.expresion.fichas.filter { if case .signo = $0 { true } else { false } }.count
+        return CGFloat(signos) * 46 + 110
+    }
+
     var body: some View {
-        ScrollView {
+        GeometryReader { g in
+            ScrollView { renglones.frame(minHeight: g.size.height) }
+                .scrollBounceBehavior(.basedOnSize)
+        }
+        .sensoryFeedback(.selection, trigger: partida.renglones.count)
+    }
+
+    private var renglones: some View {
+        VStack(spacing: 14) {
+            if let panes = reduccion.panes { dibujo(panes) }
             VStack(spacing: 12) {
-                if let panes = reduccion.panes { dibujo(panes) }
                 ForEach(partida.renglones.indices, id: \.self) { i in
-                    Text(partida.renglones[i].texto).font(.titulo(27)).foregroundStyle(Color.tinta.opacity(0.6))
+                    Text(partida.renglones[i].texto).font(.titulo(30)).foregroundStyle(Color.tinta.opacity(0.6))
                 }
                 if actual.resuelta {
                     Text(actual.texto)
@@ -29,13 +43,12 @@ struct ReducirTactil: View {
                     cuenta
                 }
             }
-            .frame(maxWidth: .infinity)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 16)
-            .animation(sinMovimiento ? nil : .snappy(duration: 0.3), value: partida.renglones.count)
+            .frame(minHeight: alto, alignment: .top)
         }
-        .scrollBounceBehavior(.basedOnSize)
-        .sensoryFeedback(.selection, trigger: partida.renglones.count)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 16)
+        .animation(sinMovimiento ? nil : .snappy(duration: 0.3), value: partida.renglones.count)
     }
 
     private var cuenta: some View {

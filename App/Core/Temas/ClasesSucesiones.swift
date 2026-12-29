@@ -237,7 +237,7 @@ extension Leccion {
     // MARK: Dibujos
 
     private static func fila(_ numeros: [Int], y: Double, _ tinta: Trazo.Tinta, en inicio: Double = 0.2) -> [Trazo] {
-        zip(numeros, 0...).map { .texto("\($0)", 134 + Double($1) * 52, y, 42, tinta, en: inicio + Double($1) * 0.2) }
+        zip(numeros, 0...).map { .texto("\($0)", 130 + Double($1) * 54, y, 42, tinta, en: inicio + Double($1) * 0.2) }
     }
 
     private static let tabla: [Trazo] = juntar(
