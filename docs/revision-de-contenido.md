@@ -8,7 +8,7 @@ Hay tres tipos de hallazgo:
 - **Va rápido:** se explica, pero en una sola frase o junto con otras ideas nuevas.
 - **Falta:** lo pide la SEP y no está.
 
-## 1. Números con signo (de 4 a 10 clases)
+## 1. Números con signo (de 4 a 10 clases) — hecho en la 0.6
 
 | Tipo | Qué pasa |
 |---|---|

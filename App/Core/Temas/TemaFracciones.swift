@@ -29,7 +29,7 @@ struct TemaFracciones: Tema {
 
     let clases: [Leccion] = [.queEsUnaFraccion, .cualEsMasGrande, .masDeUnEntero, .hazlaMasSimple, .loQueDiceElPunto,
                              .diezOCien, .aDecimalDividiendo, .lasQueNoTerminan, .deDecimalAFraccion]
-    let clasesDeAntes = [0, 1, 6, 8]
+    let crecimientos = [2: [0, 1, 6, 8]]
     let misionesDeCadaClase: [Set<Int>] = [[0], [4, 5], [1, 2, 3], [6]]
     let claseDeCadaRepaso = [1, 2, 2]
 

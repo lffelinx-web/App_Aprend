@@ -1,12 +1,12 @@
 import Foundation
 
 extension Leccion {
-    /// Números con signo, lección 1: leer, escribir y ordenar negativos.
+    /// Números con signo, lección 1: leer y escribir negativos.
     static let bajoCero = Leccion(
         titulo: "¿Qué hay abajo del cero?",
         saludo: "Hola, soy Gis. Hoy vamos a contar más abajo del cero.",
-        promesa: "Vas a aprender a leer, escribir y ordenar números negativos.",
-        idea: "El que está más arriba es el mayor.",
+        promesa: "Vas a aprender a leer y escribir números negativos.",
+        idea: "Bajo cero se cuenta con signo menos.",
         pasos: [
             Paso(frases: [
                 Frase("En la sierra amaneció a *3 grados*.", termometro.fijos, ve: "Un termómetro junto a una sierra marca 3 grados."),
@@ -41,40 +41,38 @@ extension Leccion {
                               bien: "¡Eso! Cuatro pasos abajo del cero: ahí vive el menos 4.",
                               casi: "Casi. Cuenta los pasos desde el cero hacia abajo: uno, dos, tres…")),
             Paso(voz: .vale, frases: [
-                Frase("Menos 5 es más que menos 2, ¿no? Porque 5 es más que 2.",
-                      [.texto("¿cuál es mayor?", 171, 110, 38, .amarillo), .texto("-5", 88, 250, 96, en: 0.5), .texto("o", 171, 240, 40, en: 0.7), .texto("-2", 254, 250, 96, en: 0.9)], ve: "¿Cuál es mayor, −5 o −2?"),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+                Frase("¿Y el cero? ¿Es positivo o negativo?",
+                      [.texto("0", 171, 190, 150, .amarillo), .texto("¿?", 171, 330, 80, .rosa, en: 0.6)], ve: "Un cero grande y un signo de interrogación."),
+            ], cara: .piensa, pose: .barbilla, boton: "Buena pregunta"),
             Paso(frases: [
-                Frase("Mira dónde están. ~Menos 5~ queda más abajo: hace más frío.", juntar(
-                    Trazo.recta(x: 84, cero: 60, paso: 56, -5...0).fijos,
-                    [Trazo.encerrar(x: 54, y: 172, .amarillo, en: 1.2), .encerrar(x: 54, y: 340, .rosa, en: 2)].fijos), ve: "Una recta del 0 al −5, con el −2 y el −5 encerrados."),
-                Frase("Más arriba es *mayor*. Así que menos 2 le gana a menos 5.",
-                      [.linea("M124 334V176M110 194l14-20 14 20", .amarillo, grosor: 5), .texto("-2 > -5", 236, 266, 56, en: 0.9)], ve: "Una flecha sube del −5 al −2. −2 es mayor que −5."),
+                Frase("Ninguno de los dos: el cero es *de donde se cuenta*.", juntar(
+                    Trazo.recta(x: 84, cero: 210, paso: 50, -3...3).fijos,
+                    [.encerrar(x: 54, y: 210, .amarillo, en: 1.2)]), ve: "Una recta del 3 al −3, con el cero encerrado."),
+                Frase("Arriba están los *positivos*. El 3 y el +3 son lo mismo.", [.linea("M130 184V60M116 78l14-20 14 20", .amarillo, grosor: 5), .texto("positivos", 238, 90, 38, .amarillo, en: 0.5), .texto("3 = +3", 238, 146, 42, en: 0.9)], ve: "Una flecha hacia arriba: positivos. 3 es igual a +3."),
+                Frase("Abajo, los ~negativos~. Esos siempre llevan su signo.", [.linea("M130 236V360M116 342l14 20 14-20", .rosa, grosor: 5), .texto("negativos", 238, 330, 38, .rosa, en: 0.5)], ve: "Una flecha hacia abajo: negativos."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [
             Ejercicio(instruccion: "Sube el elevador del −5 al −2", tipo: .elevador(Elevador(inicio: -5, meta: -2, rango: -6...2, pieza: .globo, marca: true, escribe: true)),
                       guia: "El hueco amarillo marca a dónde hay que llegar.", casi: "Te pasaste. Toca los globos de arriba para quitar uno.",
-                      bien: "¡Llegaste! Subiste 3 pisos: −2 es mayor que −5."),
+                      bien: "¡Llegaste! Subiste 3 pisos y sigues abajo del cero."),
             Ejercicio(instruccion: "Baja el elevador del 1 al −3", tipo: .elevador(Elevador(inicio: 1, meta: -3, rango: -6...2, pieza: .pesa, marca: true, escribe: false)),
                       guia: "Cada pesa baja un piso. Vas a cruzar el cero.", casi: "Te pasaste. Toca las pesas de arriba para quitar una.",
-                      bien: "¡Eso! Bajaste 4 pisos y cruzaste el cero: −3 es menor que 1."),
+                      bien: "¡Eso! Bajaste 4 pisos y cruzaste el cero."),
             Ejercicio(instruccion: "Estaba a 2 °C y bajó 6. ¿A cuánto quedó?", tipo: .elevador(Elevador(inicio: 2, meta: -4, rango: -6...2, pieza: .pesa, marca: false, escribe: false)),
                       guia: "Cada piso es un grado. Bájalo y después comprueba.", casi: "Casi. Empieza en el 2 y pon una pesa por cada grado que bajó.",
                       bien: "Quedó en −4: «menos cuatro grados». ¡Qué frío!"),
-            Ejercicio(instruccion: "Ordénalos de menor a mayor", tipo: .ordenar([2, -3, 0, -6]),
-                      guia: "Toca primero el menor: el que está más abajo.", casi: "Casi. De los que quedan, ¿cuál está más a la izquierda en la recta?",
-                      bien: "−6, −3, 0 y 2: así van de abajo hacia arriba."),
-            Ejercicio(instruccion: "¿Qué signo va en medio?", tipo: .comparar([.init(-1, -6), .init(-4, 2), .init(0, -3)]),
-                      guia: "La parte abierta del signo siempre mira al mayor.", casi: "Casi. Busca los dos en la recta: el de la derecha es el mayor.",
-                      bien: "¡Listo! Ya comparas negativos solo con números."),
+            Ejercicio(instruccion: "¿Cómo se escribe «menos siete»?", tipo: .elegir(["7", "−7", "7−"], correcta: 1),
+                      guia: "Está abajo del cero.", casi: "Casi. El signo menos va antes del número.", bien: "−7: siete lugares abajo del cero."),
+            Ejercicio(instruccion: "Escríbelos como números", tipo: .escribir([Cuenta("5 bajo cero:", -5), Cuenta("8 sobre cero:", 8), Cuenta("3 bajo el mar:", -3)]),
+                      guia: "¿Está arriba o abajo del cero?", casi: "Casi. Abajo del cero lleva signo menos.", bien: "¡Listo! Ya lees y escribes negativos."),
         ],
         apunte: Apunte(
             trazos: rectaApunte, descripcion: "Recta con los números del −6 al 3: negativos a la izquierda del cero y positivos a la derecha.",
             ideas: [.init(titulo: "Los negativos están abajo del cero.", detalle: "−2 se lee «menos dos»"),
-                    .init(titulo: "El que está más arriba es el mayor.", detalle: "−2 > −5")],
-            errorComun: "Pensar que −5 es mayor porque 5 es mayor que 2."),
-        sigue: "Sigue: ¿qué pasa si sumas un negativo?")
+                    .init(titulo: "El cero no es positivo ni negativo.", detalle: "De ahí se empieza a contar")],
+            errorComun: "Olvidar el signo: 4 y −4 están en lados contrarios."),
+        sigue: "Sigue: ¿cuál hace más frío, −2 o −5?")
 
     // MARK: Pizarrones
 

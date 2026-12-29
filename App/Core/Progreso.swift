@@ -8,8 +8,9 @@ struct AvanceTema: Codable, Equatable {
     var aprobado = false
     /// Clases cuya idea costó trabajo.
     var repasar: Set<Int> = []
-    /// 1: temas de 7 misiones. 2: temas de 4 clases con Gis. 3: temas con las clases que hagan falta.
-    fileprivate(set) var formato = 3
+    /// 1: temas de 7 misiones. 2: temas de 4 clases con Gis. Desde el 3, sube uno cada vez que un tema crece.
+    fileprivate(set) var formato = Self.formatoActual
+    fileprivate static let formatoActual = 4
 
     init() {}
 
@@ -29,12 +30,14 @@ struct AvanceTema: Codable, Equatable {
             hechas = Set(tema.misionesDeCadaClase.indices.filter { tema.misionesDeCadaClase[$0].isSubset(of: misiones) })
             repasar = Set(repasar.compactMap { tema.claseDeCadaRepaso.indices.contains($0) ? tema.claseDeCadaRepaso[$0] : nil })
         }
-        if formato < 3, !tema.clasesDeAntes.isEmpty {
-            let nueva = { (i: Int) in tema.clasesDeAntes.indices.contains(i) ? tema.clasesDeAntes[i] : nil }
+        // Se aplica un crecimiento detrás de otro, por si alguien brincó varias versiones.
+        for f in max(formato, 2)..<Self.formatoActual {
+            guard let lugares = tema.crecimientos[f] else { continue }
+            let nueva = { (i: Int) in lugares.indices.contains(i) ? lugares[i] : nil }
             hechas = Set(hechas.compactMap(nueva))
             repasar = Set(repasar.compactMap(nueva))
         }
-        formato = 3
+        formato = Self.formatoActual
     }
 
     func reparada(_ pieza: Int) -> Bool { aciertos[pieza] >= Progreso.aciertosPorPieza }

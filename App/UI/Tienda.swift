@@ -68,9 +68,9 @@ final class Tienda {
         let argumentos = ProcessInfo.processInfo.arguments
         guard argumentos.contains("-pruebas") else { return }
         var inicial = Progreso()
-        if argumentos.contains("-clases-signos") { (0..<4).forEach { inicial.terminar($0, de: "signos") } }
+        if argumentos.contains("-clases-signos") { TemaSignos().clases.indices.forEach { inicial.terminar($0, de: "signos") } }
         if argumentos.contains("-signos-aprobado") {
-            (0..<4).forEach { inicial.terminar($0, de: "signos") }
+            TemaSignos().clases.indices.forEach { inicial.terminar($0, de: "signos") }
             for pieza in 0..<3 { for _ in 0..<2 { inicial.responder(pieza: pieza, bien: true, repaso: 0, de: "signos") } }
         }
         // «-examen jerarquia» abre el examen de ese tema con sus clases terminadas.

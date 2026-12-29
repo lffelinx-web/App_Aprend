@@ -1,6 +1,6 @@
 import Foundation
 
-// Números con signo, clases 2, 3 y 4. La primera está en LeccionBajoCero.swift.
+// Números con signo: sumar negativos, restar negativos y la vida real. Las demás están en LeccionBajoCero.swift y ClasesSignosNuevas.swift.
 extension Leccion {
     static let sumarNegativos = Leccion(
         titulo: "¿Y si sumas un negativo?",
@@ -26,6 +26,14 @@ extension Leccion {
                       [.encerrar(x: 70, y: 322, .rosa, en: 0), .texto("2 + (-5)", 246, 236, 42, en: 0.6), .texto("= -3", 246, 296, 60, .rosa, en: 1.1)], ve: "El −3 encerrado. 2 + (−5) = −3."),
             ]),
             Paso(frases: [
+                Frase("¿Y si ~ya debía 1~ y sumo otra deuda de 3?", juntar(
+                    Trazo.recta(x: 100, cero: 72, paso: 68, -4...0).fijos,
+                    [Trazo.encerrar(x: 70, y: 140, .amarillo, en: 1), .texto("-1 + (-3)", 246, 190, 42, en: 1.5)]), ve: "En la recta, el −1 encerrado. −1 + (−3)."),
+                Frase("Bajo 3 más: ahora debo *4*.", juntar(
+                    (0..<3).flatMap { Trazo.salto(x: 114, de: 140 + Double($0) * 68, a: 208 + Double($0) * 68, $0 + 1, en: Double($0) * 0.5) },
+                    [.texto("= -4", 246, 254, 60, .amarillo, en: 1.6)]), ve: "Tres saltos hacia abajo, del −1 al −4. −1 + (−3) = −4."),
+            ]),
+            Paso(frases: [
                 Frase("Sales del *1*. ¿Dónde termina 1 + (−4)? Toca el lugar.", juntar(
                     Trazo.recta(x: 130, cero: 104, paso: 62, -4...1, sin: [-2, -3, -4]),
                     [.encerrar(x: 100, y: 42, .amarillo, en: 1.1), .texto("1 + (-4)", 246, 206, 46, .amarillo, en: 1.7)]), ve: "Una recta con 1, 0, −1 y tres lugares vacíos más abajo. El 1 está encerrado."),
@@ -47,8 +55,8 @@ extension Leccion {
                       guia: "Cada pesa suma −1. Mira cómo se va escribiendo.", casi: "Te pasaste. Toca las pesas de arriba para quitar una.", bien: "2 + (−5) = −3. Cinco pesas bajan cinco pisos."),
             Ejercicio(instruccion: "Calcula −1 + (−3) con el elevador", tipo: .elevador(Elevador(inicio: -1, meta: -4, rango: -6...2, pieza: .pesa, marca: false)),
                       guia: "Pon las pesas que pide la suma y comprueba.", casi: "Casi. Sumar −3 es poner 3 pesas.", bien: "−1 + (−3) = −4. Ya estabas bajo cero y bajaste más."),
-            Ejercicio(instruccion: "Calcula −4 + 6 con el elevador", tipo: .elevador(Elevador(inicio: -4, meta: 2, rango: -5...3, pieza: .globo, marca: false)),
-                      guia: "Ahora sumas un positivo: pon globos y comprueba.", casi: "Casi. Sumar 6 es poner 6 globos.", bien: "−4 + 6 = 2. Cuatro pisos hasta el cero y dos más."),
+            Ejercicio(instruccion: "Debes $2 y pides otros $4. ¿Qué cuenta es?", tipo: .elegir(["−2 + (−4)", "−2 + 4", "2 + 4"], correcta: 0),
+                      guia: "Las dos son deudas, y se juntan.", casi: "Casi. Pedir prestado también es una deuda.", bien: "−2 + (−4) = −6: debes 6 pesos."),
             Ejercicio(instruccion: "¿Cuál da lo mismo que 3\u{A0}+\u{A0}(−7)?", tipo: .elegir(["3 − 7", "3 + 7", "7 − 3"], correcta: 0),
                       guia: "Acuérdate: sumar un negativo es bajar.", casi: "Casi. Poner 7 pesas te baja 7 pisos desde el 3.", bien: "3 + (−7) = 3 − 7 = −4."),
             Ejercicio(instruccion: "Resuelve sin dibujo", tipo: .escribir([Cuenta("5 + (−8) =", -3), Cuenta("−2 + (−4) =", -6), Cuenta("−7 + 3 =", -4)]),
@@ -61,7 +69,7 @@ extension Leccion {
             descripcion: "En la recta, una flecha va del 2 al −3: sumar −5.",
             ideas: [.init(titulo: "Sumar un negativo es bajar.", detalle: "2 + (−5) = 2 − 5 = −3"), .init(titulo: "Sumar un positivo es subir.", detalle: "−4 + 6 = 2")],
             errorComun: "Creer que con el signo + siempre se sube."),
-        sigue: "Sigue: ¿qué pasa si te perdonan una deuda?")
+        sigue: "Sigue: ¿y si gastas más de lo que tienes?")
 
     static let restarNegativos = Leccion(
         titulo: "¿Y si restas un negativo?",
@@ -108,8 +116,8 @@ extension Leccion {
                       guia: "Toca una pesa para quitarla. Con menos peso, sube.", casi: "Te pasaste. Toca las tachadas para regresar una.", bien: "−2 − (−3) = 1. Quitaste 3 pesas y subiste 3."),
             Ejercicio(instruccion: "Calcula −5 − (−2) quitando pesas", tipo: .elevador(Elevador(inicio: -5, meta: -3, rango: -6...2, pieza: .pesa, accion: .quitar, marca: false)),
                       guia: "Quita las pesas que dice la resta y comprueba.", casi: "Casi. Restar −2 es quitar 2 pesas.", bien: "−5 − (−2) = −3. Subiste, aunque sigues bajo cero."),
-            Ejercicio(instruccion: "Calcula 1 − 4 quitando globos", tipo: .elevador(Elevador(inicio: 1, meta: -3, rango: -6...2, pieza: .globo, accion: .quitar, marca: false)),
-                      guia: "Aquí restas un positivo. ¿Hacia dónde irá?", casi: "Casi. Restar 4 es quitar 4 globos.", bien: "1 − 4 = −3. Quitar globos sí te hace bajar."),
+            Ejercicio(instruccion: "Calcula −1 − (−4) quitando pesas", tipo: .elevador(Elevador(inicio: -1, meta: 3, rango: -3...5, pieza: .pesa, accion: .quitar, marca: false)),
+                      guia: "¿Hacia dónde irá? ¿Cruzará el cero?", casi: "Casi. Restar −4 es quitar 4 pesas.", bien: "−1 − (−4) = 3. Subiste y cruzaste el cero."),
             Ejercicio(instruccion: "¿Cuál da lo mismo que −6\u{A0}−\u{A0}(−4)?", tipo: .elegir(["−6 − 4", "−6 + 4", "6 + 4"], correcta: 1),
                       guia: "Quitar una deuda es como ganar dinero.", casi: "Casi. Quitar 4 pesas te sube 4 pisos.", bien: "−6 − (−4) = −6 + 4 = −2."),
             Ejercicio(instruccion: "Resuelve sin dibujo", tipo: .escribir([Cuenta("−3 − (−5) =", 2), Cuenta("4 − (−2) =", 6), Cuenta("−1 − 6 =", -7)]),
@@ -122,7 +130,7 @@ extension Leccion {
             descripcion: "En la recta, una flecha sube del −5 al −2: restar −3.",
             ideas: [.init(titulo: "Restar un negativo es subir.", detalle: "−5 − (−3) = −5 + 3 = −2"), .init(titulo: "Restar un positivo es bajar.", detalle: "1 − 4 = −3")],
             errorComun: "Creer que restar siempre hace más chico el resultado."),
-        sigue: "Sigue: usar todo esto en problemas de verdad.")
+        sigue: "Sigue: ¿y si debes lo mismo varias veces?")
 
     static let negativosEnLaVida = Leccion(
         titulo: "Negativos en la vida real",
@@ -171,8 +179,8 @@ extension Leccion {
                 dice: "Hice 2 + (−4) y me salió 6.", dibujo: ("signos", TemaSignos.v(2, TemaSignos.sumar, 4)), error: "Puso globos en vez de pesas", otras: ["Contó mal los pisos", "Salió de otro piso"],
                 arregla: "Ahora arréglalo: 2 + (−4)", .elevador(Elevador(inicio: 2, meta: -2, rango: -6...3, pieza: .pesa, marca: false)), guia: "¡Eso fue! Pon las pesas que van y comprueba.")),
                       guia: "Solo hay un error. Mira qué puso en el elevador.", casi: "Casi. Compara la cuenta con lo que hizo.", bien: "2 + (−4) = −2. Vale ya no se equivoca."),
-            Ejercicio(instruccion: "Ordénalos del más frío al más caliente", tipo: .ordenar([4, -1, -7, 0]),
-                      guia: "El más frío es el menor.", casi: "Casi. De los que quedan, ¿cuál está más abajo del cero?", bien: "−7, −1, 0 y 4 grados."),
+            Ejercicio(instruccion: "Bajas 3 metros por minuto. ¿Y en 4 minutos?", tipo: .elegir(["−7", "−12", "12"], correcta: 1),
+                      guia: "Bajar 3 es −3, y pasa 4 veces.", casi: "Casi. Es 4 × (−3).", bien: "4 × (−3) = −12: estás 12 metros más abajo."),
             Ejercicio(instruccion: "Debes $8 y pagas $5. ¿Cómo quedas?", tipo: .escribir([Cuenta("−8 + 5 =", -3)]),
                       guia: "Pagar una parte de la deuda te sube.", casi: "Casi. Desde −8 sube 5 lugares.", bien: "Quedas en −3: todavía debes 3 pesos."),
             Ejercicio(instruccion: "Resuelve paso a paso", tipo: .escribir([Cuenta("−3 + 8 − 6 =", -1), Cuenta("2 − 9 + 4 =", -3)]),
@@ -187,7 +195,7 @@ extension Leccion {
 
     // MARK: Dibujos
 
-    private static func monedas(_ cuantas: Int, x: Double, y: Double) -> [Trazo] {
+    static func monedas(_ cuantas: Int, x: Double, y: Double) -> [Trazo] {
         (0..<cuantas).flatMap { i -> [Trazo] in
             let cx = x - 30 + Double(i) * 64
             return [.linea("M\(cx - 26) \(y)Q\(cx - 26) \(y - 26) \(cx) \(y - 26)Q\(cx + 26) \(y - 26) \(cx + 26) \(y)Q\(cx + 26) \(y + 26) \(cx) \(y + 26)Q\(cx - 26) \(y + 26) \(cx - 26) \(y)", .amarillo, en: Double(i) * 0.3),
@@ -195,7 +203,7 @@ extension Leccion {
         }
     }
 
-    private static func deudas(_ cuantas: Int, x: Double, y: Double, en inicio: Double) -> [Trazo] {
+    static func deudas(_ cuantas: Int, x: Double, y: Double, en inicio: Double) -> [Trazo] {
         (0..<cuantas).flatMap { i -> [Trazo] in
             let px = x + Double(i) * 52
             return [.linea("M\(px) \(y)h42v52h-42z", .rosa, en: inicio + Double(i) * 0.15, dura: 0.3), .texto("-1", px + 20, y + 36, 28, .rosa, en: inicio + 0.2 + Double(i) * 0.15)]
@@ -210,7 +218,7 @@ extension Leccion {
     }
 
     /// Recta horizontal para los apuntes, de 334 × 138.
-    private static func rectaCorta(_ numeros: ClosedRange<Int>, cero: Int = 212) -> [Trazo] {
+    static func rectaCorta(_ numeros: ClosedRange<Int>, cero: Int = 212) -> [Trazo] {
         numeros.reduce(into: [.linea("M14 80H320M306 68l14 12-14 12")]) { r, k in
             r.append(.linea("M\(cero + k * 38) 71v18", grosor: k == 0 ? 6 : 4, dura: 0.2))
             r.append(.texto("\(k)", Double(cero + k * 38 - (k < 0 ? 4 : 0)), 120, 27, k == 0 ? .amarillo : .gis))

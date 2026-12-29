@@ -19,7 +19,7 @@ final class ProgresoTests: XCTestCase {
 
     func testTerminarLasClasesNoAbreElSiguienteTema() {
         var p = Progreso()
-        for i in 0..<4 { p.terminar(i, de: "signos") }
+        for i in TemaSignos().clases.indices { p.terminar(i, de: "signos") }
         XCTAssertNil(p.siguienteClase(TemaSignos()))
         XCTAssertEqual(p.estado(fracciones), .cerrado)
     }
@@ -71,7 +71,7 @@ final class ProgresoTests: XCTestCase {
     func testConservaElAvanceDeLasVersionesAnteriores() throws {
         let anterior = #"{"grado":1,"temas":{"signos":{"hechas":[0,1,2,3,4,5,6],"aciertos":[2,2,2],"aprobado":true,"repasar":[]},"fracciones":{"hechas":[0,1,2],"aciertos":[1,0,0],"aprobado":false,"repasar":[0,1]}}}"#
         let p = try JSONDecoder().decode(Progreso.self, from: Data(anterior.utf8))
-        XCTAssertEqual(p["signos"].hechas, [0, 1, 2, 3])
+        XCTAssertEqual(p["signos"].hechas, [0, 3, 5, 9])
         XCTAssertEqual(p.estado(signos), .dominado)
         XCTAssertEqual(p.estado(fracciones), .abierto)
         XCTAssertEqual(p["fracciones"].hechas, [0])
@@ -89,6 +89,17 @@ final class ProgresoTests: XCTestCase {
         XCTAssertEqual(p["fracciones"].repasar, [8])
         XCTAssertTrue((0..<9).allSatisfy { p.puedeAbrir($0, de: TemaFracciones()) }, "las clases nuevas quedan abiertas")
         XCTAssertEqual(p["algebra"].hechas, [0, 1])
+    }
+
+    /// Números con signo pasó de 4 a 10 clases en la 0.6. Lo de Fracciones ya venía convertido.
+    func testSignosCreceSinTocarFracciones() throws {
+        let anterior = #"{"grado":1,"temas":{"signos":{"hechas":[0,1,2,3],"aciertos":[2,2,2],"aprobado":true,"repasar":[2],"formato":3},"fracciones":{"hechas":[0,1,2,8],"aciertos":[0,0,0],"aprobado":false,"repasar":[8],"formato":3}}}"#
+        let p = try JSONDecoder().decode(Progreso.self, from: Data(anterior.utf8))
+        XCTAssertEqual(p["signos"].hechas, [0, 3, 5, 9])
+        XCTAssertEqual(p["signos"].repasar, [5])
+        XCTAssertTrue((0..<10).allSatisfy { p.puedeAbrir($0, de: TemaSignos()) }, "las clases nuevas quedan abiertas")
+        XCTAssertEqual(p["fracciones"].hechas, [0, 1, 2, 8])
+        XCTAssertEqual(p["fracciones"].repasar, [8])
         XCTAssertEqual(try JSONDecoder().decode(Progreso.self, from: JSONEncoder().encode(p)), p)
     }
 }

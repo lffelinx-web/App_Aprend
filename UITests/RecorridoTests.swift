@@ -52,8 +52,8 @@ final class RecorridoTests: PruebaDePantalla {
         XCTAssertFalse(app.buttons["Seguir"].isEnabled)
         tocar("correcta")
         tocar("Seguir")
-        tocar("¿Tiene razón?")
-        tocar("Seguir")
+        tocar("Buena pregunta")
+        tocar("Seguir", veces: 2)
         tocar("¡A practicar!")
 
         captura("04-ejercicio-1")
@@ -71,16 +71,19 @@ final class RecorridoTests: PruebaDePantalla {
         tocar("Poner una pesa")
         tocar("Comprobar")
         tocar("Seguir")
-        ["−6", "0"].forEach { tocar($0) }
+        tocar("7−")
         captura("05-ejercicio-4-casi")
-        ["−3", "0", "2"].forEach { tocar($0) }
+        tocar("−7")
         tocar("Seguir")
-        ["menor que", "mayor que", "menor que", "mayor que"].forEach { tocar($0) }
+        for teclas in [["Signo menos", "5"], ["8"], ["Signo menos", "3"]] {
+            teclas.forEach { tocar($0) }
+            tocar("Comprobar")
+        }
         tocar("Seguir")
         aparece("Tu apunte de hoy")
         captura("06-apunte")
         tocar("Siguiente clase")
-        aparece("¿Y si sumas un negativo?")
+        aparece("¿Cuál es mayor?")
         tocar("Volver al tema")
         captura("07-tema-avanzado")
         app.navigationBars.buttons.firstMatch.tap()
