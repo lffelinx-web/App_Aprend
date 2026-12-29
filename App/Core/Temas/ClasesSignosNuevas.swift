@@ -206,8 +206,8 @@ extension Leccion {
                     Trazo.saltos(3, x: 124, desde: 50, paso: 100, en: 1.2, cada: 0.6)), ve: "En la recta, tres saltos de 2 hacia abajo: del 0 al −6."),
             ]),
             Paso(frases: [
-                Frase("El orden no importa: *−2 × 3* también es −6.", [.texto("3 × (-2) = -6", 171, 130, 54), .texto("-2 × 3 = -6", 171, 214, 54, .amarillo, en: 0.6)], ve: "3 × (−2) = −6 y −2 × 3 = −6."),
-                Frase("Uno positivo y uno negativo: sale ~negativo~.", [.texto("+ × - = -", 171, 340, 72, .rosa)], ve: "Más por menos, menos."),
+                Frase("El orden no importa: *−2 × 3* también es −6.", [Trazo.texto("3 × (-2) = -6", 171, 130, 54).comoFijo, .texto("-2 × 3 = -6", 171, 214, 54, .amarillo, en: 0.6)], ve: "3 × (−2) = −6 y −2 × 3 = −6."),
+                Frase("Uno *positivo* y uno ~negativo~: sale ~negativo~.", reglaDeSignos(true, false, y: 308), ve: "Positivo por negativo da negativo."),
             ]),
             Paso(frases: [
                 Frase("¿Cuánto es *4 × (−5)*? Tócalo.", opciones(.texto("4 × (-5)", 171, 78, 54, .amarillo), ["20", "-20", "-9"]), ve: "4 × (−5). Abajo, 20, −20 y −9."),
@@ -253,16 +253,16 @@ extension Leccion {
                 Frase("Con cero deudas, *no debes nada*.", [.texto("0 × (-2) = 0", 171, 272, 48, .amarillo)], ve: "0 × (−2) = 0."),
             ]),
             Paso(frases: [
-                Frase("¿Qué sigue? Para no romper la lista, *otra vez sube 2*.", [Trazo.texto("1 × (-2) = -2", 171, 90, 48).comoFijo, Trazo.texto("0 × (-2) = 0", 171, 158, 48).comoFijo, .texto("-1 × (-2) = 2", 171, 232, 50, .amarillo, en: 0.7)], ve: "1 × (−2) = −2. 0 × (−2) = 0. −1 × (−2) = 2."),
-                Frase("¡Dos negativos dieron ~un positivo~!", [.texto("- × - = +", 171, 350, 72, .rosa)], ve: "Menos por menos, más."),
+                Frase("¿Qué sigue? Para no romper la lista, *otra vez sube 2*.", [.texto("1 × (-2) = -2", 171, 90, 48), .texto("0 × (-2) = 0", 171, 158, 48), Trazo.texto("-1 × (-2) = 2", 171, 232, 50, .amarillo, en: 0.7).comoFijo], ve: "1 × (−2) = −2. 0 × (−2) = 0. −1 × (−2) = 2."),
+                Frase("¡Dos ~negativos~ dieron *un positivo*!", reglaDeSignos(false, false, y: 314), ve: "Negativo por negativo da positivo."),
             ], cara: .sorpresa, pose: .baja),
             Paso(frases: [
                 Frase("Con dinero: *te quitan 3 deudas* de ~2 pesos~.", deudasTachadas.fijos, ve: "Tres deudas de 2 pesos, tachadas."),
                 Frase("Ya no debes esos 6. Es como *ganar 6*.", [.texto("-3 × (-2) = 6", 171, 290, 58, .amarillo)], ve: "−3 × (−2) = 6."),
             ]),
             Paso(frases: [
-                Frase("Si los signos son *iguales*, sale positivo.", [.texto("+ × + = +", 171, 100, 60, .amarillo), .texto("- × - = +", 171, 176, 60, .amarillo, en: 0.6)], ve: "Más por más, más. Menos por menos, más."),
-                Frase("Si son ~distintos~, sale negativo.", [.texto("+ × - = -", 171, 280, 60, .rosa), .texto("- × + = -", 171, 356, 60, .rosa, en: 0.6)], ve: "Más por menos, menos. Menos por más, menos."),
+                Frase("Si los signos son iguales, sale *positivo*.", juntar(parDeSignos(true, true, y: 66), parDeSignos(false, false, y: 144, en: 0.8)).fijos, ve: "Dos positivos dan positivo. Dos negativos dan positivo."),
+                Frase("Si son distintos, sale ~negativo~.", juntar([.linea("M40 205H302", .tenue, dura: 0.3)], parDeSignos(true, false, y: 266, en: 0.3), parDeSignos(false, true, y: 344, en: 1.1)), ve: "Positivo y negativo dan negativo. Negativo y positivo dan negativo."),
             ]),
             Paso(frases: [
                 Frase("¿Cuánto es *−4 × (−3)*? Tócalo.", opciones(.texto("-4 × (-3)", 171, 78, 54, .amarillo), ["-12", "12", "-7"]), ve: "−4 × (−3). Abajo, −12, 12 y −7."),
@@ -290,7 +290,7 @@ extension Leccion {
                       guia: "¿Multiplicas o sumas?", casi: "Casi. La regla de los signos no sirve para sumar.", bien: "¡Listo! Ya sabes cuándo sí y cuándo no."),
         ],
         apunte: Apunte(
-            trazos: [.texto("iguales: +", 78, 48, 30, .amarillo), .texto("-3 × (-2) = 6", 246, 48, 27), .linea("M20 72H314"), .texto("distintos: -", 78, 114, 30, .rosa), .texto("3 × (-2) = -6", 246, 114, 27)],
+            trazos: juntar([.texto("iguales", 58, 46, 26)], signo(true, 132, 37, 16), [.texto("-3 × (-2) = 6", 242, 46, 25), .linea("M20 72H314", .tenue), .texto("distintos", 58, 112, 26)], signo(false, 132, 103, 16), [.texto("3 × (-2) = -6", 242, 112, 25)]),
             descripcion: "Signos iguales, positivo: −3 × (−2) = 6. Signos distintos, negativo: 3 × (−2) = −6.",
             ideas: [.init(titulo: "Signos iguales, positivo.", detalle: "−3 × (−2) = 6"), .init(titulo: "Signos distintos, negativo.", detalle: "−3 × 2 = −6")],
             errorComun: "Usar esta regla al sumar: −4 + (−3) no es 7."),
@@ -351,6 +351,30 @@ extension Leccion {
         sigue: "Sigue: todo esto en problemas de verdad.")
 
     // MARK: Dibujos
+
+    /// El signo de un número, en su círculo: amarillo si es positivo y rosa si es negativo.
+    /// Así no se confunde con los signos de la operación, que van sueltos y en blanco.
+    private static func signo(_ positivo: Bool, _ x: Double, _ y: Double, _ r: Double, en inicio: Double = 0) -> [Trazo] {
+        let l = r * 0.5, tinta: Trazo.Tinta = positivo ? .amarillo : .rosa
+        let raya = "M\(x - l) \(y)H\(x + l)" + (positivo ? "M\(x) \(y - l)V\(y + l)" : "")
+        return [.linea(Trazo.circulo(x, y, r), tinta, grosor: max(3, r * 0.13), en: inicio, dura: 0.4), .linea(raya, tinta, grosor: max(4, r * 0.24), en: inicio + 0.3, dura: 0.2)]
+    }
+
+    /// «positivo × negativo = negativo», cada signo con su nombre debajo.
+    private static func reglaDeSignos(_ a: Bool, _ b: Bool, y: Double) -> [Trazo] {
+        var r: [Trazo] = [.texto("×", 116, y + 13, 38, en: 0.5), .texto("=", 226, y + 13, 38, en: 1.1)]
+        for (i, positivo) in [a, b, a == b].enumerated() {
+            let x = 61 + Double(i) * 110, cuando = Double(i) * 0.6
+            r += signo(positivo, x, y, 32, en: cuando)
+            r.append(.texto(positivo ? "positivo" : "negativo", x, y + 64, 24, positivo ? .amarillo : .rosa, en: cuando + 0.2))
+        }
+        return r
+    }
+
+    /// Dos signos y una flecha hacia el que sale.
+    private static func parDeSignos(_ a: Bool, _ b: Bool, y: Double, en inicio: Double = 0) -> [Trazo] {
+        juntar(signo(a, 66, y, 28, en: inicio), signo(b, 136, y, 28, en: inicio + 0.2), [.flecha(182, y, 226, y, .gis, en: inicio + 0.5)], signo(a == b, 274, y, 28, en: inicio + 0.8))
+    }
 
     /// La cuenta arriba y tres respuestas para tocar.
     private static func opciones(_ cuenta: Trazo, _ respuestas: [String]) -> [Trazo] {

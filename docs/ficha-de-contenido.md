@@ -9,7 +9,7 @@ Todos los temas llenan estos mismos espacios. Si algo no cabe, se simplifica el 
 2. **Primero enseñar, luego pedir.** Ningún ejercicio usa algo que la clase no haya mostrado.
 3. **Primero ver, luego la regla.** El nombre formal aparece después de haberlo visto funcionar.
 4. **Primero el pizarrón, después Gis.** Cada idea se dibuja en silencio y Gis la explica cuando termina el dibujo. Nunca hay que elegir entre mirar y leer.
-5. **El pizarrón muestra y Gis explica.** Arriba va lo mínimo; Gis no repite lo que ya está escrito. La palabra clave lleva el color de su dibujo.
+5. **El pizarrón muestra y Gis explica.** Arriba va lo mínimo; Gis no repite lo que ya está escrito. La palabra clave lleva el color de su dibujo. El signo de un número suelto va en su círculo (amarillo si es positivo, rosa si es negativo), para no confundirlo con el de la operación. El ejemplo del que sale una regla no se apaga mientras se explica.
 6. **Cada error tiene su repaso.** Todo ejercicio del examen apunta a la clase que explica esa idea.
 7. **De más a menos ayuda.** Los ejercicios empiezan con dibujo y terminan solo con números. El dibujo se usa cuando ayuda a entender, no de adorno.
 8. **Nada se estrena en el examen.** Cada formato del examen se practica antes en una clase.
