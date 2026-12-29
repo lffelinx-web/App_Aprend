@@ -207,7 +207,7 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("El orden no importa: *−2 × 3* también es −6.", [Trazo.texto("3 × (-2) = -6", 171, 130, 54).comoFijo, .texto("-2 × 3 = -6", 171, 214, 54, .amarillo, en: 0.6)], ve: "3 × (−2) = −6 y −2 × 3 = −6."),
-                Frase("Uno *positivo* y uno ~negativo~: sale ~negativo~.", reglaDeSignos(true, false, y: 308), ve: "Positivo por negativo da negativo."),
+                Frase("Al multiplicar *positivo* por ~negativo~, sale ~negativo~.", reglaDeSignos(true, false, y: 308), ve: "Positivo por negativo da negativo."),
             ]),
             Paso(frases: [
                 Frase("¿Cuánto es *4 × (−5)*? Tócalo.", opciones(.texto("4 × (-5)", 171, 78, 54, .amarillo), ["20", "-20", "-9"]), ve: "4 × (−5). Abajo, 20, −20 y −9."),
@@ -254,15 +254,15 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("¿Qué sigue? Para no romper la lista, *otra vez sube 2*.", [.texto("1 × (-2) = -2", 171, 90, 48), .texto("0 × (-2) = 0", 171, 158, 48), Trazo.texto("-1 × (-2) = 2", 171, 232, 50, .amarillo, en: 0.7).comoFijo], ve: "1 × (−2) = −2. 0 × (−2) = 0. −1 × (−2) = 2."),
-                Frase("¡Dos ~negativos~ dieron *un positivo*!", reglaDeSignos(false, false, y: 314), ve: "Negativo por negativo da positivo."),
+                Frase("¡Al multiplicar dos ~negativos~ salió *un positivo*!", reglaDeSignos(false, false, y: 314), ve: "Negativo por negativo da positivo."),
             ], cara: .sorpresa, pose: .baja),
             Paso(frases: [
                 Frase("Con dinero: *te quitan 3 deudas* de ~2 pesos~.", deudasTachadas.fijos, ve: "Tres deudas de 2 pesos, tachadas."),
                 Frase("Ya no debes esos 6. Es como *ganar 6*.", [.texto("-3 × (-2) = 6", 171, 290, 58, .amarillo)], ve: "−3 × (−2) = 6."),
             ]),
             Paso(frases: [
-                Frase("Si los signos son iguales, sale *positivo*.", juntar(parDeSignos(true, true, y: 66), parDeSignos(false, false, y: 144, en: 0.8)).fijos, ve: "Dos positivos dan positivo. Dos negativos dan positivo."),
-                Frase("Si son distintos, sale ~negativo~.", juntar([.linea("M40 205H302", .tenue, dura: 0.3)], parDeSignos(true, false, y: 266, en: 0.3), parDeSignos(false, true, y: 344, en: 1.1)), ve: "Positivo y negativo dan negativo. Negativo y positivo dan negativo."),
+                Frase("Al multiplicar, dos signos iguales dan *positivo*.", juntar(parDeSignos(true, true, y: 66), parDeSignos(false, false, y: 144, en: 0.8)).fijos, ve: "Positivo por positivo da positivo. Negativo por negativo da positivo."),
+                Frase("Y dos signos distintos dan ~negativo~.", juntar([.linea("M40 205H302", .tenue, dura: 0.3)], parDeSignos(true, false, y: 266, en: 0.3), parDeSignos(false, true, y: 344, en: 1.1)), ve: "Positivo por negativo da negativo. Negativo por positivo da negativo."),
             ]),
             Paso(frases: [
                 Frase("¿Cuánto es *−4 × (−3)*? Tócalo.", opciones(.texto("-4 × (-3)", 171, 78, 54, .amarillo), ["-12", "12", "-7"]), ve: "−4 × (−3). Abajo, −12, 12 y −7."),
@@ -273,8 +273,8 @@ extension Leccion {
                 Frase("Entonces −4 + (−3) también da positivo: menos y menos, más.", [.texto("-4 + (-3) = 7", 171, 220, 60, .rosa)], ve: "−4 + (−3) = 7."),
             ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
             Paso(frases: [
-                Frase("Esa regla es *solo para multiplicar* y dividir.", [.texto("-4 × (-3) = 12", 171, 140, 56, .amarillo)], ve: "−4 × (−3) = 12."),
-                Frase("Si sumas dos deudas, ~debes más~.", [.texto("-4 + (-3) = -7", 171, 290, 56, .rosa)], ve: "−4 + (−3) = −7."),
+                Frase("Esa regla es *solo para multiplicar y dividir*.", [Trazo.texto("multiplicar y dividir", 146, 72, 28, .amarillo), .linea("M278 62l10 11l20-24", .amarillo, grosor: 6, en: 0.4, dura: 0.3), .texto("-4 × (-3) = 12", 171, 146, 50, en: 0.7)].fijos, ve: "Multiplicar y dividir, con una palomita. −4 × (−3) = 12."),
+                Frase("Al ~sumar o restar~ no se usa: dos deudas son más deuda.", [.linea("M40 205H302", .tenue, dura: 0.3), .texto("sumar y restar", 146, 272, 28, .rosa, en: 0.2), .linea("M280 251l24 24M304 251l-24 24", .rosa, grosor: 6, en: 0.6, dura: 0.3), .texto("-4 + (-3) = -7", 171, 346, 50, en: 0.9)], ve: "Sumar y restar, con un tache. −4 + (−3) = −7."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [
@@ -291,9 +291,9 @@ extension Leccion {
         ],
         apunte: Apunte(
             trazos: juntar([.texto("iguales", 58, 46, 26)], signo(true, 132, 37, 16), [.texto("-3 × (-2) = 6", 242, 46, 25), .linea("M20 72H314", .tenue), .texto("distintos", 58, 112, 26)], signo(false, 132, 103, 16), [.texto("3 × (-2) = -6", 242, 112, 25)]),
-            descripcion: "Signos iguales, positivo: −3 × (−2) = 6. Signos distintos, negativo: 3 × (−2) = −6.",
-            ideas: [.init(titulo: "Signos iguales, positivo.", detalle: "−3 × (−2) = 6"), .init(titulo: "Signos distintos, negativo.", detalle: "−3 × 2 = −6")],
-            errorComun: "Usar esta regla al sumar: −4 + (−3) no es 7."),
+            descripcion: "Al multiplicar: signos iguales, positivo: −3 × (−2) = 6. Signos distintos, negativo: 3 × (−2) = −6.",
+            ideas: [.init(titulo: "Al multiplicar, signos iguales: positivo.", detalle: "−3 × (−2) = 6"), .init(titulo: "Al multiplicar, signos distintos: negativo.", detalle: "−3 × 2 = −6")],
+            errorComun: "Usar esta regla al sumar o restar: −4 + (−3) es −7, no 7."),
         sigue: "Sigue: repartir una deuda.")
 
     static let repartirDeudas = Leccion(
@@ -315,7 +315,7 @@ extension Leccion {
                 Frase("Por ~4, positivo~: signos distintos dan negativo.", [.texto("= 4", 171, 330, 96, .rosa)], ve: "= 4."),
             ]),
             Paso(frases: [
-                Frase("Es la misma regla. *Iguales: positivo*…", [.texto("-12 ÷ (-3) = 4", 171, 120, 52, .amarillo), .texto("12 ÷ 3 = 4", 171, 190, 52, .amarillo, en: 0.5)], ve: "−12 ÷ (−3) = 4 y 12 ÷ 3 = 4."),
+                Frase("Al dividir es la misma regla. *Iguales: positivo*…", [.texto("-12 ÷ (-3) = 4", 171, 120, 52, .amarillo), .texto("12 ÷ 3 = 4", 171, 190, 52, .amarillo, en: 0.5)], ve: "−12 ÷ (−3) = 4 y 12 ÷ 3 = 4."),
                 Frase("…y ~distintos: negativo~.", [.texto("-12 ÷ 3 = -4", 171, 290, 52, .rosa), .texto("12 ÷ (-3) = -4", 171, 360, 52, .rosa, en: 0.5)], ve: "−12 ÷ 3 = −4 y 12 ÷ (−3) = −4."),
             ]),
             Paso(frases: [
@@ -371,9 +371,9 @@ extension Leccion {
         return r
     }
 
-    /// Dos signos y una flecha hacia el que sale.
+    /// Una multiplicación de signos en un renglón. Siempre con su ×: esta regla no sirve para sumar.
     private static func parDeSignos(_ a: Bool, _ b: Bool, y: Double, en inicio: Double = 0) -> [Trazo] {
-        juntar(signo(a, 66, y, 28, en: inicio), signo(b, 136, y, 28, en: inicio + 0.2), [.flecha(182, y, 226, y, .gis, en: inicio + 0.5)], signo(a == b, 274, y, 28, en: inicio + 0.8))
+        juntar(signo(a, 64, y, 28, en: inicio), [.texto("×", 118, y + 13, 38, en: inicio + 0.2)], signo(b, 172, y, 28, en: inicio + 0.3), [.texto("=", 226, y + 13, 38, en: inicio + 0.6)], signo(a == b, 280, y, 28, en: inicio + 0.8))
     }
 
     /// La cuenta arriba y tres respuestas para tocar.

@@ -171,6 +171,6 @@ struct TemaSignos: Tema {
         return .explica("quitar deudas", dice: "−\(a) × (−\(b)) tiene que dar negativo, porque los dos son negativos.",
                         correcta: "No: es como quitar \(a) deudas de \(b) pesos, y eso te deja ganando.",
                         otras: ["Sí: con dos negativos el resultado es más negativo.", "No: como los dos son negativos, se cancelan y da 0."],
-                        muestra: nil, porque: "Signos iguales dan positivo: −\(a) × (−\(b)) = \(a * b).", repaso: 7)
+                        muestra: nil, porque: "Al multiplicar, signos iguales dan positivo: −\(a) × (−\(b)) = \(a * b).", repaso: 7)
     }
 }
