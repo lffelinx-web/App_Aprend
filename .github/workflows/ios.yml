@@ -1,159 +1,21 @@
-name: Compilar Axonauta
-on:
-  push:
-    branches-ignore: [certificados, capturas]
-  workflow_dispatch:
+name: Publicar capturas
+on: push
 permissions:
   contents: read
-concurrency:
-  group: ios-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
-  build:
-    # Las Mac con chip de Apple (macos-26) son más rápidas, pero a menudo no hay libres.
-    runs-on: macos-26-intel
-    timeout-minutes: 150
-    # Las pruebas se reparten en cuatro Mac a la vez. En `main` solo corre `recorrido`, que además firma y envía:
-    # las clases completas ya pasaron en la rama de trabajo.
-    strategy:
-      fail-fast: false
-      matrix:
-        parte: ${{ fromJSON(github.ref == 'refs/heads/main' && '["recorrido"]' || '["recorrido", "clases-1", "clases-2", "clases-3", "clases-4"]') }}
-    # `write` es para guardar el perfil de firma en la rama `certificados`.
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      # En Intel, Homebrew compila XcodeGen desde cero: se guarda para no repetirlo.
-      - uses: actions/cache/restore@v4
-        id: xcodegen
-        with:
-          path: herramientas/xcodegen
-          key: xcodegen-${{ runner.os }}-${{ runner.arch }}-1
-      - name: Instalar XcodeGen
-        if: steps.xcodegen.outputs.cache-hit != 'true'
-        shell: bash
-        run: |
-          brew install xcodegen
-          mkdir -p herramientas/xcodegen
-          cp -RL "$(brew --prefix xcodegen)/." herramientas/xcodegen
-          test -d herramientas/xcodegen/share/xcodegen/SettingPresets
-      - uses: actions/cache/save@v4
-        if: steps.xcodegen.outputs.cache-hit != 'true'
-        with:
-          path: herramientas/xcodegen
-          key: ${{ steps.xcodegen.outputs.cache-primary-key }}
-      - name: Generar proyecto
-        run: herramientas/xcodegen/bin/xcodegen generate
-      - name: Probar en simulador
-        shell: bash
-        run: |
-          set -o pipefail
-          DEVICE=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(v["udid"] for group in d["devices"].values() for v in group if v["name"].startswith("iPhone")))')
-          xcrun simctl bootstatus "$DEVICE" -b
-          # `clases-4` toma todo lo que no está en las otras, así un tema nuevo nunca se queda sin probar.
-          CLASES=AprendUITests/ClasesTests; UNA=(testClasesDeSignos testClasesDeJerarquia); DOS=(testClasesDeFracciones testClasesDeEcuaciones); TRES=(testClasesDeSucesiones testClasesDeProporciones); YA=("${UNA[@]}" "${DOS[@]}" "${TRES[@]}")
-          case '${{ matrix.parte }}' in
-            recorrido) PRUEBAS=("-skip-testing:$CLASES") ;;
-            clases-1) PRUEBAS=("${UNA[@]/#/-only-testing:$CLASES/}") ;;
-            clases-2) PRUEBAS=("${DOS[@]/#/-only-testing:$CLASES/}") ;;
-            clases-3) PRUEBAS=("${TRES[@]/#/-only-testing:$CLASES/}") ;;
-            clases-4) PRUEBAS=("-only-testing:$CLASES" "${YA[@]/#/-skip-testing:$CLASES/}") ;;
-          esac
-          xcodebuild -project Aprend.xcodeproj -scheme Aprend -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath build-tests -resultBundlePath TestResults.xcresult CODE_SIGN_IDENTITY=- "${PRUEBAS[@]}" test
-      - name: Compilar IPA sin firmar
-        if: matrix.parte == 'recorrido'
-        shell: bash
-        run: |
-          set -o pipefail
-          xcodebuild -project Aprend.xcodeproj -scheme Aprend -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
-          mkdir -p entrega/Payload
-          cp -R build/Build/Products/Release-iphoneos/Aprend.app entrega/Payload/
-          VERSION=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' entrega/Payload/Aprend.app/Info.plist)
-          cd entrega && zip -qry "Aprend-$VERSION-sin-firmar.ipa" Payload
-      # Guardar estas copias es opcional: si GitHub falla aquí, la app se envía igual.
-      - uses: actions/upload-artifact@v4
-        if: matrix.parte == 'recorrido'
-        continue-on-error: true
-        with:
-          name: Aprend-sin-firmar
-          path: entrega/*.ipa
-      - name: Sacar capturas de pantalla
-        if: always()
-        run: xcrun xcresulttool export attachments --path TestResults.xcresult --output-path capturas && sips -Z 1311 capturas/*.png >/dev/null || true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        continue-on-error: true
-        with:
-          name: Capturas-${{ matrix.parte }}
-          path: capturas
-          if-no-files-found: ignore
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: Resultados-${{ matrix.parte }}
-          path: TestResults.xcresult
-          if-no-files-found: ignore
-      # El envío va en esta misma Mac: pedir otra obligaba a esperar dos veces en la fila de GitHub.
-      - name: Comprobar credenciales de Apple
-        id: credenciales
-        if: github.ref == 'refs/heads/main'
-        shell: bash
-        env:
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: |
-          for name in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID; do
-            if [ -z "${!name}" ]; then echo "::notice::Falta el secret $name; se omite la subida a TestFlight."; echo "listo=no" >> "$GITHUB_OUTPUT"; exit 0; fi
-          done
-          echo "listo=si" >> "$GITHUB_OUTPUT"
-      - name: Preparar fastlane
-        if: steps.credenciales.outputs.listo == 'si'
-        shell: bash
-        env:
-          TOKEN: ${{ github.token }}
-          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-        run: |
-          command -v fastlane >/dev/null || brew install fastlane
-          # The certificate is encrypted with a password derived from the API key, so no extra secret is needed.
-          PASSWORD=$(printf '%s' "$ASC_KEY_P8" | shasum -a 256 | cut -d' ' -f1)
-          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
-          echo "::add-mask::$PASSWORD"; echo "::add-mask::$AUTH"
-          echo "MATCH_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
-          echo "MATCH_GIT_AUTH=$AUTH" >> "$GITHUB_ENV"
-      - name: Firmar y subir a TestFlight
-        if: steps.credenciales.outputs.listo == 'si'
-        env:
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-          BUILD_NUMBER: ${{ github.run_number }}${{ github.run_attempt }}
-          MATCH_GIT_URL: https://github.com/${{ github.repository }}.git
-          FASTLANE_SKIP_UPDATE_CHECK: '1'
-          FASTLANE_HIDE_CHANGELOG: '1'
-          FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT: '120'
-          FASTLANE_XCODEBUILD_SETTINGS_RETRIES: '6'
-        run: fastlane beta
-      - name: Aviso
-        if: steps.credenciales.outputs.listo == 'si'
-        run: echo "::notice::Compilación ${{ github.run_number }}${{ github.run_attempt }} enviada a App Store Connect. Aparecerá en TestFlight cuando Apple termine de procesarla."
-  # Deja las capturas en la rama `capturas`, para verlas en GitHub desde cualquier teléfono.
   capturas:
-    needs: build
-    # Solo la rama de trabajo recorre todas las pantallas; `main` no debe reemplazarlas con unas cuantas.
-    if: ${{ !cancelled() && github.ref != 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/download-artifact@v4
         with:
           pattern: Capturas-*
           path: origen
+          run-id: 52475021734
+          github-token: ${{ github.token }}
       - name: Publicar en la rama capturas
         shell: bash
         env:
@@ -166,7 +28,7 @@ jobs:
               carpeta = os.path.dirname(indice)
               for prueba in json.load(open(indice)):
                   for a in prueba['attachments']:
-                      m = re.match(r'(\d\d-[a-z0-9-]+?)_\d+_', a['suggestedHumanReadableName'])
+                      m = re.match(r'(\d\d\d?-[a-z0-9-]+?)_\d+_', a['suggestedHumanReadableName'])
                       if m:
                           filas.append(m[1])
                           shutil.copy(os.path.join(carpeta, a['exportedFileName']), f'salida/{m[1]}.png')
@@ -175,5 +37,5 @@ jobs:
               f.writelines(f'### {n}\n<img src="{n}.png" width="300">\n\n' for n in sorted(filas))
           PY
           cd salida && git init -q -b capturas && git add -A
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Capturas de ${GITHUB_REF_NAME} (${GITHUB_SHA::7})"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Capturas de contenido-0.6 (56954f2)"
           git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" capturas
