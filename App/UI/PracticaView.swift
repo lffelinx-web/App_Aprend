@@ -16,7 +16,7 @@ struct PracticaView: View {
                               verClase: { tienda.ruta.append(.clase(reto.tema.id, reto.clase)) }) { actual += 1 }
                     .id([vuelta, actual])
             } else {
-                final
+                cierre
             }
         }
         .toolbar(.hidden, for: .navigationBar)
@@ -28,7 +28,7 @@ struct PracticaView: View {
     private func salir() { if !tienda.ruta.isEmpty { tienda.ruta.removeLast() } }
 
     /// Lo mismo sirve para el final y para cuando todavía no hay clases terminadas.
-    private var final: some View {
+    private var cierre: some View {
         VStack(spacing: 20) {
             Spacer(minLength: 0)
             GisView(cara: .risa, pose: retos.isEmpty ? .saluda : .arriba).frame(maxWidth: 230)
