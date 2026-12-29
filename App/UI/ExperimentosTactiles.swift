@@ -248,9 +248,15 @@ struct CajaTactil: View {
                 Canvas { gc, tam in
                     var c = gc
                     c.scaleBy(x: tam.width / 350, y: tam.width / 350)
-                    let l = Lienzo(gc: c), ancho = Double(caja.veces) * 104 + (caja.mas > 0 ? Double(min(caja.mas, 3)) * 38 : 0), x = (350 - ancho) / 2
-                    for i in 0..<caja.veces { EscenaAlgebra.caja(l, x + 6 + Double(i) * 104, 12, 88, "\(numero)") }
-                    for i in 0..<caja.mas { EscenaAlgebra.ficha(l, x + Double(caja.veces) * 104 + 22 + Double(i % 3) * 38, 62 + Double(i / 3) * 38, 16) }
+                    // Más de 3 fichas van en dos renglones. Si aun así no cabe a lo ancho, se encoge todo parejo.
+                    let renglones = caja.mas > 3 ? 2 : 1, columnas = (caja.mas + renglones - 1) / renglones
+                    let cajas = Double(caja.veces) * 104, ancho = cajas + Double(columnas) * 38, escala = min(1, 342 / ancho)
+                    c.translateBy(x: 175, y: 56)
+                    c.scaleBy(x: escala, y: escala)
+                    c.translateBy(x: -ancho / 2, y: -56)
+                    let l = Lienzo(gc: c), arriba = renglones == 2 ? 43.0 : 62
+                    for i in 0..<caja.veces { EscenaAlgebra.caja(l, 6 + Double(i) * 104, 12, 88, "\(numero)") }
+                    for i in 0..<caja.mas { EscenaAlgebra.ficha(l, cajas + 22 + Double(i % columnas) * 38, arriba + Double(i / columnas) * 38, 16) }
                 }
                 .aspectRatio(350.0 / 112, contentMode: .fit)
                 .frame(maxWidth: 350)

@@ -264,7 +264,7 @@ extension Leccion {
                 dice: "Una playera de $200 sube 10 %. Dije que cuesta $210.", dibujo: nil, error: "Sumó 10 pesos, no el 10 %", otras: ["Se le olvidó sumar", "Calculó el 20 %"],
                 arregla: "Ahora arréglalo: $200 sube 10 %", .escribir([Cuenta("Cuesta: $", 220)]), guia: "¡Eso fue! Escribe el precio correcto.")),
                       guia: "Solo hay un error. ¿Cuánto es el 10 % de 200?", casi: "Casi. Ella sumó 10.", bien: "El 10 % son 20: cuesta $220."),
-            Ejercicio(instruccion: "Súmales el IVA: 16 %", tipo: .escribir([Cuenta("De $100: $", 116), Cuenta("De $300: $", 348), Cuenta("De $50: $", 58)]),
+            Ejercicio(instruccion: "Súmales el IVA: 16 %", tipo: .escribir([Cuenta("$100 más IVA: $", 116), Cuenta("$300 más IVA: $", 348), Cuenta("$50 más IVA: $", 58)]),
                       guia: "De cada $100 son $16.", casi: "Casi. Saca el 16 % y súmalo al precio.", bien: "$116, $348 y $58."),
             Ejercicio(instruccion: "¿Sube o baja? Fíjate bien", tipo: .escribir([Cuenta("$60 sube 50 %: $", 90), Cuenta("$60 baja 50 %: $", 30), Cuenta("$300 sube 10 %: $", 330)]),
                       guia: "Si sube, suma. Si baja, resta.", casi: "Casi. Primero saca el porcentaje.", bien: "¡Listo! Ya puedes con el examen."),
