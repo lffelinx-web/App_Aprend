@@ -88,7 +88,8 @@ final class ProgresoTests: XCTestCase {
         XCTAssertEqual(p["fracciones"].hechas, [0, 1, 6, 8])
         XCTAssertEqual(p["fracciones"].repasar, [8])
         XCTAssertTrue((0..<9).allSatisfy { p.puedeAbrir($0, de: TemaFracciones()) }, "las clases nuevas quedan abiertas")
-        XCTAssertEqual(p["algebra"].hechas, [0, 1])
+        XCTAssertEqual(p["algebra"].hechas, [0, 2])
+        XCTAssertEqual(p["algebra"].repasar, [2])
     }
 
     /// Números con signo pasó de 4 a 10 clases en la 0.6. Lo de Fracciones ya venía convertido.

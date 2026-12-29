@@ -733,6 +733,8 @@ private struct ElegirTactil: View {
                 Button { partida.elegir(i) } label: {
                     NumeroView(texto: opciones[i], tam: tam)
                         .foregroundStyle(elegida ? .white : Color.tinta)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 12)
                         .frame(maxWidth: .infinity, minHeight: 88)
                         .background(elegida ? (i == correcta ? Color.azul : .rosa) : .crema, in: .rect(cornerRadius: 18))
                 }

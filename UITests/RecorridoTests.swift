@@ -209,7 +209,7 @@ final class RecorridoTests: PruebaDePantalla {
         tocar("Comprobar")
         tocar("Seguir")
 
-        abrir("-practicar", "-ir", "algebra", "1")
+        abrir("-practicar", "-ir", "algebra", "2")
         tocar("𝒙")
         aparece("Casi. Lee otra vez la parte marcada.")
         ["2", "𝒙"].forEach { tocar($0) }

@@ -53,7 +53,7 @@ Clases propuestas: 1. Charolas y sueltas · 2. Repartir también va antes · 3. 
 
 Clases propuestas: 1. ¿De cuánto en cuánto? · 2. Una tabla · 3. Del + al × (primera pregunta) · 4. Encuentra la regla (segunda pregunta, y por qué funciona) · 5. De la figura a la regla · 6. Reglas que restan · 7. Listas que bajan · 8. Una letra para el lugar · 9. ¿Está en la lista?
 
-## 5. Del español al álgebra (de 4 a 9 clases)
+## 5. Del español al álgebra (de 4 a 9 clases) — hecho en la 0.6
 
 | Tipo | Qué pasa |
 |---|---|
