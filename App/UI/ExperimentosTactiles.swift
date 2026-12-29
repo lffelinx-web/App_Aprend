@@ -152,6 +152,8 @@ struct Perilla: View {
     let nombre: String
     let i: Int
     let fondo: Color
+    /// El signo ya se ve afuera, como en «× 3 − 1».
+    var sinSigno = false
     @Binding var partida: Partida
 
     private var valor: Int { partida.perillas.indices.contains(i) ? partida.perillas[i] : 0 }
@@ -159,7 +161,7 @@ struct Perilla: View {
     var body: some View {
         VStack(spacing: 6) {
             boton("plus", "Subir \(nombre)", 1)
-            Text("\(valor)")
+            Text("\(sinSigno ? abs(valor) : valor)")
                 .font(.titulo(38, .largeTitle))
                 .contentTransition(.numericText())
                 .frame(width: 74, height: 62)
@@ -206,8 +208,8 @@ struct ReglaTactil: View {
                 HStack(spacing: 10) {
                     Text("lugar ×").font(.titulo(24))
                     Perilla(nombre: "lo que multiplica", i: 0, fondo: .amarillo, partida: $partida)
-                    Text("+").font(.titulo(34))
-                    Perilla(nombre: "lo que se suma", i: 1, fondo: Color(hex: 0xFFB9CF), partida: $partida)
+                    Text(mia.mas < 0 ? "−" : "+").font(.titulo(34)).frame(width: 24)
+                    Perilla(nombre: "lo que se suma", i: 1, fondo: Color(hex: 0xFFB9CF), sinSigno: true, partida: $partida)
                 }
             }
             .foregroundStyle(Color.tinta)

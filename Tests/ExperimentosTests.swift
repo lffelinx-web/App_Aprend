@@ -53,6 +53,9 @@ final class ExperimentosTests: XCTestCase {
         p.girar(0, 1)
         XCTAssertEqual(p.perillas, [3], "al terminar ya no se mueve")
         XCTAssertEqual(Regla(por: 3, mas: 2).lista, [5, 8, 11, 14])
+        XCTAssertEqual(Regla(por: 3, mas: -1).lista, [2, 5, 8, 11])
+        XCTAssertEqual(Regla(por: 3, mas: -1).texto, "lugar × 3 − 1")
+        XCTAssertEqual(Regla(por: 7, mas: 0).texto, "lugar × 7")
         XCTAssertEqual(Caja(veces: 2, mas: 3, meta: 13).numero, 5)
         XCTAssertEqual(Caja(veces: 2, mas: 3, meta: 13).cuenta(4), "2 × 4 + 3 = 11")
     }

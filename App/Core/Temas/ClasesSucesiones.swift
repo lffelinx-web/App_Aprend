@@ -1,6 +1,6 @@
 import Foundation
 
-// Sucesiones, clases 1 a 4.
+// Sucesiones: la lista, la tabla, la regla y la letra n. Las demás están en ClasesSucesionesNuevas.swift.
 extension Leccion {
     static let deCuantoEnCuanto = Leccion(
         titulo: "¿De cuánto en cuánto?",
@@ -95,7 +95,7 @@ extension Leccion {
             ], cara: .piensa, pose: .barbilla, boton: "¿Hay atajo?"),
             Paso(frases: [
                 Frase("Se puede, pero son ~20 lugares~. Es fácil equivocarse.", [.texto("+2 +2 +2 +2 +2", 171, 110, 38, .rosa), .texto("+2 +2 +2 +2 …", 171, 170, 38, .rosa, en: 0.6)], ve: "+ 2 muchas veces."),
-                Frase("Hay un atajo: *una regla*. Lo vemos en la próxima clase.", [.texto("regla", 171, 310, 84, .amarillo)], ve: "Regla."),
+                Frase("Hay un atajo, y empieza con *una multiplicación*.", [.texto("×", 171, 330, 130, .amarillo)], ve: "Un signo de multiplicar."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [
@@ -117,13 +117,13 @@ extension Leccion {
             descripcion: "Tabla: a los lugares 1, 2, 3 y 4 les tocan 4, 6, 8 y 10.",
             ideas: [.init(titulo: "El lugar dice la posición.", detalle: "Lugar 3: el tercero de la lista"), .init(titulo: "El número es lo que hay ahí.", detalle: "En el lugar 3 está el 8")],
             errorComun: "Confundir el lugar con el número que está ahí."),
-        sigue: "Sigue: calcular el lugar 20 sin contar.")
+        sigue: "Sigue: un atajo para no sumar tanto.")
 
     static let laRegla = Leccion(
         titulo: "Encuentra la regla",
         saludo: "¡Ahora son 20 mesas! Hay que calcular rápido.",
         promesa: "Vas a encontrar la regla de una lista con dos preguntas.",
-        idea: "Cada lista tiene su propia regla.",
+        idea: "El extra es lo que iría antes del primero.",
         pasos: [
             Paso(frases: [
                 Frase("Cada mesa pone *2 sillas*, y hay ~2 en las puntas~.", Trazo.mesas(3, x: 102, y: 60, lado: 46, puntas: .rosa).fijos, ve: "Tres mesas juntas: una silla arriba y otra abajo de cada una, y una en cada punta."),
@@ -146,6 +146,10 @@ extension Leccion {
                     lugares([1, 2, 3], x: 130), numeros([5, 9, 13], x: 130),
                     [.linea("M124 186Q90 222 58 190M58 190l2 18M58 190l18 3", .rosa, en: 0.9), .texto("- 4", 92, 240, 30, .rosa, en: 1.2), .texto("0", 52, 100, 30, .rosa, en: 1.4), .texto("1", 52, 160, 56, .rosa, en: 1.6)]).fijos, ve: "Una flecha va del 5 hacia atrás: menos 4. En el lugar 0 iría un 1."),
                 Frase("Ese ~1~ es lo que se suma.", [.texto("lugar × 4", 136, 340, 58, .amarillo), .texto("+ 1", 288, 340, 58, .rosa, en: 0.4)], ve: "Lugar × 4 + 1."),
+            ]),
+            Paso(frases: [
+                Frase("¿Por qué sirve? En el lugar 0, *el × da cero*…", [Trazo.texto("0 × 4 + 1", 171, 130, 64).comoFijo, .subraya(50, 170, y: 150, en: 0.6), .texto("0", 110, 226, 64, .amarillo, en: 1)], ve: "En 0 × 4 + 1, la parte 0 × 4 está subrayada. Abajo dice 0."),
+                Frase("…así que ahí ~solo queda el extra~.", [.texto("+ 1", 236, 226, 64, .rosa), .texto("= 1", 171, 340, 84, .rosa, en: 0.6)], ve: "0 + 1 = 1."),
             ]),
             Paso(frases: [
                 Frase("¿Cuál es la regla de *8, 11, 14, 17*? Tócala.", juntar(
@@ -179,12 +183,12 @@ extension Leccion {
             descripcion: "5, 9, 13 y 17. ¿De cuánto en cuánto? × 4. ¿Qué iría antes? + 1.",
             ideas: [.init(titulo: "1. ¿De cuánto en cuánto va?", detalle: "5, 9, 13 va de 4 en 4: lugar × 4"), .init(titulo: "2. ¿Qué iría antes del primero?", detalle: "5 − 4 = 1: lugar × 4 + 1")],
             errorComun: "Usar la misma regla en todas las listas."),
-        sigue: "Sigue: escribir la regla con una sola letra.")
+        sigue: "Sigue: sacar la regla de un dibujo.")
 
     static let laReglaConN = Leccion(
         titulo: "Una letra para el lugar",
         saludo: "Hoy vamos a escribir la regla bien cortita.",
-        promesa: "Vas a escribir reglas con n y a saber si un número está en la lista.",
+        promesa: "Vas a escribir cualquier regla con la letra n.",
         idea: "n es el lugar que tú quieras.",
         pasos: [
             Paso(frases: [
@@ -196,8 +200,8 @@ extension Leccion {
                 Frase("7 por 4, más 1, son ~29~.", [.texto("= 29", 171, 320, 84, .rosa)], ve: "= 29."),
             ]),
             Paso(frases: [
-                Frase("¿Estará el 45 en esta lista? Primero *quito el 1*.", [.texto("45 - 1 = 44", 171, 130, 58, .amarillo)], ve: "45 − 1 = 44."),
-                Frase("Y luego reparto ~de 4 en 4~. ¡Sí! Es el lugar 11.", [.texto("44 ÷ 4 = 11", 171, 250, 58, .rosa), .texto("n = 11", 171, 350, 64, en: 0.8)], ve: "44 ÷ 4 = 11. n = 11."),
+                Frase("Con la n se escribe *cualquier regla*. Las que restan…", [Trazo.texto("lugar × 3 - 1", 171, 90, 44), .texto("n × 3 - 1", 171, 160, 56, .amarillo, en: 0.6)].fijos, ve: "Lugar × 3 − 1 se escribe n × 3 − 1."),
+                Frase("…y ~las que bajan~.", [.texto("23 - 3 × lugar", 171, 266, 44), .texto("23 - 3 × n", 171, 336, 56, .rosa, en: 0.6)], ve: "23 − 3 × lugar se escribe 23 − 3 × n."),
             ]),
             Paso(frases: [
                 Frase("La regla es *n × 3 + 5*. ¿Qué hay en el lugar 4? Tócalo.", juntar(
@@ -207,33 +211,31 @@ extension Leccion {
                  toque: .init(lugares: [(220, 162), (220, 246), (220, 330)], correcto: 1, marca: "4.º",
                               bien: "¡Eso! 4 por 3 son 12, más 5 son 17.", casi: "Casi. Cambia la n por 4: 4 por 3, más 5.")),
             Paso(voz: .vale, frases: [
-                Frase("Con las mesas siempre salen pares. ¡25 sillas no puede ser!", [.texto("4  6  8  10  12", 171, 140, 46), .texto("¿25?", 171, 280, 84, .rosa, en: 0.7)], ve: "4, 6, 8, 10 y 12. ¿25?"),
-            ], cara: .sorpresa, pose: .baja, boton: "¿Tiene razón?", valeSonrie: true),
+                Frase("¿Entonces la n puede valer lo que yo quiera? ¿Hasta 2.5?", [.texto("n = 2.5", 171, 200, 84, .rosa), .texto("¿?", 171, 320, 84, en: 0.6)], ve: "n = 2.5 y un signo de interrogación."),
+            ], cara: .piensa, pose: .barbilla, boton: "Buena pregunta"),
             Paso(frases: [
-                Frase("¡Muy bien visto! Quito las 2 puntas y quedan *23*.", [.texto("25 - 2 = 23", 171, 130, 58, .amarillo)], ve: "25 − 2 = 23."),
-                Frase("23 no se reparte de 2 en 2: ~sobra 1~. No está en la lista.", [.texto("23 ÷ 2", 171, 250, 58, .rosa), .texto("sobra 1", 171, 316, 46, .rosa, en: 0.6)], ve: "23 ÷ 2, sobra 1."),
-            ], cara: .risa, pose: .arriba, boton: "¡A practicar!"),
+                Frase("Aquí la n es *un lugar*: 1, 2, 3, 4…", [.texto("1   2   3   4  …", 171, 130, 54, .amarillo)], ve: "1, 2, 3, 4 y así."),
+                Frase("Entre el 2.º y el 3.º ~no hay nadie~. No hay lugar 2.5.", [.texto("2.º", 84, 280, 58), .texto("3.º", 258, 280, 58, en: 0.3), .texto("nadie", 171, 340, 40, .rosa, en: 0.7)], ve: "Entre 2.º y 3.º, nadie."),
+            ], boton: "¡A practicar!"),
         ],
         ejercicios: [
             Ejercicio(instruccion: "La regla es n × 3 + 4", tipo: .escribir([Cuenta("Si n = 5:", 19), Cuenta("Si n = 9:", 31), Cuenta("Si n = 30:", 94)]),
                       guia: "Cambia la n por el número que te dan.", casi: "Casi. Primero por 3 y después más 4.", bien: "19, 31 y 94."),
-            Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
-                dice: "Puse 3 mesas en la fiesta y conté 12 sillas.", dibujo: ("sucesiones", TemaSucesiones.v(3, separadas: true)), error: "No juntó las mesas", otras: ["Usó mesas largas", "Le faltó una mesa"],
-                arregla: "Ahora arréglalo: junta las 3 mesas", .mesas(Mesas(mesas: 3)), guia: "¡Eso fue! Júntalas y comprueba.")),
-                      guia: "Solo hay un error. Mira cómo puso las mesas.", casi: "Casi. Compara su dibujo con una fila de mesas juntas.", bien: "Juntas, 3 mesas tienen 8 sillas."),
-            Ejercicio(instruccion: "Mesas largas: junta para 14 personas", tipo: .mesas(Mesas(mesas: 3, larga: true)),
-                      guia: "Cada mesa larga pone 4 sillas. Las puntas, 2.", casi: "Casi. Cuenta 4 por mesa y 2 más de las puntas.", bien: "3 × 4 + 2 = 14. Otra mesa, otra regla."),
-            Ejercicio(instruccion: "¿Qué número está en 3, 6, 9, 12…?", tipo: .elegir(["20", "30", "40"], correcta: 1),
-                      guia: "La regla es n × 3. ¿Cuál se reparte de 3 en 3?", casi: "Casi. Divide entre 3: no debe sobrar nada.", bien: "30 ÷ 3 = 10: está en el lugar 10."),
-            Ejercicio(instruccion: "¿En qué lugar está? La regla: n × 5 + 2", tipo: .escribir([Cuenta("El 17: n =", 3), Cuenta("El 52: n =", 10), Cuenta("El 102: n =", 20)]),
-                      guia: "Quita el 2 y reparte de 5 en 5.", casi: "Casi. Primero quita 2 y después divide entre 5.", bien: "¡Listo! Ya puedes con el examen."),
+            Ejercicio(instruccion: "¿Cómo escribes «lugar por 6, menos 1»?", tipo: .elegir(["6 − n × 1", "n × 6 − 1", "n − 1 × 6"], correcta: 1),
+                      guia: "Cambia la palabra lugar por la n.", casi: "Casi. Sigue el mismo orden de la frase.", bien: "n × 6 − 1."),
+            Ejercicio(instruccion: "Una que baja: 40 − 3 × n", tipo: .escribir([Cuenta("Si n = 5:", 25), Cuenta("Si n = 10:", 10), Cuenta("Si n = 13:", 1)]),
+                      guia: "Primero 3 por n, después la resta.", casi: "Casi. Multiplica y luego quítaselo a 40.", bien: "25, 10 y 1."),
+            Ejercicio(instruccion: "Cuadrados de palitos: 4, 7, 10. ¿Cuál es?", tipo: .elegir(["n × 4", "n + 3", "n × 3 + 1"], correcta: 2),
+                      guia: "3 por cuadrado, y el de la orilla.", casi: "Casi. Pruébala con n = 2: debe dar 7.", bien: "Si n = 2: 2 × 3 + 1 = 7."),
+            Ejercicio(instruccion: "Escribe lo que falta en la regla", tipo: .escribir([Cuenta("6, 11, 16: n ×", 5, "+ 1"), Cuenta("9, 12, 15: n × 3 +", 6), Cuenta("8, 16, 24: n ×", 8)]),
+                      guia: "Haz las dos preguntas en cada lista.", casi: "Casi. ¿Qué te falta: lo que multiplica o el extra?", bien: "¡Listo! Ya escribes reglas con n."),
         ],
         apunte: Apunte(
             trazos: [.texto("n × 4 + 1", 167, 48, 42, .amarillo), .texto("n = 7", 70, 112, 32, .rosa), .flecha(116, 102, 146, 102), .texto("7 × 4 + 1 = 29", 240, 112, 28)],
             descripcion: "n × 4 + 1. Si n = 7: 7 × 4 + 1 = 29.",
-            ideas: [.init(titulo: "n es el lugar que tú quieras.", detalle: "Si n = 7: 7 × 4 + 1 = 29"), .init(titulo: "Para regresar, haz lo contrario.", detalle: "45 − 1 = 44, y 44 ÷ 4 = 11")],
+            ideas: [.init(titulo: "n es el lugar que tú quieras.", detalle: "Si n = 7: 7 × 4 + 1 = 29"), .init(titulo: "Con n se escribe cualquier regla.", detalle: "n × 3 − 1, o 23 − 3 × n")],
             errorComun: "Creer que n vale siempre lo mismo."),
-        sigue: "Ya viste todo el tema. ¡Te espera el examen!")
+        sigue: "Sigue: usar la regla de regreso.")
 
     // MARK: Dibujos
 

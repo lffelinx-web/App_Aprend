@@ -52,7 +52,7 @@ jobs:
           DEVICE=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(v["udid"] for group in d["devices"].values() for v in group if v["name"].startswith("iPhone")))')
           xcrun simctl bootstatus "$DEVICE" -b
           # `clases-4` toma todo lo que no está en las otras, así un tema nuevo nunca se queda sin probar.
-          CLASES=AprendUITests/ClasesTests; UNA=(testClasesDeSignos testClasesDeAlgebra); DOS=(testClasesDeFracciones testClasesDeSucesiones); TRES=(testClasesDeJerarquia testClasesDeEcuaciones); YA=("${UNA[@]}" "${DOS[@]}" "${TRES[@]}")
+          CLASES=AprendUITests/ClasesTests; UNA=(testClasesDeSignos testClasesDeProporciones); DOS=(testClasesDeFracciones testClasesDeEcuaciones); TRES=(testClasesDeJerarquia testClasesDeAlgebra); YA=("${UNA[@]}" "${DOS[@]}" "${TRES[@]}")
           case '${{ matrix.parte }}' in
             recorrido) PRUEBAS=("-skip-testing:$CLASES") ;;
             clases-1) PRUEBAS=("${UNA[@]/#/-only-testing:$CLASES/}") ;;

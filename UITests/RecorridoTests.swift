@@ -179,13 +179,29 @@ final class RecorridoTests: PruebaDePantalla {
         aparece("Con 3 mesas caben 8 personas.")
         captura("15-mesas-listo")
 
-        abrir("-practicar", "-ir", "sucesiones", "2")
+        abrir("-practicar", "-ir", "sucesiones", "3")
         tocar("Subir lo que multiplica")
         captura("16-regla-casi")
         tocar("Subir lo que multiplica")
         tocar("Subir lo que se suma", veces: 4)
         tocar("Comprobar")
         aparece("Va de 3 en 3, y antes del 7 iría un 4.")
+
+        // Una regla que resta: el extra baja del cero.
+        abrir("-practicar", "-ir", "sucesiones", "5")
+        for teclas in [["Signo menos", "1"], ["Signo menos", "3"], ["0"]] {
+            teclas.forEach { tocar($0) }
+            tocar("Comprobar")
+        }
+        tocar("Seguir")
+        tocar("Subir lo que multiplica", veces: 2)
+        tocar("Subir lo que se suma")
+        tocar("Comprobar")
+        aparece("Casi. Antes del 2 iría un −1.")
+        tocar("Bajar lo que se suma", veces: 2)
+        captura("16-regla-resta")
+        tocar("Comprobar")
+        aparece("Lugar × 3 − 1. ¡Sí puede restar!")
 
         abrir("-practicar", "-ir", "algebra", "0")
         tocar("Subir el número de la caja", veces: 4)

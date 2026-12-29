@@ -137,6 +137,8 @@ struct Regla {
     let mas: Int
     func valor(_ lugar: Int) -> Int { lugar * por + mas }
     var lista: [Int] { (1...4).map(valor) }
+    /// «lugar × 3 − 1»
+    var texto: String { "lugar × \(por)" + (mas == 0 ? "" : mas > 0 ? " + \(mas)" : " − \(-mas)") }
 }
 
 /// Buscar qué número va en la caja para que la cuenta dé lo que se pide.

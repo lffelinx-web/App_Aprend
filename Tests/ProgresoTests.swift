@@ -93,7 +93,7 @@ final class ProgresoTests: XCTestCase {
 
     /// Números con signo pasó de 4 a 10 clases en la 0.6. Lo de Fracciones ya venía convertido.
     func testSignosCreceSinTocarFracciones() throws {
-        let anterior = #"{"grado":1,"temas":{"signos":{"hechas":[0,1,2,3],"aciertos":[2,2,2],"aprobado":true,"repasar":[2],"formato":3},"fracciones":{"hechas":[0,1,2,8],"aciertos":[0,0,0],"aprobado":false,"repasar":[8],"formato":3},"jerarquia":{"hechas":[0,1,2,3],"aciertos":[2,2,2],"aprobado":true,"repasar":[2],"formato":4}}}"#
+        let anterior = #"{"grado":1,"temas":{"signos":{"hechas":[0,1,2,3],"aciertos":[2,2,2],"aprobado":true,"repasar":[2],"formato":3},"fracciones":{"hechas":[0,1,2,8],"aciertos":[0,0,0],"aprobado":false,"repasar":[8],"formato":3},"jerarquia":{"hechas":[0,1,2,3],"aciertos":[2,2,2],"aprobado":true,"repasar":[2],"formato":4},"sucesiones":{"hechas":[0,1,2],"aciertos":[0,0,0],"aprobado":false,"repasar":[3],"formato":5}}}"#
         let p = try JSONDecoder().decode(Progreso.self, from: Data(anterior.utf8))
         XCTAssertEqual(p["signos"].hechas, [0, 3, 5, 9])
         XCTAssertEqual(p["signos"].repasar, [5])
@@ -102,6 +102,9 @@ final class ProgresoTests: XCTestCase {
         XCTAssertEqual(p["jerarquia"].hechas, [0, 2, 4, 7])
         XCTAssertEqual(p["jerarquia"].repasar, [4])
         XCTAssertTrue(p["jerarquia"].aprobado)
+        XCTAssertEqual(p["sucesiones"].hechas, [0, 1, 3])
+        XCTAssertEqual(p["sucesiones"].repasar, [7])
+        XCTAssertEqual(p.siguienteClase(TemaSucesiones()), 2, "sigue la clase nueva")
         XCTAssertEqual(p["fracciones"].repasar, [8])
         XCTAssertEqual(try JSONDecoder().decode(Progreso.self, from: JSONEncoder().encode(p)), p)
     }

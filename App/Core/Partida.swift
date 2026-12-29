@@ -212,7 +212,7 @@ struct Partida {
     func rango(perilla i: Int) -> ClosedRange<Int> {
         switch tipo {
         case .mesas: 1...Mesas.maximo
-        case .regla: i == 0 ? 1...9 : 0...9
+        case .regla: i == 0 ? 1...9 : -9...9
         case .recta: i == 0 ? 0...4 : 0...6
         default: 0...12
         }

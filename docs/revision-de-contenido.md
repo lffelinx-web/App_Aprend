@@ -42,7 +42,7 @@ Clases propuestas: se agregan «¿Y si cambian los dos números?» después de l
 
 Clases propuestas: 1. Charolas y sueltas · 2. Repartir también va antes · 3. ¿Qué va primero? (la regla) · 4. Dos paquetes juntos · 5. Los paréntesis mandan · 6. Empates: + y − · 7. Empates: × y ÷ · 8. Cuentas largas · 9. ¿Importa el orden? (conmutativa y asociativa) · 10. Repartir el × (distributiva)
 
-## 4. Sucesiones (de 4 a 7 clases)
+## 4. Sucesiones (de 4 a 9 clases) — hecho en la 0.8
 
 | Tipo | Qué pasa |
 |---|---|
@@ -51,7 +51,7 @@ Clases propuestas: 1. Charolas y sueltas · 2. Repartir también va antes · 3. 
 | Falta | Otras **figuras** además de las mesas, para armar la regla mirando el dibujo |
 | Va rápido | Saber si un número está en la lista: va junto con la letra n, que también es nueva |
 
-Clases propuestas: 1. ¿De cuánto en cuánto? · 2. Una tabla · 3. La primera pregunta · 4. La segunda pregunta, y por qué funciona · 5. Reglas que restan y listas que bajan · 6. La regla con n · 7. ¿Está en la lista?
+Clases propuestas: 1. ¿De cuánto en cuánto? · 2. Una tabla · 3. Del + al × (primera pregunta) · 4. Encuentra la regla (segunda pregunta, y por qué funciona) · 5. De la figura a la regla · 6. Reglas que restan · 7. Listas que bajan · 8. Una letra para el lugar · 9. ¿Está en la lista?
 
 ## 5. Del español al álgebra (de 4 a 9 clases)
 
@@ -108,9 +108,9 @@ Clases propuestas: 1. ¿Dónde está? · 2. El mapa completo, con negativos · 3
 | Números con signo | 4 | 10 |
 | Fracciones y decimales | 9 | 11 |
 | Operaciones y jerarquía | 4 | 10 |
-| Sucesiones | 4 | 7 |
+| Sucesiones | 4 | 9 |
 | Del español al álgebra | 4 | 9 |
 | Ecuaciones lineales | 4 | 8 |
 | Proporciones y porcentajes | 4 | 8 |
 | Gráficas y rectas | 4 | 9 |
-| **Total** | **37** | **72** |
+| **Total** | **37** | **74** |
