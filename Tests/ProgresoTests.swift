@@ -158,6 +158,14 @@ final class ProgresoTests: XCTestCase {
         }
     }
 
+    /// Con varias clases para escoger, nadie empieza con un «Ahora con…».
+    func testLaPracticaPrefiereEjerciciosQueSeEntiendenSolos() {
+        var p = Progreso()
+        for tema in Temario.construidos { tema.clases.indices.forEach { p.terminar($0, de: tema.id) } }
+        for _ in 0..<50 { XCTAssertFalse(Practica.retos(p).contains { $0.leccion.ejercicios[$0.ejercicio].continua }) }
+        for l in Temario.construidos.flatMap(\.clases) { XCTAssertTrue(l.ejercicios.contains { !$0.continua }, l.titulo) }
+    }
+
     func testLaPracticaIncluyeLoQueCostoTrabajo() {
         var p = Progreso()
         for tema in Temario.construidos { tema.clases.indices.forEach { p.terminar($0, de: tema.id) } }

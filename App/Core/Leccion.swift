@@ -223,6 +223,11 @@ struct Ejercicio {
     let guia: String
     let casi: String
     let bien: String
+
+    /// La instrucción da por hecho que se acaba de hacer el ejercicio anterior.
+    var continua: Bool {
+        ["Ahora", "Otra", "Otro", "Y", "También", "Estas", "Aquí", "Todo"].contains(instruccion.prefix { $0.isLetter })
+    }
 }
 
 /// Algo que Estela hizo mal. Tiene un solo error, y al encontrarlo toca arreglarlo.

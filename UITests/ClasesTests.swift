@@ -25,7 +25,7 @@ final class ClasesTests: PruebaDePantalla {
                     tocar("correcta")
                     captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)-arreglo")
                 }
-                tocar("resolver")
+                resolver()
                 captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)-listo")
                 tocar("Seguir")
             }

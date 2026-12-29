@@ -28,6 +28,14 @@ class PruebaDePantalla: XCTestCase {
         for _ in 0..<veces { boton.tap() }
     }
 
+    /// Resuelve el ejercicio. Si la Mac va muy lenta y el toque se pierde, lo intenta otra vez.
+    func resolver() {
+        for _ in 0..<3 {
+            tocar("resolver")
+            for siguiente in ["Seguir", "Otro ejercicio", "Siguiente pieza: Corrige", "Siguiente pieza: Explica"] where app.buttons[siguiente].firstMatch.exists && app.buttons[siguiente].firstMatch.isEnabled { return }
+        }
+    }
+
     func aparece(_ texto: String) {
         XCTAssertTrue(app.staticTexts[texto].firstMatch.waitForExistence(timeout: 20), "No aparece «\(texto)»")
     }
@@ -327,7 +335,7 @@ final class RecorridoTests: PruebaDePantalla {
                     if pieza != "arma" { XCTAssertTrue(app.buttons["correcta"].firstMatch.waitForExistence(timeout: 20)) }
                     captura("6\(i)-examen-\(tema)-\(pieza)-\(vez)")
                     if pieza != "arma" { tocar("correcta") }
-                    if pieza != "explica" { tocar("resolver") }
+                    if pieza != "explica" { resolver() }
                     if vez == 2 || pieza == "explica" { captura("6\(i)-examen-\(tema)-\(pieza)-\(vez)-listo") }
                     tocar(vez == 1 ? "Otro ejercicio" : siguiente)
                 }
@@ -410,7 +418,7 @@ final class RecorridoTests: PruebaDePantalla {
             aparece("Práctica \(i) de 5")
             captura("03-practica-\(i)")
             if app.staticTexts["¿En qué se equivocó Estela?"].exists || app.otherElements["¿En qué se equivocó Estela?"].exists { tocar("correcta") }
-            tocar("resolver")
+            resolver()
             tocar("Seguir")
         }
         aparece("¡Buena práctica!")
@@ -435,21 +443,21 @@ final class RecorridoTests: PruebaDePantalla {
         aparece("Todavía no, y ya sabemos por qué")
         captura("22-todavia-no")
         tocar("Intentar con otros números")
-        tocar("resolver")
+        resolver()
         tocar("Otro ejercicio")
         captura("23-arma-sin-dibujo")
-        tocar("resolver")
+        resolver()
         captura("24-arma-reparada")
         tocar("Siguiente pieza: Corrige")
         captura("25-corrige-1")
         tocar("correcta")
         captura("25-corrige-2-arreglo")
-        tocar("resolver")
+        resolver()
         tocar("Otro ejercicio")
         captura("26-corrige-3-sin-dibujo")
         tocar("correcta")
         captura("26-corrige-4-escribir")
-        tocar("resolver")
+        resolver()
         captura("26-corrige-5-reparada")
         tocar("Siguiente pieza: Explica")
         captura("27-explica")

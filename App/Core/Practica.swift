@@ -29,7 +29,11 @@ enum Practica {
         guard !clases.isEmpty else { return [] }
 
         // Primero un ejercicio de cada clase; si hay pocas clases, se da otra vuelta con uno distinto.
-        let ordenes = clases.map { $0.0.clases[$0.1].ejercicios.indices.shuffled(using: &azar) }
+        // Los que continúan al anterior («Ahora con…») se dejan para el final, porque sueltos suenan raro.
+        let ordenes = clases.map { tema, clase in
+            let ejercicios = tema.clases[clase].ejercicios, orden = ejercicios.indices.shuffled(using: &azar)
+            return orden.filter { !ejercicios[$0].continua } + orden.filter { ejercicios[$0].continua }
+        }
         var retos: [Reto] = [], vuelta = 0
         while retos.count < cuantos, ordenes.contains(where: { $0.count > vuelta }) {
             for (i, (tema, clase)) in clases.enumerated() where retos.count < cuantos && ordenes[i].count > vuelta {

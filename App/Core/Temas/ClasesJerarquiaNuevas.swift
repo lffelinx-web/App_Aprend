@@ -308,7 +308,7 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "¿Cuál vale lo mismo que 4 × (10 + 2)?", tipo: .elegir(["4 × 10 + 2", "4 + 10 × 2", "4 × 10 + 4 × 2"], correcta: 2),
                       guia: "¿A quiénes les toca el 4?", casi: "Casi. El 4 multiplica al 10 y también al 2.", bien: "40 + 8 = 48."),
-            Ejercicio(instruccion: "Resuelve ya repartida", tipo: .reducir(Reduccion("4 × 10 + 4 × 2")),
+            Ejercicio(instruccion: "Resuelve los dos paquetes", tipo: .reducir(Reduccion("4 × 10 + 4 × 2")),
                       guia: "Son dos paquetes.", casi: "Casi. Termina los dos paquetes antes de sumar.", bien: "40 + 8 = 48, igual que 4 × 12."),
             Ejercicio(instruccion: "¿Cuánto falta sumar?", tipo: .escribir([Cuenta("6 × 14 = 60 +", 24), Cuenta("5 × 13 = 50 +", 15), Cuenta("3 × 21 = 60 +", 3)]),
                       guia: "Ya está lo de las decenas. Falta lo demás.", casi: "Casi. Multiplica también las unidades.", bien: "84, 65 y 63."),

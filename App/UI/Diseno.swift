@@ -129,7 +129,7 @@ extension View {
 
     /// La barra de Inicio, Materias, Camino y Cuaderno, siempre sobre blanco.
     func barraDeSecciones() -> some View {
-        toolbarBackground(.white, for: .tabBar).toolbarBackground(.visible, for: .tabBar)
+        toolbarBackground(.white, for: .tabBar).toolbarBackground(.visible, for: .tabBar).toolbarColorScheme(.light, for: .tabBar)
     }
 
     /// Zona fija de abajo, al alcance del pulgar.

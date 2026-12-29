@@ -59,8 +59,8 @@ struct InicioView: View {
         .background(alignment: .bottomTrailing) {
             // Gis se asoma detrás del bloque azul.
             GisView(pose: .baja)
-                .frame(width: 158)
-                .frame(height: 78, alignment: .top)
+                .frame(width: 158, height: 158 * 240 / 248)
+                .frame(height: 80, alignment: .top)
                 .clipped()
                 .padding(.trailing, 62)
         }

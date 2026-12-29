@@ -93,7 +93,7 @@ struct CaminoView: View {
 
     private func centrar(_ lector: ScrollViewProxy) {
         let numero = progreso.actual(grado: progreso.grado)?.numero ?? 12
-        DispatchQueue.main.async { lector.scrollTo(numero, anchor: numero < 3 ? .bottom : .center) }
+        DispatchQueue.main.async { lector.scrollTo(Mapa.marca(numero), anchor: numero < 2 ? .bottom : .center) }
     }
 
     private func tocar(_ parada: Parada) {
@@ -116,14 +116,17 @@ private struct Mapa: View {
     let ancho: CGFloat
     let tocar: (Parada) -> Void
 
-    private static let paso = 250.0, orilla = 150.0, alto = 250.0 * 11 + 330
+    private static let paso = 250.0, orilla = 185.0, alto = 250.0 * 11 + 365
+
+    /// Con nombre propio: un número suelto se confundía con las rocas y la vista quedaba en otro tema.
+    static func marca(_ numero: Int) -> String { "marca-\(numero)" }
 
     /// Todo lo que cambia entre una roca y otra. `afuera` vale 1 si está a la derecha y −1 a la izquierda.
     private struct Lugar {
         let x: Double, y: Double, afuera: Double, actual: Bool
         /// Mitades de lo que ocupa la roca, para saber de dónde salen y a dónde llegan las flechas.
         var ancho: Double { actual ? 510 : 330 }
-        var alto: Double { actual ? 232 : 146 }
+        var alto: Double { actual ? 232 : 154 }
     }
 
     private func lugar(_ i: Int) -> Lugar {
@@ -144,7 +147,7 @@ private struct Mapa: View {
             // Marcas invisibles para poder llevar la vista a cualquier tema.
             VStack(spacing: 0) {
                 Color.clear.frame(height: k * (Self.alto - Self.orilla - Self.paso * 11.5))
-                ForEach(paradas.reversed(), id: \.numero) { Color.clear.frame(height: Self.paso * k).id($0.numero) }
+                ForEach(paradas.reversed(), id: \.numero) { Color.clear.frame(height: Self.paso * k).id(Self.marca($0.numero)) }
             }
             .accessibilityHidden(true)
             ForEach(paradas.indices, id: \.self) { i in
@@ -226,15 +229,19 @@ private struct Letrero: View {
     let corrido: Double
     let accion: () -> Void
 
-    /// Sin dejar una «y» sola al final del renglón.
-    private var nombre: String { parada.nombre.replacingOccurrences(of: " y ", with: " y\u{A0}") }
+    /// Sin dejar una «y» sola al final del renglón, a menos que el segundo quede muy largo.
+    private var nombre: String {
+        let partes = parada.nombre.components(separatedBy: " y ")
+        guard partes.count == 2, partes[1].count < 12 else { return parada.nombre }
+        return partes.joined(separator: " y\u{A0}")
+    }
 
     var body: some View {
         Button(action: accion) {
-            VStack(spacing: 6 * k) {
-                if let icono { Image(systemName: icono).font(.system(size: 32 * k, weight: .bold)) }
+            VStack(spacing: 2 * k) {
+                if let icono { Image(systemName: icono).font(.system(size: 26 * k, weight: .bold)) }
                 Text(nombre)
-                    .font(.custom("Fredoka-SemiBold", fixedSize: (estado == .abierto ? 46 : 39) * k))
+                    .font(.custom("Fredoka-SemiBold", fixedSize: (estado == .abierto ? 43 : estado == .dominado ? 40 : 37) * k))
                     .lineSpacing(-4 * k)
                     .lineLimit(2)
                     .minimumScaleFactor(0.65)
@@ -243,14 +250,14 @@ private struct Letrero: View {
                     Canvas { gc, tam in
                         var c = gc
                         c.translateBy(x: tam.width / 2, y: tam.height / 2)
-                        c.scaleBy(x: k, y: k)
+                        c.scaleBy(x: k * 0.88, y: k * 0.88)
                         Ilustracion.tema(id, Lienzo(gc: c))
                     }
-                    .frame(width: 292 * k, height: 70 * k)
+                    .frame(width: 262 * k, height: 62 * k)
                 }
             }
-            .frame(width: (estado == .abierto ? 300 : 262) * k)
-            .offset(x: corrido * k, y: -14 * k)
+            .frame(width: (estado == .abierto ? 280 : 246) * k)
+            .offset(x: corrido * k, y: (estado == .dominado ? -16 : -22) * k)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .contentShape(.rect)
         }
