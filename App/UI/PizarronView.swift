@@ -58,6 +58,9 @@ struct PizarronView: View {
         return Text(puesto ? toque.marca : " ")
             .font(.gis(30))
             .foregroundStyle(Color.tinta)
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
+            .padding(.horizontal, 5)
             .frame(width: 50, height: 50)
             .background(puesto ? (i == toque.correcto ? Color.amarillo : Color(hex: 0xFF8FAB)) : Color.white.opacity(0.001), in: .circle)
             .overlay { Circle().strokeBorder(Color.amarillo, style: StrokeStyle(lineWidth: 3, dash: [7, 5])) }
