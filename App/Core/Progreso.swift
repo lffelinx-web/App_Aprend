@@ -10,7 +10,7 @@ struct AvanceTema: Codable, Equatable {
     var repasar: Set<Int> = []
     /// 1: temas de 7 misiones. 2: temas de 4 clases con Gis. Desde el 3, sube uno cada vez que un tema crece.
     fileprivate(set) var formato = Self.formatoActual
-    fileprivate static let formatoActual = 4
+    fileprivate static let formatoActual = 5
 
     init() {}
 

@@ -30,7 +30,7 @@ Clases propuestas: 1. Abajo del cero · 2. ¿Cuál es mayor? (<, > y opuestos) �
 
 Clases propuestas: se agregan «¿Y si cambian los dos números?» después de la 2, y «Entre dos números siempre hay otro» al final.
 
-## 3. Operaciones y jerarquía (de 4 a 9 clases)
+## 3. Operaciones y jerarquía (de 4 a 10 clases) — hecho en la 0.7
 
 | Tipo | Qué pasa |
 |---|---|
@@ -40,7 +40,7 @@ Clases propuestas: se agregan «¿Y si cambian los dos números?» después de l
 | Se estrena | **20 ÷ (2 + 3) + 1**: tres operaciones, una clase antes de enseñar las cuentas largas |
 | Va rápido | El empate entre × y ÷ solo aparece en el «te toca»; antes se explicó con + y − |
 
-Clases propuestas: 1. Charolas y sueltas · 2. Repartir también va primero · 3. Dos paquetes en una cuenta · 4. Los paréntesis mandan · 5. Empates: + y − · 6. Empates: × y ÷ · 7. Cuentas largas · 8. ¿Importa el orden? (conmutativa y asociativa) · 9. Repartir el × (distributiva)
+Clases propuestas: 1. Charolas y sueltas · 2. Repartir también va antes · 3. ¿Qué va primero? (la regla) · 4. Dos paquetes juntos · 5. Los paréntesis mandan · 6. Empates: + y − · 7. Empates: × y ÷ · 8. Cuentas largas · 9. ¿Importa el orden? (conmutativa y asociativa) · 10. Repartir el × (distributiva)
 
 ## 4. Sucesiones (de 4 a 7 clases)
 
@@ -107,10 +107,10 @@ Clases propuestas: 1. ¿Dónde está? · 2. El mapa completo, con negativos · 3
 |---|---|---|
 | Números con signo | 4 | 10 |
 | Fracciones y decimales | 9 | 11 |
-| Operaciones y jerarquía | 4 | 9 |
+| Operaciones y jerarquía | 4 | 10 |
 | Sucesiones | 4 | 7 |
 | Del español al álgebra | 4 | 9 |
 | Ecuaciones lineales | 4 | 8 |
 | Proporciones y porcentajes | 4 | 8 |
 | Gráficas y rectas | 4 | 9 |
-| **Total** | **37** | **71** |
+| **Total** | **37** | **72** |

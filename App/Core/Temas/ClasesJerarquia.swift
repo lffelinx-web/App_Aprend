@@ -1,6 +1,6 @@
 import Foundation
 
-// Operaciones y jerarquía, clases 1 a 4.
+// Operaciones y jerarquía: charolas, la regla, los paréntesis y las cuentas largas. Las demás están en ClasesJerarquiaNuevas.swift.
 extension Leccion {
     static let charolasYSueltas = Leccion(
         titulo: "Charolas y sueltas",
@@ -55,7 +55,7 @@ extension Leccion {
             descripcion: "2 + 3 × 4 = 2 + 12 = 14.",
             ideas: [.init(titulo: "La multiplicación es un paquete.", detalle: "3 charolas de 4: 3 × 4"), .init(titulo: "Primero el paquete, luego las sueltas.", detalle: "2 + 3 × 4 = 14")],
             errorComun: "Sumar primero solo porque está escrito primero."),
-        sigue: "Sigue: ¿y si hay restas y divisiones?")
+        sigue: "Sigue: ¿y si hay que repartir?")
 
     static let queVaPrimero = Leccion(
         titulo: "¿Qué va primero?",
@@ -77,7 +77,7 @@ extension Leccion {
                 Frase("Después la ~resta~: te quedan 26 pesos.", [.texto("50 -", 120, 216, 66, .rosa), .texto("= 26", 171, 336, 80, en: 0.7)], ve: "50 − 24 = 26."),
             ]),
             Paso(frases: [
-                Frase("La *división* también va antes: es repartir un paquete.",
+                Frase("La *división* también va antes, como ya viste.",
                       [Trazo.texto("10 + 12 ÷ 3", 171, 120, 62).comoFijo, .subraya(172, 300, y: 140, en: 0.7), .texto("4", 238, 216, 66, .amarillo, en: 1.2)], ve: "En 10 + 12 ÷ 3, la parte 12 ÷ 3 está subrayada. Abajo dice 4."),
                 Frase("Y al final la ~suma~.", [.texto("10 +", 136, 216, 62, .rosa), .texto("= 14", 171, 336, 80, en: 0.6)], ve: "10 + 4 = 14."),
             ]),
@@ -106,8 +106,8 @@ extension Leccion {
                       guia: "Aquí hay una división.", casi: "Casi. La división va antes que la suma.", bien: "12 ÷ 3 = 4, y 10 + 4 = 14."),
             Ejercicio(instruccion: "¿Cuánto es 30 − 4 × 5?", tipo: .elegir(["130", "10", "21"], correcta: 1),
                       guia: "Primero el paquete, después la resta.", casi: "Casi. Empieza por 4 × 5.", bien: "4 × 5 = 20, y 30 − 20 = 10."),
-            Ejercicio(instruccion: "Resuelve paso a paso", tipo: .reducir(Reduccion("2 × 5 + 3 × 4")),
-                      guia: "Hay dos paquetes. Empieza por el que quieras.", casi: "Casi. Resuelve los dos × antes de sumar.", bien: "10 + 12 = 22. Los dos paquetes primero."),
+            Ejercicio(instruccion: "Tienes $20 y compras 3 lápices de $4", tipo: .elegir(["20 − 3 × 4", "20 × 3 − 4", "3 × 4 − 20"], correcta: 0),
+                      guia: "Los lápices son un paquete, y se resta de lo que tienes.", casi: "Casi. ¿De dónde se quita el dinero?", bien: "20 − 12 = 8 pesos."),
             Ejercicio(instruccion: "Escribe el resultado", tipo: .escribir([Cuenta("15 − 2 × 4 =", 7), Cuenta("8 ÷ 2 + 6 =", 10), Cuenta("3 + 10 ÷ 5 =", 5)]),
                       guia: "Busca primero × o ÷.", casi: "Casi. ¿Hiciste primero el × o el ÷?", bien: "¡Listo! Ya sabes qué va primero."),
         ],
@@ -116,7 +116,7 @@ extension Leccion {
             descripcion: "Primero × y ÷, segundo + y −. 20 − 2 × 6 = 20 − 12 = 8.",
             ideas: [.init(titulo: "Primero × y ÷.", detalle: "10 + 12 ÷ 3 = 10 + 4"), .init(titulo: "Después + y −.", detalle: "10 + 4 = 14")],
             errorComun: "Ir de izquierda a derecha sin ver los signos."),
-        sigue: "Sigue: cómo avisar que quieres sumar primero.")
+        sigue: "Sigue: ¿y si hay dos paquetes?")
 
     static let losParentesisMandan = Leccion(
         titulo: "Los paréntesis mandan",
@@ -163,8 +163,8 @@ extension Leccion {
                       guia: "¿Qué hay adentro del paréntesis?", casi: "Casi. Aquí la resta va antes, por el paréntesis.", bien: "3 × 6 = 18."),
             Ejercicio(instruccion: "6 bolsas con 2 conchas y 1 dona. ¿Cuál es?", tipo: .elegir(["2 + 1 × 6", "(2 + 1) × 6", "6 + 2 × 1"], correcta: 1),
                       guia: "Lo de cada bolsa va junto.", casi: "Casi. Hay que juntar lo de una bolsa antes de multiplicar.", bien: "3 panes por bolsa, 6 bolsas: 18."),
-            Ejercicio(instruccion: "Resuelve paso a paso", tipo: .reducir(Reduccion("20 ÷ (2 + 3) + 1")),
-                      guia: "Paréntesis, luego ÷ y al final +.", casi: "Casi. Primero el paréntesis y después la división.", bien: "20 ÷ 5 = 4, y 4 + 1 = 5."),
+            Ejercicio(instruccion: "Resuelve paso a paso", tipo: .reducir(Reduccion("10 − (3 + 4)")),
+                      guia: "Aquí la suma va antes que la resta. ¿Por qué?", casi: "Casi. Primero lo de adentro.", bien: "10 − 7 = 3."),
             Ejercicio(instruccion: "Escribe el resultado", tipo: .escribir([Cuenta("(4 + 1) × 3 =", 15), Cuenta("2 × (9 − 5) =", 8), Cuenta("(6 + 6) ÷ 4 =", 3)]),
                       guia: "Empieza siempre por el paréntesis.", casi: "Casi. Resuelve primero lo de adentro.", bien: "¡Listo! Ya decides qué va primero."),
         ],
@@ -173,21 +173,18 @@ extension Leccion {
             descripcion: "(2 + 3) × 4 = 5 × 4 = 20.",
             ideas: [.init(titulo: "Primero lo de adentro del paréntesis.", detalle: "3 × (8 − 2) = 3 × 6"), .init(titulo: "Los paréntesis cambian la cuenta.", detalle: "Con ellos 20, sin ellos 14")],
             errorComun: "Quitar los paréntesis antes de resolver lo de adentro."),
-        sigue: "Sigue: cuentas largas, un renglón a la vez.")
+        sigue: "Sigue: ¿y si nadie va primero?")
 
     static let cuentasLargas = Leccion(
         titulo: "Cuentas largas",
-        saludo: "Ya tienes la regla. Hoy la usamos en cuentas de varios pasos.",
+        saludo: "Ya tienes todas las reglas. Hoy trabajan juntas.",
         promesa: "Vas a resolver cuentas largas un paso a la vez, sin perderte.",
-        idea: "Si empatan, de izquierda a derecha.",
+        idea: "Un renglón, una operación.",
         pasos: [
             Paso(frases: [
-                Frase("Tienes 10 pesos, *gastas 4* y te regalan 3.", [Trazo.texto("10 - 4 + 3", 171, 180, 66).comoFijo], ve: "10 − 4 + 3."),
-                Frase("Aquí no hay paquetes. ¿Cuál va ~primero~?", [.flecha(128, 280, 128, 206, .rosa), .flecha(218, 280, 218, 206, .rosa, en: 0.3), .texto("¿?", 172, 330, 54, .rosa, en: 0.7)], ve: "Dos flechas señalan el signo menos y el signo más."),
-            ]),
-            Paso(frases: [
-                Frase("Cuando empatan, voy de *izquierda a derecha*.", [Trazo.texto("10 - 4 + 3", 171, 100, 66).comoFijo, .flecha(50, 140, 292, 140, en: 0.7)], ve: "10 − 4 + 3 con una flecha de izquierda a derecha."),
-                Frase("10 menos 4 son ~6~, y 6 más 3 son 9.", [.texto("6 + 3", 171, 236, 66, .rosa), .texto("9", 171, 336, 80, en: 0.8)], ve: "6 + 3, y abajo 9."),
+                Frase("Tres pasos: primero, *lo que tiene paréntesis*.", [Trazo.texto("1.º", 76, 100, 46, .amarillo), .texto("(  )", 226, 106, 66, .amarillo, en: 0.4)].fijos, ve: "Primero, los paréntesis."),
+                Frase("Luego ~los paquetes~.", [Trazo.texto("2.º", 76, 220, 46, .rosa), .texto("× ÷", 226, 226, 66, .rosa, en: 0.4)].fijos, ve: "Segundo, × y ÷."),
+                Frase("Y al final, *juntar o quitar*. Si empatan, de izquierda a derecha.", [.texto("3.º", 76, 340, 46), .texto("+ -", 226, 346, 66, en: 0.4)], ve: "Tercero, + y −."),
             ]),
             Paso(frases: [
                 Frase("Ahora una larga. Primero, *el paréntesis*.", [.texto("12 - (1 + 2) × 3", 171, 80, 44), .subraya(116, 214, y: 98, en: 0.7), .texto("12 - 3 × 3", 171, 168, 44, .amarillo, en: 1.2)], ve: "12 − (1 + 2) × 3. Abajo, 12 − 3 × 3."),
@@ -195,11 +192,16 @@ extension Leccion {
                 Frase("Y al final *la resta*.", [.texto("3", 171, 352, 66, .amarillo)], ve: "3."),
             ]),
             Paso(frases: [
-                Frase("¿Qué va primero en *12 ÷ 3 × 2*? Toca el lugar del signo.",
-                      [.texto("12", 54, 200, 68), .texto("÷", 118, 200, 68), .texto("3", 172, 200, 68), .texto("×", 230, 200, 68), .texto("2", 288, 200, 68)], ve: "12 ÷ 3 × 2, con un lugar para tocar debajo de cada signo."),
+                Frase("Otra: *el paréntesis* da 5.", [.texto("2 × (4 + 1) - 6 ÷ 3", 171, 70, 36), .texto("2 × 5 - 6 ÷ 3", 171, 150, 42, .amarillo, en: 0.7)], ve: "2 × (4 + 1) − 6 ÷ 3. Abajo, 2 × 5 − 6 ÷ 3."),
+                Frase("Hay ~dos paquetes~: 10 y 2.", [.texto("10 - 2", 171, 236, 48, .rosa)], ve: "10 − 2."),
+                Frase("Y al final *la resta*.", [.texto("8", 171, 340, 72, .amarillo)], ve: "8."),
+            ]),
+            Paso(frases: [
+                Frase("¿Qué va primero en *8 + 2 × (5 − 1)*? Toca su lugar.",
+                      [.texto("8", 28, 200, 50), .texto("+", 72, 200, 50), .texto("2", 114, 200, 50), .texto("×", 156, 200, 50), .texto("(", 192, 200, 54), .texto("5", 220, 200, 50), .texto("-", 260, 200, 50), .texto("1", 292, 200, 50), .texto(")", 318, 200, 54)], ve: "8 + 2 × (5 − 1), con un lugar para tocar debajo de cada signo."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(118, 262), (230, 262)], correcto: 0, marca: "1.º",
-                              bien: "¡Eso! Empatan, así que va el de la izquierda: 4 por 2, 8.", casi: "Casi. × y ÷ empatan: va el que está más a la izquierda.")),
+                 toque: .init(lugares: [(72, 262), (156, 262), (260, 262)], correcto: 2, marca: "1.º",
+                              bien: "¡Eso! 5 menos 1 son 4; luego 2 por 4, 8; y 8 más 8, 16.", casi: "Casi. Primero busca si hay un paréntesis.")),
             Paso(voz: .vale, frases: [
                 Frase("Yo escribo un renglón por cada paso. Así no me pierdo.", [.texto("2 × 5 + 3 × 4", 171, 110, 46), .texto("10 + 3 × 4", 171, 190, 46, en: 0.7), .texto("10 + 12", 171, 270, 46, en: 1.4), .texto("22", 171, 350, 52, .amarillo, en: 2.1)], ve: "Cuatro renglones: 2 × 5 + 3 × 4, 10 + 3 × 4, 10 + 12 y 22."),
             ], cara: .sorpresa, pose: .baja, boton: "¡Buena idea!", valeSonrie: true),
@@ -209,8 +211,8 @@ extension Leccion {
             ], cara: .risa, pose: .arriba, boton: "¡A practicar!"),
         ],
         ejercicios: [
-            Ejercicio(instruccion: "Toca los signos en orden", tipo: .reducir(Reduccion("10 − 4 + 3")),
-                      guia: "Los dos signos empatan. ¿Cuál va primero?", casi: "Casi. Si empatan, de izquierda a derecha.", bien: "6 + 3 = 9."),
+            Ejercicio(instruccion: "Toca los signos en orden", tipo: .reducir(Reduccion("8 + 2 × (5 − 1)")),
+                      guia: "Paréntesis, paquete y al final la suma.", casi: "Casi. ¿Hay algún paréntesis?", bien: "8 + 8 = 16."),
             Ejercicio(instruccion: "¿En qué se equivocó Vale?", tipo: .corregir(Correccion(
                 dice: "Hice 2 + 3 × 4 y me salió 20.", dibujo: ("jerarquia", TemaJerarquia.v(2, 3, 4, TemaJerarquia.juntas)), error: "Sumó antes de multiplicar", otras: ["Se le olvidó sumar", "Multiplicó mal"],
                 arregla: "Ahora arréglalo: 2 + 3 × 4", .reducir(Reduccion("2 + 3 × 4")), guia: "¡Eso fue! Toca los signos en el orden correcto.")),
@@ -219,13 +221,13 @@ extension Leccion {
                       guia: "Paréntesis, luego × y al final −.", casi: "Casi. Busca primero el paréntesis; luego, el ×.", bien: "12 − 9 = 3. Tres renglones, sin perderte."),
             Ejercicio(instruccion: "Pagas 2 tacos de 15 con 50. ¿Qué te sobra?", tipo: .elegir(["50 − 2 × 15", "(50 − 2) × 15", "50 × 2 − 15"], correcta: 0),
                       guia: "Los tacos son un paquete: 2 de 15.", casi: "Casi. A los 50 les quitas lo que cuestan los 2 tacos.", bien: "50 − 30 = 20 pesos de cambio."),
-            Ejercicio(instruccion: "Escribe el resultado", tipo: .escribir([Cuenta("12 ÷ 3 × 2 =", 8), Cuenta("9 − 5 + 1 =", 5), Cuenta("20 − (3 + 2) × 2 =", 10)]),
-                      guia: "Un paso a la vez. Usa papel si quieres.", casi: "Casi. Revisa el orden: ( ), × ÷, + −.", bien: "¡Listo! Ya puedes con el examen."),
+            Ejercicio(instruccion: "Escribe el resultado", tipo: .escribir([Cuenta("20 − (3 + 2) × 2 =", 10), Cuenta("2 × (4 + 1) − 3 =", 7), Cuenta("18 ÷ (1 + 2) + 4 =", 10)]),
+                      guia: "Un paso a la vez. Usa papel si quieres.", casi: "Casi. Revisa el orden: ( ), × ÷, + −.", bien: "¡Listo! Ninguna cuenta se te va a hacer larga."),
         ],
         apunte: Apunte(
             trazos: [.texto("(  )", 62, 60, 48, .amarillo), .flecha(104, 46, 126, 46), .texto("× ÷", 174, 60, 48, .amarillo), .flecha(220, 46, 242, 46), .texto("+ -", 286, 60, 48, .amarillo), .texto("si empatan", 98, 118, 30), .flecha(178, 108, 300, 108, .rosa)],
             descripcion: "Primero paréntesis, luego × y ÷, al final + y −. Si empatan, de izquierda a derecha.",
-            ideas: [.init(titulo: "Si empatan, de izquierda a derecha.", detalle: "10 − 4 + 3 = 6 + 3 = 9"), .init(titulo: "Un renglón, una operación.", detalle: "Así es fácil encontrar un error")],
-            errorComun: "Sumar antes de restar: 10 − 4 + 3 no es 3."),
-        sigue: "Ya viste todo el tema. ¡Te espera el examen!")
+            ideas: [.init(titulo: "Un renglón, una operación.", detalle: "Así es fácil encontrar un error"), .init(titulo: "Siempre en este orden.", detalle: "( ), luego × ÷, al final + −")],
+            errorComun: "Hacer dos operaciones en el mismo renglón."),
+        sigue: "Sigue: ¿importa el orden de los números?")
 }
