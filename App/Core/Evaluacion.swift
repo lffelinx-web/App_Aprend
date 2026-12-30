@@ -104,13 +104,17 @@ struct Baraja {
         let todos = evaluacion.lugares[lugar].variantes.shuffled().map { $0() }
         let p = todos.min { peso($0, lugar) < peso($1, lugar) }!
         usados["clase \(p.clase)", default: 0] += 1
+        usados[enSuParte(p, lugar), default: 0] += 1
         if !p.contexto.isEmpty { usados[p.contexto, default: 0] += 1 }
         anteriores[lugar] = p.tipo
         return p
     }
 
+    /// Dos preguntas de la misma parte no deben tratar la misma idea: una daría la respuesta de la otra.
+    private func enSuParte(_ p: Planteo, _ lugar: Int) -> String { "\(evaluacion.lugares[lugar].parte) \(p.clase)" }
+
     private func peso(_ p: Planteo, _ lugar: Int) -> Int {
-        (p.tipo == anteriores[lugar] ? 100 : 0) + (usados["clase \(p.clase)"] ?? 0) + (p.contexto.isEmpty ? 0 : usados[p.contexto] ?? 0)
+        (p.tipo == anteriores[lugar] ? 1000 : 0) + (usados["clase \(p.clase)"] ?? 0) + 10 * (usados[enSuParte(p, lugar)] ?? 0) + (p.contexto.isEmpty ? 0 : usados[p.contexto] ?? 0)
     }
 }
 

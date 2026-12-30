@@ -119,6 +119,8 @@ final class ExamenTests: XCTestCase {
                 XCTAssertLessThanOrEqual(Dictionary(grouping: planteos, by: \.clase).values.map(\.count).max()!, 2, "dos preguntas por clase, a lo más")
                 let contextos = planteos.map(\.contexto).filter { !$0.isEmpty }
                 XCTAssertLessThanOrEqual(Dictionary(grouping: contextos) { $0 }.values.map(\.count).max() ?? 0, 2, "\(contextos)")
+                let ayudas = planteos.filter { $0.contexto.isEmpty && $0.ejercicio.instruccion != "Resuelve" }.map(\.clase)
+                XCTAssertEqual(ayudas.count, Set(ayudas).count, "\(tema.nombre): las dos preguntas de Estela tratan la misma idea")
                 // Lo que se falla vuelve de otra forma, si la hay.
                 for (i, l) in e.lugares.enumerated() where l.variantes.count > 1 { let a = baraja.sacar(i).tipo; XCTAssertNotEqual(baraja.sacar(i).tipo, a) }
             }

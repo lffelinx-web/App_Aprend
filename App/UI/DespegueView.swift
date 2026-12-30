@@ -104,6 +104,7 @@ struct DespegueView: View {
         }
         var mazo = baraja ?? Baraja(evaluacion)
         planteo = mazo.sacar(actual)
+        if Pruebas.conDibujo { for _ in 0..<200 where planteo?.muestra == nil { planteo = mazo.sacar(actual) } }
         baraja = mazo
         lugar = actual
         partida = planteo.map { Partida($0.ejercicio) }
@@ -200,7 +201,7 @@ struct DespegueView: View {
                         if let solucion = r.solucion { TarjetaRespuesta(quien: r.bien ? "Tú contestaste" : "La respuesta era", texto: solucion, bien: true) }
                         Text("¿Por qué?").font(.titulo(21)).padding(.top, 6).accessibilityAddTraits(.isHeader)
                         Text(p.porque.pegado).accessibilityLabel(p.porque).font(.texto(17)).fixedSize(horizontal: false, vertical: true)
-                        if let m = p.muestra { Escena(tema: tema, valores: m).clipShape(.rect(cornerRadius: 18)).padding(.top, 4) }
+                        if let m = p.muestra { Escena(tema: tema, valores: m).accessibilityIdentifier("dibujo-del-porque").clipShape(.rect(cornerRadius: 18)).padding(.top, 4) }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(20)

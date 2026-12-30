@@ -492,4 +492,31 @@ final class RecorridoTests: PruebaDePantalla {
         app.navigationBars.buttons.firstMatch.tap()
         aparece("1 de 12 temas dominados · 10 clases")
     }
+
+    /// El dibujo de las clases no sale al contestar, pero sí en el porqué.
+    func testExamenDibujaElPorque() {
+        abrir("-clases-signos", "-con-dibujo")
+        tocar("Continuar")
+        tocar("Empezar")
+        var vistos = 0
+        for i in 1...6 {
+            XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Pregunta \(i) de 10'")).firstMatch.waitForExistence(timeout: 20))
+            XCTAssertFalse(app.images["dibujo-del-porque"].exists)
+            if app.buttons["razon-correcta"].exists {
+                tocar("razon-correcta")
+                tocar("correcta")
+                tocar("Comprobar")
+            } else {
+                if app.buttons["correcta"].exists, app.staticTexts["¿En qué se equivocó Estela?"].exists { tocar("correcta") }
+                resolver()
+            }
+            aparece("¡Luz encendida!")
+            if app.images["dibujo-del-porque"].exists {
+                vistos += 1
+                captura("25-examen-dibujo-\(vistos)")
+            }
+            tocar("Siguiente pregunta")
+        }
+        XCTAssertGreaterThan(vistos, 0)
+    }
 }

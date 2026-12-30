@@ -17,10 +17,13 @@ enum Pruebas {
     static let quietas = activas && !ProcessInfo.processInfo.arguments.contains("-con-pizarron")
     /// «-practicar» entra directo a los ejercicios de la clase.
     static let practicar = activas && ProcessInfo.processInfo.arguments.contains("-practicar")
+    /// Solo salen preguntas del examen que terminan con un dibujo, si las hay.
+    static let conDibujo = activas && ProcessInfo.processInfo.arguments.contains("-con-dibujo")
     #else
     static let activas = false
     static let quietas = false
     static let practicar = false
+    static let conDibujo = false
     #endif
 }
 
