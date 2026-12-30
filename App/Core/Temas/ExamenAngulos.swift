@@ -206,7 +206,7 @@ private extension Lamina {
     }
 
     static func bisectriz(_ m: Int) -> Lamina {
-        let v = Lugar(120, 134), g = Double(m), giro = g > 60 ? 90 - g : 0, r = g < 22 ? 130.0 : 88
+        let v = Lugar(150, 134), g = Double(m), giro = g > 60 ? 90 - g : 0, r = g < 22 ? 130.0 : 88
         return Lamina(juntar(Trazo.angulo(v, 128, 2 * g, giro: giro), [.seg(v, v.a(130, giro + g), .amarillo), .grados("\(m)°", v, r, giro + g / 2, .rosa, 22), .grados("\(m)°", v, r, giro + g * 1.5, .rosa, 22)]),
                       ve: "Un ángulo partido en dos partes de \(m) grados.")
     }
