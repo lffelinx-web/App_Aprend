@@ -12,6 +12,10 @@ settings:
     CURRENT_PROJECT_VERSION: '1'
     CODE_SIGN_STYLE: Automatic
     ENABLE_USER_SCRIPT_SANDBOXING: YES
+  configs:
+    Release:
+      # Archivo por archivo usa todos los núcleos; todo junto tardaba más de 14 minutos en uno solo.
+      SWIFT_COMPILATION_MODE: singlefile
 targets:
   Aprend:
     type: application
