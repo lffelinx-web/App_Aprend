@@ -201,6 +201,7 @@ struct DespegueView: View {
                         if let solucion = r.solucion { TarjetaRespuesta(quien: r.bien ? "Tú contestaste" : "La respuesta era", texto: solucion, bien: true) }
                         Text("¿Por qué?").font(.titulo(21)).padding(.top, 6).accessibilityAddTraits(.isHeader)
                         Escrito(texto: p.porque, tam: 19, letra: .texto(17))
+                        if let l = p.explica { PizarronView(trazos: l.trazos, descripcion: l.ve, ancho: Lamina.ancho, alto: Lamina.alto, animado: false).padding(.top, 4) }
                         if let m = p.muestra { Escena(tema: tema, valores: m).accessibilityIdentifier("dibujo-del-porque").clipShape(.rect(cornerRadius: 18)).padding(.top, 4) }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -250,6 +251,7 @@ struct DespegueView: View {
             tarjeta {
                 if !p.situacion.isEmpty { Escrito(texto: p.situacion, tam: 19, letra: .texto(17)) }
                 Escrito(texto: p.ejercicio.instruccion, tam: 19, letra: .fuerte())
+                if case let .mira(l, _) = p.ejercicio.tipo { PizarronView(trazos: l.trazos, descripcion: l.ve, ancho: Lamina.ancho, alto: Lamina.alto, animado: false).frame(maxWidth: 260).frame(maxWidth: .infinity).padding(.top, 4) }
             }
         }
     }

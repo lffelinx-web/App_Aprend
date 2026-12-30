@@ -3,10 +3,10 @@ import XCTest
 
 /// El examen de 10 preguntas: que cubra el tema, que tenga solución y que no use el material de las clases.
 final class ExamenTests: XCTestCase {
-    private var examenes: [(tema: any Tema, evaluacion: Evaluacion)] { Temario.construidos.map { ($0, $0.evaluacion) } }
+    private var examenes: [(tema: any Tema, evaluacion: Evaluacion)] { (Temario.construidos + Temario.enObra).map { ($0, $0.evaluacion) } }
 
     /// Palabras de los dibujos con los que se enseña. En el examen ya no ayudan a contestar.
-    private let material = ["globo", "pesa ", "pesas", "elevador", "piso", "jarra", "charola", "concha", "mesa", "ficha", "caja", "balanza", "Gis"]
+    private let material = ["globo", "pesa ", "pesas", "elevador", "piso", "jarra", "charola", "concha", "mesa", "ficha", "caja", "balanza", "acordeón", "abanico", "Gis"]
 
     private func cabe(_ t: String, _ maximo: Int, _ que: String, linea: UInt = #line) {
         XCTAssertTrue((1...maximo).contains(t.count), "\(que): \(t.count) de \(maximo) letras → «\(t)»", line: linea)
@@ -18,9 +18,10 @@ final class ExamenTests: XCTestCase {
             for p in Parte.allCases { XCTAssertEqual(e.lugares.filter { $0.parte == p }.count, Evaluacion.orden.filter { $0 == p }.count, "\(tema.nombre): \(p.nombre)") }
             XCTAssertEqual(e.cola().sorted(), Array(0..<Evaluacion.cuantas))
             XCTAssertEqual(e.cola().map { e.lugares[$0].parte }, Evaluacion.orden)
-            // Todas las clases, menos la que da la bienvenida al tema, tienen su pregunta.
+            // Todas las clases tienen su pregunta, menos la bienvenida y las que se usan en las demás.
+            XCTAssertLessThanOrEqual(e.sinPregunta.count, 2, tema.nombre)
             let clases = Set(e.lugares.flatMap(\.variantes).map { $0().clase })
-            XCTAssertEqual(clases.union([0]), Set(tema.clases.indices), "\(tema.nombre): hay clases sin pregunta")
+            XCTAssertEqual(clases.union(e.sinPregunta), Set(tema.clases.indices), "\(tema.nombre): hay clases sin pregunta")
             for l in e.lugares where l.parte != .resuelve { XCTAssertGreaterThanOrEqual(l.variantes.count, 3, "\(tema.nombre): cada situación necesita varias versiones") }
             let razones = e.lugares.flatMap(\.variantes).compactMap { v -> Bool? in if case let .razon(r) = v().ejercicio.tipo { r.cierto } else { nil } }
             XCTAssertLessThanOrEqual(abs(razones.filter { $0 }.count * 2 - razones.count), 2, "\(tema.nombre): Estela acierta más o menos la mitad de las veces")
@@ -45,7 +46,14 @@ final class ExamenTests: XCTestCase {
         for (cuenta, valor) in igualdades(p.porque) { XCTAssertEqual(evaluar(cuenta), valor, accuracy: 1e-9, "\(cuenta) en «\(p.porque)»") }
 
         var partida = Partida(p.ejercicio), textos = [p.ejercicio.instruccion, p.situacion]
-        switch p.ejercicio.tipo {
+        var tipo = p.ejercicio.tipo
+        if case let .mira(l, t) = tipo {
+            // Solo donde el dibujo es lo que se pregunta.
+            XCTAssertEqual(tema.id, "angulos")
+            XCTAssertFalse(l.ve.isEmpty)
+            tipo = t
+        }
+        switch tipo {
         case let .corregir(c):
             textos += [c.dice] + c.opciones
             cabe(c.dice, 60, "lo que dice Estela")
@@ -124,7 +132,7 @@ final class ExamenTests: XCTestCase {
             for _ in 0..<120 {
                 var baraja = Baraja(e)
                 let cola = e.cola(), planteos = cola.map { baraja.sacar($0) }
-                XCTAssertEqual(Set(planteos.map(\.clase)).union([0]), Set(tema.clases.indices), "\(tema.nombre): faltó una clase")
+                XCTAssertEqual(Set(planteos.map(\.clase)).union(e.sinPregunta), Set(tema.clases.indices), "\(tema.nombre): faltó una clase")
                 XCTAssertLessThanOrEqual(Dictionary(grouping: planteos, by: \.clase).values.map(\.count).max()!, 2, "dos preguntas por clase, a lo más")
                 let contextos = planteos.map(\.contexto).filter { !$0.isEmpty }
                 XCTAssertLessThanOrEqual(Dictionary(grouping: contextos) { $0 }.values.map(\.count).max() ?? 0, 2, "\(contextos)")
@@ -181,6 +189,9 @@ final class ExamenTests: XCTestCase {
             "proporciones parte mal": { n in [entre(n[1], n[0])] },
             "proporciones sumo": { n in [n[1] * (n[2] / n[0]), n[1] - n[2] + n[0]] },
             "algebra pegar": { n in [n[0] + n[1]] },
+            "angulos copia": { n in [2 * n[0], n[0] * n[0]] },
+            "angulos dos copias": { n in [n[0] / 2, 3 * n[0]] },
+            "angulos doble": { n in [n[0] / 2, n[0] + 1] },
             "signos signo": { n in [n[0] + n[1], abs(n[1] - n[0])] },
         ]
         var vistas: Set<String> = []

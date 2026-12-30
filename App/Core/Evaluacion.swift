@@ -5,7 +5,7 @@ enum Parte: Int, CaseIterable, Codable, Identifiable {
     case resuelve, usalo, ayuda
     var id: Int { rawValue }
     var nombre: String { ["Resuelve", "Úsalo", "Ayuda a Estela"][rawValue] }
-    var detalle: String { ["Cuentas, sin dibujos", "Situaciones reales", "¿En qué falló? ¿Tiene razón?"][rawValue] }
+    var detalle: String { ["Preguntas cortas, sin ayudas", "Situaciones reales", "¿En qué falló? ¿Tiene razón?"][rawValue] }
 }
 
 /// Algo que afirma Estela. A veces tiene razón: hay que pensarlo.
@@ -36,6 +36,15 @@ struct Planteo {
     let clase: Int
     /// Valores con los que el experimento del tema muestra la respuesta.
     var muestra: Valores?
+    /// O un dibujo de pizarrón que la explica.
+    var explica: Lamina?
+
+    /// El mismo planteo, con un dibujo en el porqué.
+    func con(_ l: Lamina) -> Planteo {
+        var p = self
+        p.explica = l
+        return p
+    }
 
     /// Una respuesta que se escribe, con lo que va después: «−35 metros».
     static func escribe(_ tipo: String, de contexto: String = "", _ situacion: String, _ pregunta: String, _ cuenta: Cuenta, porque: String, clase: Int, muestra: Valores? = nil) -> Planteo {
@@ -84,6 +93,8 @@ struct Evaluacion {
     /// Termina la frase «Ya dominas X: …».
     let logro: String
     let lugares: [Lugar]
+    /// Clases sin pregunta propia: la bienvenida, y las que se usan para entender las demás preguntas.
+    var sinPregunta: Set<Int> = [0]
 
     /// El orden en que se preguntan los lugares en un intento.
     func cola() -> [Int] {

@@ -12,14 +12,10 @@ struct Parada {
 enum Temario {
     /// Para publicar un tema nuevo basta con agregarlo aquí; se une al camino por su nombre.
     static let construidos: [any Tema] = [TemaSignos(), TemaFracciones(), TemaJerarquia(), TemaSucesiones(), TemaAlgebra(),
-                                          TemaEcuaciones(), TemaProporciones(), TemaGraficas()]
+                                          TemaEcuaciones(), TemaProporciones(), TemaGraficas(), TemaAngulos()]
 
-    /// Temas a medio hacer. Solo se abren desde las pruebas («-ir angulos 0»): no salen en el camino ni en lo que se publica.
-    #if DEBUG
-    static let enObra: [any Tema] = [TemaAngulos()]
-    #else
+    /// Temas a medio hacer. Solo se abren desde las pruebas («-ir x 0»): no salen en el camino. No debe quedar ninguno al publicar.
     static let enObra: [any Tema] = []
-    #endif
 
     private static let nombres = [
         ["Números con signo", "Fracciones y decimales", "Operaciones y jerarquía", "Sucesiones", "Del español al álgebra", "Ecuaciones lineales",

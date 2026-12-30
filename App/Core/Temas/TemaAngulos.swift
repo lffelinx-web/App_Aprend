@@ -22,8 +22,6 @@ struct TemaAngulos: Tema {
     let clases: [Leccion] = [Leccion.queEsUnAngulo, Leccion.cuantosGrados, Leccion.elTransportador, Leccion.puntosYNombres,
                              Leccion.losQueSeCompletan, Leccion.rectasQueSeCruzan, Leccion.elCompas, Leccion.laMitadJusta, Leccion.partirUnAngulo,
                              Leccion.copiarUnAngulo, Leccion.elCaminoMasCorto, Leccion.rectasQueNoSeTocan]
-    /// Falta: se escribe cuando estén todas las clases.
-    var evaluacion: Evaluacion { Evaluacion(logro: "mides ángulos y haces trazos con regla y compás.", lugares: []) }
     let misionesDeCadaClase: [Set<Int>] = []
     let claseDeCadaRepaso: [Int] = []
 }

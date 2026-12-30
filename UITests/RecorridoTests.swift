@@ -341,7 +341,7 @@ final class RecorridoTests: PruebaDePantalla {
 
     /// El examen de los demás temas, de principio a fin.
     func testExamenDeCadaTema() {
-        for (n, tema) in ["fracciones", "jerarquia", "sucesiones", "algebra", "ecuaciones", "proporciones", "graficas"].enumerated() {
+        for (n, tema) in ["fracciones", "jerarquia", "sucesiones", "algebra", "ecuaciones", "proporciones", "graficas", "angulos"].enumerated() {
             abrir("-examen", tema)
             tocar("Empezar")
             for i in 1...10 {

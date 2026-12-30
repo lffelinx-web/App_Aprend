@@ -89,6 +89,9 @@ struct Ilustracion: View {
             l.linea("M-58-32V30H62", .tinta, 4.5, redonda: true)
             l.linea("M-50 22L48-26", .rosa, 5, redonda: true)
             for (x, y) in [(-26.0, 10.0), (0, -2.5), (26, -15)] { l.elipse(x, y, 7, 7, .rosa) }
+        case "angulos":
+            EscenaAngulos.acordeon(l, -84, 19, 66, 34)
+            l.texto("34°", 52, 0, 38)
         default: break
         }
     }

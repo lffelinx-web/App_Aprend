@@ -4,8 +4,8 @@ import SwiftUI
 enum EscenaAngulos {
     static func dibujar(_ l: Lienzo, _ v: Valores, _ vista: Vista, _ grados: Double) {
         l.rect(0, 0, 600, 400, Color(hex: 0xE3F0FF))
-        let lado = 110 + 45 * Double(v[.largo]!)
-        acordeon(l, 300, 300, lado, grados)
+        let lado = 90 + 38 * Double(v[.largo]!)
+        acordeon(l, 300, 322, lado, grados)
         if vista == .completa { l.texto("\(v[.abertura]!)°", 300, 46, 52) }
     }
 
