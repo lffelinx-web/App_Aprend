@@ -268,28 +268,108 @@ extension Leccion {
             descripcion: "3 × 4 = 4 × 3. En cambio, 5 − 2 no es 2 − 5.",
             ideas: [.init(titulo: "Al sumar o multiplicar, da igual el orden.", detalle: "Se llama conmutativa"), .init(titulo: "También puedes elegir cuáles juntar.", detalle: "Asociativa: 17 + (8 + 2) = 27")],
             errorComun: "Voltear una resta o una división."),
-        sigue: "Sigue: cómo repartir una multiplicación.")
+        sigue: "Sigue: multiplicar números grandes de memoria.")
+
+    static let porPartes = Leccion(
+        titulo: "Multiplicar por partes",
+        saludo: "Hoy vas a multiplicar números grandes sin escribir.",
+        promesa: "Vas a cambiar una multiplicación difícil por dos fáciles.",
+        idea: "Parte, multiplica cada parte y junta.",
+        pasos: [
+            Paso(frases: [
+                Frase("Hay 6 charolas con *14 conchas* cada una.", rejilla(6, 14, x: 31, y: 60, paso: 21.5).fijos, ve: "Seis renglones de 14 conchas."),
+                Frase("¿Cuántas son? La cuenta es ~6 × 14~.", [.texto("6 × 14 = ¿?", 171, 268, 60, .rosa)], ve: "6 × 14 = ¿?"),
+                Frase("Casi nadie se sabe la tabla del 14. ¡Y no hace falta!", [.texto("¿la tabla del 14?", 171, 356, 34)], ve: "¿La tabla del 14?"),
+            ]),
+            Paso(frases: [
+                Frase("El truco es partir el 14 en *10* y ~4~.", juntar(dosMontones(y: 60), [.texto("10", 121, 226, 46, .amarillo, en: 1), .texto("4", 286, 226, 46, .rosa, en: 1)]).fijos, ve: "Las mismas conchas en dos montones: 10 y 4 en cada renglón."),
+                Frase("¿Por qué en 10? Porque por 10 es fácil: *agregas un 0*.", [.texto("6 × 10 = 60", 171, 326, 56, .amarillo)], ve: "6 × 10 = 60."),
+            ]),
+            Paso(frases: [
+                Frase("Cuento las amarillas: *6 por 10, 60*.", juntar(dosMontones(y: 50), [.texto("6 × 10", 121, 214, 38, .amarillo, en: 0.8), .texto("60", 121, 266, 54, .amarillo, en: 1.1)]).fijos, ve: "Debajo de las amarillas, 6 × 10 = 60."),
+                Frase("Cuento las rosas: ~6 por 4, 24~.", [Trazo.texto("6 × 4", 286, 214, 38, .rosa), .texto("24", 286, 266, 54, .rosa, en: 0.4)].fijos, ve: "Debajo de las rosas, 6 × 4 = 24."),
+                Frase("Las junto: 60 más 24 son *84 conchas*.", [.texto("60 + 24 = 84", 171, 360, 54, .amarillo)], ve: "60 + 24 = 84."),
+            ]),
+            Paso(frases: [
+                Frase("¿Por qué sale bien? Son *las mismas conchas*.", juntar(rejilla(2, 14, x: 31, y: 60, paso: 21.5), [.texto("14", 171, 140, 46, .amarillo, en: 0.5)]).fijos, ve: "Dos renglones de 14 conchas."),
+                Frase("Solo las conté en dos montones. ~Ninguna se quedó fuera~.", juntar(dosMontones(filas: 2, y: 220), [.texto("10 y 4", 171, 300, 46, .rosa, en: 0.6)]), ve: "Los mismos renglones, partidos en 10 y 4."),
+            ]),
+            Paso(frases: [
+                Frase("¿Y para qué sirve? Compras *5 boletos de 23 pesos*.", [Trazo.texto("5 × 23", 171, 100, 64)].fijos, ve: "5 × 23."),
+                Frase("Parto el 23 en *20* y ~3~.", [Trazo.texto("20", 110, 210, 60, .amarillo), .texto("y", 171, 210, 46, en: 0.2), .texto("3", 228, 210, 60, .rosa, en: 0.4)], ve: "20 y 3."),
+            ]),
+            Paso(frases: [
+                Frase("5 por 2 son 10, y agrego un 0: *5 por 20, 100*.", [Trazo.texto("5 × 23", 171, 74, 52), .texto("5 × 20 = 100", 171, 160, 50, .amarillo, en: 0.4)].fijos, ve: "5 × 20 = 100."),
+                Frase("~5 por 3 son 15~.", [Trazo.texto("5 × 3 = 15", 171, 232, 50, .rosa)].fijos, ve: "5 × 3 = 15."),
+                Frase("100 más 15: *115 pesos*. ¡Sin escribir nada!", [.texto("100 + 15 = 115", 171, 346, 46, .amarillo)], ve: "100 + 15 = 115."),
+            ], cara: .risa, pose: .arriba),
+            Paso(frases: [
+                Frase("Vas a hacer 7 × 12. ¿Cómo partes *el 12*? Tócalo.", juntar([.texto("7 × 12", 171, 80, 56, .amarillo)], respuestas(["10 + 2", "1 + 2", "10 + 20"], tam: 48)), ve: "7 × 12. Abajo, 10 + 2, 1 + 2 y 10 + 20."),
+            ], cara: .anima, pose: .baja,
+                 toque: .init(lugares: [(270, 162), (270, 246), (270, 330)], correcto: 0, marca: "sí",
+                              bien: "¡Eso! 7 por 10 son 70, y 7 por 2 son 14: 84.", casi: "Casi. Las dos partes juntas tienen que dar 12.")),
+            Paso(voz: .estela, frases: [
+                Frase("¿Y si parto el 14 en 7 y 7? ¿También sale?", [.texto("14 = 7 + 7", 171, 170, 60), .texto("¿?", 171, 290, 84, .rosa, en: 0.6)], ve: "14 = 7 + 7 y un signo de interrogación."),
+            ], cara: .piensa, pose: .barbilla, boton: "Buena pregunta"),
+            Paso(frases: [
+                Frase("¡Sale! 6 por 7 son 42, *y otra vez 42*.", [Trazo.texto("6 × 7 = 42", 171, 90, 52), .texto("6 × 7 = 42", 171, 160, 52, .amarillo, en: 0.5)].fijos, ve: "6 × 7 = 42, dos veces."),
+                Frase("42 y 42 son ~84~. Es lo mismo que antes.", [.texto("42 + 42 = 84", 171, 256, 54, .rosa)], ve: "42 + 42 = 84."),
+                Frase("Pártelo como quieras. *Con 10 casi siempre es más fácil*.", [.texto("60 + 24 = 84", 171, 356, 54, .amarillo)], ve: "60 + 24 = 84."),
+            ], boton: "¡A practicar!"),
+        ],
+        ejercicios: [
+            Ejercicio(instruccion: "Parte cada número", tipo: .escribir([Cuenta("13 = 10 +", 3), Cuenta("17 = 10 +", 7), Cuenta("26 = 20 +", 6)]),
+                      guia: "Ya está lo grande. ¿Cuánto falta para llegar?", casi: "Casi. Las dos partes juntas tienen que dar el número.", bien: "10 y 3, 10 y 7, 20 y 6."),
+            Ejercicio(instruccion: "Haz 4 × 13 por partes", tipo: .escribir([Cuenta("4 × 10 =", 40), Cuenta("4 × 3 =", 12), Cuenta("40 + 12 =", 52)]),
+                      guia: "13 es 10 y 3. Multiplica cada parte y junta.", casi: "Casi. Ve una parte a la vez.", bien: "4 × 13 = 52, en tres cuentas fáciles."),
+            Ejercicio(instruccion: "¿Cuál es igual a 5 × 16?", tipo: .elegir(["50 + 6", "50 + 30", "10 + 6"], correcta: 1),
+                      guia: "16 es 10 y 6. El 5 va con las dos partes.", casi: "Casi. 5 × 10 son 50, y también falta 5 × 6.", bien: "5 × 10 son 50 y 5 × 6 son 30: 80."),
+            Ejercicio(instruccion: "¿Cuánto falta sumar?", tipo: .escribir([Cuenta("7 × 15 = 70 +", 35), Cuenta("5 × 13 = 50 +", 15), Cuenta("3 × 21 = 60 +", 3)]),
+                      guia: "Ya está la parte grande. Multiplica la chica.", casi: "Casi. La parte chica también se multiplica.", bien: "105, 65 y 63."),
+            Ejercicio(instruccion: "Hazlas de memoria", tipo: .escribir([Cuenta("7 × 12 =", 84), Cuenta("4 × 15 =", 60), Cuenta("8 × 11 =", 88)]),
+                      guia: "Parte, multiplica cada parte y junta.", casi: "Casi. Primero por 10, luego por lo que falta, y suma.", bien: "¡Listo! Números grandes, y sin escribir."),
+        ],
+        apunte: Apunte(
+            trazos: juntar(dosMontones(x: 20, y: 20, paso: 14), [.texto("10", 81, 124, 30, .amarillo), .texto("4", 198, 124, 30, .rosa), .texto("6 × 14", 276, 46, 36), .texto("60 + 24", 276, 84, 30, .amarillo), .texto("= 84", 276, 122, 36, .rosa)]),
+            descripcion: "6 renglones de 14 conchas partidos en 10 y 4: 60 más 24 son 84.",
+            ideas: [.init(titulo: "Parte el número en 10 y lo que falta.", detalle: "Para 6 × 14: 14 = 10 + 4"), .init(titulo: "Multiplica cada parte y junta.", detalle: "60 + 24 = 84")],
+            errorComun: "Sumar el 4 sin multiplicarlo: 6 × 14 no es 64."),
+        sigue: "Sigue: cómo se escribe eso con un paréntesis.")
 
     static let repartirElPor = Leccion(
         titulo: "Repartir el ×",
-        saludo: "Hoy vas a multiplicar números grandes sin escribir.",
-        promesa: "Vas a partir una multiplicación en dos más fáciles.",
+        saludo: "Lo que hiciste por partes también se escribe.",
+        promesa: "Vas a saber cuándo conviene repartir y cuándo no.",
         idea: "El de afuera multiplica a todos los de adentro.",
         pasos: [
             Paso(frases: [
-                Frase("Hay 3 renglones, cada uno con *2 conchas* y ~4 donas~.", juntar(rejilla(3, 2, x: 66, y: 70, paso: 42), rejilla(3, 4, x: 150, y: 70, paso: 42, .rosa, en: 0.7)).fijos, ve: "Tres renglones. En cada uno, 2 conchas y 4 donas."),
-                Frase("En cada renglón hay *2 más 4*, y son 3 renglones.", [.texto("3 × (2 + 4)", 171, 270, 56, .amarillo)], ve: "3 × (2 + 4)."),
-                Frase("3 por 6: ~18 panes~.", [.texto("3 × 6 = 18", 171, 350, 56, .rosa)], ve: "3 × 6 = 18."),
+                Frase("Partiste el 14 en 10 y 4. Se escribe *con un paréntesis*.", [Trazo.texto("6 × 14", 171, 80, 56), .texto("6 × (10 + 4)", 171, 170, 56, .amarillo, en: 0.6)].fijos, ve: "6 × 14 es 6 × (10 + 4)."),
+                Frase("Adentro está ~una charola~: 10 conchas y 4 más.", [.linea("M136 196H290", .rosa, grosor: 5), .texto("una charola", 210, 244, 38, .rosa, en: 0.4)], ve: "Una raya debajo del paréntesis dice: una charola."),
+                Frase("Y afuera, *cuántas charolas son*: 6.", [.texto("6 charolas", 171, 350, 50, .amarillo)], ve: "6 charolas."),
             ]),
             Paso(frases: [
-                Frase("Ahora cuento por color. Conchas: *3 por 2*, 6.", juntar(rejilla(3, 2, x: 40, y: 60, paso: 42), [.texto("3 × 2 = 6", 80, 230, 38, .amarillo, en: 0.7)]).fijos, ve: "Tres renglones de 2 conchas. 3 × 2 = 6."),
-                Frase("Donas: ~3 por 4~, 12.", juntar(rejilla(3, 4, x: 180, y: 60, paso: 42, .rosa), [.texto("3 × 4 = 12", 246, 230, 38, .rosa, en: 0.7)]).fijos, ve: "Tres renglones de 4 donas. 3 × 4 = 12."),
-                Frase("6 más 12: *otra vez 18*.", [.texto("6 + 12 = 18", 171, 340, 60, .amarillo)], ve: "6 + 12 = 18."),
+                Frase("El 6 *le toca al 10*…", juntar([.texto("6 × (10 + 4)", 171, 140, 56)], flecha("M70 92Q120 46 176 86", punta: (176, 86), .amarillo, en: 0.4), [.texto("6 × 10", 96, 236, 46, .amarillo, en: 0.9)]).fijos, ve: "Una flecha va del 6 al 10. Abajo, 6 × 10."),
+                Frase("…y ~también le toca al 4~.", juntar(flecha("M70 92Q160 -4 256 86", punta: (256, 86), .rosa), [.texto("+ 6 × 4", 244, 236, 46, .rosa, en: 0.5)]).fijos, ve: "Otra flecha va del 6 al 4. Abajo, + 6 × 4."),
+                Frase("Eso es repartir. Se llama *propiedad distributiva*.", [.texto("distributiva", 171, 346, 54, .amarillo)], ve: "Distributiva."),
             ]),
             Paso(frases: [
-                Frase("Son los mismos panes: los dos caminos *valen lo mismo*.", [Trazo.texto("3 × (2 + 4)", 171, 130, 58), .texto("= 3 × 2 + 3 × 4", 171, 230, 44, .amarillo, en: 0.6)].fijos, ve: "3 × (2 + 4) = 3 × 2 + 3 × 4."),
-                Frase("El 3 *le toca a cada número* de adentro.", [.linea("M62 74Q110 26 176 68M160 58l16 10-4-18", .rosa, grosor: 5), .linea("M62 74Q150 -6 262 68M244 60l18 8-6-18", .rosa, grosor: 5, en: 0.6)], ve: "Dos flechas salen del 3: una llega al 2 y otra al 4."),
-                Frase("Se llama ~propiedad distributiva~.", [.texto("distributiva", 171, 340, 54, .rosa)], ve: "Distributiva."),
+                Frase("¿Por qué a los dos? Son 6 renglones, con *10* y ~4~ cada uno.", dosMontones(y: 50).fijos, ve: "Seis renglones, cada uno con 10 amarillas y 4 rosas."),
+                Frase("Si el 6 solo va con el 10, cuentas ~un solo renglón de rosas~.", [.linea("M242 38H330V62H242Z", .gis, grosor: 4), .texto("6 × 10 + 4 = 64", 171, 252, 44, .rosa, en: 0.5)], ve: "Un cuadro encierra solo 4 conchas rosas. 6 × 10 + 4 = 64."),
+                Frase("Eran 84: te faltan 20. *Por eso va con los dos*.", [.texto("84 − 64 = 20", 171, 346, 50, .amarillo)], ve: "84 − 64 = 20."),
+            ]),
+            Paso(frases: [
+                Frase("¿Siempre conviene repartir? *No*. Mira 3 × (2 + 4).", [Trazo.texto("3 × (2 + 4)", 171, 90, 58)].fijos, ve: "3 × (2 + 4)."),
+                Frase("2 más 4 es fácil. *Lo sumo primero*: 3 por 6, 18.", [.texto("3 × 6 = 18", 171, 190, 56, .amarillo)], ve: "3 × 6 = 18."),
+                Frase("Si reparto, también da 18, ~pero doy más vueltas~.", [.texto("3 × 2 + 3 × 4", 171, 286, 44, .rosa), .texto("6 + 12 = 18", 171, 350, 44, .rosa, en: 0.5)], ve: "3 × 2 + 3 × 4 = 6 + 12 = 18."),
+            ]),
+            Paso(frases: [
+                Frase("¿Adentro es fácil de sumar? *Suma primero*.", [Trazo.texto("3 × (2 + 4)", 171, 80, 48), .texto("suma primero", 171, 136, 40, .amarillo, en: 0.5)].fijos, ve: "3 × (2 + 4): suma primero."),
+                Frase("¿Te queda un número difícil, como 14? ~Reparte~.", [.linea("M40 180H302", .tenue, grosor: 4), .texto("6 × (10 + 4)", 171, 250, 48, en: 0.2), .texto("reparte", 171, 306, 40, .rosa, en: 0.7)], ve: "6 × (10 + 4): reparte."),
+            ]),
+            Paso(frases: [
+                Frase("¿Y si adentro hay un *número escondido*?", juntar([.texto("3 × (", 84, 100, 56)], caja(x: 146, y: 62, lado: 40, en: 0.3), [.texto("+ 2)", 250, 100, 56, en: 0.5)]).fijos, ve: "3 × (caja con un signo de interrogación + 2)."),
+                Frase("No lo puedes sumar. ~No hay de otra: repartes~.", juntar([.texto("3 ×", 60, 220, 46, .amarillo)], caja(x: 104, y: 187, lado: 36, en: 0.3), [.texto("+ 3 × 2", 236, 220, 46, .amarillo, en: 0.6)]).fijos, ve: "3 × caja + 3 × 2."),
+                Frase("Para eso la vas a usar mucho en *álgebra*.", [.texto("álgebra", 171, 340, 60, .rosa)], ve: "Álgebra."),
             ]),
             Paso(frases: [
                 Frase("¿Cuál vale lo mismo que *5 × (2 + 3)*? Tócala.", juntar([.texto("5 × (2 + 3)", 171, 74, 52, .amarillo)], respuestas(["5 × 2 + 5 × 3", "5 × 2 + 3", "5 + 2 × 3"], tam: 36, x: 140)), ve: "5 × (2 + 3). Abajo, 5 × 2 + 5 × 3, 5 × 2 + 3 y 5 + 2 × 3."),
@@ -297,36 +377,51 @@ extension Leccion {
                  toque: .init(lugares: [(296, 162), (296, 246), (296, 330)], correcto: 0, marca: "sí",
                               bien: "¡Eso! El 5 le toca al 2 y también al 3: son 25.", casi: "Casi. El 5 les toca a los dos de adentro.")),
             Paso(voz: .estela, frases: [
-                Frase("¿Y para qué lo reparto, si el paréntesis ya funciona?", [.texto("3 × (2 + 4)", 171, 160, 58), .texto("¿?", 171, 290, 84, .rosa, en: 0.6)], ve: "3 × (2 + 4) y un signo de interrogación."),
+                Frase("¿Y si adentro hay una resta? ¿También se reparte?", [.texto("5 × (20 − 1)", 171, 160, 56), .texto("¿?", 171, 290, 84, .rosa, en: 0.6)], ve: "5 × (20 − 1) y un signo de interrogación."),
             ], cara: .piensa, pose: .barbilla, boton: "Buena pregunta"),
             Paso(frases: [
-                Frase("Para multiplicar *de memoria*. 14 es 10 más 4.", [Trazo.texto("6 × 14", 171, 80, 58), .texto("6 × (10 + 4)", 171, 160, 52, .amarillo, en: 0.6)].fijos, ve: "6 × 14 = 6 × (10 + 4)."),
-                Frase("6 por 10 son ~60~, y 6 por 4 son ~24~.", [.texto("60 + 24", 171, 250, 58, .rosa)], ve: "60 + 24."),
-                Frase("Juntos, *84*. ¡Sin escribir nada!", [.texto("84", 171, 360, 84, .amarillo)], ve: "84."),
+                Frase("¡También! Sirve para 5 × 19: *19 es 20 menos 1*.", [Trazo.texto("5 × 19", 171, 80, 56), .texto("5 × (20 − 1)", 171, 160, 52, .amarillo, en: 0.6)].fijos, ve: "5 × 19 = 5 × (20 − 1)."),
+                Frase("5 por 20 son *100*. Le quito ~5 por 1, que es 5~.", [.texto("100 − 5", 171, 250, 58, .rosa)], ve: "100 − 5."),
+                Frase("Quedan *95*. ¡Y sin escribir nada!", [.texto("95", 171, 360, 84, .amarillo)], ve: "95."),
             ], cara: .risa, pose: .arriba, boton: "¡A practicar!"),
         ],
         ejercicios: [
             Ejercicio(instruccion: "¿Cuál vale lo mismo que 4 × (10 + 2)?", tipo: .elegir(["4 × 10 + 2", "4 + 10 × 2", "4 × 10 + 4 × 2"], correcta: 2),
                       guia: "¿A quiénes les toca el 4?", casi: "Casi. El 4 multiplica al 10 y también al 2.", bien: "40 + 8 = 48."),
-            Ejercicio(instruccion: "Resuelve los dos paquetes", tipo: .reducir(Reduccion("4 × 10 + 4 × 2")),
+            Ejercicio(instruccion: "Ahora resuélvelo", tipo: .reducir(Reduccion("4 × 10 + 4 × 2")),
                       guia: "Son dos paquetes.", casi: "Casi. Termina los dos paquetes antes de sumar.", bien: "40 + 8 = 48, igual que 4 × 12."),
-            Ejercicio(instruccion: "¿Cuánto falta sumar?", tipo: .escribir([Cuenta("6 × 14 = 60 +", 24), Cuenta("5 × 13 = 50 +", 15), Cuenta("3 × 21 = 60 +", 3)]),
-                      guia: "Ya está lo de las decenas. Falta lo demás.", casi: "Casi. Multiplica también las unidades.", bien: "84, 65 y 63."),
+            Ejercicio(instruccion: "¿Qué conviene en 7 × (3 + 2)?", tipo: .elegir(["Sumar: 7 × 5", "Repartir: 21 + 2", "Da lo mismo: 7 + 5"], correcta: 0),
+                      guia: "¿Es fácil sumar lo de adentro?", casi: "Casi. 3 + 2 son 5, y 7 × 5 ya te la sabes.", bien: "7 × 5 = 35. Aquí no hacía falta repartir."),
             Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "Hice 4 × (5 + 2) y me salió 22.", dibujo: nil, error: "No multiplicó el 2", otras: ["Se le olvidó sumar", "Multiplicó mal 4 × 5"],
                 arregla: "Ahora arréglalo: 4 × (5 + 2)", .escribir([Cuenta("4 × (5 + 2) =", 28)]), guia: "¡Eso fue! Escribe el resultado correcto.")),
                       guia: "Hizo 20 + 2. ¿A quién le faltó el 4?", casi: "Casi. El 4 les toca a los dos de adentro.", bien: "20 + 8 = 28. Estela ya no se equivoca."),
-            Ejercicio(instruccion: "Hazlas de memoria", tipo: .escribir([Cuenta("7 × 12 =", 84), Cuenta("4 × 15 =", 60), Cuenta("8 × 11 =", 88)]),
-                      guia: "12 es 10 más 2. Reparte.", casi: "Casi. Primero por 10, luego por lo que falta, y suma.", bien: "¡Listo! Ya puedes con el examen."),
+            Ejercicio(instruccion: "Reparte y calcula", tipo: .escribir([Cuenta("8 × (10 + 3) =", 104), Cuenta("3 × (20 + 5) =", 75), Cuenta("5 × (20 − 1) =", 95)]),
+                      guia: "Multiplica a cada uno. El último lleva resta.", casi: "Casi. El de afuera va con los dos de adentro.", bien: "¡Listo! Ya puedes con el examen."),
         ],
         apunte: Apunte(
-            trazos: [.texto("3 × (2 + 4)", 167, 80, 40), .linea("M94 46Q126 24 170 44M157 34l13 10-1-17", .rosa), .linea("M94 46Q150 -8 232 42M217 34l15 8-3-17", .rosa), .texto("= 3 × 2 + 3 × 4 = 18", 167, 126, 32, .amarillo)],
-            descripcion: "3 × (2 + 4) = 3 × 2 + 3 × 4 = 18. El 3 multiplica a los dos.",
-            ideas: [.init(titulo: "El de afuera multiplica a todos.", detalle: "Se llama distributiva"), .init(titulo: "Sirve para multiplicar de memoria.", detalle: "6 × 14 = 60 + 24 = 84")],
+            trazos: [.texto("6 × (10 + 4)", 167, 80, 40), .linea("M96 46Q126 22 166 44M153 34l13 10-1-17", .amarillo), .linea("M96 46Q152 -8 224 42M209 34l15 8-3-17", .rosa), .texto("= 60 + 24 = 84", 167, 126, 34, .amarillo)],
+            descripcion: "6 × (10 + 4) = 60 + 24 = 84. El 6 multiplica a los dos.",
+            ideas: [.init(titulo: "El de afuera multiplica a todos.", detalle: "Se llama distributiva"), .init(titulo: "¿Fácil de sumar? Suma. ¿Difícil? Reparte.", detalle: "3 × (2 + 4) = 3 × 6, y 6 × 14 = 60 + 24")],
             errorComun: "Multiplicar solo al primero: 4 × (5 + 2) no es 22."),
         sigue: "Ya viste todo el tema. ¡Te espera el examen!")
 
     // MARK: Dibujos
+
+    /// Los renglones de 14 conchas partidos en 10 y 4.
+    private static func dosMontones(filas: Int = 6, x: Double = 25, y: Double, paso: Double = 21.5) -> [Trazo] {
+        juntar(rejilla(filas, 10, x: x, y: y, paso: paso), rejilla(filas, 4, x: x + paso * 10.6, y: y, paso: paso, .rosa, en: 0.3))
+    }
+
+    /// Una flecha curva. `punta` es donde termina.
+    private static func flecha(_ curva: String, punta: (x: Double, y: Double), _ tinta: Trazo.Tinta, en inicio: Double = 0) -> [Trazo] {
+        [.linea(curva, tinta, grosor: 5, en: inicio, dura: 0.4), .linea("M\(punta.x - 16) \(punta.y - 5)L\(punta.x) \(punta.y)L\(punta.x + 1) \(punta.y - 18)", tinta, grosor: 5, en: inicio + 0.4, dura: 0.1)]
+    }
+
+    /// Un número escondido.
+    private static func caja(x: Double, y: Double, lado: Double, en inicio: Double) -> [Trazo] {
+        [.linea("M\(x) \(y)h\(lado)v\(lado)h-\(lado)Z", .rosa, grosor: 4, en: inicio, dura: 0.3), .texto("?", x + lado / 2, y + lado * 0.8, lado * 0.92, .rosa, en: inicio + 0.2)]
+    }
 
     /// Conchas acomodadas en renglones iguales.
     private static func rejilla(_ filas: Int, _ columnas: Int, x: Double, y: Double, paso: Double, _ tinta: Trazo.Tinta = .amarillo, en inicio: Double = 0) -> [Trazo] {

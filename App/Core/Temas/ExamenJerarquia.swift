@@ -14,10 +14,11 @@ extension TemaJerarquia {
             .init(.usalo, [comida, viaje, puntos]),
             .init(.usalo, [papeleria, asientos, ahorros]),
             .init(.usalo, [camion, cuenta, biblioteca]),
-            .init(.usalo, [cine, uniformes, excursion]),
+            .init(.usalo, [cine, uniformes, excursion, boletos, autobuses, estampas]),
             .init(.ayuda, [sumoPrimero, olvidoElParentesis, restoPrimero, sumoAntesDeRestar, multiplicoAntesDeDividir, multiplicoAntesDelParentesis]),
             .init(.ayuda, [voltearRestaFalso, voltearPorCierto, voltearEntreFalso, voltearSumaCierto]),
-        ])
+        ],
+        seTurnan: [9, 10])
 
     /// El dibujo de la cuenta, si cabe en el experimento.
     private static func dibujo(_ a: Int, _ b: Int, _ c: Int, _ forma: Int) -> Valores? {
@@ -115,7 +116,7 @@ extension TemaJerarquia {
 
     /// Cada persona gasta en dos cosas: se puede juntar antes de multiplicar.
     private static func cadaQuien(_ tipo: String, de contexto: String, _ n: Int, _ a: Int, _ b: Int, _ situacion: String, _ pregunta: String) -> Planteo {
-        .escribe(tipo, de: contexto, situacion, pregunta, Cuenta("", n * (a + b), " pesos"), porque: "Cada quien gasta \(a) + \(b) = \(a + b). Son \(n): \(n) × \(a + b) = \(n * (a + b)). Da igual que \(n * a) + \(n * b).", clase: 9)
+        .escribe(tipo, de: contexto, situacion, pregunta, Cuenta("", n * (a + b), " pesos"), porque: "Cada quien gasta \(a) + \(b) = \(a + b). Son \(n): \(n) × \(a + b) = \(n * (a + b)). Da igual que \(n * a) + \(n * b).", clase: 10)
     }
 
     private static func cine() -> Planteo {
@@ -132,6 +133,17 @@ extension TemaJerarquia {
         let n = Int.random(in: 4...8), a = Int.random(in: 4...7) * 10, b = Int.random(in: 2...3) * 10
         return cadaQuien("excursion", de: "escuela", n, a, b, "A la excursión van \(n) alumnos. Cada uno paga \(a) pesos de transporte y \(b) de entrada.", "¿Cuánto pagan entre todos?")
     }
+
+    /// Una multiplicación grande que sale por partes.
+    private static func porPartes(_ tipo: String, de contexto: String, _ unidad: String, _ texto: (Int, Int) -> (situacion: String, pregunta: String)) -> Planteo {
+        let n = Int.random(in: 3...8), d = Int.random(in: 1...3) * 10, u = Int.random(in: 2...6), t = texto(n, d + u)
+        return .escribe(tipo, de: contexto, t.situacion, t.pregunta, Cuenta("", n * (d + u), " \(unidad)"),
+                        porque: "Es \(n) × \(d + u). Parte el \(d + u) en \(d) y \(u): \(n) × \(d) = \(n * d) y \(n) × \(u) = \(n * u). Juntos, \(n * (d + u)).", clase: 9)
+    }
+
+    private static func boletos() -> Planteo { porPartes("boletos", de: "dinero", "pesos") { ("Compras \($0) boletos de \($1) pesos cada uno.", "¿Cuánto pagas?") } }
+    private static func autobuses() -> Planteo { porPartes("autobuses", de: "viaje", "alumnos") { ("Salen \($0) autobuses con \($1) alumnos cada uno.", "¿Cuántos alumnos van?") } }
+    private static func estampas() -> Planteo { porPartes("estampas", de: "juego", "estampas") { ("Tu álbum tiene \($0) hojas y en cada una caben \($1) estampas.", "¿Cuántas estampas lleva el álbum?") } }
 
     // MARK: Ayuda a Estela
 

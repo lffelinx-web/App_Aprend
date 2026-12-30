@@ -36,7 +36,7 @@ final class ClasesTests: PruebaDePantalla {
 
     func testClasesDeSignos() { recorrer("signos", 1...9, desde: 30) }
     func testClasesDeFracciones() { recorrer("fracciones", 0...12, desde: 40) }
-    func testClasesDeJerarquia() { recorrer("jerarquia", 0...9, desde: 50) }
+    func testClasesDeJerarquia() { recorrer("jerarquia", 0...10, desde: 50) }
     func testClasesDeSucesiones() { recorrer("sucesiones", 0...8, desde: 70) }
     func testClasesDeAlgebra() { recorrer("algebra", 0...8, desde: 80) }
     func testClasesDeEcuaciones() { recorrer("ecuaciones", 0...7, desde: 90) }

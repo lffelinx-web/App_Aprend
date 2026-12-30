@@ -124,6 +124,15 @@ final class ProgresoTests: XCTestCase {
         XCTAssertEqual(todas["fracciones"].repasar, [6], "«Hazla más simple» cambió de lugar")
     }
 
+    /// «Repartir el ×» se partió en dos en la 0.10: la primera mitad queda por tomar y nadie repite la segunda.
+    func testRepartirElPorConservaSuAvance() throws {
+        let p = try JSONDecoder().decode(Progreso.self, from: Data(#"{"grado":1,"temas":{"jerarquia":{"hechas":[0,1,2,3,4,5,6,7,8,9],"aprobado":true,"repasar":[9],"formato":12},"fracciones":{"hechas":[4,12],"aprobado":false,"repasar":[],"formato":12}}}"#.utf8))
+        XCTAssertEqual(p["jerarquia"].hechas, Set(0...10).subtracting([9]))
+        XCTAssertEqual(p["jerarquia"].repasar, [10])
+        XCTAssertTrue(p["jerarquia"].aprobado)
+        XCTAssertEqual(p["fracciones"].hechas, [4, 12], "los demás temas no se mueven")
+    }
+
     /// Quien tenía todo dominado en la 0.5 no pierde nada: ni exámenes ni clases.
     func testTodosLosTemasCrecenSinPerderNada() throws {
         let ids = Temario.construidos.map(\.id)

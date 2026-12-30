@@ -39,8 +39,8 @@ struct TemaJerarquia: Tema {
     }
 
     let clases: [Leccion] = [Leccion.charolasYSueltas, Leccion.repartirVaAntes, Leccion.queVaPrimero, Leccion.dosPaquetes, Leccion.losParentesisMandan,
-                             Leccion.empateSumaYResta, Leccion.empatePorYEntre, Leccion.cuentasLargas, Leccion.importaElOrden, Leccion.repartirElPor]
-    let crecimientos = [4: [0, 2, 4, 7]]
+                             Leccion.empateSumaYResta, Leccion.empatePorYEntre, Leccion.cuentasLargas, Leccion.importaElOrden, Leccion.porPartes, Leccion.repartirElPor]
+    let crecimientos = [4: [0, 2, 4, 7], 12: [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]]
     let misionesDeCadaClase: [Set<Int>] = []
     let claseDeCadaRepaso: [Int] = []
 }
