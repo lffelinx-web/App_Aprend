@@ -11,7 +11,7 @@ struct InicioView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                cabecera
+                cabecera.zIndex(1)
                 continuar
                 VStack(alignment: .leading, spacing: 26) {
                     estudiar
@@ -57,12 +57,11 @@ struct InicioView: View {
         .padding(.leading, 20)
         .padding(.trailing, 12)
         .background(alignment: .bottomTrailing) {
-            // Gis se asoma detrás del bloque azul.
-            GisView(pose: .baja)
-                .frame(width: 158, height: 158 * 240 / 248)
-                .frame(height: 80, alignment: .top)
-                .clipped()
-                .padding(.trailing, 62)
+            // Gis se asoma detrás del bloque azul: los dedos lo tapan un poco.
+            GisView(figura: .asomado)
+                .frame(width: 134)
+                .offset(y: 134 * (180 - GisView.orilla) / 240)
+                .padding(.trailing, 66)
         }
         .background(Color.amarillo)
     }

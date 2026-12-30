@@ -47,7 +47,7 @@ struct DespegueView: View {
             Barra(luces: aMedias ? luces : 0, salir: salir).padding(.horizontal, 16).padding(.top, 8)
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
-                    Plataforma().frame(height: 210).frame(maxWidth: .infinity)
+                    Plataforma().frame(height: 250).frame(maxWidth: .infinity)
                     Text(aMedias ? "Sigue tu despegue" : "Listo para despegar").font(.titulo(31, .largeTitle)).accessibilityAddTraits(.isHeader)
                     Text(aMedias ? "Examen de \(tema.nombre). Ya tienes \(luces) de \(Evaluacion.cuantas) luces."
                          : "Examen de \(tema.nombre). Son \(Evaluacion.cuantas) preguntas y cada acierto enciende una luz.")
@@ -365,7 +365,7 @@ private struct Plataforma: View {
             Canvas { gc, tam in
                 Roca.dibujar(Lienzo(gc: gc), 4, x: tam.width / 2, y: tam.height - 58, ancho: 280, alto: 84, grueso: 24, marco: 0.93, espejo: false, .rosa)
             }
-            GisView(casco: true).frame(width: 156).offset(y: -20)
+            GisView(figura: .traje).frame(width: 147).offset(y: -26)
         }
         .accessibilityHidden(true)
     }
@@ -439,7 +439,7 @@ private struct Vuelo: View, Animatable {
 
     /// La curva por la que sube, en un espacio de 393 × 320.
     private static func punto(_ t: Double) -> CGPoint {
-        let a = (x: 96.0, y: 218.0), c = (x: 104.0, y: 118.0), b = (x: 206.0, y: 122.0), s = 1 - t
+        let a = (x: 96.0, y: 218.0), c = (x: 104.0, y: 118.0), b = (x: 180.0, y: 138.0), s = 1 - t
         return CGPoint(x: s * s * a.x + 2 * s * t * c.x + t * t * b.x, y: s * s * a.y + 2 * s * t * c.y + t * t * b.y)
     }
 
@@ -467,7 +467,7 @@ private struct Vuelo: View, Animatable {
                     .frame(width: 122 * k)
                     .position(x: 268 * k, y: 50 * k)
             }
-            GisView(casco: true).frame(width: 98 * k).rotationEffect(.degrees(avance * 16)).position(x: p.x * k, y: p.y * k)
+            GisView(figura: .traje).frame(width: 86 * k).rotationEffect(.degrees(avance * 16)).position(x: p.x * k, y: p.y * k)
         }
         .accessibilityHidden(true)
     }

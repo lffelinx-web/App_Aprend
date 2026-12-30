@@ -4,8 +4,28 @@ import SwiftUI
 struct GisView: View {
     var cara = Cara.feliz
     var pose = Pose.gis
-    /// Solo la cabeza, dentro de su casco de astronauta. Para el camino.
-    var casco = false
+    var figura = Figura.clase
+
+    enum Figura {
+        /// Como da las clases.
+        case clase
+        /// En su traje de astronauta, para el camino y el despegue.
+        case traje
+        /// Se asoma detrás de un borde.
+        case asomado
+
+        var tamano: CGSize {
+            switch self {
+            case .clase: CGSize(width: 248, height: 240)
+            case .traje: CGSize(width: 252, height: 326)
+            case .asomado: CGSize(width: 240, height: 180)
+            }
+        }
+    }
+
+    /// Altura del borde en el que se apoya cuando se asoma. Lo que sigue son las puntas de los dedos.
+    static let orilla = 168.0
+
     @Environment(\.accessibilityReduceMotion) private var sinMovimiento
 
     var body: some View {
@@ -14,17 +34,17 @@ struct GisView: View {
             let t = quieto ? 0 : linea.date.timeIntervalSinceReferenceDate
             Canvas { gc, tam in
                 var c = gc
-                if casco {
-                    c.scaleBy(x: tam.width / 200, y: tam.width / 200)
-                    conCasco(Lienzo(gc: c), t)
-                } else {
-                    c.scaleBy(x: tam.width / 248, y: tam.width / 248)
+                c.scaleBy(x: tam.width / figura.tamano.width, y: tam.width / figura.tamano.width)
+                switch figura {
+                case .clase:
                     c.translateBy(x: 4, y: -12 + sin(t * 2) * 2)
                     dibujar(Lienzo(gc: c), t)
+                case .traje: conTraje(Lienzo(gc: c), t)
+                case .asomado: asomado(Lienzo(gc: c), t)
                 }
             }
         }
-        .aspectRatio(casco ? 1 : 248.0 / 240, contentMode: .fit)
+        .aspectRatio(figura.tamano, contentMode: .fit)
         .accessibilityHidden(true)
     }
 
@@ -70,29 +90,71 @@ struct GisView: View {
         boca(l)
     }
 
-    private func conCasco(_ l: Lienzo, _ t: Double) {
-        l.elipse(104, 184, 70, 11, Color(hex: 0x8A0B36).opacity(0.3))
-        l.elipse(100, 96, 86, 86, Color(hex: 0x2C5BB5))
-        l.linea("M42 168H158", Color(hex: 0xB9C9E8), 22, redonda: true)
-        l.linea("M38 161H162", .white, 12, redonda: true)
-        l.aro(100, 96, 86, Color(hex: 0xDCE9FF), 6)
-        l.en(4, 36.4 + sin(t * 2) * 1.5, escala: 0.8) {
+    /// En su traje de astronauta. La cabeza descansa en el aro y las branquias quedan dentro del vidrio.
+    private func conTraje(_ l: Lienzo, _ t: Double) {
+        typealias G = GisView
+        let blanco = Color(hex: 0xF6F9FF), gris = Color(hex: 0xC6D4EE), vidrio = Path(ellipseIn: CGRect(x: 7, y: 8, width: 226, height: 188))
+        l.elipse(122, 312, 84, 11, Color(hex: 0x8A0B36).opacity(0.27))
+        l.forma("M150 276Q216 300 234 248Q240 216 216 200Q218 232 192 242Q172 248 150 232z", gris)
+        l.linea("M160 268Q212 278 222 240Q225 224 219 212", .rosa, 7, redonda: true)
+        l.linea("M97 270V290", blanco, 40, redonda: true)
+        l.linea("M145 270V290", gris, 40, redonda: true)
+        l.forma("M70 312Q68 288 95 288Q119 288 119 312z", .rosa)
+        l.forma("M123 312Q123 288 147 288Q174 288 172 312z", .rosa)
+        l.linea("M74 216Q50 230 48 254", gris, 30, redonda: true)
+        l.elipse(47, 262, 16, 16, .rosa)
+        l.linea("M166 220Q204 228 222 204", gris, 30, redonda: true)
+        l.elipse(228, 194, 16, 16, .rosa)
+        l.linea("M218 185L212 176M229 181V170M240 187L248 179", .rosa, 10, redonda: true)
+        l.forma("M66 212Q56 288 96 290H146Q184 288 174 212z", blanco)
+        l.forma("M146 290Q184 288 174 212H154Q168 270 130 290z", gris)
+        l.rect(92, 236, 52, 34, gris, radio: 10)
+        l.elipse(107, 253, 7, 7, .amarillo)
+        l.linea("M123 247h11M123 259h11", G.sombra, 5.5, redonda: true)
+
+        l.gc.fill(vidrio, with: .color(Color(hex: 0x2C5BB5)))
+        var dentro = l.gc
+        dentro.clip(to: vidrio)
+        Lienzo(gc: dentro).en(0, sin(t * 2) * 1.2) { d in
+            d.forma("M76 150Q80 180 66 206H174Q160 180 164 150z", G.sombra)
+            d.en(16.8, 49.2, escala: 0.86) {
+                branquias($0, [(188, 58, -38), (196, 84, -6), (188, 108, 14)], escala: 0.8)
+                cabeza($0, t)
+            }
+        }
+        l.gc.stroke(vidrio, with: .color(Color(hex: 0xDCE9FF)), lineWidth: 7)
+        l.linea("M42 52Q62 28 96 20", .white.opacity(0.95), 9, redonda: true)
+        l.linea("M64 200Q120 220 176 200", Color(hex: 0x9DB2D8), 24, redonda: true)
+        l.linea("M62 191Q120 210 178 191", blanco, 17, redonda: true)
+        l.linea("M70 193Q120 209 170 193", .amarillo, 5, redonda: true)
+    }
+
+    /// Asomado, con las manos apoyadas en un borde que pasa por `orilla`.
+    private func asomado(_ l: Lienzo, _ t: Double) {
+        typealias G = GisView
+        var arriba = l.gc
+        arriba.clip(to: Path(CGRect(x: 0, y: 0, width: 240, height: G.orilla)))
+        let cuerpo = Lienzo(gc: arriba)
+        cuerpo.forma("M84 120Q76 190 90 230H150Q164 190 156 120z", G.violeta)
+        cuerpo.linea("M92 158Q58 158 52 176M148 158Q182 158 188 176", G.violeta, 18, redonda: true)
+        cuerpo.forma("M120 148Q142 150 142 200H98Q98 150 120 148z", G.claro)
+        cuerpo.en(0, sin(t * 2) * 1.5) {
             branquias($0)
             cabeza($0, t)
         }
-        l.linea("M38 70Q48 32 84 22", .white.opacity(0.95), 10, redonda: true)
+        for x in [52.0, 188] { for (dx, dy) in [(-13.0, 3.0), (0, 0), (13, 3)] { l.elipse(x + dx, 164 + dy, 9, 12, G.violeta) } }
     }
 
-    private func branquias(_ l: Lienzo) {
-        for (x, y, giro) in [(190.0, 62.0, -34.0), (196, 88, 2), (190, 112, 30)] {
-            branquia(l, x, y, giro: giro, espejo: false)
-            branquia(l, 240 - x, y, giro: -giro, espejo: true)
+    private func branquias(_ l: Lienzo, _ lugares: [(Double, Double, Double)] = [(190, 62, -34), (196, 88, 2), (190, 112, 30)], escala: Double = 0.86) {
+        for (x, y, giro) in lugares {
+            branquia(l, x, y, giro: giro, escala: escala, espejo: false)
+            branquia(l, 240 - x, y, giro: -giro, escala: escala, espejo: true)
         }
     }
 
     /// Una branquia con forma de coral, dibujada hacia la derecha.
-    private func branquia(_ l: Lienzo, _ x: Double, _ y: Double, giro: Double, espejo: Bool) {
-        l.en(x, y, escala: 0.86, giro: giro, espejo: espejo) { b in
+    private func branquia(_ l: Lienzo, _ x: Double, _ y: Double, giro: Double, escala: Double, espejo: Bool) {
+        l.en(x, y, escala: escala, giro: giro, espejo: espejo) { b in
             b.linea("M-6 0L40-2", GisView.branquia, 14, redonda: true)
             b.linea("M16-2Q20-9 21-16M28-3Q34-11 36-20M20 2Q28 7 33 13", GisView.branquia, 11, redonda: true)
         }

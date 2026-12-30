@@ -165,9 +165,10 @@ private struct Mapa: View {
                     .frame(width: l.ancho * k, height: (l.alto + 40) * k)
                     .position(x: l.x * k, y: (l.y + 14) * k)
                 if l.actual {
-                    GisView(casco: true)
-                        .frame(width: 180 * k)
-                        .position(x: (l.x - l.afuera * 192) * k, y: (l.y - 22) * k)
+                    GisView(figura: .traje)
+                        .frame(width: 166 * k)
+                        .scaleEffect(x: l.afuera)
+                        .position(x: (l.x - l.afuera * 180) * k, y: (l.y - 51) * k)
                         .allowsHitTesting(false)
                 }
             }
