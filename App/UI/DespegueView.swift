@@ -47,7 +47,7 @@ struct DespegueView: View {
             Barra(luces: aMedias ? luces : 0, salir: salir).padding(.horizontal, 16).padding(.top, 8)
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
-                    Plataforma().frame(height: 250).frame(maxWidth: .infinity)
+                    Plataforma().frame(height: 268).frame(maxWidth: .infinity)
                     Text(aMedias ? "Sigue tu despegue" : "Listo para despegar").font(.titulo(31, .largeTitle)).accessibilityAddTraits(.isHeader)
                     Text(aMedias ? "Examen de \(tema.nombre). Ya tienes \(luces) de \(Evaluacion.cuantas) luces."
                          : "Examen de \(tema.nombre). Son \(Evaluacion.cuantas) preguntas y cada acierto enciende una luz.")
@@ -378,9 +378,9 @@ private struct Plataforma: View {
     var body: some View {
         ZStack {
             Canvas { gc, tam in
-                Roca.dibujar(Lienzo(gc: gc), 4, x: tam.width / 2, y: tam.height - 58, ancho: 280, alto: 84, grueso: 24, marco: 0.93, espejo: false, .rosa)
+                Roca.dibujar(Lienzo(gc: gc), 4, x: tam.width / 2, y: tam.height - 76, ancho: 280, alto: 84, grueso: 24, marco: 0.93, espejo: false, .rosa)
             }
-            GisView(figura: .traje).frame(width: 164).offset(y: -24)
+            GisView(figura: .traje).frame(width: 164).offset(y: -33)
         }
         .accessibilityHidden(true)
     }
@@ -454,7 +454,7 @@ private struct Vuelo: View, Animatable {
 
     /// La curva por la que sube, en un espacio de 393 × 320.
     private static func punto(_ t: Double) -> CGPoint {
-        let a = (x: 96.0, y: 208.0), c = (x: 104.0, y: 118.0), b = (x: 180.0, y: 138.0), s = 1 - t
+        let a = (x: 96.0, y: 208.0), c = (x: 104.0, y: 118.0), b = (x: 172.0, y: 138.0), s = 1 - t
         return CGPoint(x: s * s * a.x + 2 * s * t * c.x + t * t * b.x, y: s * s * a.y + 2 * s * t * c.y + t * t * b.y)
     }
 
@@ -466,7 +466,7 @@ private struct Vuelo: View, Animatable {
                 c.scaleBy(x: k, y: k)
                 let l = Lienzo(gc: c)
                 Roca.dibujar(l, 0, x: 96, y: 266, ancho: 165, alto: 62, grueso: 14, marco: 0.95, espejo: false, .arena)
-                Roca.dibujar(l, 1, x: 268, y: 52, ancho: 168, alto: 72, grueso: 15, marco: 0.92, espejo: false, .rosa)
+                Roca.dibujar(l, 1, x: 257, y: 52, ancho: 168, alto: 72, grueso: 15, marco: 0.92, espejo: false, .rosa)
                 if avance > 0.05 {
                     let estela = stride(from: 0, through: avance, by: 0.05).map(Self.punto)
                     c.stroke(Path { $0.addLines(estela) }, with: .color(.amarillo), style: StrokeStyle(lineWidth: 4, lineCap: .round, dash: [8, 9]))
@@ -480,7 +480,7 @@ private struct Vuelo: View, Animatable {
                     .minimumScaleFactor(0.7)
                     .foregroundStyle(Color.tinta)
                     .frame(width: 122 * k)
-                    .position(x: 268 * k, y: 50 * k)
+                    .position(x: 257 * k, y: 50 * k)
             }
             GisView(figura: .traje, enVuelo: true).frame(width: 100 * k).rotationEffect(.degrees(avance * 16)).position(x: p.x * k, y: p.y * k)
         }
