@@ -197,12 +197,19 @@ extension Leccion {
                 Frase("Si solo divides arriba, ~ya es otra cantidad~.", juntar(Trazo.fraccion(6, 8, x: 76, y: 280, 56), [.texto("=", 156, 292, 44)], Trazo.fraccion(3, 8, x: 236, y: 280, 56, .rosa, en: 0.5), [.tacha(196, 280, y: 280, .gis, en: 1.4)]), ve: "6/8 = 3/8, tachado."),
             ]),
             Paso(frases: [
-                Frase("¿Entre cuál divido? Busco uno que *quepa exacto en los dos*.", [Trazo.texto("6:  1, 2, 3, 6", 171, 120, 50).comoFijo, Trazo.texto("8:  1, 2, 4, 8", 171, 210, 50, en: 0.8).comoFijo], ve: "El 6 se divide entre 1, 2, 3 y 6. El 8, entre 1, 2, 4 y 8."),
-                Frase("El 1 no cambia nada, pero ~el 2~ también está en las dos.", [.texto("entre 2", 171, 330, 64, .rosa)], ve: "Entre 2."),
+                Frase("¿Entre cuáles se reparte el 6 *sin que sobre*? 1, 2, 3 y 6.", [.texto("6:  1, 2, 3, 6", 171, 90, 50, .amarillo)].fijos, ve: "El 6 se divide entre 1, 2, 3 y 6."),
+                Frase("Entre 4 no se puede: ~sobran 2~.", [.texto("6 ÷ 4: sobran 2", 171, 160, 36, .rosa)], ve: "6 entre 4: sobran 2."),
+                Frase("El 8, entre 1, 2, 4 y 8. *El 2 sirve para los dos*.", [.texto("8:  1, 2, 4, 8", 171, 250, 50, .amarillo), .texto("entre 2", 171, 350, 60, en: 0.8)], ve: "El 8 se divide entre 1, 2, 4 y 8. El 2 está en las dos listas."),
             ]),
             Paso(frases: [
-                Frase("También se puede por partes. *12/18 entre 2* es 6/9…", juntar(Trazo.fraccion(12, 18, x: 60, y: 160, 54).fijos, [Trazo.flecha(110, 160, 140, 160, .gis, en: 0.5).comoFijo], Trazo.fraccion(6, 9, x: 180, y: 160, 54, .amarillo, en: 0.8), [.texto("÷ 2", 122, 90, 32, .amarillo, en: 1.4)]), ve: "12/18, entre 2, 6/9."),
-                Frase("…y ~entre 3~ es 2/3. Ya no se puede más.", juntar([.flecha(212, 160, 242, 160, .gis)], Trazo.fraccion(2, 3, x: 284, y: 160, 54, .rosa, en: 0.4), [.texto("÷ 3", 230, 90, 32, .rosa, en: 1)]), ve: "Entre 3, 2/3."),
+                Frase("Más rápido: prueba en orden. ¿Los dos son pares? *Entre 2*.", [.texto("÷ 2", 66, 100, 54, .amarillo), .texto("6 y 8: pares", 226, 98, 34, en: 0.5)].fijos, ve: "Entre 2, si los dos son pares, como 6 y 8."),
+                Frase("¿Sus cifras suman un número de la tabla del 3? ~Entre 3~.", [.texto("÷ 3", 66, 210, 54, .rosa), .texto("12: 1 + 2 = 3", 226, 190, 32, en: 0.5), .texto("18: 1 + 8 = 9", 226, 232, 32, en: 1)].fijos, ve: "Entre 3: en el 12, 1 más 2 son 3. En el 18, 1 más 8 son 9."),
+                Frase("¿Los dos terminan en 0 o en 5? *Entre 5*.", [.texto("÷ 5", 66, 330, 54, .amarillo), .texto("10 y 15", 226, 328, 34, en: 0.5)], ve: "Entre 5, si terminan en 0 o en 5, como 10 y 15."),
+            ]),
+            Paso(frases: [
+                Frase("En 12/18 los dos son pares. *Entre 2* queda 6/9.", juntar(Trazo.fraccion(12, 18, x: 60, y: 140, 54).fijos, [Trazo.flecha(110, 140, 140, 140, .gis, en: 0.5).comoFijo], Trazo.fraccion(6, 9, x: 180, y: 140, 54, .amarillo, en: 0.8).fijos, [.texto("÷ 2", 122, 72, 32, .amarillo, en: 1.4)]), ve: "12/18, entre 2, 6/9."),
+                Frase("Prueba otra vez: ~entre 3~ es 2/3. Ya no se puede más.", juntar([.flecha(212, 140, 242, 140, .gis)], Trazo.fraccion(2, 3, x: 284, y: 140, 54, .rosa, en: 0.4), [.texto("÷ 3", 230, 72, 32, .rosa, en: 1)]).fijos, ve: "Entre 3, 2/3."),
+                Frase("2, 3, 5, 7, 11… son *primos*. En 2.º verás por qué bastan.", [.texto("primos", 171, 290, 50, .amarillo), .texto("2, 3, 5, 7, 11…", 171, 354, 42, en: 0.5)], ve: "Primos: 2, 3, 5, 7, 11 y siguen."),
             ]),
             Paso(frases: [
                 Frase("¿Cuál es *4/10* con números más chicos? Tócalo.", juntar(
@@ -223,18 +230,18 @@ extension Leccion {
             Ejercicio(instruccion: "Llena lo mismo que 4/8, sin usar 8", tipo: .jarra(Jarra(libreDesde: 1, meta: 1, de: 2, exacta: false, evita: 8)),
                       guia: "4 de 8 es la mitad. ¿Con menos partes?", casi: "Casi. Debe quedar a la mitad, con otro número de partes.", bien: "¡El mismo nivel! La más simple es 1/2."),
             Ejercicio(instruccion: "¿Entre cuál divides 9/12?", tipo: .elegir(["Entre 2", "Entre 3", "Entre 4"], correcta: 1),
-                      guia: "Debe caber exacto en 9 y también en 12.", casi: "Casi. Prueba con los dos números, no solo con uno.", bien: "9 entre 3 son 3, y 12 entre 3 son 4: 3/4."),
+                      guia: "¿Los dos son pares? Si no, prueba con el que sigue.", casi: "Casi. Tiene que servir para los dos, no solo para uno.", bien: "9 entre 3 son 3, y 12 entre 3 son 4: 3/4."),
             Ejercicio(instruccion: "Hazla más simple", tipo: .escribir([Cuenta("2/4 =", 1, "/2"), Cuenta("6/9 =", 2, "/3"), Cuenta("5/10 =", 1, "/2")]),
                       guia: "¿Entre cuánto se dividió el de abajo? Haz lo mismo arriba.", casi: "Casi. Mira cómo cambió el número de abajo.", bien: "1/2, 2/3 y 1/2."),
             Ejercicio(instruccion: "¿Qué signo va en medio?", tipo: .comparar([Par(.init(6, entre: 8), .init(3, entre: 4)), Par(.init(1, entre: 2), .init(4, entre: 6)), Par(.init(2, entre: 10), .init(1, entre: 5))]),
                       guia: "Haz más simple la que se pueda y compara.", casi: "Casi. 4/6 es 2/3, y 2/10 es 1/5.", bien: "¡Muy bien! Dos parejas valían lo mismo."),
             Ejercicio(instruccion: "Hasta la más simple", tipo: .escribir([Cuenta("8/12 =", 2, "/3"), Cuenta("10/15 =", 2, "/3"), Cuenta("75/100 =", 3, "/4")]),
-                      guia: "¿Qué número cabe exacto en los dos? Puedes ir por partes.", casi: "Casi. ¿Entre cuánto se dividió el de abajo?", bien: "¡Listo! Eso te va a servir con los decimales."),
+                      guia: "Prueba en orden: entre 2, entre 3, entre 5. Y vuelve a probar.", casi: "Casi. ¿Entre cuánto se dividió el de abajo? Lo mismo arriba.", bien: "¡Listo! Eso te va a servir con los decimales."),
         ],
         apunte: Apunte(
             trazos: juntar(Trazo.fraccion(6, 8, x: 70, y: 66, 50), Trazo.fraccion(3, 4, x: 232, y: 66, 50, .amarillo), [.linea("M100 36Q150 12 200 34M200 34l-16-8M200 34l-14 10", .rosa), .texto("÷ 2", 150, 50, 28, .rosa), .linea("M100 104Q150 130 200 106M200 106l-14-10M200 106l-16 8", .rosa), .texto("÷ 2", 150, 106, 28, .rosa)]),
             descripcion: "6/8: arriba entre 2 y abajo entre 2 queda 3/4.",
-            ideas: [.init(titulo: "Divide los dos entre el mismo número.", detalle: "6/8, entre 2: 3/4"), .init(titulo: "Si nada cabe en los dos, terminaste.", detalle: "3/5 ya es la más simple")],
+            ideas: [.init(titulo: "Divide los dos entre el mismo número.", detalle: "Prueba en orden: entre 2, entre 3, entre 5…"), .init(titulo: "Si nada cabe en los dos, terminaste.", detalle: "3/5 ya es la más simple")],
             errorComun: "Dividir solo el número de arriba."),
         sigue: "Sigue: ¿qué quiere decir el punto?")
 
