@@ -49,7 +49,7 @@ extension Leccion {
                       guia: "La línea completa mide 180°.", casi: "Casi. Al 180 quítale lo que ya sabes.", bien: "180 − 110 = 70."),
             Ejercicio(instruccion: "55° y 35° son…", tipo: .elegir(["Complementarios", "Suplementarios", "Ninguno de los dos"], correcta: 0),
                       guia: "Súmalos y mira cuánto juntan.", casi: "Casi. Suma 55 + 35.", bien: "55 + 35 = 90: C de cuadrito."),
-            Ejercicio(instruccion: "Completa", tipo: .escribir([Cuenta("Complemento de 40° =", 50, "°"), Cuenta("Suplemento de 40° =", 140, "°")]),
+            Ejercicio(instruccion: "Escribe el complemento y el suplemento de 40°", tipo: .escribir([Cuenta("Complemento =", 50, "°"), Cuenta("Suplemento =", 140, "°")]),
                       guia: "C de cuadrito, S de sigue derecho.", casi: "Casi. ¿Tienen que juntar 90 o 180?", bien: "90 − 40 = 50 y 180 − 40 = 140."),
             Ejercicio(instruccion: "¿Cuánto mide el otro?", tipo: .mira(.partida(47, de: 180), .escribir([Cuenta("Mide", 133, "°")])),
                       guia: "Primero mira: ¿es esquina o es línea?", casi: "Casi. Es una línea: juntos hacen 180°.", bien: "¡Listo! 180 − 47 = 133."),

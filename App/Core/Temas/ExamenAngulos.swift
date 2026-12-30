@@ -38,12 +38,12 @@ extension TemaAngulos {
 
     private static func complemento() -> Planteo {
         let g = medida(11...79)
-        return .calcula("complemento", pide: "Completa", Cuenta("El complemento de \(g)° =", 90 - g, "°"), porque: "Los complementarios juntan 90°, como una esquina: 90 − \(g) = \(90 - g).", clase: 4).con(.resuelta(g, de: 90))
+        return .escribe("complemento", "Un ángulo mide \(g)°.", "¿Cuánto mide su complemento?", Cuenta("Mide", 90 - g, "°"), porque: "Los complementarios juntan 90°, como una esquina: 90 − \(g) = \(90 - g).", clase: 4).con(.resuelta(g, de: 90))
     }
 
     private static func suplemento() -> Planteo {
         let g = medida(21...159)
-        return .calcula("suplemento", pide: "Completa", Cuenta("El suplemento de \(g)° =", 180 - g, "°"), porque: "Los suplementarios juntan 180°, como una línea: 180 − \(g) = \(180 - g).", clase: 4).con(.resuelta(g, de: 180))
+        return .escribe("suplemento", "Un ángulo mide \(g)°.", "¿Cuánto mide su suplemento?", Cuenta("Mide", 180 - g, "°"), porque: "Los suplementarios juntan 180°, como una línea: 180 − \(g) = \(180 - g).", clase: 4).con(.resuelta(g, de: 180))
     }
 
     private static func enLinea() -> Planteo {

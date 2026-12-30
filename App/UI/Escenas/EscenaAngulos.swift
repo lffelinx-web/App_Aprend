@@ -103,7 +103,7 @@ enum EscenaAngulos {
 
     /// Un ángulo con el transportador encima, bien o mal puesto.
     private static func medido(_ l: Lienzo, _ tam: CGSize, _ g: Double, centro: Bool, cero: Bool) {
-        let r = min(Double(tam.height) - 34, 92), x = Double(tam.width) / 2, y = Double(tam.height) / 2 + r / 2
+        let r = min(Double(tam.height) - 50, 80), x = Double(tam.width) / 2, y = Double(tam.height) / 2 + r / 2 - 8
         for a in [0, g] { raya(l, CGPoint(x: x, y: y), polar(x, y, r + 14, a), 5) }
         l.en(centro ? x : x - r * 0.42, y, giro: cero ? 0 : -18) { b in
             sector(b, 0, 0, r, 0, 180, Color.azul.opacity(0.16))

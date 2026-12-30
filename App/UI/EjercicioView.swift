@@ -126,13 +126,16 @@ struct ContenidoEjercicio: View {
         VStack(spacing: 0) {
             if let l = partida.lamina {
                 PizarronView(trazos: l.trazos, descripcion: l.ve, ancho: Lamina.ancho, alto: Lamina.alto, animado: false)
-                    // En pantallas chicas, el dibujo cede su lugar a los botones.
-                    .frame(minHeight: 96, maxHeight: 178)
+                    .frame(minHeight: 90, maxHeight: 178)
                     .padding(.horizontal, 16)
                     .padding(.top, 10)
             }
+            // Con dibujo, los botones miden lo que necesitan y el dibujo se queda con el resto: así cabe en pantallas chicas.
             pregunta
+                .fixedSize(horizontal: false, vertical: conLamina)
+                .layoutPriority(conLamina ? 1 : 0)
         }
+        .frame(maxHeight: conLamina ? .infinity : nil)
         .disabled(bloqueado)
     }
 

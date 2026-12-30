@@ -254,6 +254,8 @@ private struct HojaDibujo: View, Animatable {
         func libre(_ q: Lugar) -> Double {
             var menor = 99.0
             for otro in construccion.puntos where otro.lugar != p { menor = min(menor, otro.lugar.distancia(a: q) - 8) }
+            // Ni encima del cuadrito de ángulo recto.
+            if listo, let (v, giro) = construccion.recto { menor = min(menor, v.a(14, giro + 45).distancia(a: q) - 6) }
             for r in rayas {
                 // Una raya que termina antes no estorba.
                 let (a, b) = r.dibujada, largo = a.distancia(a: b)
@@ -262,7 +264,7 @@ private struct HojaDibujo: View, Animatable {
             }
             return menor
         }
-        let lugares = stride(from: 90.0, to: 450, by: 45).map { p.a(21, $0) }.filter { (12...Lugar.ancho - 12).contains($0.x) && (14...Lugar.alto - 14).contains($0.y) }
+        let lugares = stride(from: 90.0, to: 450, by: 45).map { p.a(23, $0) }.filter { (12...Lugar.ancho - 12).contains($0.x) && (14...Lugar.alto - 14).contains($0.y) }
         return lugares.reduce(lugares.first ?? p) { libre($1) > libre($0) + 1 ? $1 : $0 }
     }
 
