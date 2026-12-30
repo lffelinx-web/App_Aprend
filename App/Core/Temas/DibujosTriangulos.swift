@@ -1,0 +1,64 @@
+import Foundation
+
+// Dibujos con gis de Triángulos y cuadriláteros.
+extension Lugar {
+    /// Hacia dónde queda otro lugar, en grados desde la derecha.
+    func rumbo(a otro: Lugar) -> Double { atan2(y - otro.y, otro.x - x) * 180 / .pi }
+}
+
+extension Trazo {
+    /// Los vértices de un triángulo con la base acostada desde (x, y): izquierdo, derecho y el de arriba.
+    static func tres(_ x: Double, _ y: Double, base: Double, izquierdo: Double, derecho: Double) -> [Lugar] {
+        let b = Lugar(x, y), c = Lugar(x + base, y), cruces = Circulo(centro: b, radio: izquierdo).cruces(Circulo(centro: c, radio: derecho))
+        return [b, c, cruces.min { $0.y < $1.y } ?? b.hacia(c, 0.5)]
+    }
+
+    /// Lo que mide un lado, escrito por fuera: del otro lado de `adentro`.
+    static func medida(_ t: String, _ a: Lugar, _ b: Lugar, adentro: Lugar, _ tinta: Tinta = .gis, _ tam: Double = 32, lejos: Double = 26, en inicio: Double = 0) -> Trazo {
+        let m = a.hacia(b, 0.5), g = a.rumbo(a: b) + 90, p = m.a(lejos, g), q = m.a(lejos, g + 180), fuera = p.distancia(a: adentro) > q.distancia(a: adentro) ? p : q
+        return texto(t, fuera.x, fuera.y + tam * 0.32, tam, tinta, en: inicio)
+    }
+
+    /// Las rayitas que dicen cuáles lados son iguales.
+    static func rayitas(_ a: Lugar, _ b: Lugar, _ cuantas: Int = 1, _ tinta: Tinta = .amarillo, en inicio: Double = 0) -> [Trazo] {
+        let g = a.rumbo(a: b), m = a.hacia(b, 0.5)
+        return (0..<cuantas).map { i in
+            let p = m.a((Double(i) - Double(cuantas - 1) / 2) * 10, g)
+            return seg(p.a(11, g + 90), p.a(11, g - 90), tinta, grosor: 5, en: inicio, dura: 0.2)
+        }
+    }
+
+    /// El ángulo de `v` entre los lados que van a `p` y a `q`, pintado.
+    static func entre(_ v: Lugar, _ p: Lugar, _ q: Lugar, _ r: Double, _ tinta: Tinta, en inicio: Double = 0) -> Trazo {
+        let (g, abre) = apertura(v, p, q)
+        return Trazo.abre(v, r, abre, giro: g, tinta, en: inicio)
+    }
+
+    /// Los grados de ese ángulo, escritos adentro.
+    static func mideEntre(_ t: String, _ v: Lugar, _ p: Lugar, _ q: Lugar, _ r: Double, _ tinta: Tinta = .gis, _ tam: Double = 28, en inicio: Double = 0) -> Trazo {
+        let (g, abre) = apertura(v, p, q)
+        return grados(t, v, r, g + abre / 2, tinta, tam, en: inicio)
+    }
+
+    /// Dónde empieza y cuánto se abre el ángulo de `v`, siempre por adentro.
+    static func apertura(_ v: Lugar, _ p: Lugar, _ q: Lugar) -> (giro: Double, abre: Double) {
+        let g = v.rumbo(a: p), d = (v.rumbo(a: q) - g + 720).truncatingRemainder(dividingBy: 360)
+        return d <= 180 ? (g, d) : (g + d, 360 - d)
+    }
+
+    /// Los tres ángulos de una figura de tres lados, cada uno con su tinta.
+    static func esquinas(_ t: [Lugar], _ r: Double, _ tintas: [Tinta] = [.amarillo, .rosa, .gis], en inicio: Double = 0) -> [Trazo] {
+        (0..<3).map { i in entre(t[i], t[(i + 1) % 3], t[(i + 2) % 3], r, tintas[i], en: inicio + Double(i) * 0.25) }
+    }
+
+    /// Un lápiz: la goma está en `cola` y la punta mira hacia `g`.
+    static func lapiz(_ cola: Lugar, _ g: Double, _ largo: Double = 96, _ tinta: Tinta = .amarillo, en inicio: Double = 0) -> [Trazo] {
+        let cuello = cola.a(largo - 20, g)
+        return [seg(cola, cuello, tinta, grosor: 13, en: inicio, dura: 0.3), seg(cuello, cola.a(largo - 7, g), .gis, grosor: 8, en: inicio + 0.3, dura: 0.1), seg(cuello, cola.a(largo, g), .gis, grosor: 4, en: inicio + 0.3, dura: 0.1)]
+    }
+
+    /// Una opción de una pregunta: el texto queda a la derecha del lugar que se toca.
+    static func opciones(_ textos: [String], x: Double = 206, _ tam: Double = 46) -> [Trazo] {
+        textos.enumerated().map { i, t in texto(t, x, 170 + Double(i) * 90, tam, en: Double(i) * 0.2) }
+    }
+}
