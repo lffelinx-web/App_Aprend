@@ -37,6 +37,7 @@ struct TemaAlgebra: Tema {
 
     let clases: [Leccion] = [Leccion.elNumeroEscondido, Leccion.variasCajas, Leccion.dePalabrasASimbolos, Leccion.menosQueYMitad, Leccion.deSimbolosAPalabras,
                              Leccion.elOrdenImporta, Leccion.abrirElParentesis, Leccion.juntarLasEquis, Leccion.perimetroConLetras]
+    var paginas: [Pagina] { Self.cuaderno }
     let crecimientos = [6: [0, 2, 5, 7]]
     let misionesDeCadaClase: [Set<Int>] = []
     let claseDeCadaRepaso: [Int] = []

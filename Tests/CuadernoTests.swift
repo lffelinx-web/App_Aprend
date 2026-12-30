@@ -3,11 +3,13 @@ import XCTest
 
 /// Las páginas del cuaderno: caben, dicen la verdad y se encuentran.
 final class CuadernoTests: XCTestCase {
-    private func con(_ clases: [String: Range<Int>]) -> Cuaderno {
+    private func avance(_ clases: [String: Range<Int>]) -> Progreso {
         var p = Progreso()
         for (id, cuales) in clases { cuales.forEach { p.terminar($0, de: id) } }
-        return Cuaderno(p)
+        return p
     }
+
+    private func con(_ clases: [String: Range<Int>]) -> Cuaderno { Cuaderno(avance(clases)) }
 
     private var fracciones: Cuaderno { con(["fracciones": 0..<TemaFracciones().clases.count]) }
 
@@ -63,7 +65,9 @@ final class CuadernoTests: XCTestCase {
     }
 
     /// Resuelve de izquierda a derecha, con × y ÷ primero. Dos números juntos son un mixto: «2 1/3».
-    private func valor(_ lado: String) -> Double? {
+    private func valor(_ texto: String) -> Double? {
+        // «(−5)» es un número con su signo, no una cuenta aparte.
+        let lado = texto.replacingOccurrences(of: #"\((−?\d+)\)"#, with: "$1", options: .regularExpression)
         if lado.contains("(") { return Double(Expresion(lado.trimmingCharacters(in: .whitespaces)).valor) }
         var suma = 0.0, producto: Double?, signo = "+", previoEsNumero = false
         for t in lado.split(separator: " ").map(String.init) {
@@ -85,7 +89,17 @@ final class CuadernoTests: XCTestCase {
         return producto.map { suma + $0 }
     }
 
+    /// Cambia la 𝒙 por un número: 2(𝒙 + 3) → 2 × (5 + 3)
+    private func cambiar(_ lado: String, _ x: Int) -> String {
+        lado.replacingOccurrences(of: #"(\d)(?=[𝒙(])"#, with: "$1 × ", options: .regularExpression).replacingOccurrences(of: "𝒙", with: "\(x)")
+    }
+
     func testLasCuentasEstanBien() {
+        XCTAssertEqual(valor("2 + (−5)"), -3)
+        XCTAssertEqual(valor("−4 × (−3)"), 12)
+        XCTAssertEqual(valor("−5 − (−3)"), -2)
+        XCTAssertEqual(valor(cambiar("2(𝒙 + 3)", 5)), 16)
+        XCTAssertEqual(valor(cambiar("7𝒙 + 2", 5)), 37)
         XCTAssertEqual(valor("2 × 3 + 1"), 7)
         XCTAssertEqual(valor("7 − 6"), 1)
         XCTAssertEqual(valor("3 × (2 + 4)"), 18)
@@ -95,7 +109,19 @@ final class CuadernoTests: XCTestCase {
             for c in (p.ejemplo.pasos + p.otro.pasos).compactMap(\.cuenta) {
                 let signos = c.filter { "=<>".contains($0) }
                 guard !signos.isEmpty else { continue }
-                let lados = c.split(whereSeparator: { "=<>".contains($0) }).map { valor(String($0)) }
+                let textos = c.split(whereSeparator: { "=<>".contains($0) }).map(String.init)
+                if c.contains(where: \.isLetter) {
+                    // Si los dos lados llevan 𝒙, tienen que valer lo mismo con cualquier número. Si no, es una ecuación o «𝒙 = 4».
+                    guard signos == "=", textos.allSatisfy({ $0.contains("𝒙") }) else { continue }
+                    for x in [5, 12] {
+                        let (a, b) = (valor(cambiar(textos[0], x)), valor(cambiar(textos[1], x)))
+                        XCTAssertNotNil(a, "no se entiende «\(c)»")
+                        XCTAssertEqual(a, b, "«\(c)» en \(p.clase)")
+                    }
+                    revisadas += 1
+                    continue
+                }
+                let lados = textos.map { valor($0) }
                 XCTAssertFalse(lados.contains(nil), "no se entiende «\(c)»")
                 for (i, s) in signos.enumerated() {
                     guard let a = lados[i], let b = lados[i + 1] else { continue }
@@ -112,7 +138,7 @@ final class CuadernoTests: XCTestCase {
 
     func testElLibroCreceConCadaClase() {
         XCTAssertTrue(Cuaderno(Progreso()).hojas.isEmpty)
-        let uno = con(["signos": 0..<2, "fracciones": 0..<2])
+        let uno = Cuaderno(avance(["signos": 0..<2, "fracciones": 0..<2]), temas: [SinPaginas(), TemaFracciones()])
         XCTAssertEqual(uno.capitulos.map(\.tema.id), ["signos", "fracciones"])
         XCTAssertEqual(uno.hojas.map(\.numero), Array(2...7))
         XCTAssertEqual(uno.hojas.map(\.parte), [.apunte, .apunte, .metodo, .porque, .metodo, .porque])
@@ -143,6 +169,22 @@ final class CuadernoTests: XCTestCase {
             XCTAssertTrue(c.buscar(p).allSatisfy { !$0.fragmento.isEmpty })
         }
         // También encuentra en los temas que todavía no tienen páginas escritas.
-        XCTAssertEqual(con(["signos": 0..<3]).buscar("cero").first?.hoja.parte, .apunte)
+        XCTAssertEqual(Cuaderno(avance(["signos": 0..<3]), temas: [SinPaginas()]).buscar("cero").first?.hoja.parte, .apunte)
     }
+}
+
+/// Un tema al que todavía no se le escriben sus páginas.
+private struct SinPaginas: Tema {
+    private let real = TemaSignos()
+    var id: String { real.id }
+    var nombre: String { real.nombre }
+    var lema: String { real.lema }
+    var controles: [Control] { real.controles }
+    var libre: Valores { real.libre }
+    var clases: [Leccion] { real.clases }
+    var evaluacion: Evaluacion { real.evaluacion }
+    var misionesDeCadaClase: [Set<Int>] { [] }
+    var claseDeCadaRepaso: [Int] { [] }
+    func resultado(_ v: Valores) -> Double { 0 }
+    func operacion(_ v: Valores, oculto: Bool) -> String { "" }
 }

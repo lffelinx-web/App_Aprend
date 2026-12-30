@@ -28,6 +28,7 @@ struct TemaSucesiones: Tema {
     }
 
     let clases: [Leccion] = [Leccion.deCuantoEnCuanto, Leccion.laTabla, Leccion.delMasAlPor, Leccion.laRegla, Leccion.conPalitos, Leccion.reglasQueRestan, Leccion.listasQueBajan, Leccion.laReglaConN, Leccion.estaEnLaLista]
+    var paginas: [Pagina] { Self.cuaderno }
     let crecimientos = [5: [0, 1, 3, 7]]
     let misionesDeCadaClase: [Set<Int>] = []
     let claseDeCadaRepaso: [Int] = []

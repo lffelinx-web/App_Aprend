@@ -47,6 +47,7 @@ struct TemaSignos: Tema {
 
     let clases: [Leccion] = [Leccion.bajoCero, Leccion.cualEsMayor, Leccion.subirDesdeAbajo, Leccion.sumarNegativos, Leccion.restarYCruzar, Leccion.restarNegativos,
                              Leccion.variasDeudas, Leccion.negativoPorNegativo, Leccion.repartirDeudas, Leccion.negativosEnLaVida]
+    var paginas: [Pagina] { Self.cuaderno }
     let crecimientos = [3: [0, 3, 5, 9]]
     let misionesDeCadaClase: [Set<Int>] = [[0], [1, 3], [2, 4], [5, 6]]
     let claseDeCadaRepaso = [0, 1, 2]

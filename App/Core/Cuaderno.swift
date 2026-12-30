@@ -65,9 +65,9 @@ struct Cuaderno {
     let hojas: [Hoja]
     let capitulos: [Capitulo]
 
-    init(_ progreso: Progreso) {
+    init(_ progreso: Progreso, temas: [any Tema] = Temario.construidos) {
         var hojas: [Hoja] = [], capitulos: [Capitulo] = []
-        for tema in Temario.construidos {
+        for tema in temas {
             var primeras: [Hoja] = []
             for i in tema.clases.indices where progreso[tema.id].hechas.contains(i) {
                 let partes: [Hoja.Parte] = tema.pagina(i) == nil ? [.apunte] : [.metodo, .porque]
