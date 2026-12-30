@@ -31,7 +31,7 @@ extension Leccion {
             ]),
             Paso(voz: .estela, frases: [
                 Frase("¿No es más fácil medir con la regla y ya?", juntar([Trazo.seg(Lugar(60, 150), Lugar(256, 150), grosor: 6)], [.linea("M50 190H310V236H50Z" + (1...12).map { "M\(50 + $0 * 20) 190v\($0 % 2 == 0 ? 18 : 10)" }.joined(), .rosa, grosor: 3, en: 0.4)]), ve: "Un segmento y una regla abajo."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Con la regla lees un número, y *a veces no cae justo*.", [.texto("¿9.7?  ¿9.8?", 171, 150, 48, .amarillo)], ve: "9 punto 7 o 9 punto 8, con duda."),
                 Frase("El compás copia la medida ~exacta~, sin leer nada.", Trazo.compas(Lugar(90, 340), Lugar(250, 340), alto: 120, .rosa), ve: "El compás abierto."),

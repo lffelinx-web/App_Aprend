@@ -31,7 +31,7 @@ extension Leccion {
                               bien: "¡Eso! Va de 4 en 4: 1 × 4, 2 × 4, 3 × 4…", casi: "Casi. ¿De cuánto en cuánto va? Eso multiplica.")),
             Paso(voz: .estela, frases: [
                 Frase("5, 8, 11 también va de 3 en 3. ¿Es lugar × 3?", [.texto("5  8  11", 171, 160, 72), .texto("¿lugar × 3?", 171, 280, 56, .rosa, en: 0.6)], ve: "5, 8 y 11. ¿Lugar × 3?"),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Casi. Con lugar × 3 salen *3, 6 y 9*.", juntar([.texto("× 3", 48, 110, 36, .amarillo)], fila([3, 6, 9], y: 116, .amarillo)).fijos, ve: "Con × 3: 3, 6 y 9."),
                 Frase("Y en la lista siempre hay ~2 más~.", juntar([.texto("lista", 48, 270, 32)], fila([5, 8, 11], y: 276, .gis), (0..<3).flatMap { i -> [Trazo] in
@@ -90,7 +90,7 @@ extension Leccion {
                               bien: "¡Eso! Cada triángulo pone 2, y hay 1 en la orilla.", casi: "Casi. ¿Cuántos palitos agrega cada triángulo?")),
             Paso(voz: .estela, frases: [
                 Frase("Yo conté 4 del primero, y 3 por cada uno de los otros.", juntar(Trazo.palitos(1, x: 40, y: 90, lado: 74, orilla: .amarillo, .amarillo), Trazo.palitos(2, x: 114, y: 90, lado: 74, orilla: nil, .rosa, en: 0.6), [.texto("4 + 3 + 3", 171, 290, 66, en: 1.3)]), ve: "Un cuadrado completo y dos más de otro color. 4 + 3 + 3."),
-            ], cara: .sorpresa, pose: .baja, boton: "¿Se vale?", estelaSonrie: true),
+            ], cara: .sorpresa, pose: .baja, boton: "Vamos a ver", estelaSonrie: true),
             Paso(frases: [
                 Frase("¡Claro! *Contaste de otra forma*.", [.texto("4 + 2 × 3 = 10", 171, 130, 52, .amarillo)], ve: "4 + 2 × 3 = 10."),
                 Frase("Y ~llega al mismo número~.", [.texto("1 + 3 × 3 = 10", 171, 220, 52, .rosa), .palomita(171, 310, en: 0.7)], ve: "1 + 3 × 3 = 10, con una palomita."),
@@ -206,7 +206,7 @@ extension Leccion {
                               bien: "¡Eso! Baja de 4 en 4: 22 menos 4 son 18.", casi: "Casi. ¿Cuánto baja del 30 al 26?")),
             Paso(voz: .estela, frases: [
                 Frase("Va de 3 en 3. Entonces es lugar × 3 más algo, ¿no?", [.texto("20  17  14", 171, 150, 60), .texto("lugar × 3 + ¿?", 171, 280, 50, .rosa, en: 0.6)], ve: "20, 17 y 14. Lugar × 3 + un signo de interrogación."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Con lugar × 3 *la lista sube*: 3, 6, 9.", [.texto("3  6  9", 130, 130, 62, .amarillo), .flecha(280, 160, 280, 70, en: 0.6)], ve: "3, 6 y 9, con una flecha hacia arriba."),
                 Frase("Si la lista baja, ~cada lugar quita~.", [.texto("20  17  14", 130, 300, 56, .rosa), .flecha(292, 250, 292, 340, .rosa, en: 0.6)], ve: "20, 17 y 14, con una flecha hacia abajo."),
@@ -259,7 +259,7 @@ extension Leccion {
                               bien: "¡Eso! 20 menos 2 son 18, y 18 entre 3 son 6.", casi: "Casi. Primero quita 2 y después divide entre 3.")),
             Paso(voz: .estela, frases: [
                 Frase("Con las mesas siempre salen pares. ¡25 sillas no puede ser!", [.texto("4  6  8  10  12", 171, 140, 46), .texto("¿25?", 171, 280, 84, .rosa, en: 0.7)], ve: "4, 6, 8, 10 y 12. ¿25?"),
-            ], cara: .sorpresa, pose: .baja, boton: "¿Tiene razón?", estelaSonrie: true),
+            ], cara: .sorpresa, pose: .baja, boton: "Vamos a ver", estelaSonrie: true),
             Paso(frases: [
                 Frase("¡Muy bien visto! Quito las 2 puntas y quedan *23*.", [.texto("25 - 2 = 23", 171, 130, 58, .amarillo)], ve: "25 − 2 = 23."),
                 Frase("23 no se reparte de 2 en 2: ~sobra 1~. No está en la lista.", [.texto("23 ÷ 2", 171, 250, 58, .rosa), .texto("sobra 1", 171, 316, 46, .rosa, en: 0.6)], ve: "23 ÷ 2, sobra 1."),

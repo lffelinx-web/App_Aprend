@@ -162,7 +162,7 @@ extension Leccion {
             ]),
             Paso(voz: .estela, frases: [
                 Frase("Estas se acercan poquitito. ¿También son paralelas?", [.seg(Lugar(24, 150), Lugar(318, 170)), .seg(Lugar(24, 270), Lugar(318, 250), en: 0.4)], ve: "Dos rectas que se acercan muy poquito."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Mide la distancia *en dos lugares*: 6 y 4.", [.seg(Lugar(24, 150), Lugar(318, 170)), .seg(Lugar(24, 270), Lugar(318, 250)), .seg(Lugar(50, 152), Lugar(50, 268), .amarillo, en: 0.4), .texto("6", 78, 224, 42, .amarillo, en: 0.6), .seg(Lugar(292, 168), Lugar(292, 252), .amarillo, en: 0.8), .texto("4", 264, 224, 42, .amarillo, en: 1)].fijos, ve: "De un lado hay 6 y del otro, 4."),
                 Frase("Cambió: se van acercando. Algún día ~se tocan~.", [.texto("no son paralelas", 171, 352, 38, .rosa)], ve: "No son paralelas."),

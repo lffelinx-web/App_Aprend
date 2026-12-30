@@ -21,9 +21,13 @@ extension Leccion {
                 Frase("Hay que cortarlos *del mismo tamaño*.", [.texto("¿en cuántos?", 171, 330, 50, .amarillo)], ve: "¿En cuántos?"),
             ]),
             Paso(frases: [
-                Frase("Busco un número donde quepan *el 3 y el 4*: el 12.", [.texto("3 × 4 = 12", 171, 110, 64, .amarillo)], ve: "3 × 4 = 12."),
-                Frase("Paso 2/3 a doceavos: *por 4, arriba y abajo*.", juntar(Trazo.fraccion(2, 3, x: 80, y: 220, 56, .amarillo), [.texto("× 4", 164, 230, 34, en: 0.5)], Trazo.fraccion(8, 12, x: 256, y: 220, 56, .amarillo, en: 0.8)), ve: "2/3, por 4, es 8/12."),
-                Frase("Y 3/4, ~por 3~.", juntar(Trazo.fraccion(3, 4, x: 80, y: 340, 56, .rosa), [.texto("× 3", 164, 350, 34, en: 0.5)], Trazo.fraccion(9, 12, x: 256, y: 340, 56, .rosa, en: 0.8)), ve: "3/4, por 3, es 9/12."),
+                Frase("Corto cada tercio *en 4*. Salen 3 × 4 = 12 pedazos.", juntar(cuadro(x: 26, 3, llenas: 2, .amarillo, cortes: 4), [.texto("3 × 4 = 12", 91, 240, 30, .amarillo, en: 1.6)], Trazo.fraccion(8, 12, x: 91, y: 320, 48, .amarillo, en: 1.8)).fijos, ve: "Un cuadro en 3 columnas, con 2 pintadas. Se corta en 4 renglones: 8 de 12 pedazos."),
+                Frase("Y cada cuarto ~en 3~: 4 × 3, ¡también 12!", juntar(cuadro(x: 186, 4, llenas: 3, .rosa, cortes: 3), [.texto("4 × 3 = 12", 251, 240, 30, .rosa, en: 1.6)], Trazo.fraccion(9, 12, x: 251, y: 320, 48, .rosa, en: 1.8)), ve: "Otro cuadro en 4 columnas, con 3 pintadas. Se corta en 3 renglones: 9 de 12 pedazos."),
+            ]),
+            Paso(frases: [
+                Frase("Sin dibujar: 2/3 va ~por 4~, arriba y abajo.", juntar(Trazo.fraccion(2, 3, x: 64, y: 110, 56, .amarillo), [.texto("× 4", 142, 98, 38, .rosa, en: 0.6), .texto("× 4", 142, 156, 38, .rosa, en: 0.8), .texto("=", 200, 124, 36, en: 1)], Trazo.fraccion(8, 12, x: 268, y: 110, 56, .amarillo, en: 1.2)).fijos, ve: "2/3, por 4 arriba y por 4 abajo, es 8/12."),
+                Frase("Y 3/4 va *por 3*, arriba y abajo.", juntar(Trazo.fraccion(3, 4, x: 64, y: 290, 56, .rosa), [.texto("× 3", 142, 278, 38, .amarillo, en: 0.6), .texto("× 3", 142, 336, 38, .amarillo, en: 0.8), .texto("=", 200, 304, 36, en: 1)], Trazo.fraccion(9, 12, x: 268, y: 290, 56, .rosa, en: 1.2)).fijos, ve: "3/4, por 3 arriba y por 3 abajo, es 9/12."),
+                Frase("El truco: multiplica por *el número de abajo de la otra*.", [.linea("M88 322Q96 226 136 180", .rosa, grosor: 4), .linea("M118 184L138 177L137 198", .rosa, grosor: 4, en: 0.7, dura: 0.2), .linea("M92 150Q130 190 136 234", .amarillo, grosor: 4, en: 1), .linea("M123 226L137 238L147 223", .amarillo, grosor: 4, en: 1.7, dura: 0.2)], ve: "Una flecha va del 4 de abajo al por 4 de la otra fracción. Otra flecha va del 3 de abajo al por 3."),
             ]),
             Paso(frases: [
                 Frase("Ahora sí, pedazos iguales: *8* contra ~9~.", juntar(
@@ -32,13 +36,17 @@ extension Leccion {
                 Frase("Por un pedacito, ~gana 3/4~.", [.texto("2/3 < 3/4", 171, 330, 66, .rosa)], ve: "2/3 es menor que 3/4."),
             ]),
             Paso(frases: [
-                Frase("¿Cuál es mayor, *1/2 o 2/5*? Pásalas a décimos y tócala.", juntar(Trazo.fraccion(1, 2, x: 110, y: 110, 60), Trazo.fraccion(2, 5, x: 110, y: 230, 60, .gis, en: 0.4), [.texto("iguales", 110, 356, 42, en: 0.8)]), ve: "1/2, 2/5 e iguales, con un lugar para tocar en cada una."),
+                Frase("El truco siempre sirve: 1/2 y 3/4 quedan *en octavos*.", juntar(Trazo.fraccion(1, 2, x: 40, y: 110, 50), [.texto("=", 82, 122, 34)], Trazo.fraccion(4, 8, x: 124, y: 110, 50, .amarillo, en: 0.3), Trazo.fraccion(3, 4, x: 216, y: 110, 50, en: 0.8), [.texto("=", 258, 122, 34, en: 0.8)], Trazo.fraccion(6, 8, x: 300, y: 110, 50, .amarillo, en: 1.1)), ve: "1/2 es 4/8 y 3/4 es 6/8."),
+                Frase("Pero si ves que ~con cuartos alcanza~, también se vale.", juntar(Trazo.fraccion(1, 2, x: 40, y: 280, 50), [.texto("=", 82, 292, 34)], Trazo.fraccion(2, 4, x: 124, y: 280, 50, .rosa, en: 0.3), Trazo.fraccion(3, 4, x: 258, y: 280, 50, .rosa, en: 0.8)), ve: "1/2 es 2/4, y 3/4 ya está en cuartos."),
+            ]),
+            Paso(frases: [
+                Frase("¿Cuál es mayor, *1/2 o 2/5*? Usa el truco y tócala.", juntar(Trazo.fraccion(1, 2, x: 110, y: 110, 60), Trazo.fraccion(2, 5, x: 110, y: 230, 60, .gis, en: 0.4), [.texto("iguales", 110, 356, 42, en: 0.8)]), ve: "1/2, 2/5 e iguales, con un lugar para tocar en cada una."),
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(250, 116), (250, 236), (250, 344)], correcto: 0, marca: "sí",
-                              bien: "¡Eso! 1/2 son 5/10, y 2/5 son 4/10.", casi: "Casi. 1/2 = 5/10. ¿Y 2/5?")),
+                              bien: "¡Eso! 1/2 son 5/10, y 2/5 son 4/10.", casi: "Casi. 1/2 por 5 es 5/10. ¿Y 2/5 por 2?")),
             Paso(voz: .estela, frases: [
                 Frase("A 2/3 le falta un pedazo y a 3/4 también. ¿No empatan?", juntar(Trazo.barra(x: 41, y: 90, ancho: 260, alto: 60, partes: 3, llenas: 2), Trazo.barra(x: 41, y: 200, ancho: 260, alto: 60, partes: 4, llenas: 3, .rosa, en: 0.9)), ve: "Dos barras. A cada una le falta un pedazo."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Les falta uno, pero *de distinto tamaño*: 1/3 y 1/4.", juntar(
                     Trazo.barra(x: 41, y: 60, ancho: 260, alto: 60, partes: 3, llenas: 2), [.texto("1/3", 258, 102, 34, en: 0.9)],
@@ -49,21 +57,28 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "Mismo tamaño: ¿qué signo va?", tipo: .comparar([Par(.init(3, entre: 5), .init(4, entre: 5)), Par(.init(5, entre: 8), .init(3, entre: 8)), Par(.init(1, entre: 4), .init(3, entre: 4))]),
                       guia: "Abajo son iguales: compara los de arriba.", casi: "Casi. Con pedazos iguales, gana quien tiene más.", bien: "Mismo tamaño: gana el que tiene más."),
-            Ejercicio(instruccion: "Pásalas todas a doceavos", tipo: .escribir([Cuenta("2/3 =", 8, "/12"), Cuenta("3/4 =", 9, "/12"), Cuenta("1/2 =", 6, "/12")]),
-                      guia: "¿Por cuánto se multiplicó abajo? Lo mismo arriba.", casi: "Casi. Multiplica arriba por lo mismo que abajo.", bien: "8, 9 y 6 doceavos: ya se pueden comparar."),
+            Ejercicio(instruccion: "Comparas 2/3 y 4/5. ¿Por cuánto va cada una?", tipo: .escribir([Cuenta("A 2/3 le toca el", 5), Cuenta("A 4/5 le toca el", 3)]),
+                      guia: "Por el número de abajo de la otra.", casi: "Casi. Mira el número de abajo de la otra fracción.", bien: "2/3 va por 5 y 4/5 va por 3."),
+            Ejercicio(instruccion: "Escribe 2/3 y 4/5 con 15 abajo", tipo: .escribir([Cuenta("2/3 =", 10, "/15"), Cuenta("4/5 =", 12, "/15")]),
+                      guia: "2/3 va por 5 y 4/5 va por 3, arriba y abajo.", casi: "Casi. Multiplica arriba por lo mismo que abajo.", bien: "10 contra 12: gana 4/5."),
             Ejercicio(instruccion: "¿Qué signo va en medio?", tipo: .comparar([Par(.init(2, entre: 3), .init(3, entre: 4)), Par(.init(1, entre: 2), .init(2, entre: 5)), Par(.init(3, entre: 5), .init(2, entre: 3))]),
-                      guia: "Haz que abajo quede el mismo número.", casi: "Casi. Pásalas a pedazos del mismo tamaño.", bien: "8/12 y 9/12; 5/10 y 4/10; 9/15 y 10/15."),
-            Ejercicio(instruccion: "Para comparar 1/2 y 3/5, ¿a qué las pasas?", tipo: .elegir(["A séptimos", "A décimos", "A tercios"], correcta: 1),
-                      guia: "Busca un número donde quepan el 2 y el 5.", casi: "Casi. 2 por 5 da…", bien: "5/10 y 6/10: gana 3/5."),
+                      guia: "Multiplica cada una por el número de abajo de la otra.", casi: "Casi. A cada una le toca el número de abajo de la otra.", bien: "8/12 y 9/12; 5/10 y 4/10; 9/15 y 10/15."),
             Ejercicio(instruccion: "Ordénalas de menor a mayor", tipo: .ordenar([.init(3, entre: 4), .init(1, entre: 2), .init(2, entre: 3), .init(1, entre: 4)]),
-                      guia: "Pásalas a doceavos.", casi: "Casi. Son 9, 6, 8 y 3 doceavos.", bien: "¡Listo! 1/4, 1/2, 2/3 y 3/4."),
+                      guia: "Pásalas todas a doceavos: que abajo quede 12.", casi: "Casi. Son 9, 6, 8 y 3 doceavos.", bien: "¡Listo! 1/4, 1/2, 2/3 y 3/4."),
         ],
         apunte: Apunte(
             trazos: juntar(Trazo.fraccion(2, 3, x: 40, y: 66, 38, .amarillo), [.texto("=", 78, 76, 30)], Trazo.fraccion(8, 12, x: 122, y: 66, 38, .amarillo), [.texto("<", 167, 78, 38)], Trazo.fraccion(9, 12, x: 212, y: 66, 38, .rosa), [.texto("=", 256, 76, 30)], Trazo.fraccion(3, 4, x: 294, y: 66, 38, .rosa)),
             descripcion: "2/3 = 8/12, que es menor que 9/12 = 3/4.",
-            ideas: [.init(titulo: "Haz que abajo quede el mismo número.", detalle: "2/3 = 8/12 y 3/4 = 9/12"), .init(titulo: "Con pedazos iguales, compara arriba.", detalle: "8 < 9, entonces 2/3 < 3/4")],
+            ideas: [.init(titulo: "Cada una, por el número de abajo de la otra.", detalle: "Arriba y abajo: 2/3 por 4 y 3/4 por 3"), .init(titulo: "Con pedazos iguales, compara arriba.", detalle: "8 < 9, entonces 2/3 < 3/4")],
             errorComun: "Creer que empatan porque a las dos les falta un pedazo."),
         sigue: "Sigue: ¿y si te comes más de un entero?")
+
+    /// Una figura en columnas que después se corta en renglones: así se ve de dónde salen los pedazos nuevos.
+    private static func cuadro(x: Double, _ columnas: Int, llenas: Int, _ tinta: Trazo.Tinta, cortes: Int) -> [Trazo] {
+        let y = 66.0, lado = 130.0
+        let renglones = (1..<cortes).map { "M\(x - 5) \(Int(y + lado * Double($0) / Double(cortes)))h\(lado + 10)" }.joined()
+        return Trazo.barra(x: x, y: y, ancho: lado, alto: lado, partes: columnas, llenas: llenas, tinta) + [.linea(renglones, grosor: 3.5, en: 1.1, dura: 0.5)]
+    }
 
     static let siempreHayOtro = Leccion(
         titulo: "Siempre hay otro en medio",
@@ -94,7 +109,7 @@ extension Leccion {
                               bien: "¡Eso! A la mitad entre −1 y −2.", casi: "Casi. Baja al −1 y luego medio lugar más.")),
             Paso(voz: .estela, frases: [
                 Frase("Después del 3 sigue el 4. En medio no hay nadie, ¿no?", [.texto("3", 90, 220, 96), .flecha(140, 188, 200, 188, .gis, en: 0.4), .texto("4", 252, 220, 96, en: 0.7)], ve: "3, una flecha y 4."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("No hay otro *entero*. Pero hay muchísimos más.", juntar(linea("3", "4", y: 130), rayitas(y: 130), [.texto("3.5", 171, 96, 40, .amarillo, en: 0.9)]).fijos, ve: "Una recta del 3 al 4 con rayitas en medio. 3.5 a la mitad."),
                 Frase("3.1, 3.14, 3 y medio… ~¡no se pueden contar!~", [.texto("3.1  3.14  3.141…", 171, 300, 38, .rosa)], ve: "3.1, 3.14, 3.141 y así."),

@@ -110,7 +110,7 @@ final class RecorridoTests: PruebaDePantalla {
         tocar("Seguir", veces: 7)
         tocar("correcta")
         tocar("Seguir")
-        tocar("¿Tiene razón?")
+        tocar("Vamos a ver")
         tocar("Seguir")
         tocar("¡A practicar!")
         tocar("Parte 2 de 4")

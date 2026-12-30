@@ -34,7 +34,7 @@ extension Leccion {
                               bien: "¡Eso! 8 más 2 son 10.", casi: "Casi. Cada vez se suman 2. ¿Cuánto es 8 más 2?")),
             Paso(voz: .estela, frases: [
                 Frase("Con 2 mesas deberían ser 8 sillas, porque 4 y 4 son 8, ¿no?", [.texto("4 + 4 = 8", 171, 220, 72)], ve: "4 + 4 = 8."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Si están ~separadas~, sí: son 8.", juntar(Trazo.mesas(2, x: 46, y: 90, lado: 56, separadas: true, .rosa), [.texto("8", 296, 138, 66, .rosa, en: 1.2)]), ve: "Dos mesas separadas con 8 sillas."),
                 Frase("Al juntarlas se pierden las 2 de en medio. Quedan *6*.", juntar(Trazo.mesas(2, x: 66, y: 266, lado: 56), [.texto("6", 296, 314, 66, .amarillo, en: 1.2)]), ve: "Dos mesas juntas con 6 sillas."),
@@ -92,7 +92,7 @@ extension Leccion {
             Paso(voz: .estela, frases: [
                 Frase("¿Y para 20 mesas tengo que escribir toda la tabla?", juntar(
                     [.texto("1  2  3  4  5  6", 171, 130, 40), .texto("7  8  9  …", 171, 200, 40, en: 0.5), .texto("20 ¿?", 171, 310, 72, .rosa, en: 1)]), ve: "1, 2, 3, 4, 5, 6, 7, 8, 9… hasta 20."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Hay atajo?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Se puede, pero son ~20 lugares~. Es fácil equivocarse.", [.texto("+2 +2 +2 +2 +2", 171, 110, 38, .rosa), .texto("+2 +2 +2 +2 …", 171, 170, 38, .rosa, en: 0.6)], ve: "+ 2 muchas veces."),
                 Frase("Hay un atajo, y empieza con *una multiplicación*.", [.texto("×", 171, 330, 130, .amarillo)], ve: "Un signo de multiplicar."),
@@ -160,7 +160,7 @@ extension Leccion {
                               bien: "¡Eso! Va de 3 en 3, y antes del 8 iría un 5.", casi: "Casi. ¿De cuánto en cuánto va? ¿Y qué iría antes del 8?")),
             Paso(voz: .estela, frases: [
                 Frase("Con las mesas sumamos 2. ¿Entonces siempre se suma 2?", [.texto("+ 2", 171, 180, 96, .rosa), .texto("¿siempre?", 171, 290, 60, en: 0.6)], ve: "+ 2. ¿Siempre?"),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("No: *lo que multiplica* y ~lo que se suma~ cambian.", juntar(regla("4, 6, 8", "× 2", "+ 2", y: 80, en: 0), regla("5, 9, 13", "× 4", "+ 1", y: 150, en: 0.7), regla("8, 11, 14", "× 3", "+ 5", y: 220, en: 1.4)), ve: "Tres listas con su regla. 4, 6, 8: × 2 + 2. 5, 9, 13: × 4 + 1. 8, 11, 14: × 3 + 5."),
                 Frase("Compruébala: en 5, 9, 13, *el lugar 3* debe dar 13.", [.texto("3 × 4 + 1 = 13", 171, 340, 54, .amarillo)], ve: "3 × 4 + 1 = 13."),

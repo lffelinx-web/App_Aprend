@@ -31,7 +31,7 @@ extension Leccion {
                               bien: "¡Eso! 2 por 4 son 8, y 8 entre 4 son 2.", casi: "Casi. Junta 4 montones de 2.")),
             Paso(voz: .estela, frases: [
                 Frase("Ahí dice entre 3. Entonces yo divido 5 entre 3, ¿no?", [.texto("𝒙 ÷ 3 = 5", 171, 160, 72), .texto("5 ÷ 3 = 1.666…", 171, 280, 50, .rosa, en: 0.6)], ve: "x ÷ 3 = 5. Abajo, 5 ÷ 3 = 1.666…"),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Eso es ~repartir otra vez~, y tú quieres regresar.", [.texto("÷ 3", 100, 130, 64, .rosa), .texto("÷ 3", 240, 130, 64, .rosa, en: 0.4), .tacha(190, 290, y: 110, .gis, en: 0.9)], ve: "÷ 3 y otro ÷ 3, tachado."),
                 Frase("Multiplicar y dividir son *contrarias*.", [.texto("×", 84, 310, 90, .amarillo), .flecha(130, 270, 214, 270, .gis, en: 0.4), .flecha(214, 300, 130, 300, .gis, en: 0.7), .texto("÷", 262, 310, 90, .amarillo, en: 0.9)], ve: "Por y entre, con flechas de ida y vuelta."),
@@ -86,7 +86,7 @@ extension Leccion {
                               bien: "¡Eso! Queda 3𝒙 = 15, y la 𝒙 vale 5.", casi: "Casi. ¿Qué fue lo último que pasó? Deshazlo.")),
             Paso(voz: .estela, frases: [
                 Frase("¿Y si primero divido entre 2? 11 entre 2 me da 5.5…", [.texto("2𝒙 - 3 = 11", 171, 150, 64), .texto("11 ÷ 2 = 5.5", 171, 270, 58, .rosa, en: 0.6)], ve: "2x − 3 = 11. 11 ÷ 2 = 5.5."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Se vale?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Se vale, pero ~también tienes que dividir el 3~. ¡Qué lío!", [.texto("𝒙 - 1.5 = 5.5", 171, 140, 58, .rosa)], ve: "x − 1.5 = 5.5."),
                 Frase("Más fácil: *primero lo suelto*, y luego repartes.", [.texto("1.º", 60, 270, 42, .amarillo), .texto("+ 3", 150, 274, 54, .amarillo, en: 0.3), .texto("2.º", 60, 360, 42, en: 0.6), .texto("÷ 2", 150, 364, 54, en: 0.8)], ve: "Primero, más 3. Segundo, entre 2."),
@@ -201,7 +201,7 @@ extension Leccion {
                               bien: "¡Eso! 4 menos 7 son −3, y −3 más 7 son 4.", casi: "Casi. Es 4 menos 7. ¿Cruzas el cero?")),
             Paso(voz: .estela, frases: [
                 Frase("Me salió 𝒙 = −2. Seguro me equivoqué, ¿verdad?", [.texto("𝒙 = -2", 171, 200, 90, .rosa), .texto("¿mal?", 171, 310, 60, en: 0.6)], ve: "x = −2. ¿Mal?"),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("No: *compruébala*. Si da, está bien.", [.texto("-2 + 5 = 3", 171, 130, 66, .amarillo), .palomita(171, 180, .amarillo, en: 0.6)], ve: "−2 + 5 = 3, con una palomita."),
                 Frase("Y piensa en la historia: ~no hay 2.5 personas~.", [.texto("2.5 personas", 171, 310, 50, .rosa), .tacha(50, 292, y: 294, .gis, en: 0.6)], ve: "2.5 personas, tachado."),

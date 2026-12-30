@@ -88,7 +88,7 @@ extension Leccion {
                               bien: "¡Eso! Queda 3𝒙 = 12, y cada 𝒙 vale 4.", casi: "Casi. Primero se quita lo que está suelto.")),
             Paso(voz: .estela, frases: [
                 Frase("2𝒙 = 8. ¿Le quito el 2 y me queda 𝒙 = 6?", [.texto("2𝒙 = 8", 171, 160, 76), .texto("𝒙 = 6", 171, 280, 84, .rosa, en: 0.6)], ve: "2x = 8. Abajo, x = 6."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("2𝒙 son *dos cajas*. No hay un 2 suelto que quitar.", juntar(Trazo.caja(x: 70, y: 70, lado: 84, "𝒙"), Trazo.caja(x: 190, y: 70, lado: 84, "𝒙", en: 0.4)).fijos, ve: "Dos cajas con una x."),
                 Frase("Se reparten las 8: ~4 para cada una~.", [.texto("8 ÷ 2 = 4", 171, 310, 76, .rosa)], ve: "8 ÷ 2 = 4."),
@@ -144,7 +144,7 @@ extension Leccion {
                               bien: "¡Eso! 3 más 6 son 9, y 9 menos 6 son 3.", casi: "Casi. Regresa los 6 que se quitaron.")),
             Paso(voz: .estela, frases: [
                 Frase("En 𝒙 − 4 = 6 dice menos. Entonces le quito 4 al 6 y da 2, ¿no?", [.texto("𝒙 - 4 = 6", 171, 160, 72), .texto("𝒙 = 2", 171, 280, 84, .rosa, en: 0.6)], ve: "x − 4 = 6. Abajo, x = 2."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Comprueba con ~el 2~: 2 menos 4 no da 6.", [.texto("2 - 4 = 6", 171, 130, 66, .rosa), .tacha(66, 276, y: 110, .gis, en: 0.7)], ve: "2 − 4 = 6, tachado."),
                 Frase("Con *el 10* sí: 10 menos 4 son 6.", [.texto("10 - 4 = 6", 171, 270, 66, .amarillo), .palomita(171, 340, .amarillo, en: 0.6)], ve: "10 − 4 = 6, con una palomita."),
@@ -200,7 +200,7 @@ extension Leccion {
                               bien: "¡Eso! Queda 3𝒙 = 9, y la 𝒙 vale 3.", casi: "Casi. Busca las 𝒙 que se repiten en los dos lados.")),
             Paso(voz: .estela, frases: [
                 Frase("Yo voy probando: 1, luego 2, luego 3… hasta que salga.", [.texto("𝒙 = 1", 171, 120, 60), .tacha(100, 242, y: 102, en: 0.4), .texto("𝒙 = 2", 171, 220, 60, en: 0.8), .tacha(100, 242, y: 202, en: 1.2), .texto("𝒙 = 3", 171, 330, 72, .amarillo, en: 1.6)], ve: "x = 1 y x = 2, tachados. Abajo, x = 3."),
-            ], cara: .sorpresa, pose: .baja, boton: "¿Se vale?", estelaSonrie: true),
+            ], cara: .sorpresa, pose: .baja, boton: "Vamos a ver", estelaSonrie: true),
             Paso(frases: [
                 Frase("Se vale, y con números *chicos* sale rápido.", [.texto("𝒙 = 3", 171, 130, 80, .amarillo)], ve: "x = 3."),
                 Frase("Pero si la 𝒙 vale ~127~, ¡te vas a tardar!", [.texto("𝒙 = 127", 171, 310, 80, .rosa)], ve: "x = 127."),

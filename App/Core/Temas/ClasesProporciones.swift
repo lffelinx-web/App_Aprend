@@ -32,7 +32,7 @@ extension Leccion {
                               bien: "¡Eso! 8 kilos son 4 veces 2: 30 por 4 son 120.", casi: "Casi. ¿Cuántas veces caben 2 kilos en 8?")),
             Paso(voz: .estela, frases: [
                 Frase("De 2 a 4 kilos sumé 2. Entonces, 30 más 2: ¿32 pesos?", juntar(tabla(["2 kg", "4 kg"], ["$30", "$32"]), [.texto("+ 2", 46, 146, 34, .rosa, en: 1), .texto("+ 2", 300, 146, 34, .rosa, en: 1.2)]), ve: "2 kilos, 30 pesos. 4 kilos, 32 pesos. De un renglón a otro, más 2."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Esos 2 kilos de más *también cuestan 30*.", Trazo.barraDoble(y: 110, partes: 4, llenas: 2, arriba: ["2 kg", "4 kg"], abajo: ["$30", "$60"]).fijos, ve: "La barra con 2 partes pintadas: 4 kilos, 60 pesos."),
                 Frase("Son ~2 veces 30~, no 30 más 2.", [.texto("2 × 30 = 60", 171, 330, 58, .rosa)], ve: "2 × 30 = 60."),
@@ -87,7 +87,7 @@ extension Leccion {
                               bien: "¡Eso! 100 entre 4 son 25.", casi: "Casi. Reparte los 100 pesos entre los 4 boletos.")),
             Paso(voz: .estela, frases: [
                 Frase("El paquete grande cuesta más. Mejor compro el chico, ¿no?", [.texto("chico: $48", 171, 160, 56), .texto("grande: $56", 171, 260, 56, .rosa, en: 0.5)], ve: "Chico, 48 pesos. Grande, 56 pesos."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Cuesta más porque *trae más*: 8 en vez de 6.", [.texto("48 ÷ 6 = 8", 171, 130, 58).comoFijo, .texto("56 ÷ 8 = 7", 171, 220, 58, .amarillo, en: 0.6)], ve: "48 ÷ 6 = 8 y 56 ÷ 8 = 7."),
                 Frase("Compara ~el precio de uno~, no el del paquete.", [.texto("7 < 8", 171, 340, 84, .rosa)], ve: "7 es menor que 8."),
@@ -142,7 +142,7 @@ extension Leccion {
                               bien: "¡Eso! 80 entre 10 son 8.", casi: "Casi. Parte el 80 en 10 pedazos iguales.")),
             Paso(voz: .estela, frases: [
                 Frase("Entonces el 20 % siempre son 20 pesos, ¿no?", [.texto("20 % = $20", 171, 220, 58, .rosa)], ve: "20 por ciento = 20 pesos."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Depende del total. *De 100* sí son 20…", [.texto("20 % de 100", 122, 130, 42, .amarillo), .texto("= 20", 288, 130, 46, .amarillo, en: 0.5)], ve: "20 por ciento de 100 = 20."),
                 Frase("…pero ~de 50~ son solo 10.", [.texto("20 % de 50", 116, 260, 42, .rosa), .texto("= 10", 282, 260, 46, .rosa, en: 0.5)], ve: "20 por ciento de 50 = 10."),
@@ -196,7 +196,7 @@ extension Leccion {
                               bien: "¡Eso! 100 menos 30 son 70: pagas el 70 %.", casi: "Casi. Quítale el 30 al 100.")),
             Paso(voz: .estela, frases: [
                 Frase("El 20 % de 500 son 100. ¡Entonces pago 100!", [.texto("20 % de 500", 171, 160, 54), .texto("¿pago $100?", 171, 280, 56, .rosa, en: 0.6)], ve: "20 por ciento de 500. ¿Pago 100 pesos?"),
-            ], cara: .sorpresa, pose: .baja, boton: "¿Tiene razón?"),
+            ], cara: .sorpresa, pose: .baja, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Esos 100 son ~lo que te quitan~.", [.texto("quitan: $100", 171, 130, 54, .rosa)], ve: "Quitan: 100 pesos."),
                 Frase("Pagas *lo que queda*: 500 menos 100, 400.", [.texto("pagas: $400", 171, 260, 58, .amarillo), .texto("500 - 100", 171, 330, 46, en: 0.5)], ve: "Pagas: 400 pesos. 500 − 100."),

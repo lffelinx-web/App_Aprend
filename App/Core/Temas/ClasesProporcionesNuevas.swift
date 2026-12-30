@@ -32,7 +32,7 @@ extension Leccion {
                               bien: "¡Eso! 5 es la mitad de 10, y 100 es la mitad de 200.", casi: "Casi. Si divides los boletos entre 2, ¿el precio?")),
             Paso(voz: .estela, frases: [
                 Frase("De 6 a 2 kilos quité 4. Entonces 90 menos 4: $86.", juntar(renglones(["6 kg", "2 kg"], ["$90", "$86"]), [.texto("- 4", 44, 146, 34, .rosa, en: 1), .texto("- 4", 302, 146, 34, .rosa, en: 1.2)]), ve: "6 kilos, 90 pesos. 2 kilos, 86 pesos. De un renglón a otro, menos 4."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("¿2 kilos por ~casi lo mismo que 6~? ¡Qué caro!", juntar(renglones(["6 kg", "2 kg"], ["$90", "$86"]), [.tacha(186, 290, y: 166, .rosa, en: 0.9)]), ve: "2 kilos, 86 pesos, tachado."),
                 Frase("Ni sumar ni restar: aquí *se multiplica o se divide*.", [.texto("×  o  ÷", 171, 320, 76, .amarillo)], ve: "Por o entre."),
@@ -139,7 +139,7 @@ extension Leccion {
                               bien: "¡Eso! 7 de cada 100: 7 centésimos.", casi: "Casi. Son 7 centésimos: ¿cuántos lugares lleva?")),
             Paso(voz: .estela, frases: [
                 Frase("Nomás le pongo el punto adelante: 7 % es 0.7, ¿no?", [.texto("7 %", 90, 220, 76), .flecha(150, 196, 196, 196, .gis, en: 0.4), .texto("0.7", 264, 220, 76, .rosa, en: 0.7)], ve: "7 por ciento, una flecha y 0.7."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("0.7 son 7 décimos: ~70 de cada 100~.", [.texto("0.7 = 70 %", 171, 130, 62, .rosa)], ve: "0.7 = 70 por ciento."),
                 Frase("Para *7 de cada 100* hace falta el cero.", [.texto("0.07 = 7 %", 171, 270, 62, .amarillo)], ve: "0.07 = 7 por ciento."),
@@ -195,7 +195,7 @@ extension Leccion {
                               bien: "¡Eso! 8 entre 10 son 0.8: el 80 %.", casi: "Casi. Si fueran 100 tiros, ¿cuántos meterías?")),
             Paso(voz: .estela, frases: [
                 Frase("Son 12 alumnos. ¿No es el 12 %?", [.texto("12 alumnos", 171, 160, 56), .texto("¿12 %?", 171, 280, 76, .rosa, en: 0.6)], ve: "12 alumnos. ¿12 por ciento?"),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("El 12 % serían 12 ~de cada 100~. Aquí hay 40.", [.texto("12 de 100", 171, 120, 60, .rosa), .tacha(60, 282, y: 102, .gis, en: 0.6)], ve: "12 de 100, tachado."),
                 Frase("*12 de 40* es lo mismo que *30 de 100*.", [.texto("12 de 40", 171, 240, 60, .amarillo), .texto("= 30 de 100", 171, 330, 54, .amarillo, en: 0.6)], ve: "12 de 40 = 30 de 100."),
@@ -249,7 +249,7 @@ extension Leccion {
                               bien: "¡Eso! El 10 % son 20, y 200 más 20 son 220.", casi: "Casi. Saca el 10 % de 200 y súmalo.")),
             Paso(voz: .estela, frases: [
                 Frase("Si sube 10 % y luego baja 10 %, queda igual, ¿no?", [.texto("+ 10 %", 171, 160, 66), .texto("- 10 %", 171, 270, 66, .rosa, en: 0.5)], ve: "Más 10 por ciento. Menos 10 por ciento."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Con 100 pesos: sube 10 y queda en *110*.", [.texto("100 + 10 = 110", 171, 130, 50, .amarillo)], ve: "100 + 10 = 110."),
                 Frase("Ahora el 10 % ~es de 110~: son 11, y queda en 99.", [.texto("110 - 11 = 99", 171, 280, 50, .rosa)], ve: "110 − 11 = 99."),

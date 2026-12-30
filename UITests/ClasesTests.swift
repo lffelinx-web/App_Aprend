@@ -11,7 +11,7 @@ final class ClasesTests: PruebaDePantalla {
             while !app.buttons["resolver"].exists, paso < 20 {
                 if app.buttons["correcta"].exists { tocar("correcta") }
                 captura("\(numero + clase)-\(tema)-\(clase + 1)-paso-\(paso < 10 ? "0" : "")\(paso)")
-                let boton = ["Seguir", "¿Tiene razón?", "Explícame", "¿Se vale?", "¿Hay atajo?", "¡Buena idea!", "Buena pregunta", "¡A practicar!"].first { app.buttons[$0].exists }
+                let boton = ["Seguir", "Vamos a ver", "Explícame", "¡Buena idea!", "Buena pregunta", "¡A practicar!"].first { app.buttons[$0].exists }
                 XCTAssertNotNil(boton)
                 tocar(boton ?? "Seguir")
                 paso += 1

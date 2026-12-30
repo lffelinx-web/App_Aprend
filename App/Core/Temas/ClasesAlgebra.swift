@@ -151,7 +151,7 @@ extension Leccion {
                               bien: "¡Eso! Primero la suma, y luego 3 veces todo.", casi: "Casi. «La suma de» va junta: necesita paréntesis.")),
             Paso(voz: .estela, frases: [
                 Frase("¿Y si no pongo el paréntesis? Se entiende, ¿no?", [.texto("2𝒙 + 3", 171, 220, 90, .rosa)], ve: "2x + 3."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Se vale?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("No: sin él, el 3 ~va una sola vez~.", juntar(Trazo.caja(x: 34, y: 50, lado: 62, "𝒙"), Trazo.caja(x: 112, y: 50, lado: 62, "𝒙", en: 0.3), Trazo.bolitas(3, x: 212, y: 82, r: 12, paso: 32, .rosa, en: 0.7), [.texto("2𝒙 + 3", 171, 166, 44, .rosa, en: 1.2)]).fijos, ve: "Dos cajas y 3 fichas: 2x + 3."),
                 Frase("Con paréntesis, *el 3 va dos veces*.", juntar(Trazo.caja(x: 34, y: 230, lado: 62, "𝒙"), Trazo.caja(x: 112, y: 230, lado: 62, "𝒙", en: 0.3), Trazo.bolitas(3, x: 212, y: 246, r: 12, paso: 32, .amarillo, en: 0.7), Trazo.bolitas(3, x: 212, y: 280, r: 12, paso: 32, .amarillo, en: 1.1), [.texto("2(𝒙 + 3)", 171, 350, 44, .amarillo, en: 1.6)]), ve: "Dos cajas y 6 fichas: 2(x + 3)."),
@@ -208,7 +208,7 @@ extension Leccion {
                               bien: "¡Eso! 4 y 3 cajas son 7, y las 2 fichas van aparte.", casi: "Casi. Junta solo las que llevan 𝒙.")),
             Paso(voz: .estela, frases: [
                 Frase("Entonces 3𝒙 + 3 son 6𝒙, ¿no? Porque 3 y 3 son 6.", [.texto("3𝒙 + 3", 171, 160, 84), .texto("6𝒙", 171, 300, 96, .rosa, en: 0.6)], ve: "3x + 3. Abajo, 6x."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Prueba con un 2 en la caja. 3𝒙 + 3 da *9*.", [.texto("3 × 2 + 3 = 9", 171, 130, 58, .amarillo)], ve: "3 × 2 + 3 = 9."),
                 Frase("Y 6𝒙 da ~12~. No es lo mismo: no se pueden juntar.", [.texto("6 × 2 = 12", 171, 260, 58, .rosa)], ve: "6 × 2 = 12."),

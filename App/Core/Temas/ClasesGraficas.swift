@@ -31,7 +31,7 @@ extension Leccion {
                               bien: "¡Eso! 4 a la derecha y 2 hacia arriba.", casi: "Casi. El primer número es hacia la derecha.")),
             Paso(voz: .estela, frases: [
                 Frase("¿Y si digo (4, 3) en vez de (3, 4)? Son los mismos números.", [.texto("(4, 3)", 171, 160, 76), .texto("(3, 4)", 171, 280, 76, .rosa, en: 0.5)], ve: "4 coma 3 y 3 coma 4."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("El *(3, 4)* está aquí…", juntar(mapa.trazos(cadaY: 1), [mapa.punto(3, 4, r: 13, en: 1)]).fijos, ve: "Un punto 3 a la derecha y 4 arriba."),
                 Frase("…y el ~(4, 3)~, acá. ¡El orden importa!", [mapa.punto(4, 3, .rosa, r: 13)], ve: "Otro punto, 4 a la derecha y 3 arriba."),
@@ -135,7 +135,7 @@ extension Leccion {
                               bien: "¡Eso! En cada paso a la derecha sube 2.", casi: "Casi. Da un paso a la derecha y cuenta cuánto sube.")),
             Paso(voz: .estela, frases: [
                 Frase("La recta más larga es la que sube más, ¿no?", juntar(ejes.trazos(numeros: false), [ejes.recta((0, 0), (5, 5), .gis, en: 0.7), ejes.recta((0, 0), (1, 3), .rosa, en: 1.2)]), ve: "Una recta larga que sube despacio y una corta muy parada."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Las rectas siguen y siguen. *Lo largo* no importa.", juntar(ejes.trazos(numeros: false).fijos, [ejes.recta((0, 0), (5, 5), .gis, en: 0.6).comoFijo, ejes.recta((0, 0), (3, 9), en: 1)]), ve: "La recta corta se alarga: es mucho más parada."),
                 Frase("Mira cuánto suben ~en un paso~: 1 y 3.", [.texto("1", 122, 344, 36, .rosa), ejes.flecha((1, 0), (1, 0.9), .rosa), ejes.flecha((1, 1), (1, 2.8), .rosa, en: 0.5), .texto("3", 122, 292, 36, .rosa, en: 0.8)], ve: "En el primer paso, una sube 1 y la otra 3."),
@@ -184,7 +184,7 @@ extension Leccion {
                               bien: "¡Eso! Empieza en 4 y sube 1 en cada paso.", casi: "Casi. Primero busca cuál empieza en el 4.")),
             Paso(voz: .estela, frases: [
                 Frase("Esta empieza más arriba. ¡Siempre va a ir ganando!", juntar(ejes.trazos(), [ejes.recta((0, 4), (1.2, 5.2), .rosa, en: 0.8), ejes.recta((0, 0), (1.2, 3.6), .gis, en: 1.2)]), ve: "Dos rectas que apenas empiezan: una sale del 4 y otra del cero, más parada."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Empieza arriba, pero ~sube lento~.", juntar(ejes.trazos().fijos, [ejes.recta((0, 4), (5, 9), .rosa, en: 0.7).comoFijo, ejes.recta((0, 0), (3, 9), .gis, en: 1.2).comoFijo]), ve: "Las dos rectas completas: se cruzan."),
                 Frase("En el minuto 2 *la alcanzan*, y luego la pasan.", [ejes.punto(2, 6, r: 13)], ve: "Un punto donde se cruzan: 2 y 6."),

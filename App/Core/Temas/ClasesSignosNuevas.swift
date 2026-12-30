@@ -39,7 +39,7 @@ extension Leccion {
             Paso(voz: .estela, frases: [
                 Frase("Menos 5 es más que menos 2, ¿no? Porque 5 es más que 2.",
                       [.texto("¿cuál es mayor?", 171, 110, 38, .amarillo), .texto("-5", 88, 250, 96, en: 0.5), .texto("o", 171, 240, 40, en: 0.7), .texto("-2", 254, 250, 96, en: 0.9)], ve: "¿Cuál es mayor, −5 o −2?"),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("El 5 y el −5 están *igual de lejos del cero*…", juntar(acostada(y: 130, de: -5, a: 5), [.linea(Trazo.circulo(21, 162, 18), .amarillo, en: 0.9), .linea(Trazo.circulo(321, 162, 18), .amarillo, en: 1.3)]).fijos, ve: "En la recta acostada, el −5 y el 5 encerrados."),
                 Frase("…pero en lados contrarios. Se llaman ~opuestos~.", [.texto("opuestos", 171, 240, 60, .rosa)], ve: "Opuestos."),
@@ -100,7 +100,7 @@ extension Leccion {
                               bien: "¡Eso! 3 para llegar al cero y 2 más.", casi: "Casi. Sube 5 lugares desde el −3, uno por uno.")),
             Paso(voz: .estela, frases: [
                 Frase("−4 + 6… Veo un más. ¿No son 10?", [.texto("-4 + 6 = 10", 171, 220, 66, .rosa)], ve: "−4 + 6 = 10."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Serían 10 si los dos fueran dinero. Pero ~4 son deuda~.", [.texto("4 + 6 = 10", 171, 120, 58), .texto("-4 + 6 = 2", 171, 210, 58, .rosa, en: 0.6)], ve: "4 + 6 = 10. −4 + 6 = 2."),
                 Frase("La deuda y el dinero *se descuentan*: 6 menos 4 son 2.", [.texto("6 - 4 = 2", 171, 330, 72, .amarillo)], ve: "6 − 4 = 2."),
@@ -161,7 +161,7 @@ extension Leccion {
                               bien: "¡Eso! 1 para llegar al cero y 4 más abajo.", casi: "Casi. Baja 5 lugares desde el 1, uno por uno.")),
             Paso(voz: .estela, frases: [
                 Frase("4 − 1 y 1 − 4 tienen los mismos números. Dan lo mismo, ¿no?", [.texto("4 - 1", 171, 160, 76), .texto("1 - 4", 171, 280, 76, .rosa, en: 0.5)], ve: "4 − 1 y 1 − 4."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("En la suma sí, pero en la resta *el orden importa*.", [.texto("4 - 1 = 3", 171, 130, 66, .amarillo), .texto("1 - 4 = -3", 171, 220, 66, .amarillo, en: 0.6)], ve: "4 − 1 = 3. 1 − 4 = −3."),
                 Frase("Salen ~opuestos~: 3 y −3.", [.texto("opuestos", 171, 340, 58, .rosa)], ve: "Opuestos."),
@@ -216,7 +216,7 @@ extension Leccion {
                               bien: "¡Eso! 4 deudas de 5 pesos: debes 20.", casi: "Casi. Son 4 veces una deuda de 5.")),
             Paso(voz: .estela, frases: [
                 Frase("¿Y para 8 × (−7) tengo que hacer ocho saltos?", [.texto("8 × (-7)", 171, 170, 76), .texto("¿?", 171, 300, 84, .rosa, en: 0.6)], ve: "8 × (−7) y un signo de interrogación."),
-            ], cara: .sorpresa, pose: .baja, boton: "¿Hay atajo?"),
+            ], cara: .sorpresa, pose: .baja, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Primero multiplica *sin ver los signos*: 8 por 7, 56.", [.texto("8 × 7 = 56", 171, 140, 66, .amarillo)], ve: "8 × 7 = 56."),
                 Frase("Y al final pon el signo. Uno es negativo: ~−56~.", [.texto("8 × (-7) = -56", 171, 290, 52, .rosa)], ve: "8 × (−7) = −56."),
@@ -271,7 +271,7 @@ extension Leccion {
                               bien: "¡Eso! 4 por 3 son 12, y los signos son iguales.", casi: "Casi. Multiplica, y luego mira si los signos son iguales.")),
             Paso(voz: .estela, frases: [
                 Frase("Entonces −4 + (−3) también da positivo: menos y menos, más.", [.texto("-4 + (-3) = 7", 171, 220, 60, .rosa)], ve: "−4 + (−3) = 7."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Esa regla es *solo para multiplicar y dividir*.", [Trazo.texto("multiplicar y dividir", 146, 72, 28, .amarillo), .linea("M278 62l10 11l20-24", .amarillo, grosor: 6, en: 0.4, dura: 0.3), .texto("-4 × (-3) = 12", 171, 146, 50, en: 0.7)].fijos, ve: "Multiplicar y dividir, con una palomita. −4 × (−3) = 12."),
                 Frase("Al ~sumar o restar~ no se usa: dos deudas son más deuda.", [.linea("M40 205H302", .tenue, dura: 0.3), .texto("sumar y restar", 146, 272, 28, .rosa, en: 0.2), .linea("M280 251l24 24M304 251l-24 24", .rosa, grosor: 6, en: 0.6, dura: 0.3), .texto("-4 + (-3) = -7", 171, 346, 50, en: 0.9)], ve: "Sumar y restar, con un tache. −4 + (−3) = −7."),

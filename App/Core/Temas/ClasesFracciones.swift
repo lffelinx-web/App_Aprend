@@ -43,7 +43,7 @@ extension Leccion {
             Paso(voz: .estela, frases: [
                 Frase("Si parto en 4 pedazos distintos y tomo uno, ¿también es un cuarto?",
                       [.linea("M41 150h260v90h-260z"), .linea("M170 150v90M222 150v90M254 150v90", en: 0.6), Trazo(forma: .relleno("M44 153h123v84h-123z"), tinta: .rosa, inicio: 1.2)], ve: "Una barra partida en 4 pedazos de distinto tamaño, con el más grande pintado."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("No, porque estos pedazos ~no son iguales~.",
                       [.linea("M41 80h260v70h-260z"), .linea("M170 80v70M222 80v70M254 80v70", en: 0.3), .linea("M30 68L312 162M312 68L30 162", .rosa, grosor: 6, en: 0.9)], ve: "La barra desigual, tachada."),
@@ -114,7 +114,7 @@ extension Leccion {
             Paso(voz: .estela, frases: [
                 Frase("1/8 es mayor que 1/4, ¿no? Porque 8 es más que 4.", juntar(
                     Trazo.fraccion(1, 8, x: 86, y: 200, 100), [.texto("o", 171, 212, 44, en: 0.6)], Trazo.fraccion(1, 4, x: 256, y: 200, 100, en: 0.8)), ve: "1/8 o 1/4."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Es al revés: entre más pedazos cortas, ~más chicos~ salen.", juntar(
                     Trazo.barra(x: 24, y: 50, ancho: 240, alto: 66, partes: 4, llenas: 1), [.texto("1/4", 304, 94, 36, .amarillo, en: 0.9)],

@@ -32,7 +32,7 @@ extension Leccion {
                               bien: "¡Eso! 1 suelta y 2 charolas de 3: son 7.", casi: "Casi. Busca 1 suelta y 2 charolas con 3 cada una.")),
             Paso(voz: .estela, frases: [
                 Frase("¿Y si voy en orden? 2 más 3 son 5, y 5 por 4 son 20.", [.texto("2 + 3 × 4", 171, 150, 64), .flecha(60, 200, 282, 200, .rosa, en: 0.7), .texto("5 × 4 = 20", 171, 290, 58, .rosa, en: 1.2)], ve: "2 + 3 × 4 con una flecha de izquierda a derecha. 5 × 4 = 20."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Mira: eso serían ~5 charolas~, y solo hay 3.", Trazo.charolas(5, de: 4, x: 16, y: 70, lado: 54, paso: 64, .rosa), ve: "Cinco charolas de 4 conchas."),
                 Frase("Las sueltas no vienen en charola. Por eso *primero el ×*.", [.texto("2 + 3 × 4", 171, 236, 60), .subraya(154, 276, y: 254, en: 0.4), .texto("= 2 + 12 = 14", 171, 336, 48, .amarillo, en: 0.9)], ve: "2 + 3 × 4 = 2 + 12 = 14."),
@@ -93,7 +93,7 @@ extension Leccion {
                               bien: "¡Eso! 2 por 6 son 12, y 20 menos 12 son 8.", casi: "Casi. Busca el signo que hace un paquete: × o ÷.")),
             Paso(voz: .estela, frases: [
                 Frase("¿No es más fácil ir siempre de izquierda a derecha?", [.texto("20 - 2 × 6", 171, 170, 66), .flecha(50, 230, 292, 230, .rosa, en: 0.7)], ve: "20 − 2 × 6 con una flecha de izquierda a derecha."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Se vale?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Así te quedarían ~108~. ¡Más de lo que tenías!", [.texto("20 - 2 = 18", 171, 90, 48, .rosa), .texto("18 × 6 = 108", 171, 150, 48, .rosa, en: 0.8)], ve: "20 − 2 = 18 y 18 × 6 = 108."),
                 Frase("Con la regla da *8*, y a todos nos sale lo mismo.", [.texto("2 × 6 = 12", 171, 270, 48, .amarillo), .texto("20 - 12 = 8", 171, 336, 54, .amarillo, en: 0.8)], ve: "2 × 6 = 12 y 20 − 12 = 8."),
@@ -150,7 +150,7 @@ extension Leccion {
                               bien: "¡Eso! 8 menos 2 son 6, y 3 por 6 son 18.", casi: "Casi. Primero va lo que está adentro del paréntesis.")),
             Paso(voz: .estela, frases: [
                 Frase("Entonces le pongo paréntesis a todo, por si acaso, ¿no?", [.texto("(2 × 3) + 4", 171, 220, 62)], ve: "(2 × 3) + 4."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Se vale?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Se vale, pero ahí ~no cambian nada~: el × ya iba primero.", [.texto("(2 × 3) + 4 = 10", 171, 90, 44, .rosa), .texto("2 × 3 + 4 = 10", 171, 150, 44, .rosa, en: 0.8)], ve: "(2 × 3) + 4 = 10 y 2 × 3 + 4 = 10."),
                 Frase("Úsalos cuando algo *tenga que ir antes*.", [.texto("(2 + 3) × 4", 171, 290, 58, .amarillo)], ve: "(2 + 3) × 4."),

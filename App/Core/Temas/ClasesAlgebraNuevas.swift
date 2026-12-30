@@ -31,7 +31,7 @@ extension Leccion {
                               bien: "¡Eso! 2𝒙 es 2 por 4: son 8.", casi: "Casi. 2𝒙 quiere decir 2 veces lo que hay en la caja.")),
             Paso(voz: .estela, frases: [
                 Frase("Si 𝒙 es 4, yo digo que 2𝒙 es 24. Nomás los junto, ¿no?", [.texto("2𝒙", 100, 230, 92), .flecha(160, 204, 200, 204, en: 0.5), .texto("24", 266, 230, 92, .rosa, en: 0.8)], ve: "2x, una flecha y 24."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("2𝒙 son *dos cajas*, y en cada una hay un 4.", juntar(Trazo.caja(x: 70, y: 80, lado: 84, "4"), Trazo.caja(x: 190, y: 80, lado: 84, "4", en: 0.5)).fijos, ve: "Dos cajas con un 4."),
                 Frase("Por eso se multiplica: ~2 por 4~.", [.texto("2 × 4 = 8", 171, 310, 76, .rosa)], ve: "2 × 4 = 8."),
@@ -85,7 +85,7 @@ extension Leccion {
                               bien: "¡Eso! Al doble, que es 2𝒙, le quitas 3.", casi: "Casi. ¿A quién se le quitan los 3?")),
             Paso(voz: .estela, frases: [
                 Frase("«5 menos que un número» empieza con 5. ¿No es 5 menos 𝒙?", [.texto("5 - 𝒙", 171, 230, 96, .rosa)], ve: "5 − x."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Eso sería «5 menos un número», ~sin el «que»~.", [.texto("5 menos un número", 171, 80, 38), .texto("5 - 𝒙", 171, 150, 64, .rosa, en: 0.5)], ve: "5 menos un número: 5 − x."),
                 Frase("Con *«menos que»*, el número va primero.", [.texto("5 menos que un número", 171, 260, 32), .texto("𝒙 - 5", 171, 340, 76, .amarillo, en: 0.5)], ve: "5 menos que un número: x − 5."),
@@ -138,7 +138,7 @@ extension Leccion {
                               bien: "¡Eso! A la 𝒙 se le quitan 6: 6 menos que 𝒙.", casi: "Casi. ¿A quién se le quitan los 6?")),
             Paso(voz: .estela, frases: [
                 Frase("Yo dije «un número por 2, más 3». ¿También está bien?", [.texto("un número por 2,", 171, 180, 40), .texto("más 3", 171, 236, 40), .texto("2𝒙 + 3", 171, 350, 64, .amarillo, en: 0.7)], ve: "Un número por 2, más 3. 2x + 3."),
-            ], cara: .sorpresa, pose: .baja, boton: "¿Se vale?", estelaSonrie: true),
+            ], cara: .sorpresa, pose: .baja, boton: "Vamos a ver", estelaSonrie: true),
             Paso(frases: [
                 Frase("¡Sí! *Por 2* y ~el doble~ son lo mismo.", [.texto("por 2", 74, 140, 48, .amarillo), .texto("=", 156, 138, 46, en: 0.4), .texto("el doble", 256, 140, 42, .rosa, en: 0.6)], ve: "Por 2 es igual a el doble."),
                 Frase("Hay varias formas de decirlo, si *no falta ningún símbolo*.", [.texto("2", 90, 290, 80), .texto("𝒙", 160, 290, 80), .texto("+ 3", 262, 290, 80), .palomita(171, 350, .amarillo, en: 0.6)], ve: "2x + 3, con una palomita."),
@@ -250,7 +250,7 @@ extension Leccion {
                               bien: "¡Eso! Dos lados de 𝒙 y uno de 4.", casi: "Casi. ¿Cuántos lados miden 𝒙?")),
             Paso(voz: .estela, frases: [
                 Frase("Yo sumé un largo y un ancho, y lo dupliqué: 2(𝒙 + 3).", juntar(Trazo.rectangulo(x: 96, y: 60, ancho: 150, alto: 80, ["𝒙", "3", "", ""], .amarillo, .rosa), [.texto("2(𝒙 + 3)", 171, 290, 76, .amarillo, en: 1.2)]), ve: "Un rectángulo con un largo x y un ancho 3. 2(x + 3)."),
-            ], cara: .sorpresa, pose: .baja, boton: "¿Se vale?", estelaSonrie: true),
+            ], cara: .sorpresa, pose: .baja, boton: "Vamos a ver", estelaSonrie: true),
             Paso(frases: [
                 Frase("¡Sí! Abre el paréntesis: *2𝒙 + 6*. ¡Es el mismo!", [.texto("2(𝒙 + 3) = 2𝒙 + 6", 171, 150, 42, .amarillo)], ve: "2(x + 3) = 2x + 6."),
                 Frase("Dos caminos, ~un solo perímetro~.", [.palomita(171, 260)], ve: "Una palomita."),

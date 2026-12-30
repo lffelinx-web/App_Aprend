@@ -29,7 +29,7 @@ extension Leccion {
                               bien: "¡Eso! 8 entre 2 son 4, y 10 menos 4 son 6.", casi: "Casi. Busca el signo que reparte.")),
             Paso(voz: .estela, frases: [
                 Frase("Yo fui en orden: 2 más 12 son 14, entre 3… ¡no sale exacto!", [.texto("2 + 12 = 14", 171, 150, 58), .texto("14 ÷ 3 = ¿?", 171, 260, 58, .rosa, en: 0.8)], ve: "2 + 12 = 14. 14 ÷ 3 es igual a un signo de interrogación."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Así repartes ~también tus 2 conchas~.", juntar(rejilla(2, 6, x: 76, y: 60, paso: 38), Trazo.bolitas(2, x: 152, y: 150, r: 13, paso: 38, .rosa, en: 0.8)), ve: "Doce conchas y otras 2, todas juntas."),
                 Frase("Pero las tuyas no se reparten. Por eso *primero el ÷*.", [.texto("2 + 12 ÷ 3", 171, 260, 60), .subraya(146, 284, y: 278, en: 0.4), .texto("= 2 + 4 = 6", 171, 356, 52, .amarillo, en: 0.9)], ve: "2 + 12 ÷ 3 = 2 + 4 = 6."),
@@ -84,7 +84,7 @@ extension Leccion {
                               bien: "¡Eso! Primero 8 y 2, y al final se juntan: 10.", casi: "Casi. × y ÷ son paquetes. ¿Cuál los junta?")),
             Paso(voz: .estela, frases: [
                 Frase("2 por 5, 10. Más 3, 13. Por 4, 52. ¿Voy bien?", [.texto("2 × 5 = 10", 171, 120, 50), .texto("10 + 3 = 13", 171, 200, 50, .rosa, en: 0.6), .texto("13 × 4 = 52", 171, 280, 50, .rosa, en: 1.2)], ve: "2 × 5 = 10. 10 + 3 = 13. 13 × 4 = 52."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Ahí rompiste un paquete: ~el 3 va con el 4~.", [Trazo.texto("2 × 5 + 3 × 4", 171, 110, 52).comoFijo, .linea("M197 58h122v68h-122z", .rosa, grosor: 5, en: 0.6)], ve: "En 2 × 5 + 3 × 4, un marco encierra 3 × 4."),
                 Frase("Termina *todos los paquetes* antes de juntar.", [.texto("10 + 12 = 22", 171, 250, 58, .amarillo)], ve: "10 + 12 = 22."),
@@ -138,7 +138,7 @@ extension Leccion {
                               bien: "¡Eso! 8 menos 3 son 5, y 5 más 2 son 7.", casi: "Casi. Empatan: va el que está más a la izquierda.")),
             Paso(voz: .estela, frases: [
                 Frase("Yo sumé primero: 4 más 3 son 7, y 10 menos 7 son 3.", [.texto("4 + 3 = 7", 171, 150, 60, .rosa), .texto("10 - 7 = 3", 171, 260, 60, .rosa, en: 0.7)], ve: "4 + 3 = 7 y 10 − 7 = 3."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Así ~gastaste también los 3~ que te regalaron.", [.texto("10 - 7", 171, 110, 66, .rosa), .tacha(96, 246, y: 90, .gis, en: 0.6)], ve: "10 − 7, tachado."),
                 Frase("El menos solo le toca *al 4*. El 3 se suma.", [Trazo.texto("10", 60, 280, 62).comoFijo, .texto("- 4", 154, 280, 62, .amarillo, en: 0.3), .texto("+ 3", 264, 280, 62, .rosa, en: 0.8)], ve: "10, − 4 y + 3."),
@@ -189,7 +189,7 @@ extension Leccion {
                               bien: "¡Eso! 18 entre 3 son 6, y 6 por 2 son 12.", casi: "Casi. × y ÷ empatan: va el que está más a la izquierda.")),
             Paso(voz: .estela, frases: [
                 Frase("¿El × no va antes? Siempre lo dicen primero: «por y entre».", [.texto("3 × 2 = 6", 171, 150, 60, .rosa), .texto("12 ÷ 6 = 2", 171, 260, 60, .rosa, en: 0.7)], ve: "3 × 2 = 6 y 12 ÷ 6 = 2."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Te llevaste 2 charolas de 4. ¿~Solo 2 conchas~? No puede ser.", juntar(Trazo.charolas(2, de: 4, x: 86, y: 40), [.texto("= 2", 130, 210, 60, .rosa, en: 0.9), .tacha(80, 180, y: 192, .gis, en: 1.4)]), ve: "Dos charolas de 4. = 2, tachado."),
                 Frase("Se dicen en ese orden, pero *son del mismo equipo*.", [.linea("M70 262H272V360H70z", .amarillo, grosor: 5), .texto("× ÷", 171, 332, 70, .amarillo, en: 0.6)], ve: "× y ÷ dentro del mismo marco."),
@@ -245,7 +245,7 @@ extension Leccion {
                               bien: "¡Eso! 7 filas de 5 o 5 filas de 7: son 35.", casi: "Casi. Busca la que solo cambió el orden.")),
             Paso(voz: .estela, frases: [
                 Frase("En 25 × 7 × 4, ¿puedo hacer primero 25 × 4?", [.texto("25 × 7 × 4", 171, 180, 62), .texto("¿25 × 4?", 171, 290, 56, .rosa, en: 0.6)], ve: "25 × 7 × 4. ¿25 × 4?"),
-            ], cara: .sorpresa, pose: .baja, boton: "¿Se vale?", estelaSonrie: true),
+            ], cara: .sorpresa, pose: .baja, boton: "Vamos a ver", estelaSonrie: true),
             Paso(frases: [
                 Frase("¡Sí! 25 por 4 son *100*, y por 7 son 700.", [.texto("25 × 4 = 100", 171, 110, 54, .amarillo), .texto("100 × 7 = 700", 171, 180, 50, .amarillo, en: 0.7)], ve: "25 × 4 = 100 y 100 × 7 = 700."),
                 Frase("Pero solo con ~puros ×~ o ~puros +~.", [.texto("× × ×", 92, 310, 54, .rosa), .texto("+ + +", 250, 310, 54, .rosa, en: 0.5)], ve: "Puros por, o puros más."),

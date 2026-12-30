@@ -42,7 +42,7 @@ extension Leccion {
                               bien: "¡Eso! Bajaste 4 lugares desde el 1 y llegaste a menos 3.", casi: "Casi. Empieza en el 1 y baja 4 lugares, uno por uno.")),
             Paso(voz: .estela, frases: [
                 Frase("Si veo un signo más, el resultado siempre sube, ¿no?", [.texto("+", 110, 262, 170, .amarillo), .flecha(236, 290, 236, 120, .rosa, en: 0.6)], ve: "Un signo más y una flecha hacia arriba."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("No siempre. *Sumar* menos 5 y ~restar~ 5 llegan al mismo lugar.",
                       [.texto("2 + (-5) = -3", 171, 90, 52, .amarillo), .texto("2 - 5 = -3", 171, 170, 52, .rosa, en: 0.9)], ve: "2 + (−5) = −3 y 2 − 5 = −3."),
@@ -165,7 +165,7 @@ extension Leccion {
                               bien: "¡Eso! El buzo quedó a 6 metros bajo el mar.", casi: "Casi. Sal de menos 1 y baja 5 lugares.")),
             Paso(voz: .estela, frases: [
                 Frase("¿Y si junto primero los cambios? *Subir 3 y bajar 5* es bajar 2.", [.texto("+3 - 5 = -2", 171, 150, 56, .amarillo), .texto("-4 - 2 = ?", 171, 270, 56, en: 1)], ve: "3 − 5 = −2. Después, −4 − 2."),
-            ], cara: .sorpresa, pose: .baja, boton: "¿Se vale?", estelaSonrie: true),
+            ], cara: .sorpresa, pose: .baja, boton: "Vamos a ver", estelaSonrie: true),
             Paso(frases: [
                 Frase("¡Muy buena idea, Estela! También da *menos 6*.",
                       [Trazo.texto("paso a paso", 171, 70, 30, .amarillo), .texto("-4 + 3 - 5 = -6", 171, 126, 46, en: 0.4), .texto("juntando cambios", 171, 226, 30, .amarillo, en: 1.4), .texto("-4 - 2 = -6", 171, 282, 46, en: 1.8)].fijos, ve: "Paso a paso: −4 + 3 − 5 = −6. Juntando cambios: −4 − 2 = −6."),

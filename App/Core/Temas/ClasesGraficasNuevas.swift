@@ -31,7 +31,7 @@ extension Leccion {
                               bien: "¡Eso! 2 a la derecha y 3 hacia abajo.", casi: "Casi. El 2 no lleva menos: va a la derecha.")),
             Paso(voz: .estela, frases: [
                 Frase("(−3, 2) y (3, −2) tienen los mismos números. ¿Son el mismo?", [.texto("(-3, 2)", 171, 160, 72), .texto("(3, -2)", 171, 280, 72, .rosa, en: 0.5)], ve: "−3 coma 2 y 3 coma −2."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("El *(−3, 2)* está a la izquierda y arriba.", juntar(plano.trazos(cadaY: 1).fijos, [plano.punto(-3, 2, r: 12, en: 1)]), ve: "Un punto a la izquierda y arriba."),
                 Frase("El ~(3, −2)~, ¡del otro lado del mapa!", [plano.punto(3, -2, .rosa, r: 12)], ve: "Otro punto a la derecha y abajo."),
@@ -141,7 +141,7 @@ extension Leccion {
                               bien: "¡Eso! Ahí pasan los minutos, pero no avanza.", casi: "Casi. Busca el pedazo que va acostado.")),
             Paso(voz: .estela, frases: [
                 Frase("Si la línea sube, ¿es que iba de subida por un cerro?", juntar(ejes.trazos(numeros: false), [ejes.recta((0, 0), (5, 8), .rosa, en: 0.7)]), ve: "Una línea que sube."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("No es un dibujo del camino: dice *cuántas cuadras lleva*.", [.texto("cuadras", 171, 130, 64, .amarillo), .texto("1, 2, 3, 4…", 171, 210, 56, .amarillo, en: 0.5)], ve: "Cuadras: 1, 2, 3, 4."),
                 Frase("Sube porque ~cada vez lleva más~.", [.flecha(171, 380, 171, 270, .rosa)], ve: "Una flecha hacia arriba."),
@@ -249,7 +249,7 @@ extension Leccion {
                               bien: "¡Eso! Empieza en 6 y baja 1 en cada paso.", casi: "Casi. Busca la que empieza en 6 y baja.")),
             Paso(voz: .estela, frases: [
                 Frase("Si baja, su pendiente es chiquita, ¿no?", juntar(ejes.trazos(numeros: false), [ejes.recta((0, 8), (4, 0), .rosa, en: 0.7)]), ve: "Una recta que baja."),
-            ], cara: .piensa, pose: .barbilla, boton: "¿Tiene razón?"),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Si sube, es *positiva*. Si va acostada, es cero.", [.linea("M40 130L120 50", .amarillo, grosor: 6), .texto("positiva", 236, 104, 42, .amarillo, en: 0.4), .linea("M40 210H120", grosor: 6, en: 0.8), .texto("cero", 236, 222, 42, en: 1.1)], ve: "Una raya que sube: positiva. Una acostada: cero."),
                 Frase("Y si baja, es ~negativa~.", [.linea("M40 290L120 370", .rosa, grosor: 6), .texto("negativa", 236, 344, 42, .rosa, en: 0.4)], ve: "Una raya que baja: negativa."),
