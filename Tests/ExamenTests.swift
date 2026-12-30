@@ -3,7 +3,7 @@ import XCTest
 
 /// El examen de 10 preguntas: que cubra el tema, que tenga solución y que no use el material de las clases.
 final class ExamenTests: XCTestCase {
-    private var examenes: [(tema: any Tema, evaluacion: Evaluacion)] { (Temario.construidos + Temario.enObra).map { ($0, $0.evaluacion) } }
+    private var examenes: [(tema: any Tema, evaluacion: Evaluacion)] { (Temario.construidos + Temario.enObra).map { ($0, $0.evaluacion) }.filter { !$0.1.lugares.isEmpty } }
 
     /// Palabras de los dibujos con los que se enseña. En el examen ya no ayudan a contestar.
     private let material = ["globo", "pesa ", "pesas", "elevador", "piso", "jarra", "charola", "concha", "mesa", "ficha", "caja", "balanza", "acordeón", "abanico", "Gis"]

@@ -164,6 +164,7 @@ struct ContenidoEjercicio: View {
             case .razon(let r): RazonTactil(razon: r, partida: $partida)
             case .corregir(let c): CorregirTactil(correccion: c, partida: $partida)
             case .construir(let c): ConstruirTactil(construccion: c, partida: $partida)
+            case .cerrar(let p): PalitosTactil(palitos: p, partida: $partida)
             case .mira: EmptyView()
             }
         }

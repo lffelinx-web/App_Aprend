@@ -8,6 +8,8 @@ struct FiguraAngulo: Equatable {
         case medido(centro: Bool, cero: Bool)
         /// Dos rectas sueltas: los grados son lo que una se inclina de más.
         case pareja
+        /// Una figura cualquiera, con sus lados.
+        case poligono(Poligono)
     }
 
     /// Cuánto se abre. En el acordeón abierto parejo no hay ángulo: es qué tanto se separan sus lados.
@@ -18,6 +20,8 @@ struct FiguraAngulo: Equatable {
     var giro = 0
     var aspecto = Aspecto.lineas
 
+    static func figura(_ p: Poligono) -> FiguraAngulo { FiguraAngulo(grados: 0, aspecto: .poligono(p)) }
+
     /// Lo que se ve, para VoiceOver.
     var descripcion: String {
         let largo = lado > 0.75 ? "largos" : lado > 0.5 ? "medianos" : "cortos"
@@ -26,6 +30,7 @@ struct FiguraAngulo: Equatable {
         case .acordeon: "Acordeón con una punta fija, abierto \(grados) grados"
         case .lineas: "Ángulo de lados \(largo), abierto \(grados) grados"
         case let .medido(centro, cero): "Transportador con el centro \(centro ? "en" : "fuera d")\(centro ? " el" : "el") vértice y el cero \(cero ? "sobre un lado" : "fuera del lado")"
+        case let .poligono(p): p.ve
         case .pareja: grados == 0 ? "Dos rectas que siempre están igual de separadas" : "Dos rectas que se van acercando"
         }
     }

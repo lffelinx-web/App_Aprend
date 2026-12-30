@@ -216,6 +216,7 @@ struct Ejercicio {
         case abrir(Abertura)
         case angulos(Angulos)
         case construir(Construccion)
+        case cerrar(Palitos)
         /// Una pregunta sobre un dibujo.
         indirect case mira(Lamina, Ejercicio.Tipo)
         /// Decir si Estela tiene razón y elegir el motivo.

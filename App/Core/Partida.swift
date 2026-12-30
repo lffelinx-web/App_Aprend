@@ -40,6 +40,8 @@ struct Partida {
     /// Los trazos hechos con regla y compás, y el último si no era el que se busca.
     private(set) var trazos: [Construccion.Accion] = []
     private(set) var chueco = false
+    /// Cuánto se abre cada palito desde la base.
+    private(set) var palitos = (izquierdo: 30.0, derecho: 30.0)
     /// Grados que lleva abierto el acordeón.
     private(set) var abierto = 0
     private var movio = false
@@ -92,7 +94,7 @@ struct Partida {
         switch tipo {
         case let .elevador(e): !e.marca
         case .jarra, .barra, .barras, .casita, .escribir, .mesas, .regla, .recta, .caja, .razon, .abrir: true
-        case .ordenar, .comparar, .elegir, .corregir, .reducir, .traducir, .balanza, .plano, .angulos, .construir, .mira: false
+        case .ordenar, .comparar, .elegir, .corregir, .reducir, .traducir, .balanza, .plano, .angulos, .construir, .cerrar, .mira: false
         }
     }
 
@@ -302,6 +304,25 @@ struct Partida {
         estado = hechos == a.toques.count ? .listo : .jugando
     }
 
+    // MARK: Palitos
+
+    mutating func girar(_ lado: Palitos.Lado, a grados: Double) {
+        guard case let .cerrar(p) = tipo, estado != .listo else { return }
+        let g = min(max(grados, 0), 180)
+        if lado == .izquierdo { palitos.izquierdo = g } else { palitos.derecho = g }
+        movio = true
+        estado = .jugando
+        guard p.seTocan(palitos.izquierdo, palitos.derecho), let c = p.cerrados else { return }
+        palitos = c
+        calificar(true)
+    }
+
+    /// Se intentó y no alcanza.
+    mutating func noCierra() {
+        guard case let .cerrar(p) = tipo, estado != .listo else { return }
+        calificar(!p.cierra)
+    }
+
     // MARK: Regla y compás
 
     var mesa: Mesa? {
@@ -465,6 +486,11 @@ struct Partida {
         case let .angulos(a): a.toques.forEach { tocarAngulo($0) }
         case let .construir(c): c.solucion.forEach { trazar($0) }
         case .mira: break
+        case let .cerrar(p):
+            if let c = p.cerrados {
+                girar(.izquierdo, a: c.izquierdo)
+                girar(.derecho, a: c.derecho)
+            } else { noCierra() }
         case let .traducir(f): f.simbolos.forEach { ficha($0.texto) }
         case let .corregir(c):
             elegir(c.correcta)

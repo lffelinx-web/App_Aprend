@@ -48,6 +48,20 @@ final class ClasesTests: PruebaDePantalla {
         conElDedo()
     }
 
+    func testClasesDeTriangulos() {
+        recorrer("triangulos", 0...0, desde: 140)
+        // Los palitos se jalan de la punta: el izquierdo a su lugar y luego el derecho hasta tocarlo.
+        abrir("-practicar", "-ir", "triangulos", "0")
+        let palitos = app.otherElements["palitos"].firstMatch
+        XCTAssertTrue(palitos.waitForExistence(timeout: 20))
+        captura("140-triangulos-1-dedo-1")
+        for (nombre, x, y) in [("Punta izquierda", 0.62, 0.30), ("Punta derecha", 0.62, 0.30)] {
+            let punta = app.otherElements[nombre].firstMatch
+            punta.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 0.1, thenDragTo: palitos.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)))
+        }
+        captura("140-triangulos-1-dedo-2")
+    }
+
     /// El acordeón y el compás también se mueven con el dedo, no solo con el botón de las pruebas.
     private func conElDedo() {
         // La mediatriz: abrir desde A, clavar en B y unir los cruces.

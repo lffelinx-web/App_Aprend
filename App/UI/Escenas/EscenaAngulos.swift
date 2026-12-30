@@ -149,6 +149,7 @@ enum EscenaAngulos {
     static func figura(_ l: Lienzo, _ f: FiguraAngulo, en tam: CGSize, largo: Double) {
         switch f.aspecto {
         case let .medido(centro, cero): return medido(l, tam, Double(f.grados), centro: centro, cero: cero)
+        case let .poligono(p): return EscenaTriangulos.tarjeta(l, p, tam)
         case .pareja: return pareja(l, tam, Double(f.grados), giro: Double(f.giro))
         default: break
         }
@@ -158,7 +159,7 @@ enum EscenaAngulos {
             case .lineas: lineas(b, 0, 0, largo * f.lado, Double(f.grados), giro: Double(f.giro))
             case .acordeon: acordeon(b, 0, 0, largo * f.lado, Double(f.grados))
             case .parejo: parejo(b, 0, 0, largo * f.lado, Double(f.grados))
-            case .medido, .pareja: break
+            case .medido, .pareja, .poligono: break
             }
         }
     }

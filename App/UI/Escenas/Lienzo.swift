@@ -169,6 +169,7 @@ private struct EscenaAnimada: View, Animatable {
             case "proporciones": EscenaProporciones.dibujar(l, valores, vista)
             case "graficas": EscenaGraficas.dibujar(l, valores, vista, posicion)
             case "angulos": EscenaAngulos.dibujar(l, valores, vista, posicion)
+            case "triangulos": EscenaTriangulos.dibujar(l, valores, vista)
             default: l.rect(0, 0, 600, 400, .azul)
             }
         }

@@ -132,6 +132,27 @@ final class LeccionTests: XCTestCase {
         }
     }
 
+    func testLosPalitosCierranSoloSiAlcanzan() {
+        for (p, cierra) in [(Palitos(6, 5, 4), true), (Palitos(7, 3, 2), false), (Palitos(5, 3, 2), false), (Palitos(3, 7, 2), false), (Palitos(5, 5, 5), true)] {
+            XCTAssertEqual(p.cierra, cierra, "\(p)")
+            var partida = ejercicio(.cerrar(p))
+            partida.noCierra()
+            XCTAssertEqual(partida.estado, cierra ? .casi : .listo)
+            // Moviéndolos por todos lados, las puntas solo se juntan si alcanzan.
+            partida = ejercicio(.cerrar(p))
+            for i in stride(from: 0.0, through: 180, by: 2) { for d in stride(from: 0.0, through: 180, by: 2) where partida.estado != .listo {
+                partida.girar(.izquierdo, a: i)
+                partida.girar(.derecho, a: d)
+            } }
+            XCTAssertEqual(partida.estado == .listo, cierra, "\(p)")
+            if let c = p.cerrados {
+                let a = p.punta(.izquierdo, c.izquierdo), b = p.punta(.derecho, c.derecho)
+                XCTAssertEqual(a.x, b.x, accuracy: 1e-6)
+                XCTAssertEqual(a.y, b.y, accuracy: 1e-6)
+            }
+        }
+    }
+
     /// Cada trazo se puede hacer tocando puntos que ya existen, y nada se sale de la hoja.
     private func seAlcanza(_ c: Construccion, _ que: String) {
         XCTAssertTrue(c.puntos.allSatisfy { $0.lugar.enLaHoja }, que)

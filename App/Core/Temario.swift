@@ -15,7 +15,7 @@ enum Temario {
                                           TemaEcuaciones(), TemaProporciones(), TemaGraficas(), TemaAngulos()]
 
     /// Temas a medio hacer. Solo se abren desde las pruebas («-ir x 0»): no salen en el camino. No debe quedar ninguno al publicar.
-    static let enObra: [any Tema] = []
+    static let enObra: [any Tema] = [TemaTriangulos()]
 
     private static let nombres = [
         ["Números con signo", "Fracciones y decimales", "Operaciones y jerarquía", "Sucesiones", "Del español al álgebra", "Ecuaciones lineales",
