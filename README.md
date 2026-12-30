@@ -62,4 +62,4 @@ Antes de la primera subida, la app debe existir en App Store Connect con el iden
 
 ## Créditos
 
-Tipografías Fredoka, Lexend y Playpen Sans (recortada, con un 5 y un 6 más claros), las tres con los signos ∠ y △ agregados, con licencia SIL Open Font License (`App/Resources/Fuentes`).
+Tipografías Fredoka, Lexend y Playpen Sans (recortada, con un 5 y un 6 más claros), las tres con los signos ∠ y △ agregados y los puntos del ÷ más separados, con licencia SIL Open Font License (`App/Resources/Fuentes`).
