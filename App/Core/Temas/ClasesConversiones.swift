@@ -571,7 +571,13 @@ extension Leccion {
 
     /// Tres enteros partidos en 3: los completos van en amarillo y los pedazos sueltos, en rosa.
     private static func tresBarras(_ completos: Int, _ sueltos: Int, y: Double = 80, en inicio: Double = 0) -> [Trazo] {
-        (0..<3).flatMap { i in Trazo.barra(x: 22 + Double(i) * 104, y: y, ancho: 90, alto: 48, partes: 3, llenas: i < completos ? 3 : i == completos ? sueltos : 0, i < completos ? .amarillo : .rosa, en: inicio + Double(i) * 0.3) }
+        var trazos: [Trazo] = []
+        for i in 0..<3 {
+            let completo = i < completos, llenas: Int = completo ? 3 : i == completos ? sueltos : 0
+            let tinta: Trazo.Tinta = completo ? .amarillo : .rosa, orden = Double(i)
+            trazos += Trazo.barra(x: 22 + orden * 104, y: y, ancho: 90, alto: 48, partes: 3, llenas: llenas, tinta, en: inicio + orden * 0.3)
+        }
+        return trazos
     }
 
     /// Un número mixto: el entero grande y la fracción a su lado. `x` es el centro.
