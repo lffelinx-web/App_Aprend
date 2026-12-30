@@ -113,9 +113,9 @@ extension TemaGraficas {
                       porque: "\(r[gana]) empieza en 0: es proporcional. Las otras cobran algo aparte, y eso no se duplica.", clase: 7)
     }
 
-    private static func copias() -> Planteo { proporcional("copias", de: "escuela", "Tres papelerías cobran así 𝒙 copias.", "¿En cuál el doble cuesta el doble?") }
-    private static func fruta() -> Planteo { proporcional("fruta", de: "comida", "Tres tiendas llevan 𝒙 kilos de fruta a tu casa.", "¿En cuál el doble cuesta el doble?") }
-    private static func telefonos() -> Planteo { proporcional("telefonos", de: "telefono", "Tres compañías cobran así 𝒙 minutos.", "¿En cuál el doble cuesta el doble?") }
+    private static func copias() -> Planteo { proporcional("copias", de: "escuela", "Lo que pagas por 𝒙 copias en tres papelerías.", "¿En cuál el doble de copias cuesta el doble?") }
+    private static func fruta() -> Planteo { proporcional("fruta", de: "comida", "Lo que pagas por 𝒙 kilos de fruta, con envío, en tres tiendas.", "¿En cuál el doble de kilos cuesta el doble?") }
+    private static func telefonos() -> Planteo { proporcional("telefonos", de: "telefono", "Lo que pagas por 𝒙 minutos en tres compañías.", "¿En cuál el doble de minutos cuesta el doble?") }
 
     // MARK: Ayuda a Estela
 
