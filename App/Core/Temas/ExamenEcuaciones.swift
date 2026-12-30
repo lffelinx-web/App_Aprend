@@ -180,7 +180,7 @@ extension TemaEcuaciones {
 
     private static func comprobarCierto() -> Planteo {
         let x = Int.random(in: 3...9), b = Int.random(in: 1...6)
-        return .razon("comprobar", "Si 2𝒙 + \(b) = \(2 * x + b), puedo comprobar que 𝒙 = \(x).", cierto: true, motivo: "Pones el \(x) en lugar de la 𝒙.", otros: ["Todas las respuestas están bien.", "Basta con volver a resolverla."],
+        return .razon("comprobar", "Si 2𝒙 + \(b) = \(2 * x + b), puedo comprobar que 𝒙 = \(x).", cierto: true, motivo: "Pones el \(x) en lugar de la 𝒙.", otros: ["Todas las respuestas están bien.", "Toda 𝒙 vale \(x)."],
                       porque: "2 × \(x) + \(b) = \(2 * x + b). Los dos lados dan lo mismo, así que está bien.", clase: 0, muestra: dibujo(x, 2, b))
     }
 

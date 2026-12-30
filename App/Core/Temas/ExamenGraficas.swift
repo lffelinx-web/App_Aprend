@@ -102,14 +102,14 @@ extension TemaGraficas {
                       porque: "El número junto a la 𝒙 dice cuánto sube en cada paso. El más grande es \(k[0]). El otro solo dice dónde empieza.", clase: 5)
     }
 
-    private static func carrera() -> Planteo { masRapido("carrera", de: "carrera", { "Metros en 𝒙 segundos. \($0[0]): \($1[0]). \($0[1]): \($1[1]). \($0[2]): \($1[2])." }, "¿Quién va más rápido?") }
-    private static func ahorros() -> Planteo { masRapido("ahorros", de: "dinero", { "Pesos ahorrados en 𝒙 días. \($0[0]): \($1[0]). \($0[1]): \($1[1]). \($0[2]): \($1[2])." }, "¿Quién ahorra más cada día?") }
-    private static func llaves() -> Planteo { masRapido("llaves", de: "agua", { "Litros en 𝒙 minutos. Cubeta de \($0[0]): \($1[0]). De \($0[1]): \($1[1]). De \($0[2]): \($1[2])." }, "¿Qué cubeta se llena más rápido?") }
+    private static func carrera() -> Planteo { masRapido("carrera", de: "carrera", { "Metros en 𝒙 segundos. \($0[0]):\u{A0}\($1[0]). \($0[1]):\u{A0}\($1[1]). \($0[2]):\u{A0}\($1[2])." }, "¿Quién va más rápido?") }
+    private static func ahorros() -> Planteo { masRapido("ahorros", de: "dinero", { "Pesos ahorrados en 𝒙 días. \($0[0]):\u{A0}\($1[0]). \($0[1]):\u{A0}\($1[1]). \($0[2]):\u{A0}\($1[2])." }, "¿Quién ahorra más cada día?") }
+    private static func llaves() -> Planteo { masRapido("llaves", de: "agua", { "Litros en 𝒙 minutos. Cubeta de \($0[0]):\u{A0}\($1[0]). De \($0[1]):\u{A0}\($1[1]). De \($0[2]):\u{A0}\($1[2])." }, "¿Qué cubeta se llena más rápido?") }
 
     /// Tres reglas y solo una pasa por el cero.
     private static func proporcional(_ tipo: String, de contexto: String, _ que: String, _ pregunta: String) -> Planteo {
         let k = Array((2...6).shuffled().prefix(3)), b = [0, Int.random(in: 2...9), Int.random(in: 10...20)], orden = [0, 1, 2].shuffled(), letras = ["A", "B", "C"], r = orden.map { Recta(sube: k[$0], empieza: b[$0]).texto }, gana = orden.firstIndex(of: 0)!
-        return .elige(tipo, de: contexto, "\(que) A: \(r[0]). B: \(r[1]). C: \(r[2]).", pregunta, ["En la \(letras[gana])"] + (0..<3).filter { $0 != gana }.map { "En la \(letras[$0])" },
+        return .elige(tipo, de: contexto, "\(que) A:\u{A0}\(r[0]). B:\u{A0}\(r[1]). C:\u{A0}\(r[2]).", pregunta, ["En la \(letras[gana])"] + (0..<3).filter { $0 != gana }.map { "En la \(letras[$0])" },
                       porque: "\(r[gana]) empieza en 0: es proporcional. Las otras cobran algo aparte, y eso no se duplica.", clase: 7)
     }
 

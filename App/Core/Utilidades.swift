@@ -24,7 +24,22 @@ func decimal(_ x: Double) -> String {
 func igual(_ a: Double, _ b: Double) -> Bool { abs(a - b) < 1e-9 }
 
 extension String {
-    var llevaFraccion: Bool { contains(#/\d\/\d/#) }
-    /// Un entero y su fracción no se separan: «2 1/4».
-    var mixtosUnidos: String { replacing(#/(\d) (\d+\/\d+)/#) { "\($0.1)\u{A0}\($0.2)" } }
+    var llevaFraccion: Bool { contains(#/[\d▢]\/\d/#) }
+    /// Las palabras de una frase con fracciones. Un entero va con su fracción, «2 1/4», y las cuentas sin fracciones no se parten: «12 ÷ 6 = 2».
+    var enPalabras: [String] {
+        let trozos = replacing(#/(\d) (\d+\/\d+)/#) { "\($0.1)\u{A0}\($0.2)" }.split(separator: " ").map(String.init)
+        var palabras: [String] = []
+        var unir = false
+        for (i, t) in trozos.enumerated() {
+            let signo = t.count == 1 && "+−×÷=".contains(t), sigue = i + 1 < trozos.count ? trozos[i + 1] : "/"
+            if unir || (t.hasPrefix("%") && !palabras.isEmpty) || (signo && !palabras.isEmpty && !palabras.last!.contains("/") && !sigue.contains("/")) {
+                palabras[palabras.count - 1] += "\u{A0}" + t
+                unir = signo
+            } else {
+                palabras.append(t)
+                unir = false
+            }
+        }
+        return palabras
+    }
 }

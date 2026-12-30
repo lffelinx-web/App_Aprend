@@ -73,8 +73,11 @@ final class ContenidoTests: XCTestCase {
     func testEscrituraDeFracciones() {
         XCTAssertTrue("Lleva 3/4.".llevaFraccion)
         XCTAssertFalse("6 ÷ 2 = 3".llevaFraccion)
-        XCTAssertEqual("Una receta lleva 2 1/4 tazas".mixtosUnidos, "Una receta lleva 2\u{A0}1/4 tazas")
-        XCTAssertEqual("Queda 3/4 y 5".mixtosUnidos, "Queda 3/4 y 5")
+        XCTAssertTrue("6/8 = ▢/4".llevaFraccion)
+        XCTAssertEqual("Lleva 2 1/4 tazas".enPalabras, ["Lleva", "2\u{A0}1/4", "tazas"])
+        XCTAssertEqual("6/8 = ▢/4".enPalabras, ["6/8", "=", "▢/4"])
+        XCTAssertEqual("El 20 % de 50.".enPalabras, ["El", "20\u{A0}%", "de", "50."])
+        XCTAssertEqual("Son: 12 ÷ 6 = 2 y queda 2/3.".enPalabras, ["Son:", "12\u{A0}÷\u{A0}6\u{A0}=\u{A0}2", "y", "queda", "2/3."])
         XCTAssertEqual(Cuenta("7 − 9 =", -2).sinResolver, "7 − 9")
         XCTAssertEqual(Cuenta("6/8 =", 3, "/4").sinResolver, "6/8 = ▢/4")
         XCTAssertEqual(Cuenta("2(𝒙 + 3) = 2𝒙 +", 6).sinResolver, "2(𝒙 + 3) = 2𝒙 + ▢")

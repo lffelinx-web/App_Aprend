@@ -42,9 +42,9 @@ struct Planteo {
         Planteo(tipo: tipo, contexto: contexto, situacion: situacion, ejercicio: ejercicio(pregunta, .escribir([cuenta])), porque: porque, clase: clase, muestra: muestra)
     }
 
-    /// Una cuenta sola.
-    static func calcula(_ tipo: String, _ cuenta: Cuenta, porque: String, clase: Int, muestra: Valores? = nil) -> Planteo {
-        escribe(tipo, "", "Resuelve", cuenta, porque: porque, clase: clase, muestra: muestra)
+    /// Una cuenta sola. `pide` dice cómo se quiere la respuesta, si no es obvio.
+    static func calcula(_ tipo: String, pide: String = "Resuelve", _ cuenta: Cuenta, porque: String, clase: Int, muestra: Valores? = nil) -> Planteo {
+        escribe(tipo, "", pide, cuenta, porque: porque, clase: clase, muestra: muestra)
     }
 
     /// La primera opción es la correcta; al presentarla se revuelven.

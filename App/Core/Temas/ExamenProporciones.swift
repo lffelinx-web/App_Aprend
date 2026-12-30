@@ -34,17 +34,17 @@ extension TemaProporciones {
 
     private static func conPunto() -> Planteo {
         let q = Bool.random() ? Int.random(in: 2...9) : Int.random(in: 11...99)
-        return .calcula("punto", Cuenta("\(q) % =", decimal: Double(q) / 100), porque: "Por ciento quiere decir de cada 100: \(q) ÷ 100 = \(decimal(Double(q) / 100)).", clase: 5)
+        return .calcula("punto", pide: "Escríbelo con punto decimal", Cuenta("\(q) % =", decimal: Double(q) / 100), porque: "Por ciento quiere decir de cada 100: \(q) ÷ 100 = \(decimal(Double(q) / 100)).", clase: 5)
     }
 
     private static func conFraccion() -> Planteo {
         let (a, b) = [(1, 4), (3, 4), (1, 5), (2, 5), (3, 5), (4, 5), (7, 10), (3, 20), (9, 20)].randomElement()!, k = 100 / b
-        return .calcula("fraccion", Cuenta("\(a)/\(b) =", a * k, " %"), porque: "Haz que abajo quede 100. Multiplica los dos por \(k): \(a) × \(k) = \(a * k), así que es el \(a * k) %.", clase: 5)
+        return .calcula("fraccion", pide: "Escríbela como porcentaje", Cuenta("\(a)/\(b) =", a * k, " %"), porque: "Haz que abajo quede 100. Multiplica los dos por \(k): \(a) × \(k) = \(a * k), así que es el \(a * k) %.", clase: 5)
     }
 
     private static func quePorciento() -> Planteo {
         let total = [20, 25, 40, 50, 80].randomElement()!, q = (total == 25 ? [12, 20, 40, 60, 80] : total == 50 ? [6, 10, 30, 60, 70] : [10, 30, 60, 70, 90]).filter { $0 * total % 100 == 0 }.randomElement()!, parte = total * q / 100
-        return .calcula("parte", Cuenta("\(parte) de \(total) =", q, " %"), porque: "La parte entre el total: \(parte) ÷ \(total) = \(decimal(Double(q) / 100)). Eso es el \(q) %.", clase: 6)
+        return .calcula("parte", pide: "¿Qué porcentaje es?", Cuenta("\(parte) de \(total) =", q, " %"), porque: "La parte entre el total: \(parte) ÷ \(total) = \(decimal(Double(q) / 100)). Eso es el \(q) %.", clase: 6)
     }
 
     // MARK: Úsalo

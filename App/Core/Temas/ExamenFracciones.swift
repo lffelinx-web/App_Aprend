@@ -26,18 +26,18 @@ extension TemaFracciones {
 
     private static func masSimple() -> Planteo {
         let (a, b) = simples.randomElement()!, k = Int.random(in: 2...6)
-        return .calcula("simple", Cuenta("\(a * k)/\(b * k) =", a, "/\(b)"), porque: "Divide los dos entre \(k): \(a * k) ÷ \(k) = \(a) y \(b * k) ÷ \(k) = \(b). Queda \(a)/\(b).", clase: 4)
+        return .calcula("simple", pide: "Hazla más simple", Cuenta("\(a * k)/\(b * k) =", a, "/\(b)"), porque: "Divide los dos entre \(k): \(a * k) ÷ \(k) = \(a) y \(b * k) ÷ \(k) = \(b). Queda \(a)/\(b).", clase: 4)
     }
 
     private static func conDiezOCien() -> Planteo {
         let (b, k) = [(5, 2), (20, 5), (25, 4), (50, 2)].randomElement()!, base = b == 5 ? 10 : 100
         let a = (1..<b).filter { !$0.isMultiple(of: 5) && !$0.isMultiple(of: 2) }.randomElement()!, valor = Double(a) / Double(b)
-        return .calcula("diez", Cuenta("\(a)/\(b) =", decimal: valor), porque: "Multiplica los dos por \(k): queda \(a * k)/\(base), que se escribe \(decimal(valor)).", clase: 6, muestra: b == 5 ? v(a, b) : nil)
+        return .calcula("diez", pide: "Escríbela con punto decimal", Cuenta("\(a)/\(b) =", decimal: valor), porque: "Multiplica los dos por \(k): queda \(a * k)/\(base), que se escribe \(decimal(valor)).", clase: 6, muestra: b == 5 ? v(a, b) : nil)
     }
 
     private static func dividiendo() -> Planteo {
         let a = [1, 3, 5, 7].randomElement()!, valor = Double(a) / 8
-        return .calcula("dividir", Cuenta("\(a)/8 =", decimal: valor), porque: "La raya es una división: \(a) ÷ 8 = \(decimal(valor)).", clase: 7, muestra: v(a, 8))
+        return .calcula("dividir", pide: "Escríbela con punto decimal", Cuenta("\(a)/8 =", decimal: valor), porque: "La raya es una división: \(a) ÷ 8 = \(decimal(valor)).", clase: 7, muestra: v(a, 8))
     }
 
     private static func sinFin() -> Planteo {

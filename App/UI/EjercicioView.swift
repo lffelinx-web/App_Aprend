@@ -160,7 +160,7 @@ struct NumeroView: View {
 
     static func partes(_ t: String) -> (String, String)? {
         let p = t.split(separator: "/", omittingEmptySubsequences: false)
-        guard p.count == 2, !p[0].isEmpty, !p[1].isEmpty, p.allSatisfy({ $0.allSatisfy(\.isNumber) }) else { return nil }
+        guard p.count == 2, !p[0].isEmpty, !p[1].isEmpty, p.allSatisfy({ $0 == "▢" || $0.allSatisfy(\.isNumber) }) else { return nil }
         return (String(p[0]), String(p[1]))
     }
 
@@ -270,7 +270,7 @@ struct FraseView: View {
 
     var body: some View {
         RenglonesLayout(espacio: tam * 0.27, entreRenglones: 3) {
-            ForEach(Array(texto.mixtosUnidos.pegado.split(separator: " ").enumerated()), id: \.offset) { _, p in PalabraView(texto: String(p), tam: tam, letra: letra) }
+            ForEach(Array(texto.enPalabras.enumerated()), id: \.offset) { _, p in PalabraView(texto: p, tam: tam, letra: letra) }
         }
         .accessibilityElement()
         .accessibilityLabel(texto)
