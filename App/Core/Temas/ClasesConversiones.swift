@@ -87,6 +87,10 @@ extension Leccion {
                 Frase("…~más 2, 17~. Queda 17/5.", juntar([.texto("15 + 2 = 17", 171, 276, 48, .rosa)], Trazo.fraccion(17, 5, x: 171, y: 346, 50, en: 0.7)), ve: "15 más 2 son 17. 17/5."),
             ]),
             Paso(frases: [
+                Frase("Hay 2 1/3 litros y vasos de *1/3 de litro*. ¿Cuántos llenas?", juntar(mixto(2, 1, 3, x: 80, y: 90, 60), [.texto("litros", 80, 172, 30, en: 0.4)], vaso(x: 224, y: 60, lleno: true, .amarillo, en: 0.7), [.texto("1/3 de litro", 244, 172, 30, .amarillo, en: 1)]).fijos, ve: "2 enteros y 1/3 de litros. Al lado, un vaso de 1/3 de litro."),
+                Frase("Cada vaso es un tercio. Hay 7 tercios: ~7 vasos~.", juntar(sieteVasos, [.texto("2 × 3 + 1 = 7", 171, 366, 46, .rosa, en: 1.8)]), ve: "Siete vasos: tres de cada entero y uno más. 2 por 3 más 1 son 7."),
+            ]),
+            Paso(frases: [
                 Frase("¿Cuánto es *2 enteros y 3/4*? Tócalo.", juntar(mixto(2, 3, 4, x: 171, y: 54, 52, .amarillo), Trazo.fraccion(11, 4, x: 100, y: 164, 46, en: 0.5), Trazo.fraccion(9, 4, x: 100, y: 258, 46, en: 0.7), Trazo.fraccion(5, 4, x: 100, y: 352, 46, en: 0.9)), ve: "2 enteros y 3/4. Abajo: 11/4, 9/4 y 5/4."),
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(236, 168), (236, 262), (236, 350)], correcto: 0, marca: "sí",
@@ -621,6 +625,24 @@ extension Leccion {
             let completo = i < completos, llenas: Int = completo ? 3 : i == completos ? sueltos : 0
             let tinta: Trazo.Tinta = completo ? .amarillo : .rosa, orden = Double(i)
             trazos += Trazo.barra(x: 22 + orden * 104, y: y, ancho: 90, alto: 48, partes: 3, llenas: llenas, tinta, en: inicio + orden * 0.3)
+        }
+        return trazos
+    }
+
+    /// Un vaso visto de lado. Mide 40 de ancho.
+    private static func vaso(x: Double, y: Double, lleno: Bool, _ tinta: Trazo.Tinta, en inicio: Double = 0) -> [Trazo] {
+        var trazos: [Trazo] = []
+        if lleno { trazos.append(Trazo(forma: .relleno("M\(x + 2) \(y + 14)H\(x + 38)L\(x + 34) \(y + 54)H\(x + 6)Z"), tinta: tinta, inicio: inicio + 0.2)) }
+        trazos.append(.linea("M\(x) \(y)L\(x + 6) \(y + 56)H\(x + 34)L\(x + 40) \(y)", grosor: 4, en: inicio, dura: 0.3))
+        return trazos
+    }
+
+    /// Tres vasos por cada entero, y el que sobra.
+    private static var sieteVasos: [Trazo] {
+        var trazos: [Trazo] = []
+        for i in 0..<7 {
+            let orden = Double(i), separa = Double(i / 3) * 8, tinta: Trazo.Tinta = i < 6 ? .amarillo : .rosa
+            trazos += vaso(x: 10 + orden * 45 + separa, y: 232, lleno: true, tinta, en: orden * 0.2)
         }
         return trazos
     }
