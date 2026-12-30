@@ -28,7 +28,7 @@ jobs:
     needs: plan
     # Las Mac con chip de Apple (macos-26) son más rápidas, pero a menudo no hay libres.
     runs-on: macos-26-intel
-    timeout-minutes: 150
+    timeout-minutes: 210
     # `recorrido` corre siempre; en `main` es la única, y además firma y envía: las clases ya pasaron en la rama de trabajo.
     strategy:
       fail-fast: false
@@ -72,8 +72,9 @@ jobs:
             for prueba in ${{ matrix.pruebas }}; do PRUEBAS+=("-only-testing:AprendUITests/ClasesTests/$prueba"); done
           fi
           xcodebuild -project Aprend.xcodeproj -scheme Aprend -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath build-tests -resultBundlePath TestResults.xcresult CODE_SIGN_IDENTITY=- "${PRUEBAS[@]}" test
+      # Al publicar no hace falta esta copia: fastlane compila la firmada, y hacerlo dos veces tarda de más.
       - name: Compilar IPA sin firmar
-        if: matrix.parte == 'recorrido'
+        if: matrix.parte == 'recorrido' && github.ref != 'refs/heads/main'
         shell: bash
         run: |
           set -o pipefail
@@ -84,7 +85,7 @@ jobs:
           cd entrega && zip -qry "Aprend-$VERSION-sin-firmar.ipa" Payload
       # Guardar estas copias es opcional: si GitHub falla aquí, la app se envía igual.
       - uses: actions/upload-artifact@v4
-        if: matrix.parte == 'recorrido'
+        if: matrix.parte == 'recorrido' && github.ref != 'refs/heads/main'
         continue-on-error: true
         with:
           name: Aprend-sin-firmar
