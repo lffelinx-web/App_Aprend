@@ -102,7 +102,7 @@ struct DespegueView: View {
             fase = .despegue
             return
         }
-        var mazo = baraja ?? Baraja(evaluacion)
+        var mazo = baraja ?? Baraja(evaluacion, salieron: intento?.salieron ?? [])
         planteo = mazo.sacar(actual)
         if Pruebas.conDibujo { for _ in 0..<200 where planteo?.muestra == nil { planteo = mazo.sacar(actual) } }
         baraja = mazo
@@ -181,7 +181,7 @@ struct DespegueView: View {
 
     private func calificar(_ p: Partida, _ planteo: Planteo) {
         let bien = !p.fallo
-        tienda.progreso.contestar(bien: bien, clase: planteo.clase, de: tema.id)
+        tienda.progreso.contestar(bien: bien, clase: planteo.clase, tipo: planteo.tipo, de: tema.id)
         resultado = Resultado(bien: bien, contestado: bien ? nil : p.contestado, solucion: p.solucion, repasar: !bien && intento?.convieneRepasar(lugar) == true)
         fase = .respuesta
     }

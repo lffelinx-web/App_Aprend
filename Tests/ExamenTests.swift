@@ -127,6 +127,36 @@ final class ExamenTests: XCTestCase {
         }
     }
 
+    /// Salir a la mitad no hace que se repitan las ideas que ya salieron.
+    func testLaPausaRecuerdaLoQueSalio() {
+        for (tema, e) in nuevos {
+            for _ in 0..<200 {
+                var baraja = Baraja(e), intento = Intento(cola: e.cola()), ayudas: [Int] = []
+                while let lugar = intento.actual {
+                    // Se sale y se vuelve a entrar antes de cada pregunta.
+                    baraja = Baraja(e, salieron: intento.salieron)
+                    let p = baraja.sacar(lugar)
+                    if e.lugares[lugar].parte == .ayuda { ayudas.append(p.clase) }
+                    intento.responder(bien: true, tipo: p.tipo)
+                }
+                XCTAssertEqual(ayudas.count, Set(ayudas).count, tema.nombre)
+            }
+        }
+    }
+
+    /// El dibujo del porqué dice la misma cuenta que se preguntó.
+    func testElDibujoEsDeLaMismaCuenta() {
+        for (tema, e) in nuevos {
+            for l in e.lugares where l.parte == .resuelve {
+                for _ in 0..<60 { for v in l.variantes {
+                    let p = v()
+                    guard let m = p.muestra, case .escribir(let c) = p.ejercicio.tipo else { continue }
+                    XCTAssertTrue(tema.operacion(m, oculto: true).hasPrefix(c[0].antes), "\(tema.nombre): \(c[0].antes) y se dibuja \(tema.operacion(m, oculto: true))")
+                } }
+            }
+        }
+    }
+
     // MARK: Cómo se aprueba
 
     private func empezado() -> Progreso {

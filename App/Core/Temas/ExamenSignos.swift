@@ -28,7 +28,7 @@ extension TemaSignos {
 
     private static func restaQueCruza() -> Planteo {
         let a = Int.random(in: 1...9), b = a + Int.random(in: 2...9)
-        return .calcula("cruza", Cuenta("\(a) − \(b) =", a - b), porque: "\(a) para llegar al cero y \(b - a) más abajo: \(a) − \(b) = \(num(a - b)).", clase: 4, muestra: dibujo(a, mas: -b))
+        return .calcula("cruza", Cuenta("\(a) − \(b) =", a - b), porque: "\(a) para llegar al cero y \(b - a) más abajo: \(a) − \(b) = \(num(a - b)).", clase: 4, muestra: dibujo(a, mas: -b) == nil ? nil : v(a, restar, b))
     }
 
     private static func restarUnNegativo() -> Planteo {

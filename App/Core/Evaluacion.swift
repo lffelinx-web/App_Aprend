@@ -91,23 +91,31 @@ struct Baraja {
     private var usados: [String: Int] = [:]
     private var anteriores: [Int: String] = [:]
 
-    init(_ evaluacion: Evaluacion) {
+    /// `salieron` es lo que ya se preguntó, para seguir igual después de una pausa.
+    init(_ evaluacion: Evaluacion, salieron: [Intento.Salida] = []) {
         self.evaluacion = evaluacion
         // Las clases que tienen su propio lugar ya cuentan: así, los que pueden escoger cubren las que faltan.
         for l in evaluacion.lugares {
             let clases = Set(l.variantes.map { $0().clase })
             if clases.count == 1 { usados["clase \(clases.first!)"] = 1 }
         }
+        for s in salieron where evaluacion.lugares.indices.contains(s.lugar) {
+            if let p = evaluacion.lugares[s.lugar].variantes.lazy.map({ $0() }).first(where: { $0.tipo == s.tipo }) { anotar(p, s.lugar) }
+        }
     }
 
     mutating func sacar(_ lugar: Int) -> Planteo {
         let todos = evaluacion.lugares[lugar].variantes.shuffled().map { $0() }
         let p = todos.min { peso($0, lugar) < peso($1, lugar) }!
+        anotar(p, lugar)
+        return p
+    }
+
+    private mutating func anotar(_ p: Planteo, _ lugar: Int) {
         usados["clase \(p.clase)", default: 0] += 1
         usados[enSuParte(p, lugar), default: 0] += 1
         if !p.contexto.isEmpty { usados[p.contexto, default: 0] += 1 }
         anteriores[lugar] = p.tipo
-        return p
     }
 
     /// Dos preguntas de la misma parte no deben tratar la misma idea: una daría la respuesta de la otra.
@@ -120,11 +128,15 @@ struct Baraja {
 
 /// Cómo va quien presenta el examen. Se guarda, para poder pausarlo sin perder las luces.
 struct Intento: Codable, Equatable {
+    /// Qué versión de la pregunta salió en un lugar.
+    struct Salida: Codable, Equatable { let lugar: Int, tipo: String }
+
     /// Lugares que faltan, en orden. Lo que se falla vuelve al final.
     private(set) var cola: [Int]
     /// Cuántas veces se ha fallado cada lugar.
     private(set) var fallos: [Int: Int] = [:]
     private(set) var luces = 0
+    private(set) var salieron: [Salida] = []
 
     init(cola: [Int]) { self.cola = cola }
 
@@ -137,9 +149,10 @@ struct Intento: Codable, Equatable {
     /// Cada dos fallos de la misma idea conviene volver a la clase.
     func convieneRepasar(_ lugar: Int) -> Bool { (fallos[lugar] ?? 0) > 0 && fallos[lugar]!.isMultiple(of: 2) }
 
-    mutating func responder(bien: Bool) {
+    mutating func responder(bien: Bool, tipo: String) {
         guard !cola.isEmpty else { return }
         let lugar = cola.removeFirst()
+        salieron.append(Salida(lugar: lugar, tipo: tipo))
         if bien {
             luces += 1
         } else {

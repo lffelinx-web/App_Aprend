@@ -134,9 +134,9 @@ struct Progreso: Codable, Equatable {
     }
 
     /// Lo que se falla vuelve al final y queda anotado para repasar. Al encender todas las luces, el tema queda dominado.
-    mutating func contestar(bien: Bool, clase: Int, de id: String) {
+    mutating func contestar(bien: Bool, clase: Int, tipo: String = "", de id: String) {
         guard var intento = self[id].intento, intento.actual != nil else { return }
-        intento.responder(bien: bien)
+        intento.responder(bien: bien, tipo: tipo)
         temas[id]?.intento = intento
         if !bien { temas[id]?.repasar.insert(clase) }
         if intento.actual == nil { temas[id]?.aprobado = true }
