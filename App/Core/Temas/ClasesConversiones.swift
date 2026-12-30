@@ -1,11 +1,11 @@
 import Foundation
 
-// Fracciones y decimales, clases 3 a 9. Cada una agrega un solo paso a la anterior.
+// Fracciones y decimales, clases 4 a 12. Cada una agrega un solo paso a la anterior.
 extension Leccion {
     static let masDeUnEntero = Leccion(
         titulo: "Más de un entero",
         saludo: "¿Y si pides dos pizzas? Eso ya es más de un entero.",
-        promesa: "Vas a escribir 7/4 de dos formas y a pasar de una a la otra.",
+        promesa: "Vas a escribir 7/4 de dos formas: como impropia y como número mixto.",
         idea: "Si arriba hay más que abajo, pasa de un entero.",
         pasos: [
             Paso(frases: [
@@ -22,22 +22,18 @@ extension Leccion {
                 Frase("…y ~3 cuartos~. Se llama número *mixto*.", juntar([relleno(180, 70, 102, 46, .rosa)] + rayas(en: 0.3), Trazo.fraccion(3, 4, x: 190, y: 262, 66, .rosa, en: 0.6), [.texto("mixto", 171, 384, 46, .amarillo, en: 1.6)]), ve: "3 partes de la segunda. Se lee 1 entero y 3/4: mixto."),
             ]),
             Paso(frases: [
-                Frase("¿Cómo paso 7/4 a mixto? Veo cuántos *4* caben en 7.", [Trazo.texto("7 ÷ 4", 171, 100, 70).comoFijo], ve: "7 ÷ 4."),
-                Frase("Cabe *1 vez*: ese es el entero.", [.texto("cabe 1", 92, 200, 46, .amarillo), .texto("1", 110, 336, 92, .amarillo, en: 0.7)], ve: "Cabe 1. Un 1."),
-                Frase("Y ~sobran 3~. Son los 3 cuartos.", juntar([.texto("sobran 3", 248, 200, 44, .rosa)], Trazo.fraccion(3, 4, x: 188, y: 308, 66, .rosa, en: 0.7)), ve: "Sobran 3. Al lado del 1 va 3/4."),
+                Frase("7/4 y 1 entero con 3/4 *valen lo mismo*.", juntar(Trazo.fraccion(7, 4, x: 70, y: 150, 70), [.texto("=", 150, 166, 56, en: 0.5)], mixto(1, 3, 4, x: 250, y: 150, 72, .amarillo, en: 0.8)).fijos, ve: "7/4 es igual a 1 entero y 3/4."),
+                Frase("Solo cambia ~cómo se escriben~.", [.texto("impropia", 80, 270, 32, .rosa), .texto("mixto", 254, 270, 32, .rosa, en: 0.3)], ve: "Una es impropia y la otra, mixto."),
             ]),
             Paso(frases: [
-                Frase("De regreso: 1 entero son *4 cuartos*.", juntar([Trazo.texto("1", 60, 118, 72).comoFijo, Trazo.texto("=", 122, 110, 52, en: 0.4).comoFijo], Trazo.fraccion(4, 4, x: 190, y: 96, 60, .amarillo, en: 0.7)), ve: "1 = 4/4."),
-                Frase("Más ~los 3 que ya había~: 4 más 3 son 7.", [.texto("4 + 3 = 7", 171, 236, 62, .rosa)], ve: "4 + 3 = 7."),
-                Frase("Abajo sigue el 4, porque *el tamaño no cambió*.", Trazo.fraccion(7, 4, x: 171, y: 326, 72, .amarillo), ve: "7/4."),
+                Frase("¿Y 3/4 se puede hacer mixto? ~No llega a un entero~.", juntar(Trazo.barra(x: 41, y: 80, ancho: 260, alto: 64, partes: 4, llenas: 3, .rosa), Trazo.fraccion(3, 4, x: 171, y: 230, 64, .rosa, en: 1)).fijos, ve: "Una barra con 3 de 4 partes. No está completa."),
+                Frase("No hay enteros que sacar: *una propia se queda igual*.", [.texto("se queda en 3/4", 171, 354, 42, .amarillo)], ve: "Se queda en 3/4."),
             ]),
             Paso(frases: [
-                Frase("¿Cuánto es *5/2* en número mixto? Tócalo.", juntar(
-                    [.texto("5/2", 171, 72, 56, .amarillo)],
-                    mixto(5, 1, 2, x: 90, y: 150, 46, en: 0.5), mixto(1, 2, 5, x: 90, y: 236, 46, en: 0.7), mixto(2, 1, 2, x: 90, y: 322, 46, en: 0.9)), ve: "5/2. Abajo: 5 enteros y 1/2, 1 entero y 2/5, 2 enteros y 1/2."),
+                Frase("¿Cuál se puede escribir como *número mixto*? Tócala.", juntar(Trazo.fraccion(2, 5, x: 100, y: 86, 54), Trazo.fraccion(4, 9, x: 100, y: 206, 54, .gis, en: 0.3), Trazo.fraccion(8, 5, x: 100, y: 326, 54, .gis, en: 0.6)), ve: "2/5, 4/9 y 8/5, con un lugar para tocar en cada una."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(236, 150), (236, 236), (236, 322)], correcto: 2, marca: "sí",
-                              bien: "¡Eso! El 2 cabe 2 veces en 5, y sobra 1.", casi: "Casi. ¿Cuántas veces cabe el 2 en 5? ¿Y cuánto sobra?")),
+                 toque: .init(lugares: [(236, 90), (236, 210), (236, 330)], correcto: 2, marca: "sí",
+                              bien: "¡Eso! 8 quintos pasan de un entero.", casi: "Casi. Esa no llega a un entero: es propia.")),
             Paso(voz: .estela, frases: [
                 Frase("¿Y 4/4? Tiene 4 arriba y 4 abajo. ¿Pasa de un entero?", juntar(Trazo.fraccion(4, 4, x: 171, y: 170, 90), [.texto("¿?", 171, 344, 72, .rosa, en: 0.7)]), ve: "4/4 y un signo de interrogación."),
             ], cara: .sorpresa, pose: .baja, boton: "Buena pregunta"),
@@ -51,18 +47,135 @@ extension Leccion {
                       guia: "Cada barra es un entero partido en 4.", casi: "Casi. Cuenta los pedazos: deben ser 7.", bien: "Una barra completa y 3 pedazos más."),
             Ejercicio(instruccion: "¿Cuál pasa de un entero?", tipo: .elegir(["3/5", "5/3", "3/3"], correcta: 1),
                       guia: "Compara el de arriba con el de abajo.", casi: "Casi. Busca la que tiene más arriba que abajo.", bien: "5 tercios: 1 entero y sobran 2 tercios."),
-            Ejercicio(instruccion: "Pasa a número mixto", tipo: .escribir([Cuenta("7/3 = 2", 1, "/3"), Cuenta("9/4 = 2", 1, "/4"), Cuenta("8/5 = 1", 3, "/5")]),
-                      guia: "El entero ya está. ¿Cuántos pedazos sobran?", casi: "Casi. Quita los enteros y cuenta lo que queda.", bien: "Sobraban 1, 1 y 3."),
             Ejercicio(instruccion: "Llena 1 entero y 2/3", tipo: .barras(Barras(partes: 3, meta: 5)),
                       guia: "¿Cuántos tercios hay en 1 entero?", casi: "Casi. 1 entero son 3 tercios, más 2.", bien: "3 tercios y 2 más: 5/3."),
-            Ejercicio(instruccion: "Pasa a fracción impropia", tipo: .escribir([Cuenta("1 1/2 =", 3, "/2"), Cuenta("2 1/3 =", 7, "/3"), Cuenta("1 3/5 =", 8, "/5")]),
-                      guia: "Convierte los enteros en pedazos y suma los demás.", casi: "Casi. En 2 enteros hay 6 tercios, más los que había.", bien: "¡Listo! Ya pasas de una forma a la otra."),
+            Ejercicio(instruccion: "¿Cuál no se puede hacer mixto?", tipo: .elegir(["9/4", "5/8", "7/2"], correcta: 1),
+                      guia: "Busca la que no llega a un entero.", casi: "Casi. Esa sí pasa de un entero.", bien: "5/8 es propia: no tiene enteros que sacar."),
+            Ejercicio(instruccion: "Ordénalas de menor a mayor", tipo: .ordenar([.init(5, entre: 4), .init(3, entre: 4), .init(7, entre: 4), .init(4, entre: 4)]),
+                      guia: "¿Cuál no llega a un entero? ¿Cuál es justo uno?", casi: "Casi. Todas son cuartos: compara los de arriba.", bien: "¡Listo! 4/4 es justo un entero."),
         ],
         apunte: Apunte(
-            trazos: juntar(Trazo.fraccion(7, 4, x: 50, y: 64, 48), [.texto("=", 104, 74, 40)], mixto(1, 3, 4, x: 158, y: 64, 48, .amarillo), [.texto("impropia", 58, 130, 22), .texto("mixto", 160, 130, 22, .amarillo), .texto("7 ÷ 4", 270, 52, 32), .texto("cabe 1", 270, 88, 26, .amarillo), .texto("sobran 3", 270, 120, 26, .rosa)]),
-            descripcion: "7/4 es impropia. Como número mixto es 1 entero y 3/4: el 4 cabe 1 vez en 7 y sobran 3.",
-            ideas: [.init(titulo: "Impropia: arriba hay más que abajo.", detalle: "7/4 pasa de un entero"), .init(titulo: "Mixto: enteros y un pedazo.", detalle: "El 4 cabe 1 vez en 7 y sobran 3")],
-            errorComun: "Cambiar el número de abajo al convertir."),
+            trazos: juntar(Trazo.fraccion(7, 4, x: 46, y: 64, 48), [.texto("=", 98, 74, 38)], mixto(1, 3, 4, x: 152, y: 64, 48, .amarillo), [.linea("M214 24V112", .tenue, grosor: 3)], Trazo.fraccion(3, 4, x: 274, y: 64, 48, .rosa), [.texto("impropia", 52, 130, 21), .texto("mixto", 154, 130, 21, .amarillo), .texto("propia", 274, 130, 21, .rosa)]),
+            descripcion: "7/4 es impropia, y como número mixto es 1 entero y 3/4. 3/4 es propia.",
+            ideas: [.init(titulo: "Impropia: arriba hay más que abajo.", detalle: "7/4 pasa de un entero"), .init(titulo: "Mixto: enteros y un pedazo.", detalle: "7/4 = 1 3/4")],
+            errorComun: "Querer hacer mixta una propia: 3/4 se queda así."),
+        sigue: "Sigue: pasar de mixto a impropia.")
+
+    static let deMixtoAImpropia = Leccion(
+        titulo: "De mixto a impropia",
+        saludo: "Tengo 2 pizzas y 1/3 de otra. ¿Cuántos tercios son?",
+        promesa: "Vas a pasar cualquier número mixto a fracción, sin dibujar.",
+        idea: "Enteros por el de abajo, más el de arriba.",
+        pasos: [
+            Paso(frases: [
+                Frase("Hay *2 enteros* y ~1/3~. ¿Cuántos tercios son en total?", juntar(tresBarras(2, 1), [.texto("2", 134, 307, 122, .amarillo, en: 1.6)], Trazo.fraccion(1, 3, x: 208, y: 270, 80, .rosa, en: 1.8)).fijos, ve: "Tres barras partidas en 3: dos completas y una con 1 parte. 2 enteros y 1/3."),
+            ]),
+            Paso(frases: [
+                Frase("En cada entero hay *3 tercios*.", juntar(tresBarras(2, 0), [.texto("3", 69, 172, 40, .amarillo, en: 1.2), .texto("3", 173, 172, 40, .amarillo, en: 1.5)]).fijos, ve: "Dos barras completas, cada una con 3 tercios."),
+                Frase("En 2 enteros hay 2 veces 3: *2 × 3 = 6*.", [.texto("2 × 3 = 6", 171, 290, 66, .amarillo)], ve: "2 por 3 son 6."),
+            ]),
+            Paso(frases: [
+                Frase("Más ~el que ya había~: 6 + 1 = 7.", juntar(tresBarras(2, 1), [.texto("6 + 1 = 7", 171, 226, 60, .rosa, en: 1.6)]).fijos, ve: "6 más 1 son 7."),
+                Frase("Son *7/3*. Abajo sigue el 3: los pedazos no cambiaron.", Trazo.fraccion(7, 3, x: 171, y: 316, 70, .amarillo), ve: "7/3."),
+            ]),
+            Paso(frases: [
+                Frase("Sin dibujar: *el entero por el de abajo*…", juntar(mixto(2, 1, 3, x: 82, y: 150, 70), [.linea("M92 214Q68 236 53 202", .amarillo, grosor: 5, en: 0.7), .linea("M44 216L52 200L67 210", .amarillo, grosor: 5, en: 1.2, dura: 0.2), .texto("×", 34, 250, 40, .amarillo, en: 1.2), .texto("2 × 3", 240, 140, 36, .amarillo, en: 1.5)]).fijos, ve: "2 enteros y 1/3. Una flecha va del 3 al 2, con un por."),
+                Frase("…~más el de arriba~. Y abajo, el mismo.", [.linea("M58 98Q70 56 96 82", .rosa, grosor: 5), .linea("M80 84L97 84L98 67", .rosa, grosor: 5, en: 0.5, dura: 0.2), .texto("+", 60, 58, 40, .rosa, en: 0.5), .texto("+ 1", 308, 140, 36, .rosa, en: 0.7), .texto("=", 170, 166, 40, en: 0.8), .linea("M200 156H334", en: 0.9, dura: 0.2), .texto("3", 266, 202, 44, en: 1), .texto("=", 170, 316, 44, en: 1.4)] + Trazo.fraccion(7, 3, x: 266, y: 302, 64, en: 1.6), ve: "Otra flecha va del 2 al 1, con un más. 2 por 3 más 1, sobre 3, es 7/3."),
+            ]),
+            Paso(frases: [
+                Frase("Otro: 3 enteros y 2/5. *3 × 5 = 15*…", juntar(mixto(3, 2, 5, x: 171, y: 90, 66), [.texto("3 × 5 = 15", 171, 216, 52, .amarillo, en: 0.8)]).fijos, ve: "3 enteros y 2/5. 3 por 5 son 15."),
+                Frase("…~más 2, 17~. Queda 17/5.", juntar([.texto("15 + 2 = 17", 171, 276, 48, .rosa)], Trazo.fraccion(17, 5, x: 171, y: 346, 50, en: 0.7)), ve: "15 más 2 son 17. 17/5."),
+            ]),
+            Paso(frases: [
+                Frase("¿Cuánto es *2 enteros y 3/4*? Tócalo.", juntar(mixto(2, 3, 4, x: 171, y: 54, 52, .amarillo), Trazo.fraccion(11, 4, x: 100, y: 164, 46, en: 0.5), Trazo.fraccion(9, 4, x: 100, y: 258, 46, en: 0.7), Trazo.fraccion(5, 4, x: 100, y: 352, 46, en: 0.9)), ve: "2 enteros y 3/4. Abajo: 11/4, 9/4 y 5/4."),
+            ], cara: .anima, pose: .baja,
+                 toque: .init(lugares: [(236, 168), (236, 262), (236, 350)], correcto: 0, marca: "sí",
+                              bien: "¡Eso! 2 × 4 = 8, más 3 son 11.", casi: "Casi. Primero 2 × 4. Luego suma los 3.")),
+            Paso(voz: .estela, frases: [
+                Frase("¿Y si en 2 1/3 nomás sumo? 2 más 1 son 3: queda 3/3.", juntar([.texto("2 + 1 = 3", 171, 150, 60)], Trazo.fraccion(3, 3, x: 171, y: 280, 76, .rosa, en: 0.6)), ve: "2 más 1 son 3. 3/3."),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
+            Paso(frases: [
+                Frase("3/3 es ~un solo entero~, y aquí hay más de 2.", juntar([.texto("3/3 = 1", 171, 100, 62, .rosa)], tresBarras(2, 1, y: 160, en: 0.6)).fijos, ve: "3/3 es 1. Arriba había dos barras completas y un pedazo."),
+                Frase("Cada entero trae 3 tercios. *Por eso se multiplica*.", [.texto("2 × 3 + 1 = 7", 171, 330, 54, .amarillo)], ve: "2 por 3 más 1 son 7."),
+            ], boton: "¡A practicar!"),
+        ],
+        ejercicios: [
+            Ejercicio(instruccion: "Llena 2 enteros y 1/4", tipo: .barras(Barras(partes: 4, cuantas: 3, meta: 9)),
+                      guia: "En cada entero hay 4 cuartos.", casi: "Casi. 2 enteros son 8 cuartos, más 1.", bien: "2 × 4 + 1 = 9: son 9/4."),
+            Ejercicio(instruccion: "Pasa 2 2/5 a quintos, por partes", tipo: .escribir([Cuenta("2 × 5 =", 10), Cuenta("10 + 2 =", 12), Cuenta("2 2/5 =", 12, "/5")]),
+                      guia: "Enteros por el de abajo, más el de arriba.", casi: "Casi. Hazlo en orden: multiplica y luego suma.", bien: "2 enteros y 2/5 son 12/5."),
+            Ejercicio(instruccion: "Pasa a fracción impropia", tipo: .escribir([Cuenta("1 3/5 =", 8, "/5"), Cuenta("2 1/3 =", 7, "/3"), Cuenta("3 1/2 =", 7, "/2")]),
+                      guia: "Enteros por el de abajo, más el de arriba.", casi: "Casi. Multiplica los enteros por el de abajo y suma.", bien: "8/5, 7/3 y 7/2: abajo nunca cambió."),
+            Ejercicio(instruccion: "¿Cuál es igual a 4 1/3?", tipo: .elegir(["13/3", "5/3", "8/3"], correcta: 0),
+                      guia: "4 × 3, ¿y luego?", casi: "Casi. 4 × 3 = 12, más 1.", bien: "4 × 3 + 1 = 13."),
+            Ejercicio(instruccion: "¿Cuántos vasos de 1/4 salen de 3 1/4 litros?", tipo: .escribir([Cuenta("Salen", 13, " vasos")]),
+                      guia: "Cada vaso es un cuarto. ¿Cuántos cuartos hay?", casi: "Casi. 3 litros son 12 cuartos, más 1.", bien: "¡Listo! 3 × 4 + 1 = 13."),
+        ],
+        apunte: Apunte(
+            trazos: juntar(mixto(2, 1, 3, x: 60, y: 68, 50, .amarillo), [.texto("=", 124, 80, 38), .texto("2 × 3 + 1", 200, 56, 27), .linea("M144 68H256"), .texto("3", 200, 98, 30), .texto("=", 276, 80, 34)], Trazo.fraccion(7, 3, x: 308, y: 68, 40, .rosa)),
+            descripcion: "2 enteros y 1/3 es 2 por 3 más 1, sobre 3: 7/3.",
+            ideas: [.init(titulo: "Enteros por el de abajo, más el de arriba.", detalle: "2 1/3: 2 × 3 + 1 = 7"), .init(titulo: "Abajo se queda el mismo número.", detalle: "2 1/3 = 7/3")],
+            errorComun: "Sumar el entero sin multiplicarlo."),
+        sigue: "Sigue: el camino de regreso, dividiendo.")
+
+    static let deImpropiaAMixto = Leccion(
+        titulo: "De impropia a mixto",
+        saludo: "Ahora al revés: hay 7/3. ¿Cuántos enteros salen?",
+        promesa: "Vas a sacar los enteros de cualquier fracción impropia.",
+        idea: "Divide: lo que cabe y lo que sobra.",
+        pasos: [
+            Paso(frases: [
+                Frase("Son *7 tercios* sueltos. Con 3 se arma un entero.", juntar(Trazo.barra(x: 31, y: 70, ancho: 280, alto: 54, partes: 7, llenas: 7), [.texto("7/3", 171, 190, 54, .amarillo, en: 1.2)]).fijos, ve: "Siete pedazos iguales en fila. 7/3."),
+                Frase("Salen *2 enteros* y ~sobra 1 pedazo~.", juntar(tresBarras(2, 1, y: 236), [.texto("2 enteros", 120, 344, 32, .amarillo, en: 1.6), .texto("sobra 1", 276, 344, 30, .rosa, en: 1.8)]), ve: "Con los 7 pedazos se llenan dos barras y sobra 1."),
+            ]),
+            Paso(frases: [
+                Frase("Sin dibujar: ¿cuántas veces *cabe el 3 en el 7*?", [Trazo.texto("7 ÷ 3", 171, 90, 70).comoFijo], ve: "7 ÷ 3."),
+                Frase("Cabe *2 veces*: esos son los enteros.", [Trazo.texto("cabe 2", 92, 180, 46, .amarillo).comoFijo, Trazo.texto("2", 116, 334, 100, .amarillo, en: 0.7).comoFijo], ve: "Cabe 2. Un 2."),
+                Frase("Y ~sobra 1~: es el de arriba. Abajo sigue el 3.", juntar([.texto("sobra 1", 252, 180, 44, .rosa)], Trazo.fraccion(1, 3, x: 194, y: 304, 70, .rosa, en: 0.7)), ve: "Sobra 1. Al lado del 2 va 1/3."),
+            ]),
+            Paso(frases: [
+                Frase("Otro: *17/5*. El 5 cabe 3 veces en 17, y son 15.", [.texto("17 ÷ 5", 171, 90, 62), .texto("cabe 3", 171, 166, 48, .amarillo, en: 0.6), .texto("3 × 5 = 15", 171, 230, 44, .amarillo, en: 1)].fijos, ve: "17 entre 5: cabe 3, porque 3 por 5 son 15."),
+                Frase("De 15 a 17 ~sobran 2~. Son 3 enteros y 2/5.", juntar([.texto("sobran 2", 92, 330, 40, .rosa)], mixto(3, 2, 5, x: 250, y: 318, 58, en: 0.6)), ve: "Sobran 2. 3 enteros y 2/5."),
+            ]),
+            Paso(frases: [
+                Frase("¿Quedó bien? Regrésalo: *2 × 3 + 1 = 7*.", juntar(mixto(2, 1, 3, x: 171, y: 100, 76), [.texto("2 × 3 + 1 = 7", 171, 236, 50, .amarillo, en: 0.8)]).fijos, ve: "2 enteros y 1/3. 2 por 3 más 1 son 7."),
+                Frase("¡Otra vez ~7/3~! Entonces está bien.", juntar(Trazo.fraccion(7, 3, x: 130, y: 326, 60, .rosa), [.palomita(238, 326, .rosa, en: 0.6)]), ve: "7/3, con una palomita."),
+            ]),
+            Paso(frases: [
+                Frase("Si no sobra nada, *quedan puros enteros*: 8/4 = 2.", juntar(Trazo.barra(x: 26, y: 90, ancho: 136, alto: 54, partes: 4, llenas: 4), Trazo.barra(x: 180, y: 90, ancho: 136, alto: 54, partes: 4, llenas: 4, en: 0.4), [.texto("8/4 = 2", 171, 260, 72, .amarillo, en: 1.5)]), ve: "Dos barras completas. 8/4 es 2."),
+            ]),
+            Paso(frases: [
+                Frase("¿Cuánto es *5/2* en número mixto? Tócalo.", juntar(
+                    [.texto("5/2", 171, 72, 56, .amarillo)],
+                    mixto(5, 1, 2, x: 90, y: 150, 46, en: 0.5), mixto(2, 1, 2, x: 90, y: 236, 46, en: 0.7), mixto(1, 2, 5, x: 90, y: 322, 46, en: 0.9)), ve: "5/2. Abajo: 5 enteros y 1/2, 2 enteros y 1/2, 1 entero y 2/5."),
+            ], cara: .anima, pose: .baja,
+                 toque: .init(lugares: [(236, 150), (236, 236), (236, 322)], correcto: 1, marca: "sí",
+                              bien: "¡Eso! El 2 cabe 2 veces en 5, y sobra 1.", casi: "Casi. ¿Cuántas veces cabe el 2 en 5? ¿Y cuánto sobra?")),
+            Paso(voz: .estela, frases: [
+                Frase("Si el 3 cabe 2 veces en 7, digo que 7/3 es 2 y ya, ¿no?", [.texto("7/3 = 2", 171, 220, 80, .rosa)], ve: "7/3 = 2."),
+            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
+            Paso(frases: [
+                Frase("Con 2 enteros solo juntas *6 tercios*.", juntar(tresBarras(2, 0), [.texto("2 = 6/3", 171, 212, 58, .amarillo, en: 1.2)]).fijos, ve: "Dos barras completas: 6/3."),
+                Frase("Te falta ~el pedacito que sobró~: 2 enteros y 1/3.", mixto(2, 1, 3, x: 171, y: 316, 76, .rosa), ve: "2 enteros y 1/3."),
+            ], boton: "¡A practicar!"),
+        ],
+        ejercicios: [
+            Ejercicio(instruccion: "Llena 7/3 y mira cuántos enteros salen", tipo: .barras(Barras(partes: 3, cuantas: 3, meta: 7)),
+                      guia: "Cuenta 7 pedazos.", casi: "Casi. Deben ser 7 pedazos en total.", bien: "2 enteros y sobra 1/3."),
+            Ejercicio(instruccion: "Pasa 11/4 a mixto, por partes", tipo: .escribir([Cuenta("El 4 en 11 cabe", 2, " veces"), Cuenta("11 − 8 =", 3), Cuenta("11/4 = 2", 3, "/4")]),
+                      guia: "4, 8, 12… ¿Cuál no se pasa de 11?", casi: "Casi. 2 veces 4 son 8. ¿Cuánto sobra?", bien: "Cabe 2 y sobran 3."),
+            Ejercicio(instruccion: "¿Cuántos pedazos sobran?", tipo: .escribir([Cuenta("7/3 = 2", 1, "/3"), Cuenta("9/4 = 2", 1, "/4"), Cuenta("8/5 = 1", 3, "/5")]),
+                      guia: "El entero ya está. Quita lo que ocupa.", casi: "Casi. Quita los enteros y cuenta lo que queda.", bien: "Sobraban 1, 1 y 3."),
+            Ejercicio(instruccion: "¿Cuál es igual a 13/4?", tipo: .elegir(["3 1/4", "1 3/4", "4 1/3"], correcta: 0),
+                      guia: "¿Cuántas veces cabe el 4 en 13?", casi: "Casi. Cabe 3 veces, son 12, y sobra 1.", bien: "3 × 4 + 1 = 13."),
+            Ejercicio(instruccion: "Una película dura 9/4 de hora", tipo: .escribir([Cuenta("Horas completas:", 2), Cuenta("Y sobra", 1, "/4 de hora")]),
+                      guia: "En una hora hay 4 cuartos.", casi: "Casi. ¿Cuántas veces cabe el 4 en 9?", bien: "¡Listo! 2 horas y cuarto."),
+        ],
+        apunte: Apunte(
+            trazos: juntar(Trazo.fraccion(7, 3, x: 46, y: 64, 48), [.texto("=", 96, 74, 38)], mixto(2, 1, 3, x: 154, y: 64, 50, .amarillo), [.texto("7 ÷ 3", 270, 46, 32), .texto("cabe 2", 270, 84, 26, .amarillo), .texto("sobra 1", 270, 118, 26, .rosa)]),
+            descripcion: "7/3 es 2 enteros y 1/3: el 3 cabe 2 veces en 7 y sobra 1.",
+            ideas: [.init(titulo: "Divide: cuántas veces cabe es el entero.", detalle: "7 ÷ 3 cabe 2 veces"), .init(titulo: "Lo que sobra va arriba.", detalle: "Sobra 1: 7/3 = 2 1/3")],
+            errorComun: "Olvidar lo que sobra: 7/3 no es 2."),
         sigue: "Sigue: la misma fracción con números más chicos.")
 
     static let hazlaMasSimple = Leccion(
@@ -447,6 +560,11 @@ extension Leccion {
     /// Las rayas de las dos barras, para que se vean sobre lo pintado.
     private static func rayas(en inicio: Double) -> [Trazo] {
         [.linea([26.0, 180].flatMap { x in (0...4).map { "M\(x + Double($0) * 34) 70v46" } }.joined(), en: inicio, dura: 0.2)]
+    }
+
+    /// Tres enteros partidos en 3: los completos van en amarillo y los pedazos sueltos, en rosa.
+    private static func tresBarras(_ completos: Int, _ sueltos: Int, y: Double = 80, en inicio: Double = 0) -> [Trazo] {
+        (0..<3).flatMap { i in Trazo.barra(x: 22 + Double(i) * 104, y: y, ancho: 90, alto: 48, partes: 3, llenas: i < completos ? 3 : i == completos ? sueltos : 0, i < completos ? .amarillo : .rosa, en: inicio + Double(i) * 0.3) }
     }
 
     /// Un número mixto: el entero grande y la fracción a su lado. `x` es el centro.

@@ -774,7 +774,7 @@ private struct ElegirTactil: View {
             ForEach(opciones.indices, id: \.self) { i in
                 let elegida = partida.elegida == i
                 Button { partida.elegir(i) } label: {
-                    NumeroView(texto: opciones[i], tam: tam)
+                    PalabraView(texto: opciones[i].llevaFraccion ? opciones[i].enPalabras.joined(separator: " ") : opciones[i], tam: tam)
                         .foregroundStyle(elegida ? .white : Color.tinta)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 12)
@@ -803,6 +803,8 @@ private struct EscribirTactil: View {
     var compacto = false
     @Binding var partida: Partida
 
+    private var juntas: Bool { !compacto && cuentas.count > 2 && partida.hechos > 0 && partida.hechos < cuentas.count && cuentas.contains { ($0.antes + $0.despues).contains("/") } }
+
     var body: some View {
         let hechos = partida.hechos
         VStack(spacing: compacto ? 8 : 12) {
@@ -812,7 +814,11 @@ private struct EscribirTactil: View {
                     ForEach(0..<hechos, id: \.self) { i in Text("\(cuentas[i].antes) \(cuentas[i].texto)\(cuentas[i].unidad)").font(.titulo(21)).foregroundStyle(Color.azul) }
                 }
             }
-            ForEach(cuentas.indices.filter { compacto && hechos < cuentas.count ? $0 == hechos : $0 <= hechos }, id: \.self) { i in
+            // Tres cuentas con fracciones no caben una debajo de otra con el teclado: las resueltas van juntas arriba.
+            if juntas {
+                HStack(spacing: 28) { ForEach(0..<hechos, id: \.self) { i in CuentaView(cuenta: cuentas[i], escrito: cuentas[i].texto, resuelta: true, casi: false).fixedSize() } }
+            }
+            ForEach(cuentas.indices.filter { (compacto || juntas) && hechos < cuentas.count ? $0 == hechos : $0 <= hechos }, id: \.self) { i in
                 CuentaView(cuenta: cuentas[i], escrito: i < hechos ? cuentas[i].texto : partida.escrito, resuelta: i < hechos, casi: i == hechos && partida.estado == .casi)
             }
             Spacer(minLength: 0)

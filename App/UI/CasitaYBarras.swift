@@ -22,7 +22,7 @@ struct BarrasTactil: View {
                         let n = b * barras.partes + i
                         Button { partida.tocarParte(n) } label: {
                             Rectangle()
-                                .fill(n <= llenas ? (b == 0 ? Color.amarillo : Color(hex: 0xFF8FAB)) : .white)
+                                .fill(n <= llenas ? (b < barras.cuantas - 1 ? Color.amarillo : Color(hex: 0xFF8FAB)) : .white)
                                 .overlay { Rectangle().strokeBorder(Color.tinta, lineWidth: 2) }
                                 .contentShape(.rect)
                         }
@@ -31,7 +31,7 @@ struct BarrasTactil: View {
                         .accessibilityValue(n <= llenas ? "lleno" : "vacío")
                     }
                 }
-                .frame(height: 84)
+                .frame(height: barras.cuantas > 2 ? 64 : 84)
                 .clipShape(.rect(cornerRadius: 12))
                 .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Color.tinta, lineWidth: 4) }
             }

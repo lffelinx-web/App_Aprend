@@ -240,7 +240,7 @@ final class RecorridoTests: PruebaDePantalla {
         tocar("Comprobar")
         aparece("Una barra completa y 3 pedazos más.")
 
-        abrir("-practicar", "-ir", "fracciones", "7")
+        abrir("-practicar", "-ir", "fracciones", "9")
         tocar("5 ÷ 8")
         tocar("Seguir")
         aparece("¿Cuántas veces cabe el 4 en 30?")
@@ -360,7 +360,7 @@ final class RecorridoTests: PruebaDePantalla {
     /// Inicio, Materias y el camino de quien ya lleva tres temas dominados.
     func testInicioYSecciones() {
         abrir("-avanzado")
-        aparece("3 de 12 temas dominados · 40 clases")
+        aparece("3 de 12 temas dominados · 42 clases")
         captura("02-inicio-avanzado")
 
         app.tabBars.buttons["Materias"].tap()

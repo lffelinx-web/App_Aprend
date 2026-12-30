@@ -132,7 +132,9 @@ final class ExamenTests: XCTestCase {
             for _ in 0..<120 {
                 var baraja = Baraja(e)
                 let cola = e.cola(), planteos = cola.map { baraja.sacar($0) }
-                XCTAssertEqual(Set(planteos.map(\.clase)).union(e.sinPregunta), Set(tema.clases.indices), "\(tema.nombre): faltó una clase")
+                let salieron = Set(planteos.map(\.clase))
+                XCTAssertEqual(salieron.union(e.sinPregunta).union(e.seTurnan), Set(tema.clases.indices), "\(tema.nombre): faltó una clase")
+                XCTAssertTrue(e.seTurnan.isEmpty || !salieron.isDisjoint(with: e.seTurnan), "\(tema.nombre): no salió ninguna de las que se turnan")
                 XCTAssertLessThanOrEqual(Dictionary(grouping: planteos, by: \.clase).values.map(\.count).max()!, 2, "dos preguntas por clase, a lo más")
                 let contextos = planteos.map(\.contexto).filter { !$0.isEmpty }
                 XCTAssertLessThanOrEqual(Dictionary(grouping: contextos) { $0 }.values.map(\.count).max() ?? 0, 2, "\(contextos)")

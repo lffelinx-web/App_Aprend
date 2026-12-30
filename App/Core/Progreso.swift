@@ -10,7 +10,7 @@ struct AvanceTema: Codable, Equatable {
     fileprivate(set) var formato = Self.formatoActual
     /// El examen de 10 preguntas que está a medias o recién terminado.
     fileprivate(set) var intento: Intento?
-    fileprivate static let formatoActual = 11
+    fileprivate static let formatoActual = 12
 
     init() {}
 

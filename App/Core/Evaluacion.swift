@@ -95,6 +95,8 @@ struct Evaluacion {
     let lugares: [Lugar]
     /// Clases sin pregunta propia: la bienvenida, y las que se usan para entender las demás preguntas.
     var sinPregunta: Set<Int> = [0]
+    /// Clases que comparten un lugar: en cada examen sale al menos una.
+    var seTurnan: Set<Int> = []
 
     /// El orden en que se preguntan los lugares en un intento.
     func cola() -> [Int] {
