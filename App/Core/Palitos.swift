@@ -14,7 +14,7 @@ struct Palitos {
     var cierra: Bool { izquierdo + derecho > base && base + izquierdo > derecho && base + derecho > izquierdo }
 
     /// Qué tan cerca, en unidades de los palitos, cuentan como juntas las puntas.
-    static let alcance = 0.45
+    static let alcance = 0.6
 
     /// La punta de cada palito. La base va de (0, 0) a (base, 0), con la altura hacia arriba. Los grados son lo que se abre desde la base.
     func punta(_ lado: Lado, _ grados: Double) -> (x: Double, y: Double) {

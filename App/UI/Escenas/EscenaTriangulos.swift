@@ -68,7 +68,8 @@ enum EscenaTriangulos {
     /// Centrada en una tarjeta, tan grande como quepa.
     static func tarjeta(_ l: Lienzo, _ p: Poligono, _ tam: CGSize) {
         let xs = p.puntos.map(\.x), ys = p.puntos.map(\.y), ancho = max(1, xs.max()! - xs.min()!), alto = max(1, ys.max()! - ys.min()!)
-        let k = min((Double(tam.width) - 80) / ancho, (Double(tam.height) - 38) / alto, 2)
-        poligono(l, p, centro: CGPoint(x: tam.width / 2, y: tam.height / 2), escala: k)
+        // A los lados se deja lugar para la palomita; abajo, para lo que se abomba un lado curvo.
+        let curva = p.curva ? alto * 0.24 : 0, k = min((Double(tam.width) - 116) / ancho, (Double(tam.height) - 38) / (alto + curva), 2)
+        poligono(l, p, centro: CGPoint(x: Double(tam.width) / 2, y: Double(tam.height) / 2 - curva * k / 2), escala: k)
     }
 }
