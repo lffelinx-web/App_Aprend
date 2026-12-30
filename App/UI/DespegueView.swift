@@ -401,7 +401,7 @@ private struct DespegadoView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Vuelo(avance: vuelo, destino: siguiente?.nombre).frame(height: 320)
+                Vuelo(avance: vuelo, destino: siguiente?.nombre).aspectRatio(353.0 / 322, contentMode: .fit)
                 Text("¡Despegue!").font(.titulo(34, .largeTitle)).accessibilityAddTraits(.isHeader)
                 Text("Ya dominas \(tema.nombre): \(logro)").fixedSize(horizontal: false, vertical: true)
                 Luces(encendidas: Evaluacion.cuantas).padding(.vertical, 4)
@@ -452,7 +452,7 @@ private struct Vuelo: View, Animatable {
         set { avance = newValue }
     }
 
-    /// La curva por la que sube, en un espacio de 393 × 320.
+    /// La curva por la que sube, en un espacio de 353 × 322.
     private static func punto(_ t: Double) -> CGPoint {
         let a = (x: 96.0, y: 208.0), c = (x: 104.0, y: 118.0), b = (x: 172.0, y: 138.0), s = 1 - t
         return CGPoint(x: s * s * a.x + 2 * s * t * c.x + t * t * b.x, y: s * s * a.y + 2 * s * t * c.y + t * t * b.y)
