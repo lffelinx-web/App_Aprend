@@ -111,15 +111,15 @@ extension Leccion {
                               bien: "¡Eso! Llega derecho, a 90°: es la más corta.", casi: "Casi. Esa llega chueca, y es más larga."), boton: "¡A practicar!"),
         ],
         ejercicios: [
-            Ejercicio(instruccion: "Traza la perpendicular desde P", tipo: .construir(.perpendicular(desde: Lugar(175, 60), a: Raya(a: Lugar(10, 165), b: Lugar(340, 165), clase: .recta), r: 140, guias: ["Desde P, jala hasta pasar la recta.", "Misma abertura: toca un corte.", "Ahora toca el otro corte.", "Con la regla, une P con el cruce de abajo."])),
+            Ejercicio(instruccion: "Traza la perpendicular desde P", tipo: .construir(.perpendicular(desde: Lugar(175, 60), a: Rayon(a: Lugar(10, 165), b: Lugar(340, 165), clase: .recta), r: 140, guias: ["Desde P, jala hasta pasar la recta.", "Misma abertura: toca un corte.", "Ahora toca el otro corte.", "Con la regla, une P con el cruce de abajo."])),
                       guia: "Desde P, jala hasta pasar la recta.", casi: "Casi. Une P con el cruce de los dos arcos.", bien: "Cae derecho: ese es el camino más corto."),
             Ejercicio(instruccion: "¿A qué distancia está P de la recta?", tipo: .mira(Lamina([.seg(Lugar(20, 124), Lugar(314, 124)), .bola(Lugar(150, 28), .amarillo), .letra("P", Lugar(150, 28), -24, 6, .amarillo, 28), .seg(Lugar(150, 28), Lugar(44, 124)), .seg(Lugar(150, 28), Lugar(150, 124)), .seg(Lugar(150, 28), Lugar(290, 124)), .cuadrito(Lugar(150, 124), 15), .texto("7 cm", 66, 72, 23), .texto("5 cm", 182, 90, 23), .texto("9 cm", 256, 72, 23)], ve: "Tres rayas van de P a la recta. Miden 7, 5 y 9 centímetros. La de 5 hace un ángulo recto."), .elegir(["7 cm", "5 cm", "9 cm"], correcta: 1)),
                       guia: "Busca el cuadrito.", casi: "Casi. La distancia se mide a 90°.", bien: "5 cm: la que cae derecho."),
-            Ejercicio(instruccion: "Ahora P está sobre la recta", tipo: .construir(.perpendicular(en: Lugar(175, 150), de: Raya(a: Lugar(10, 150), b: Lugar(340, 150), clase: .recta), r: 62, guias: ["Desde P, jala un poco sobre la recta.", "Jala de un corte hasta el otro.", "Misma abertura: toca el otro corte.", "Une los dos cruces."])),
+            Ejercicio(instruccion: "Ahora P está sobre la recta", tipo: .construir(.perpendicular(en: Lugar(175, 150), de: Rayon(a: Lugar(10, 150), b: Lugar(340, 150), clase: .recta), r: 62, guias: ["Desde P, jala un poco sobre la recta.", "Jala de un corte hasta el otro.", "Misma abertura: toca el otro corte.", "Une los dos cruces."])),
                       guia: "Desde P, jala un poco sobre la recta.", casi: "Casi. Une los cruces de los dos arcos grandes.", bien: "Es la mediatriz de los dos cortes."),
             Ejercicio(instruccion: "Una perpendicular forma ángulos de…", tipo: .elegir(["90°", "180°", "45°"], correcta: 0),
                       guia: "Piensa en la esquina de una hoja.", casi: "Casi. Cae derecho, como una esquina.", bien: "90°: los cuatro son rectos."),
-            Ejercicio(instruccion: "Traza la perpendicular, sin ayuda", tipo: .construir(.perpendicular(desde: Lugar(120, 70), a: Raya(a: Lugar(10, 210), b: Lugar(340, 130), clase: .recta), r: 135, guias: [])),
+            Ejercicio(instruccion: "Traza la perpendicular, sin ayuda", tipo: .construir(.perpendicular(desde: Lugar(120, 70), a: Rayon(a: Lugar(10, 210), b: Lugar(340, 130), clase: .recta), r: 135, guias: [])),
                       guia: "La recta está inclinada, pero es igual.", casi: "Casi. Une P con el cruce de los dos arcos.", bien: "¡Listo! Derecho a la recta, aunque esté inclinada."),
         ],
         apunte: Apunte(

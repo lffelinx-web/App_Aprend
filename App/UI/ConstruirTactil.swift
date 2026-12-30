@@ -252,12 +252,15 @@ private struct HojaDibujo: View, Animatable {
     private func letrero(_ p: Lugar) -> Lugar {
         let rayas = construccion.rayas + (listo ? mesa.unidas : [])
         func libre(_ q: Lugar) -> Double {
-            let otros = construccion.puntos.map(\.lugar).filter { $0 != p }.map { $0.distancia(a: q) - 8 }
-            return (rayas.map { r in
+            var menor = 99.0
+            for otro in construccion.puntos where otro.lugar != p { menor = min(menor, otro.lugar.distancia(a: q) - 8) }
+            for r in rayas {
                 // Una raya que termina antes no estorba.
-                let (a, b) = r.dibujada, largo = a.distancia(a: b), t = ((q.x - a.x) * (b.x - a.x) + (q.y - a.y) * (b.y - a.y)) / (largo * largo)
-                return a.hacia(b, min(1, max(0, t))).distancia(a: q)
-            } + otros).min() ?? 99
+                let (a, b) = r.dibujada, largo = a.distancia(a: b)
+                let t: Double = ((q.x - a.x) * (b.x - a.x) + (q.y - a.y) * (b.y - a.y)) / (largo * largo)
+                menor = min(menor, a.hacia(b, min(1, max(0, t))).distancia(a: q))
+            }
+            return menor
         }
         let lugares = stride(from: 90.0, to: 450, by: 45).map { p.a(21, $0) }.filter { (12...Lugar.ancho - 12).contains($0.x) && (14...Lugar.alto - 14).contains($0.y) }
         return lugares.reduce(lugares.first ?? p) { libre($1) > libre($0) + 1 ? $1 : $0 }
@@ -273,10 +276,11 @@ private struct HojaDibujo: View, Animatable {
             clavo = c
             if case let .abrir(_, hasta) = acciones.last { lapiz = hasta } else { lapiz = c.a(r, c.x + r < Lugar.ancho - 6 ? 0 : 180) }
         } else { return }
-        let largo = clavo.distancia(a: lapiz), alto = 62.0, m = clavo.hacia(lapiz, 0.5)
+        let largo = clavo.distancia(a: lapiz), m = clavo.hacia(lapiz, 0.5)
         guard largo > 6 else { return }
         // La bisagra queda arriba, para que la mano no la tape.
-        let lado = lapiz.x >= clavo.x ? 1.0 : -1.0, (nx, ny) = ((lapiz.y - clavo.y) / largo * lado, -(lapiz.x - clavo.x) / largo * lado), b = Lugar(m.x + nx * alto, m.y + ny * alto)
+        let lado = lapiz.x >= clavo.x ? 1.0 : -1.0, paso = 62 * lado / largo
+        let b = Lugar(m.x + (lapiz.y - clavo.y) * paso, m.y - (lapiz.x - clavo.x) * paso)
         let gris = Color(hex: 0x8C93A8)
         raya(l, b, clavo, gris, 6)
         raya(l, b, b.hacia(lapiz, 0.8), gris, 6)

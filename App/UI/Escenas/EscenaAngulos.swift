@@ -103,7 +103,7 @@ enum EscenaAngulos {
 
     /// Un ángulo con el transportador encima, bien o mal puesto.
     private static func medido(_ l: Lienzo, _ tam: CGSize, _ g: Double, centro: Bool, cero: Bool) {
-        let r = min(tam.height - 34, 92), x = tam.width / 2, y = tam.height / 2 + r / 2
+        let r = min(Double(tam.height) - 34, 92), x = Double(tam.width) / 2, y = Double(tam.height) / 2 + r / 2
         for a in [0, g] { raya(l, CGPoint(x: x, y: y), polar(x, y, r + 14, a), 5) }
         l.en(centro ? x : x - r * 0.42, y, giro: cero ? 0 : -18) { b in
             sector(b, 0, 0, r, 0, 180, Color.azul.opacity(0.16))
@@ -122,7 +122,7 @@ enum EscenaAngulos {
 
     /// Dos rectas; la de abajo se inclina `g` grados de más.
     private static func pareja(_ l: Lienzo, _ tam: CGSize, _ g: Double, giro: Double) {
-        let largo = min(tam.width - 90, 250)
+        let largo = min(Double(tam.width) - 90, 250)
         l.en(tam.width / 2, tam.height / 2, giro: -giro) { b in
             let separa = 26.0, baja = largo / 2 * tan(g * .pi / 180)
             raya(b, CGPoint(x: -largo / 2, y: -separa), CGPoint(x: largo / 2, y: -separa), 6)

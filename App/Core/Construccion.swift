@@ -30,7 +30,7 @@ struct Circulo: Equatable {
     }
 }
 
-struct Raya: Equatable {
+struct Rayon: Equatable {
     enum Clase { case segmento, semirrecta, recta }
 
     let a: Lugar
@@ -56,7 +56,7 @@ struct Raya: Equatable {
         return [(-B - D.squareRoot()) / (2 * A), (-B + D.squareRoot()) / (2 * A)].filter(llega).map { a.hacia(b, $0) }
     }
 
-    func cruces(_ r: Raya) -> [Lugar] {
+    func cruces(_ r: Rayon) -> [Lugar] {
         let (ux, uy) = (b.x - a.x, b.y - a.y), (vx, vy) = (r.b.x - r.a.x, r.b.y - r.a.y), d = ux * vy - uy * vx
         guard abs(d) > 0.001 else { return [] }
         let t = ((r.a.x - a.x) * vy - (r.a.y - a.y) * vx) / d, s = ((r.a.x - a.x) * uy - (r.a.y - a.y) * ux) / d
@@ -95,14 +95,14 @@ struct Construccion {
 
     /// Lo que ya viene dibujado.
     let puntos: [Nombrado]
-    let rayas: [Raya]
+    let rayas: [Rayon]
     let metas: [Meta]
     /// Una forma de hacerlo. Hay más, y todas las que lleguen a la meta valen.
     let solucion: [Accion]
     /// Lo que dice Gis después de cada trazo. Si es corta, se queda en la última.
     var guias: [String] = []
     /// Cómo quedan las rayas de la regla.
-    var regla = Raya.Clase.recta
+    var regla = Rayon.Clase.recta
     /// Lugares que se nombran al terminar.
     var alFinal: [Nombrado] = []
     /// Dónde poner el cuadrito de ángulo recto al terminar, y hacia dónde mira.
@@ -118,17 +118,17 @@ struct Construccion {
 
 /// Lo que hay en la hoja. Donde dos trazos se cruzan, nace un punto que se puede usar.
 struct Mesa {
-    let base: [Raya]
+    let base: [Rayon]
     private(set) var puntos: [Lugar]
     private(set) var circulos: [Circulo] = []
-    private(set) var unidas: [Raya] = []
+    private(set) var unidas: [Rayon] = []
     /// Cuánto quedó abierto el compás.
     private(set) var abertura: Double?
     private(set) var clavado: Lugar?
 
-    init(base: [Raya], puntos: [Lugar]) { (self.base, self.puntos) = (base, puntos) }
+    init(base: [Rayon], puntos: [Lugar]) { (self.base, self.puntos) = (base, puntos) }
 
-    mutating func hacer(_ a: Construccion.Accion, regla: Raya.Clase) {
+    mutating func hacer(_ a: Construccion.Accion, regla: Rayon.Clase) {
         switch a {
         case let .abrir(centro, hasta):
             abertura = centro.distancia(a: hasta)
@@ -137,7 +137,7 @@ struct Mesa {
         case let .unir(p, q):
             // Una semirrecta empieza en el punto que ya estaba, aunque se toque al revés.
             let alReves = regla == .semirrecta && base.contains { $0.a == q } && !base.contains { $0.a == p }
-            let r = Raya(a: alReves ? q : p, b: alReves ? p : q, clase: regla)
+            let r = Rayon(a: alReves ? q : p, b: alReves ? p : q, clase: regla)
             nacer(base.flatMap { $0.cruces(r) })
             unidas.append(r)
         }
@@ -175,45 +175,45 @@ extension Construccion {
     /// Copiar AB sobre una raya que empieza en C, una o dos veces.
     static func copiar(_ a: Lugar, _ b: Lugar, desde c: Lugar, giro: Double = 0, veces: Int = 1, guias: [String]) -> Construccion {
         let r = a.distancia(a: b), centros = (0..<veces).map { c.a(r * Double($0), giro) }
-        return Construccion(puntos: [.init("A", a), .init("B", b), .init("C", c)], rayas: [Raya(a: a, b: b), Raya(a: c, b: c.a(100, giro), clase: .semirrecta)],
+        return Construccion(puntos: [.init("A", a), .init("B", b), .init("C", c)], rayas: [Rayon(a: a, b: b), Rayon(a: c, b: c.a(100, giro), clase: .semirrecta)],
                             metas: centros.map { .circulo(Circulo(centro: $0, radio: r)) }, solucion: [.abrir(a, hasta: b)] + centros.map { .clavar($0) }, guias: guias,
                             alFinal: zip(["D", "E"], centros).map { .init($0.0, $0.1.a(r, giro)) })
     }
 
     /// Todos los puntos que están tan lejos de A como B.
     static func circulo(_ a: Lugar, _ b: Lugar, guias: [String]) -> Construccion {
-        Construccion(puntos: [.init("A", a), .init("B", b)], rayas: [Raya(a: a, b: b)], metas: [.circulo(Circulo(centro: a, radio: a.distancia(a: b)))], solucion: [.abrir(a, hasta: b)], guias: guias)
+        Construccion(puntos: [.init("A", a), .init("B", b)], rayas: [Rayon(a: a, b: b)], metas: [.circulo(Circulo(centro: a, radio: a.distancia(a: b)))], solucion: [.abrir(a, hasta: b)], guias: guias)
     }
 
     static func mediatriz(_ a: Lugar, _ b: Lugar, guias: [String]) -> Construccion {
         let r = a.distancia(a: b) * 0.68, x = Circulo(centro: a, radio: r).cruces(Circulo(centro: b, radio: r)), m = a.hacia(b, 0.5)
-        return Construccion(puntos: [.init("A", a), .init("B", b)], rayas: [Raya(a: a, b: b)], metas: [.raya([(x[0], x[1])])],
+        return Construccion(puntos: [.init("A", a), .init("B", b)], rayas: [Rayon(a: a, b: b)], metas: [.raya([(x[0], x[1])])],
                             solucion: [.abrir(a, hasta: a.hacia(b, 0.68)), .clavar(b), .unir(x[0], x[1])], guias: guias, alFinal: [.init("M", m)],
                             recto: (m, giro: atan2(a.y - b.y, b.x - a.x) * 180 / .pi))
     }
 
     static func bisectriz(_ v: Lugar, grados: Double, giro: Double = 0, r: Double = 90, guias: [String]) -> Construccion {
         let p = v.a(r, giro), q = v.a(r, giro + grados), cruce = v.a(2 * r * cos(grados * .pi / 360), giro + grados / 2)
-        return Construccion(puntos: [.init("A", v)], rayas: [Raya(a: v, b: p, clase: .semirrecta), Raya(a: v, b: q, clase: .semirrecta)], metas: [.raya([(v, cruce)])],
+        return Construccion(puntos: [.init("A", v)], rayas: [Rayon(a: v, b: p, clase: .semirrecta), Rayon(a: v, b: q, clase: .semirrecta)], metas: [.raya([(v, cruce)])],
                             solucion: [.abrir(v, hasta: p), .clavar(p), .clavar(q), .unir(v, cruce)], guias: guias, regla: .semirrecta)
     }
 
     static func copiarAngulo(_ v: Lugar, grados: Double, en w: Lugar, r: Double = 80, guias: [String]) -> Construccion {
         let p = v.a(r, 0), q = v.a(r, grados), d = w.a(r, 0), arriba = w.a(r, grados)
-        return Construccion(puntos: [.init("A", v), .init("B", w)], rayas: [Raya(a: v, b: p, clase: .semirrecta), Raya(a: v, b: q, clase: .semirrecta), Raya(a: w, b: d, clase: .semirrecta)],
+        return Construccion(puntos: [.init("A", v), .init("B", w)], rayas: [Rayon(a: v, b: p, clase: .semirrecta), Rayon(a: v, b: q, clase: .semirrecta), Rayon(a: w, b: d, clase: .semirrecta)],
                             metas: [.raya([(w, arriba), (w, w.a(r, -grados))])],
                             solucion: [.abrir(v, hasta: p), .clavar(w), .abrir(p, hasta: q), .clavar(d), .unir(w, arriba)], guias: guias, regla: .semirrecta)
     }
 
     /// La perpendicular a una recta desde un punto de afuera.
-    static func perpendicular(desde p: Lugar, a recta: Raya, r: Double, guias: [String]) -> Construccion {
-        let x = Raya(a: recta.a, b: recta.b, clase: .recta).cruces(Circulo(centro: p, radio: r)), pie = x[0].hacia(x[1], 0.5), espejo = p.hacia(pie, 2)
+    static func perpendicular(desde p: Lugar, a recta: Rayon, r: Double, guias: [String]) -> Construccion {
+        let x = Rayon(a: recta.a, b: recta.b, clase: .recta).cruces(Circulo(centro: p, radio: r)), pie = x[0].hacia(x[1], 0.5), espejo = p.hacia(pie, 2)
         return Construccion(puntos: [.init("P", p)], rayas: [recta], metas: [.raya([(p, pie)])], solucion: [.abrir(p, hasta: x[0]), .clavar(x[0]), .clavar(x[1]), .unir(p, espejo)], guias: guias,
                             recto: (pie, giro: atan2(recta.a.y - recta.b.y, recta.b.x - recta.a.x) * 180 / .pi))
     }
 
     /// La perpendicular que pasa por un punto de la recta.
-    static func perpendicular(en p: Lugar, de recta: Raya, r: Double, guias: [String]) -> Construccion {
+    static func perpendicular(en p: Lugar, de recta: Rayon, r: Double, guias: [String]) -> Construccion {
         let x = recta.cruces(Circulo(centro: p, radio: r)), y = Circulo(centro: x[0], radio: 2 * r).cruces(Circulo(centro: x[1], radio: 2 * r))
         return Construccion(puntos: [.init("P", p)], rayas: [recta], metas: [.raya([(y[0], y[1])])], solucion: [.abrir(p, hasta: x[0]), .abrir(x[0], hasta: x[1]), .clavar(x[1]), .unir(y[0], y[1])], guias: guias,
                             recto: (p, giro: atan2(recta.a.y - recta.b.y, recta.b.x - recta.a.x) * 180 / .pi))
@@ -222,7 +222,7 @@ extension Construccion {
     /// La paralela a AB que pasa por P: desde B se da el mismo paso que de A a P.
     static func paralela(_ a: Lugar, _ b: Lugar, por p: Lugar, guias: [String]) -> Construccion {
         let d = Lugar(p.x + b.x - a.x, p.y + b.y - a.y)
-        return Construccion(puntos: [.init("A", a), .init("B", b), .init("P", p)], rayas: [Raya(a: a, b: b, clase: .recta)], metas: [.raya([(p, d)])],
+        return Construccion(puntos: [.init("A", a), .init("B", b), .init("P", p)], rayas: [Rayon(a: a, b: b, clase: .recta)], metas: [.raya([(p, d)])],
                             solucion: [.abrir(a, hasta: b), .clavar(p), .abrir(a, hasta: p), .clavar(b), .unir(p, d)], guias: guias, alFinal: [.init("D", d)])
     }
 }
