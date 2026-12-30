@@ -5,6 +5,8 @@ struct GisView: View {
     var cara = Cara.feliz
     var pose = Pose.gis
     var figura = Figura.clase
+    /// Volando no deja sombra en el suelo.
+    var enVuelo = false
 
     enum Figura {
         /// Como da las clases.
@@ -17,7 +19,7 @@ struct GisView: View {
         var tamano: CGSize {
             switch self {
             case .clase: CGSize(width: 248, height: 240)
-            case .traje: CGSize(width: 252, height: 326)
+            case .traje: CGSize(width: 252, height: 298)
             case .asomado: CGSize(width: 240, height: 180)
             }
         }
@@ -39,7 +41,9 @@ struct GisView: View {
                 case .clase:
                     c.translateBy(x: 4, y: -12 + sin(t * 2) * 2)
                     dibujar(Lienzo(gc: c), t)
-                case .traje: conTraje(Lienzo(gc: c), t)
+                case .traje:
+                    c.translateBy(x: 6, y: 18)
+                    conTraje(Lienzo(gc: c), t)
                 case .asomado: asomado(Lienzo(gc: c), t)
                 }
             }
@@ -90,43 +94,41 @@ struct GisView: View {
         boca(l)
     }
 
-    /// En su traje de astronauta. La cabeza descansa en el aro y las branquias quedan dentro del vidrio.
+    /// En su traje de astronauta. La cara llena la burbuja y las branquias quedan dentro.
     private func conTraje(_ l: Lienzo, _ t: Double) {
         typealias G = GisView
-        let blanco = Color(hex: 0xF6F9FF), gris = Color(hex: 0xC6D4EE), vidrio = Path(ellipseIn: CGRect(x: 7, y: 8, width: 226, height: 188))
-        l.elipse(122, 312, 84, 11, Color(hex: 0x8A0B36).opacity(0.27))
-        l.forma("M150 276Q216 300 234 248Q240 216 216 200Q218 232 192 242Q172 248 150 232z", gris)
-        l.linea("M160 268Q212 278 222 240Q225 224 219 212", .rosa, 7, redonda: true)
-        l.linea("M97 270V290", blanco, 40, redonda: true)
-        l.linea("M145 270V290", gris, 40, redonda: true)
-        l.forma("M70 312Q68 288 95 288Q119 288 119 312z", .rosa)
-        l.forma("M123 312Q123 288 147 288Q174 288 172 312z", .rosa)
-        l.linea("M74 216Q50 230 48 254", gris, 30, redonda: true)
-        l.elipse(47, 262, 16, 16, .rosa)
-        l.linea("M166 220Q204 228 222 204", gris, 30, redonda: true)
-        l.elipse(228, 194, 16, 16, .rosa)
-        l.linea("M218 185L212 176M229 181V170M240 187L248 179", .rosa, 10, redonda: true)
-        l.forma("M66 212Q56 288 96 290H146Q184 288 174 212z", blanco)
-        l.forma("M146 290Q184 288 174 212H154Q168 270 130 290z", gris)
-        l.rect(92, 236, 52, 34, gris, radio: 10)
-        l.elipse(107, 253, 7, 7, .amarillo)
-        l.linea("M123 247h11M123 259h11", G.sombra, 5.5, redonda: true)
-
-        l.gc.fill(vidrio, with: .color(Color(hex: 0x2C5BB5)))
-        var dentro = l.gc
-        dentro.clip(to: vidrio)
-        Lienzo(gc: dentro).en(0, sin(t * 2) * 1.2) { d in
-            d.forma("M76 150Q80 180 66 206H174Q160 180 164 150z", G.sombra)
-            d.en(16.8, 49.2, escala: 0.86) {
-                branquias($0, [(188, 58, -38), (196, 84, -6), (188, 108, 14)], escala: 0.8)
-                cabeza($0, t)
-            }
+        let blanco = Color(hex: 0xF6F9FF), gris = Color(hex: 0xC6D4EE), aro = Color(hex: 0x9DB2D8), guante = Color(hex: 0x7646B4)
+        if !enVuelo { l.elipse(120, 268, 72, 10, Color(hex: 0x3A1030).opacity(0.25)) }
+        l.forma("M150 236Q206 250 224 206Q232 180 216 160Q214 196 188 206Q168 212 150 204z", gris)
+        l.forma("M216 160Q246 178 230 214Q216 244 184 242Q218 228 220 192Q221 174 216 160z", G.branquia)
+        l.linea("M100 236V248M140 236V248", gris, 38, redonda: true)
+        l.forma("M74 268Q72 244 98 244Q117 244 117 268z", guante)
+        l.forma("M123 268Q123 244 142 244Q168 244 166 268z", guante)
+        l.en(84, 180, giro: t == 0 ? 0 : sin(t * 3) * 5) { b in
+            b.linea("M0 0Q-36 24-56 2", gris, 27, redonda: true)
+            b.elipse(-64, -8, 14, 14, guante)
+            b.linea("M-74-16L-80-23M-65-20L-66-30M-55-17L-50-26", guante, 10, redonda: true)
         }
-        l.gc.stroke(vidrio, with: .color(Color(hex: 0xDCE9FF)), lineWidth: 7)
-        l.linea("M42 52Q62 28 96 20", .white.opacity(0.95), 9, redonda: true)
-        l.linea("M64 200Q120 220 176 200", Color(hex: 0x9DB2D8), 24, redonda: true)
-        l.linea("M62 191Q120 210 178 191", blanco, 17, redonda: true)
-        l.linea("M70 193Q120 209 170 193", .amarillo, 5, redonda: true)
+        l.linea("M158 176Q182 184 180 208", gris, 27, redonda: true)
+        l.elipse(179, 218, 14, 14, guante)
+        l.forma("M78 160Q62 216 78 238Q88 250 120 250Q152 250 162 238Q178 216 162 160z", blanco)
+        l.forma("M162 160Q178 216 162 238Q152 250 128 250Q150 232 146 160z", gris)
+        l.rect(96, 196, 48, 30, .white, radio: 10)
+        l.marco(96, 196, 48, 30, gris, 4, radio: 10)
+        l.elipse(110, 211, 6, 6, .amarillo)
+        l.linea("M123 206h10M123 216h10", G.violeta, 5, redonda: true)
+
+        let vidrio = Path(ellipseIn: CGRect(x: 0, y: -12, width: 240, height: 184))
+        l.elipse(120, 163, 58, 17, aro)
+        l.gc.fill(vidrio, with: .color(Color(hex: 0x33609F).opacity(0.8)))
+        l.en(12, 19.7 + sin(t * 2) * 1.2, escala: 0.9) {
+            branquias($0, [(188, 58, -38), (196, 84, -6), (188, 108, 14)], escala: 0.8)
+            cabeza($0, t)
+        }
+        l.gc.stroke(vidrio, with: .color(Color(hex: 0xE6F0FF)), lineWidth: 6)
+        l.linea("M66 159Q120 178 174 159", blanco, 15, redonda: true)
+        l.linea("M74 160Q120 175 166 160", .amarillo, 4.5, redonda: true)
+        l.linea("M34 36Q52 12 84 3", .white, 9, redonda: true)
     }
 
     /// Asomado, con las manos apoyadas en un borde que pasa por `orilla`.

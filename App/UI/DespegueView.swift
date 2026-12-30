@@ -380,7 +380,7 @@ private struct Plataforma: View {
             Canvas { gc, tam in
                 Roca.dibujar(Lienzo(gc: gc), 4, x: tam.width / 2, y: tam.height - 58, ancho: 280, alto: 84, grueso: 24, marco: 0.93, espejo: false, .rosa)
             }
-            GisView(figura: .traje).frame(width: 147).offset(y: -26)
+            GisView(figura: .traje).frame(width: 164).offset(y: -24)
         }
         .accessibilityHidden(true)
     }
@@ -482,7 +482,7 @@ private struct Vuelo: View, Animatable {
                     .frame(width: 122 * k)
                     .position(x: 268 * k, y: 50 * k)
             }
-            GisView(figura: .traje).frame(width: 86 * k).rotationEffect(.degrees(avance * 16)).position(x: p.x * k, y: p.y * k)
+            GisView(figura: .traje, enVuelo: true).frame(width: 100 * k).rotationEffect(.degrees(avance * 16)).position(x: p.x * k, y: p.y * k)
         }
         .accessibilityHidden(true)
     }
