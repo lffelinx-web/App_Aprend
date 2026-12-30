@@ -6,7 +6,8 @@ Compara la rama con lo último publicado (`main`) y escribe la matriz de trabajo
 - lo demás (Inicio, camino, documentos…) -> ninguna, porque lo cubre `recorrido`.
 
 `python3 .github/plan.py` muestra el plan; con `--todo` se recorre todo. Si el mensaje del cambio dice
-`[recorrido]`, solo se ven las pantallas generales: sirve para ir ajustando un diseño, no para publicar.
+`[recorrido]`, solo se ven las pantallas generales; si dice `[ver Angulos]`, solo las clases de ese tema.
+Las dos sirven para ir ajustando un diseño, no para publicar.
 """
 import json, math, os, re, subprocess, sys
 
@@ -31,7 +32,8 @@ def leer(ruta):
 
 def temas():
     """Los temas listos y cuántas clases tiene cada uno. Falla si a alguno le falta su prueba."""
-    listos = re.findall(r'Tema(\w+)\(\)', re.search(r'construidos: \[any Tema\] = \[(.*?)\]', leer('App/Core/Temario.swift'), re.S)[1])
+    # Incluye los que están en obra, que solo se abren desde las pruebas.
+    listos = re.findall(r'Tema(\w+)\(\)', ' '.join(re.findall(r'(?:construidos|enObra): \[any Tema\] = \[(.*?)\]', leer('App/Core/Temario.swift'), re.S)))
     pruebas = set(re.findall(r'func testClasesDe(\w+)\(', leer('UITests/ClasesTests.swift')))
     if set(listos) != pruebas:
         sys.exit(f'Los temas y sus pruebas no coinciden: {sorted(set(listos) ^ pruebas)}')
@@ -71,11 +73,15 @@ def repartir(elegidos, listos):
 
 
 def main():
-    listos, rama = temas(), os.environ.get('GITHUB_REF_NAME', '')
+    listos, rama, solo_clases = temas(), os.environ.get('GITHUB_REF_NAME', ''), False
     if rama == 'main':
         elegidos, motivo = set(), 'las clases ya pasaron en su rama'
     elif '--todo' in sys.argv or os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch':
         elegidos, motivo = set(listos), 'se pidió la vuelta completa'
+    elif ver := re.search(r'\[ver (\w+)\]', git('log', '-1', '--format=%s')):
+        if ver[1] not in listos:
+            sys.exit(f'No existe el tema {ver[1]}')
+        elegidos, solo_clases, motivo = {ver[1]}, True, f'el cambio pide ver solo {ver[1]}'
     elif '[recorrido]' in git('log', '-1', '--format=%s'):
         elegidos, motivo = set(), 'el cambio pide ver solo el recorrido (falta la vuelta de las clases)'
     else:
@@ -86,7 +92,7 @@ def main():
             elegidos, motivo = elegir(cambios, listos, all('MARKETING_VERSION' in l for l in lineas))
         except subprocess.CalledProcessError as e:
             elegidos, motivo = set(listos), f'no se pudo comparar con main ({e.stderr.strip()})'
-    matriz = [{'parte': 'recorrido', 'pruebas': ''}]
+    matriz = [] if solo_clases else [{'parte': 'recorrido', 'pruebas': ''}]
     matriz += [{'parte': f'clases-{i + 1}', 'pruebas': ' '.join(f'testClasesDe{t}' for t in g)} for i, g in enumerate(repartir(elegidos, listos))]
     print(f'{motivo}: {sum(listos[t] for t in elegidos)} de {sum(listos.values())} clases', *[f"  {m['parte']}: {m['pruebas']}" for m in matriz], sep='\n')
     if salida := os.environ.get('GITHUB_OUTPUT'):

@@ -111,7 +111,7 @@ extension Tema {
     /// Símbolo del tema en las listas.
     var icono: String {
         ["signos": "plusminus", "fracciones": "chart.pie.fill", "jerarquia": "plus.forwardslash.minus", "sucesiones": "number",
-         "algebra": "shippingbox.fill", "ecuaciones": "equal", "proporciones": "percent", "graficas": "chart.xyaxis.line"][id] ?? "book.fill"
+         "algebra": "shippingbox.fill", "ecuaciones": "equal", "proporciones": "percent", "graficas": "chart.xyaxis.line", "angulos": "angle"][id] ?? "book.fill"
     }
 }
 

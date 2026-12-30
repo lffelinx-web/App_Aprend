@@ -42,4 +42,22 @@ final class ClasesTests: PruebaDePantalla {
     func testClasesDeEcuaciones() { recorrer("ecuaciones", 0...7, desde: 90) }
     func testClasesDeProporciones() { recorrer("proporciones", 0...8, desde: 100) }
     func testClasesDeGraficas() { recorrer("graficas", 0...8, desde: 110) }
+
+    func testClasesDeAngulos() {
+        recorrer("angulos", 0...0, desde: 120)
+        // El acordeón también se abre arrastrando, no solo con el botón de las pruebas.
+        abrir("-practicar", "-ir", "angulos", "0")
+        resolver()
+        tocar("Seguir")
+        let acordeon = app.otherElements["acordeon"].firstMatch
+        XCTAssertTrue(acordeon.waitForExistence(timeout: 20))
+        XCTAssertFalse(app.buttons["Comprobar"].isEnabled)
+        let mango = acordeon.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.7))
+        mango.press(forDuration: 0.1, thenDragTo: acordeon.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)))
+        captura("120-angulos-1-arrastrado")
+        tocar("Comprobar")
+        captura("120-angulos-1-casi")
+        XCTAssertFalse(app.buttons["Seguir"].exists)
+        XCTAssertTrue(app.buttons["Comprobar"].exists)
+    }
 }

@@ -57,6 +57,8 @@ Gis habla corto, no dice «mal» sino «casi», y siempre señala qué paso revi
 | `barra` | Pintar partes de una barra que vale kilos o porcentaje, y pesos |
 | `plano` | Tocar puntos en una cuadrícula |
 | `recta` | Mover «y = 2𝒙 + 3» con dos perillas hasta pasar por los puntos |
+| `angulos` | Tocar el ángulo que se pide, o varios en orden |
+| `abrir` | Abrir el acordeón con el dedo, igual que un modelo |
 | `corregir` | Encontrar el error de Estela y arreglarlo |
 
 ## El examen

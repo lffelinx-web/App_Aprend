@@ -2,7 +2,7 @@ import XCTest
 @testable import Aprend
 
 final class LeccionTests: XCTestCase {
-    private var clases: [Leccion] { Temario.construidos.flatMap(\.clases) }
+    private var clases: [Leccion] { (Temario.construidos + Temario.enObra).flatMap(\.clases) }
 
     private func cabe(_ texto: String, _ maximo: Int, _ que: String) {
         XCTAssertTrue((1...maximo).contains(texto.count), "\(que): \(texto.count) de \(maximo) letras → «\(texto)»")
@@ -109,6 +109,17 @@ final class LeccionTests: XCTestCase {
                 }
                 if case let .recta(r) = e.tipo { XCTAssertGreaterThanOrEqual(r.puntos.count, 3, "se necesitan puntos para ver la recta") }
                 if case let .barra(b) = e.tipo { XCTAssertTrue((1...b.partes).contains(b.meta)) }
+                if case let .angulos(a) = e.tipo {
+                    XCTAssertEqual(a.figuras.count, 3)
+                    XCTAssertEqual(Set(a.toques).count, a.toques.count)
+                    // Al ordenar o buscar el más abierto, la diferencia se nota a simple vista.
+                    let abiertos = a.figuras.filter { $0.aspecto != .parejo }.map(\.grados).sorted()
+                    for (x, y) in zip(abiertos, abiertos.dropFirst()) { XCTAssertGreaterThanOrEqual(y - x, 20, e.instruccion) }
+                }
+                if case let .abrir(a) = e.tipo {
+                    XCTAssertTrue(Abertura.rango.contains(a.meta) && Abertura.rango.contains(a.inicio))
+                    XCTAssertGreaterThan(abs(a.inicio - a.meta), 30, "ya viene casi abierto")
+                }
                 if case let .elegir(opciones, _) = e.tipo { XCTAssertEqual(Set(opciones).count, 3) }
             }
         }
@@ -155,6 +166,43 @@ final class LeccionTests: XCTestCase {
         p.partir(en: 8)
         p.tocarParte(4)
         p.comprobar()
+        XCTAssertEqual(p.estado, .listo)
+    }
+
+    func testElAcordeonDiceHaciaDondeMoverlo() {
+        var p = ejercicio(.abrir(Abertura(inicio: 10, modelo: FiguraAngulo(grados: 60))))
+        XCTAssertFalse(p.puedeComprobar)
+        p.abrir(a: 170)
+        p.comprobar()
+        XCTAssertEqual(p.mensaje, "casi")
+        p.abrir(a: 75)
+        p.comprobar()
+        XCTAssertEqual(p.mensaje, "Casi. Ciérralo un poquito.")
+        p.abrir(a: 45)
+        p.comprobar()
+        XCTAssertEqual(p.mensaje, "Casi. Ábrelo un poquito más.")
+        p.abrir(a: 300)
+        XCTAssertEqual(p.abierto, 180)
+        p.abrir(a: 63)
+        p.comprobar()
+        XCTAssertEqual(p.estado, .listo)
+        XCTAssertEqual(p.abierto, 60, "se acomoda en su lugar")
+        p.abrir(a: 90)
+        XCTAssertEqual(p.abierto, 60, "ya no se mueve")
+    }
+
+    func testLosAngulosSeTocanEnOrden() {
+        var p = ejercicio(.angulos(Angulos(figuras: [90, 20, 150].map { FiguraAngulo(grados: $0) }, toques: [1, 0, 2])))
+        guard case let .angulos(a) = p.tipo else { return XCTFail() }
+        let i = { (g: Int) in a.figuras.firstIndex { $0.grados == g }! }
+        p.tocarAngulo(i(150))
+        XCTAssertEqual(p.estado, .casi)
+        XCTAssertEqual(p.elegida, i(150))
+        [20, 20, 90].forEach { p.tocarAngulo(i($0)) }
+        XCTAssertEqual(p.turno(delAngulo: i(90)), 2)
+        XCTAssertNil(p.turno(delAngulo: i(150)))
+        XCTAssertEqual(p.estado, .jugando)
+        p.tocarAngulo(i(150))
         XCTAssertEqual(p.estado, .listo)
     }
 

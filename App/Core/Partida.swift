@@ -35,6 +35,8 @@ struct Partida {
     private(set) var desviado: Punto?
     /// Mesas juntas, números de la regla o la recta, o lo que hay en la caja.
     private(set) var perillas: [Int] = []
+    /// Grados que lleva abierto el acordeón.
+    private(set) var abierto = 0
     private var movio = false
 
     init(_ ejercicio: Ejercicio) {
@@ -45,6 +47,7 @@ struct Partida {
             let orden = opciones.indices.shuffled()
             tipo = .elegir(orden.map { opciones[$0] }, correcta: orden.firstIndex(of: correcta)!)
         }
+        if case let .angulos(a) = tipo { tipo = .angulos(a.mezclados()) }
         preparar()
     }
 
@@ -58,6 +61,7 @@ struct Partida {
         case .mesas, .caja: perillas = [1]
         case .regla: perillas = [1, 0]
         case .recta: perillas = [0, 0]
+        case let .abrir(a): abierto = a.inicio
         default: break
         }
     }
@@ -81,8 +85,8 @@ struct Partida {
     var necesitaComprobar: Bool {
         switch tipo {
         case let .elevador(e): !e.marca
-        case .jarra, .barra, .barras, .casita, .escribir, .mesas, .regla, .recta, .caja, .razon: true
-        case .ordenar, .comparar, .elegir, .corregir, .reducir, .traducir, .balanza, .plano: false
+        case .jarra, .barra, .barras, .casita, .escribir, .mesas, .regla, .recta, .caja, .razon, .abrir: true
+        case .ordenar, .comparar, .elegir, .corregir, .reducir, .traducir, .balanza, .plano, .angulos: false
         }
     }
 
@@ -92,7 +96,7 @@ struct Partida {
         case .elevador: return piezas > 0
         case .jarra, .barra, .barras: return llenas > 0
         case .escribir, .casita: return escrito.contains { $0.isNumber }
-        case .mesas, .regla, .recta, .caja: return movio
+        case .mesas, .regla, .recta, .caja, .abrir: return movio
         case .razon: return dijoSi != nil && elegida != nil
         default: return false
         }
@@ -101,9 +105,15 @@ struct Partida {
     var mensaje: String {
         switch estado {
         case .jugando: arreglando ? correccion!.guiaArreglo : ejercicio.guia
-        case .casi: ejercicio.casi
+        case .casi: pista ?? ejercicio.casi
         case .listo: ejercicio.bien
         }
+    }
+
+    /// Cuando el acordeón casi queda, Gis dice hacia dónde moverlo.
+    private var pista: String? {
+        guard case let .abrir(a) = tipo, a.cerca(abierto) else { return nil }
+        return abierto > a.meta ? "Casi. Ciérralo un poquito." : "Casi. Ábrelo un poquito más."
     }
 
     private mutating func calificar(_ bien: Bool) {
@@ -252,6 +262,34 @@ struct Partida {
         estado = marcados.count == plano.puntos.count ? .listo : .jugando
     }
 
+    // MARK: Ángulos
+
+    mutating func abrir(a grados: Int) {
+        guard case .abrir = tipo, estado != .listo else { return }
+        let nuevo = min(max(grados, Abertura.rango.lowerBound), Abertura.rango.upperBound)
+        guard nuevo != abierto else { return }
+        abierto = nuevo
+        movio = true
+        estado = .jugando
+    }
+
+    /// En qué lugar se tocó cada ángulo, si ya se tocó.
+    func turno(delAngulo i: Int) -> Int? {
+        guard case let .angulos(a) = tipo, let lugar = a.toques.firstIndex(of: i), lugar < hechos else { return nil }
+        return lugar + 1
+    }
+
+    mutating func tocarAngulo(_ i: Int) {
+        guard case let .angulos(a) = tipo, estado != .listo, turno(delAngulo: i) == nil else { return }
+        guard a.toques[hechos] == i else {
+            elegida = i
+            return calificar(false)
+        }
+        elegida = nil
+        hechos += 1
+        estado = hechos == a.toques.count ? .listo : .jugando
+    }
+
     // MARK: Mesas, regla, recta y caja
 
     func rango(perilla i: Int) -> ClosedRange<Int> {
@@ -325,6 +363,10 @@ struct Partida {
         case let .regla(r): calificar(perillas == [r.por, r.mas])
         case let .recta(r): calificar(perillas == [r.sube, r.empieza])
         case let .caja(c): calificar(perillas == [c.numero])
+        case let .abrir(a):
+            calificar(a.acepta(abierto))
+            // Al lograrlo, se acomoda en su lugar exacto.
+            if estado == .listo { abierto = a.meta }
         case let .razon(r): calificar(dijoSi == r.cierto && elegida == r.correcto)
         case let .escribir(cuentas):
             guard let cuenta = cuentaActual, let valor = Double(escrito.replacingOccurrences(of: "−", with: "-")) else { return }
@@ -377,6 +419,10 @@ struct Partida {
             while let b = balanza, b.derecha.cajas > 0 { pesar(.caja) }
             if let b = balanza, b.izquierda.cajas > 1 { pesar(.repartir(b.izquierda.cajas)) }
         case let .caja(c): llevar(a: [c.numero])
+        case let .abrir(a):
+            abrir(a: a.meta)
+            comprobar()
+        case let .angulos(a): a.toques.forEach { tocarAngulo($0) }
         case let .traducir(f): f.simbolos.forEach { ficha($0.texto) }
         case let .corregir(c):
             elegir(c.correcta)

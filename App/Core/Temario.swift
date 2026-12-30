@@ -14,6 +14,13 @@ enum Temario {
     static let construidos: [any Tema] = [TemaSignos(), TemaFracciones(), TemaJerarquia(), TemaSucesiones(), TemaAlgebra(),
                                           TemaEcuaciones(), TemaProporciones(), TemaGraficas()]
 
+    /// Temas a medio hacer. Solo se abren desde las pruebas («-ir angulos 0»): no salen en el camino ni en lo que se publica.
+    #if DEBUG
+    static let enObra: [any Tema] = [TemaAngulos()]
+    #else
+    static let enObra: [any Tema] = []
+    #endif
+
     private static let nombres = [
         ["Números con signo", "Fracciones y decimales", "Operaciones y jerarquía", "Sucesiones", "Del español al álgebra", "Ecuaciones lineales",
          "Proporciones y porcentajes", "Gráficas y rectas", "Ángulos y trazos", "Triángulos y cuadriláteros", "Círculo, perímetro y área", "Datos y azar"],
@@ -30,7 +37,7 @@ enum Temario {
         }
     }
 
-    static func tema(_ id: String) -> (any Tema)? { construidos.first { $0.id == id } }
+    static func tema(_ id: String) -> (any Tema)? { (construidos + enObra).first { $0.id == id } }
 
     static func parada(_ id: String) -> Parada? { grados.joined().first { $0.tema?.id == id } }
 

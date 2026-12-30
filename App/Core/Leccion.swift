@@ -213,6 +213,8 @@ struct Ejercicio {
         case recta(Recta)
         case barras(Barras)
         case casita(Casita)
+        case abrir(Abertura)
+        case angulos(Angulos)
         /// Decir si Estela tiene razón y elegir el motivo.
         case razon(Razon)
         /// Encontrar en qué se equivocó Estela y después arreglarlo.

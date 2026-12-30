@@ -140,6 +140,8 @@ struct ContenidoEjercicio: View {
             case .barra(let b): BarraTactil(barra: b, examen: examen, partida: $partida)
             case .plano(let p): PlanoTactil(plano: p, partida: $partida)
             case .recta(let r): RectaTactil(recta: r, examen: examen, partida: $partida)
+            case .abrir(let a): AbrirTactil(abertura: a, partida: $partida)
+            case .angulos(let a): AngulosTactil(angulos: a, ayuda: ayuda, partida: $partida)
             case .traducir(let t): TraducirTactil(traduccion: t, partida: $partida)
             case .razon(let r): RazonTactil(razon: r, partida: $partida)
             case .corregir(let c): CorregirTactil(correccion: c, partida: $partida)
@@ -314,7 +316,7 @@ struct RenglonesLayout: Layout {
     }
 }
 
-private struct AyudaView: View {
+struct AyudaView: View {
     let apunte: Apunte?
 
     var body: some View {
@@ -479,7 +481,7 @@ private struct PiezaView: View {
 }
 
 /// La mano que enseña dónde tocar la primera vez.
-private struct Mano: View {
+struct Mano: View {
     @Environment(\.accessibilityReduceMotion) private var sinMovimiento
     @State private var toca = false
 
