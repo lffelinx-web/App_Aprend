@@ -35,6 +35,11 @@ struct Partida {
     private(set) var desviado: Punto?
     /// Mesas juntas, números de la regla o la recta, o lo que hay en la caja.
     private(set) var perillas: [Int] = []
+    /// El dibujo sobre el que se pregunta.
+    private(set) var lamina: Lamina?
+    /// Los trazos hechos con regla y compás, y el último si no era el que se busca.
+    private(set) var trazos: [Construccion.Accion] = []
+    private(set) var chueco = false
     /// Grados que lleva abierto el acordeón.
     private(set) var abierto = 0
     private var movio = false
@@ -42,6 +47,7 @@ struct Partida {
     init(_ ejercicio: Ejercicio) {
         self.ejercicio = ejercicio
         tipo = ejercicio.tipo
+        if case let .mira(l, t) = tipo { (lamina, tipo) = (l, t) }
         // Las opciones salen en otro orden cada vez: la respuesta no se adivina por su lugar.
         if case let .elegir(opciones, correcta) = tipo {
             let orden = opciones.indices.shuffled()
@@ -86,7 +92,7 @@ struct Partida {
         switch tipo {
         case let .elevador(e): !e.marca
         case .jarra, .barra, .barras, .casita, .escribir, .mesas, .regla, .recta, .caja, .razon, .abrir: true
-        case .ordenar, .comparar, .elegir, .corregir, .reducir, .traducir, .balanza, .plano, .angulos: false
+        case .ordenar, .comparar, .elegir, .corregir, .reducir, .traducir, .balanza, .plano, .angulos, .construir, .mira: false
         }
     }
 
@@ -104,10 +110,16 @@ struct Partida {
 
     var mensaje: String {
         switch estado {
-        case .jugando: arreglando ? correccion!.guiaArreglo : ejercicio.guia
+        case .jugando: guiaDelTrazo ?? (arreglando ? correccion!.guiaArreglo : ejercicio.guia)
         case .casi: pista ?? ejercicio.casi
         case .listo: ejercicio.bien
         }
+    }
+
+    /// En los trazos con compás, Gis va diciendo qué sigue.
+    private var guiaDelTrazo: String? {
+        guard case let .construir(c) = tipo, !c.guias.isEmpty else { return nil }
+        return c.guias[min(trazos.count, c.guias.count - 1)]
     }
 
     /// Cuando el acordeón casi queda, Gis dice hacia dónde moverlo.
@@ -290,6 +302,34 @@ struct Partida {
         estado = hechos == a.toques.count ? .listo : .jugando
     }
 
+    // MARK: Regla y compás
+
+    var mesa: Mesa? {
+        guard case let .construir(c) = tipo else { return nil }
+        return c.mesa(trazos)
+    }
+
+    mutating func trazar(_ a: Construccion.Accion) {
+        guard case let .construir(c) = tipo, estado != .listo else { return }
+        // Una raya que no era se quita sola al hacer otro trazo.
+        if chueco { trazos.removeLast() }
+        chueco = false
+        trazos.append(a)
+        let m = c.mesa(trazos)
+        if c.metas.allSatisfy(m.cumple) { return calificar(true) }
+        estado = .jugando
+        guard case .unir = a else { return }
+        chueco = true
+        calificar(false)
+    }
+
+    mutating func deshacer() {
+        guard case .construir = tipo, estado != .listo, !trazos.isEmpty else { return }
+        trazos.removeLast()
+        chueco = false
+        estado = .jugando
+    }
+
     // MARK: Mesas, regla, recta y caja
 
     func rango(perilla i: Int) -> ClosedRange<Int> {
@@ -423,6 +463,8 @@ struct Partida {
             abrir(a: a.meta)
             comprobar()
         case let .angulos(a): a.toques.forEach { tocarAngulo($0) }
+        case let .construir(c): c.solucion.forEach { trazar($0) }
+        case .mira: break
         case let .traducir(f): f.simbolos.forEach { ficha($0.texto) }
         case let .corregir(c):
             elegir(c.correcta)

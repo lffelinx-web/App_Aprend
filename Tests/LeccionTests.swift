@@ -53,7 +53,8 @@ final class LeccionTests: XCTestCase {
 
     func testElPizarronCabeYTerminaPronto() {
         for l in clases {
-            for (trazos, w, h) in l.pasos.flatMap(\.frases).map({ ($0.trazos, 342.0, 410.0) }) + [(l.apunte.trazos, 334, 138)] {
+            for (trazos, w, h) in l.pasos.flatMap(\.frases).map({ ($0.trazos, 342.0, 410.0) }) + [(l.apunte.trazos, 334, 138)]
+                + l.ejercicios.compactMap({ e in if case let .mira(m, _) = e.tipo { (m.trazos, Lamina.ancho, Lamina.alto) } else { nil } }) {
                 XCTAssertLessThanOrEqual(trazos.map(\.fin).max()!, 3.6, "\(l.titulo): Gis no debe esperar tanto")
                 for t in trazos {
                     switch t.forma {
@@ -113,8 +114,14 @@ final class LeccionTests: XCTestCase {
                     XCTAssertEqual(a.figuras.count, 3)
                     XCTAssertEqual(Set(a.toques).count, a.toques.count)
                     // Al ordenar o buscar el más abierto, la diferencia se nota a simple vista.
-                    let abiertos = a.figuras.filter { $0.aspecto != .parejo }.map(\.grados).sorted()
+                    let abiertos = a.figuras.filter { $0.aspecto == .lineas || $0.aspecto == .acordeon }.map(\.grados).sorted()
                     for (x, y) in zip(abiertos, abiertos.dropFirst()) { XCTAssertGreaterThanOrEqual(y - x, 20, e.instruccion) }
+                }
+                if case let .construir(c) = e.tipo { seAlcanza(c, "\(l.titulo): \(e.instruccion)") }
+                if case let .corregir(k) = e.tipo, case let .construir(c) = k.arreglo { seAlcanza(c, k.instruccionArreglo) }
+                if case let .mira(m, t) = e.tipo {
+                    XCTAssertFalse(m.ve.isEmpty)
+                    if case let .elegir(opciones, _) = t { XCTAssertEqual(Set(opciones).count, 3) }
                 }
                 if case let .abrir(a) = e.tipo {
                     XCTAssertTrue(Abertura.rango.contains(a.meta) && Abertura.rango.contains(a.inicio))
@@ -122,6 +129,62 @@ final class LeccionTests: XCTestCase {
                 }
                 if case let .elegir(opciones, _) = e.tipo { XCTAssertEqual(Set(opciones).count, 3) }
             }
+        }
+    }
+
+    /// Cada trazo se puede hacer tocando puntos que ya existen, y nada se sale de la hoja.
+    private func seAlcanza(_ c: Construccion, _ que: String) {
+        XCTAssertTrue(c.puntos.allSatisfy { $0.lugar.enLaHoja }, que)
+        c.guias.forEach { cabe($0, 75, "guía del trazo") }
+        if !c.guias.isEmpty { XCTAssertEqual(c.guias.count, c.solucion.count, "\(que): una guía por trazo") }
+        for (i, a) in c.solucion.enumerated() {
+            let m = c.mesa(Array(c.solucion.prefix(i)))
+            let tocados: [Lugar] = switch a {
+            case let .abrir(centro, _): [centro]
+            case let .clavar(p): [p]
+            case let .unir(p, q): [p, q]
+            }
+            for p in tocados { XCTAssertNotNil(m.punto(cerca: p, a: 1.5), "\(que): en el trazo \(i + 1) falta el punto (\(Int(p.x)), \(Int(p.y)))") }
+            if case let .abrir(_, hasta) = a { XCTAssertTrue(hasta.enLaHoja, "\(que): el dedo se sale de la hoja") }
+            // Los puntos que se van a tocar no están encimados con otros.
+            for p in tocados { XCTAssertGreaterThan(m.puntos.map { $0.distancia(a: p) }.filter { $0 > 1.5 }.min() ?? 99, 14, "\(que): el punto del trazo \(i + 1) está encimado") }
+            if i > 0 { XCTAssertFalse(c.metas.allSatisfy(m.cumple), "\(que): termina antes de tiempo") }
+        }
+        XCTAssertTrue(c.metas.allSatisfy(c.mesa(c.solucion).cumple), que)
+    }
+
+    func testUnaMediatrizConAberturasDistintasNoSale() {
+        let a = Lugar(95, 150), b = Lugar(255, 150)
+        var p = ejercicio(.construir(.mediatriz(a, b, guias: ["uno", "dos", "tres"])))
+        XCTAssertEqual(p.mensaje, "uno")
+        p.trazar(.abrir(a, hasta: Lugar(205, 150)))
+        XCTAssertEqual(p.mensaje, "dos")
+        p.trazar(.abrir(b, hasta: Lugar(115, 150)))
+        let cruces = p.mesa!.puntos.filter { abs($0.y - 150) > 5 }
+        XCTAssertEqual(cruces.count, 2)
+        p.trazar(.unir(cruces[0], cruces[1]))
+        XCTAssertEqual(p.mensaje, "casi")
+        // La raya que no era se quita sola; deshacer regresa un trazo.
+        p.deshacer()
+        p.deshacer()
+        XCTAssertEqual(p.trazos.count, 1)
+        p.trazar(.clavar(b))
+        let bien = p.mesa!.puntos.filter { abs($0.y - 150) > 5 }
+        p.trazar(.unir(bien[1], bien[0]))
+        XCTAssertEqual(p.estado, .listo)
+    }
+
+    func testCualquierAberturaSirveParaLaBisectriz() {
+        let v = Lugar(60, 250)
+        for r in [60.0, 75, 110] {
+            var p = ejercicio(.construir(.bisectriz(v, grados: 60, guias: [])))
+            p.trazar(.abrir(v, hasta: v.a(r, 200)))
+            p.trazar(.clavar(v.a(r, 0)))
+            p.trazar(.clavar(v.a(r, 60)))
+            let cruce = p.mesa!.punto(cerca: v.a(2 * r * cos(.pi / 6), 30), a: 2)
+            XCTAssertNotNil(cruce)
+            p.trazar(.unir(cruce!, v))
+            XCTAssertEqual(p.estado, .listo, "abertura \(r)")
         }
     }
 
@@ -231,7 +294,7 @@ final class LeccionTests: XCTestCase {
     /// La respuesta no puede estar siempre en el mismo lugar: se contestaría sin pensar.
     func testLaRespuestaCambiaDeLugar() {
         var total = [0, 0, 0]
-        for tema in Temario.construidos {
+        for tema in Temario.construidos + Temario.enObra {
             let puestos = tema.clases.flatMap { $0.pasos.compactMap(\.toque) }.filter { $0.lugares.count == 3 }.map(\.puesto)
             for p in 0..<3 {
                 let veces = puestos.filter { $0 == p }.count

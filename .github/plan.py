@@ -13,7 +13,8 @@ import json, math, os, re, subprocess, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POR_MAC = 19  # clases que recorre una Mac en poco más de una hora
-MAS_DE_UN_ARCHIVO = {'ClasesConversiones': 'Fracciones', 'LeccionBajoCero': 'Signos'}
+MAS_DE_UN_ARCHIVO = {'ClasesConversiones': 'Fracciones', 'LeccionBajoCero': 'Signos', 'ClasesTrazos': 'Angulos', 'ClasesTrazosNuevas': 'Angulos',
+                      'DibujosAngulos': 'Angulos'}
 # Pantallas propias, que ninguna clase usa. Lo que no esté aquí cuenta como compartido.
 AJENOS = re.compile(r'(docs/|Tests/|README|\.gitignore|Package\.swift|fastlane/|App/Resources/Assets'
                     r'|App/Core/(Evaluacion|Practica|Progreso|Temario)\.swift'

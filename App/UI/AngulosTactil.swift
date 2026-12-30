@@ -59,19 +59,24 @@ struct AbrirTactil: View {
     @Environment(\.accessibilityReduceMotion) private var sinMovimiento
 
     private var listo: Bool { partida.estado == .listo }
+    private var regla: Bool { abertura.ayuda == .transportador }
 
     var body: some View {
         VStack(spacing: 6) {
-            FiguraAnguloView(figura: abertura.modelo, largo: 220)
-                .frame(maxWidth: .infinity)
-                .frame(minHeight: 90, maxHeight: 150)
-                .background(Color.crema, in: .rect(cornerRadius: 18))
-                .overlay(alignment: .topLeading) { Text("Este").font(.titulo(20)).foregroundStyle(Color.tinta).padding(.horizontal, 14).padding(.vertical, 10) }
-                .accessibilityElement()
-                .accessibilityLabel("Modelo. \(abertura.modelo.descripcion)")
+            if let modelo = abertura.modelo {
+                FiguraAnguloView(figura: modelo, largo: 220)
+                    .frame(maxWidth: .infinity)
+                    .frame(minHeight: 90, maxHeight: 150)
+                    .background(Color.crema, in: .rect(cornerRadius: 18))
+                    .overlay(alignment: .topLeading) { Text("Este").font(.titulo(20)).foregroundStyle(Color.tinta).padding(.horizontal, 14).padding(.vertical, 10) }
+                    .accessibilityElement()
+                    .accessibilityLabel("Modelo. \(modelo.descripcion)")
+            } else if abertura.ayuda == .lectura || (abertura.ayuda == .nada && listo) {
+                Text("\(partida.abierto)°").font(.titulo(64)).foregroundStyle(Color.tinta).monospacedDigit()
+            }
             GeometryReader { g in
-                let lado = min(g.size.width / 2 - 26, (g.size.height - 34) / (1 + 2 * EscenaAngulos.grueso)), punta = CGPoint(x: g.size.width / 2, y: g.size.height - lado * EscenaAngulos.grueso - 8)
-                AcordeonDibujo(grados: Double(partida.abierto), lado: lado, punta: punta, mango: !listo)
+                let lado = min(g.size.width / 2 - 26, (g.size.height - 34) / (1 + 2 * EscenaAngulos.grueso), 190) * (regla ? 0.8 : 1), punta = CGPoint(x: g.size.width / 2, y: g.size.height - lado * EscenaAngulos.grueso - 8)
+                AcordeonDibujo(grados: Double(partida.abierto), lado: lado, punta: punta, mango: !listo, regla: regla)
                     .animation(listo && !sinMovimiento ? .snappy(duration: 0.3) : nil, value: partida.abierto)
                     .overlay {
                         if partida.abierto == abertura.inicio, !listo {
@@ -109,6 +114,8 @@ private struct AcordeonDibujo: View, Animatable {
     let punta: CGPoint
     /// El círculo azul de donde se jala.
     let mango: Bool
+    /// Con el transportador alrededor.
+    let regla: Bool
 
     var animatableData: Double {
         get { grados }
@@ -118,6 +125,7 @@ private struct AcordeonDibujo: View, Animatable {
     var body: some View {
         Canvas { gc, _ in
             let l = Lienzo(gc: gc)
+            if regla { EscenaAngulos.grados(l, punta.x, punta.y, lado * 1.16) }
             EscenaAngulos.acordeon(l, punta.x, punta.y, lado, grados)
             guard mango else { return }
             let p = EscenaAngulos.polar(punta.x, punta.y, lado, grados)

@@ -89,6 +89,47 @@ enum EscenaAngulos {
         l.elipse(x, y, r, r, .amarillo)
     }
 
+    /// Las rayitas y los números del transportador, alrededor de `x, y`.
+    static func grados(_ l: Lienzo, _ x: Double, _ y: Double, _ r: Double) {
+        for g in stride(from: 0.0, through: 180, by: 10) {
+            let larga = g.truncatingRemainder(dividingBy: 30) == 0
+            raya(l, polar(x, y, r, g), polar(x, y, r + (larga ? 11 : 7), g), larga ? 3 : 2)
+            if larga {
+                let p = polar(x, y, r + 24, g == 0 ? 3 : g == 180 ? 177 : g)
+                l.texto("\(Int(g))", p.x, p.y, 15)
+            }
+        }
+    }
+
+    /// Un ángulo con el transportador encima, bien o mal puesto.
+    private static func medido(_ l: Lienzo, _ tam: CGSize, _ g: Double, centro: Bool, cero: Bool) {
+        let r = min(tam.height - 34, 92), x = tam.width / 2, y = tam.height / 2 + r / 2
+        for a in [0, g] { raya(l, CGPoint(x: x, y: y), polar(x, y, r + 14, a), 5) }
+        l.en(centro ? x : x - r * 0.42, y, giro: cero ? 0 : -18) { b in
+            sector(b, 0, 0, r, 0, 180, Color.azul.opacity(0.16))
+            b.gc.stroke(Path { p in
+                p.addArc(center: .zero, radius: r, startAngle: .degrees(0), endAngle: .degrees(180), clockwise: true)
+                p.closeSubpath()
+            }, with: .color(.azul), lineWidth: 2.5)
+            for a in stride(from: 10.0, to: 180, by: 10) {
+                let p = polar(0, 0, r, a), q = polar(0, 0, r * 0.9, a)
+                b.linea("M\(p.x) \(p.y)L\(q.x) \(q.y)", .azul, 1.5)
+            }
+            b.elipse(0, 0, 5, 5, .azul)
+        }
+        vertice(l, x, y, 4)
+    }
+
+    /// Dos rectas; la de abajo se inclina `g` grados de más.
+    private static func pareja(_ l: Lienzo, _ tam: CGSize, _ g: Double, giro: Double) {
+        let largo = min(tam.width - 90, 250)
+        l.en(tam.width / 2, tam.height / 2, giro: -giro) { b in
+            let separa = 26.0, baja = largo / 2 * tan(g * .pi / 180)
+            raya(b, CGPoint(x: -largo / 2, y: -separa), CGPoint(x: largo / 2, y: -separa), 6)
+            raya(b, CGPoint(x: -largo / 2, y: separa + baja * 0.35), CGPoint(x: largo / 2, y: separa - baja * 0.75), 6)
+        }
+    }
+
     // MARK: Una figura centrada en su tarjeta
 
     /// Lo que ocupa la figura si su vértice está en el cero.
@@ -106,12 +147,18 @@ enum EscenaAngulos {
 
     /// `largo` es lo que mide un lado de 1. Se encoge solo si la figura no cabe.
     static func figura(_ l: Lienzo, _ f: FiguraAngulo, en tam: CGSize, largo: Double) {
+        switch f.aspecto {
+        case let .medido(centro, cero): return medido(l, tam, Double(f.grados), centro: centro, cero: cero)
+        case .pareja: return pareja(l, tam, Double(f.grados), giro: Double(f.giro))
+        default: break
+        }
         let m = marco(f, largo * f.lado), k = min(1, (tam.width - 20) / m.width, (tam.height - 20) / m.height)
         l.en(tam.width / 2 - m.midX * k, tam.height / 2 - m.midY * k, escala: k) { b in
             switch f.aspecto {
             case .lineas: lineas(b, 0, 0, largo * f.lado, Double(f.grados), giro: Double(f.giro))
             case .acordeon: acordeon(b, 0, 0, largo * f.lado, Double(f.grados))
             case .parejo: parejo(b, 0, 0, largo * f.lado, Double(f.grados))
+            case .medido, .pareja: break
             }
         }
     }

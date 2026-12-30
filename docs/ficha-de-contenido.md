@@ -58,7 +58,9 @@ Gis habla corto, no dice «mal» sino «casi», y siempre señala qué paso revi
 | `plano` | Tocar puntos en una cuadrícula |
 | `recta` | Mover «y = 2𝒙 + 3» con dos perillas hasta pasar por los puntos |
 | `angulos` | Tocar el ángulo que se pide, o varios en orden |
-| `abrir` | Abrir el acordeón con el dedo, igual que un modelo |
+| `abrir` | Abrir el acordeón con el dedo, igual que un modelo o a ciertos grados |
+| `construir` | Trazar en una hoja con compás y regla |
+| `mira` | Contestar (elegir o escribir) sobre un dibujo del pizarrón |
 | `corregir` | Encontrar el error de Estela y arreglarlo |
 
 ## El examen

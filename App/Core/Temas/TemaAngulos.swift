@@ -19,7 +19,9 @@ struct TemaAngulos: Tema {
     func resultado(_ v: Valores) -> Double { Double(v[.abertura]!) }
     func operacion(_ v: Valores, oculto: Bool) -> String { oculto ? "¿?" : "\(v[.abertura]!)°" }
 
-    let clases: [Leccion] = [Leccion.queEsUnAngulo]
+    let clases: [Leccion] = [Leccion.queEsUnAngulo, Leccion.cuantosGrados, Leccion.elTransportador, Leccion.puntosYNombres,
+                             Leccion.losQueSeCompletan, Leccion.rectasQueSeCruzan, Leccion.elCompas, Leccion.laMitadJusta, Leccion.partirUnAngulo,
+                             Leccion.copiarUnAngulo, Leccion.elCaminoMasCorto, Leccion.rectasQueNoSeTocan]
     /// Falta: se escribe cuando estén todas las clases.
     var evaluacion: Evaluacion { Evaluacion(logro: "mides ángulos y haces trazos con regla y compás.", lugares: []) }
     let misionesDeCadaClase: [Set<Int>] = []

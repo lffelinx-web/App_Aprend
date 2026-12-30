@@ -20,7 +20,7 @@ final class ClasesTests: PruebaDePantalla {
                 XCTAssertTrue(app.buttons["resolver"].waitForExistence(timeout: 20))
                 captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)")
                 if app.staticTexts["¿En qué se equivocó Estela?"].exists || app.otherElements["¿En qué se equivocó Estela?"].exists {
-                    XCTAssertTrue(["Contó mal los pisos", "Llenó partes de más", "Se le olvidó sumar", "Usó mesas largas", "Se le olvidó el 3", "Se le olvidó quitar el 3", "Sumó el descuento", "Se le olvidó el 1", "Se le olvidó el 4", "Se le olvidó quitar el 6", "Se le olvidó el punto"].contains { app.buttons[$0].isHittable })
+                    XCTAssertTrue(["Contó mal los pisos", "Llenó partes de más", "Se le olvidó sumar", "Usó mesas largas", "Se le olvidó el 3", "Se le olvidó quitar el 3", "Sumó el descuento", "Se le olvidó el 1", "Se le olvidó el 4", "Se le olvidó quitar el 6", "Se le olvidó el punto", "Cambió la abertura"].contains { app.buttons[$0].isHittable })
                     XCTAssertFalse(app.buttons["Seguir"].exists)
                     tocar("correcta")
                     captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)-arreglo")
@@ -44,8 +44,26 @@ final class ClasesTests: PruebaDePantalla {
     func testClasesDeGraficas() { recorrer("graficas", 0...8, desde: 110) }
 
     func testClasesDeAngulos() {
-        recorrer("angulos", 0...0, desde: 120)
-        // El acordeón también se abre arrastrando, no solo con el botón de las pruebas.
+        recorrer("angulos", 0...11, desde: 120)
+        conElDedo()
+    }
+
+    /// El acordeón y el compás también se mueven con el dedo, no solo con el botón de las pruebas.
+    private func conElDedo() {
+        // La mediatriz: abrir desde A, clavar en B y unir los cruces.
+        abrir("-practicar", "-ir", "angulos", "7")
+        let hoja = app.otherElements.matching(NSPredicate(format: "label BEGINSWITH 'Hoja con'")).firstMatch
+        XCTAssertTrue(hoja.waitForExistence(timeout: 20))
+        func lugar(_ x: Double, _ y: Double) -> XCUICoordinate { hoja.coordinate(withNormalizedOffset: CGVector(dx: x / 350, dy: y / 300)) }
+        lugar(95, 150).press(forDuration: 0.1, thenDragTo: lugar(204, 150))
+        captura("127-angulos-8-dedo-1")
+        lugar(255, 150).tap()
+        captura("127-angulos-8-dedo-2")
+        tocar("Regla")
+        lugar(175, 76).tap()
+        lugar(175, 224).tap()
+        captura("127-angulos-8-dedo-3")
+        XCTAssertTrue(app.buttons["Seguir"].firstMatch.isEnabled, "La mediatriz debe quedar lista")
         abrir("-practicar", "-ir", "angulos", "0")
         resolver()
         tocar("Seguir")

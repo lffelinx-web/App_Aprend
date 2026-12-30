@@ -119,17 +119,32 @@ struct ContenidoEjercicio: View {
     var bloqueado = false
     var examen = false
 
-    private var ayuda: Apunte? { partida.estado == .casi ? apunte : nil }
+    private var conLamina: Bool { partida.lamina != nil }
+    private var ayuda: Apunte? { partida.estado == .casi && !conLamina ? apunte : nil }
 
     var body: some View {
+        VStack(spacing: 0) {
+            if let l = partida.lamina {
+                PizarronView(trazos: l.trazos, descripcion: l.ve, ancho: Lamina.ancho, alto: Lamina.alto, animado: false)
+                    // En pantallas chicas, el dibujo cede su lugar a los botones.
+                    .frame(minHeight: 96, maxHeight: 178)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 10)
+            }
+            pregunta
+        }
+        .disabled(bloqueado)
+    }
+
+    private var pregunta: some View {
         Group {
             switch partida.tipo {
             case .elevador(let e): ElevadorTactil(elevador: e, partida: $partida)
             case .jarra(let j): JarraTactil(jarra: j, partida: $partida)
             case .ordenar(let numeros): OrdenarTactil(numeros: numeros, ayuda: ayuda, partida: $partida)
             case .comparar(let pares): CompararTactil(pares: pares, ayuda: ayuda, partida: $partida)
-            case .elegir(let opciones, let correcta): ElegirTactil(opciones: opciones, correcta: correcta, ayuda: ayuda, partida: $partida)
-            case .escribir(let cuentas): EscribirTactil(cuentas: cuentas, teclado: !bloqueado, partida: $partida)
+            case .elegir(let opciones, let correcta): ElegirTactil(opciones: opciones, correcta: correcta, ayuda: ayuda, compacto: conLamina, partida: $partida)
+            case .escribir(let cuentas): EscribirTactil(cuentas: cuentas, teclado: !bloqueado, compacto: conLamina, partida: $partida)
             case .reducir(let r): ReducirTactil(reduccion: r, partida: $partida)
             case .mesas(let m): MesasTactil(mesas: m, partida: $partida)
             case .regla(let r): ReglaTactil(regla: r, examen: examen, partida: $partida)
@@ -145,9 +160,10 @@ struct ContenidoEjercicio: View {
             case .traducir(let t): TraducirTactil(traduccion: t, partida: $partida)
             case .razon(let r): RazonTactil(razon: r, partida: $partida)
             case .corregir(let c): CorregirTactil(correccion: c, partida: $partida)
+            case .construir(let c): ConstruirTactil(construccion: c, partida: $partida)
+            case .mira: EmptyView()
             }
         }
-        .disabled(bloqueado)
     }
 }
 
@@ -742,13 +758,15 @@ private struct ElegirTactil: View {
     let opciones: [String]
     let correcta: Int
     let ayuda: Apunte?
+    /// Con un dibujo arriba queda menos lugar.
+    var compacto = false
     @Binding var partida: Partida
 
     /// Las respuestas largas van con letra más chica, todas igual.
-    private var tam: CGFloat { (opciones.map(\.count).max() ?? 0) > 18 ? 25 : 34 }
+    private var tam: CGFloat { compacto ? 26 : (opciones.map(\.count).max() ?? 0) > 18 ? 25 : 34 }
 
     var body: some View {
-        VStack(spacing: 14) {
+        VStack(spacing: compacto ? 9 : 14) {
             Spacer(minLength: 0)
             ForEach(opciones.indices, id: \.self) { i in
                 let elegida = partida.elegida == i
@@ -757,7 +775,7 @@ private struct ElegirTactil: View {
                         .foregroundStyle(elegida ? .white : Color.tinta)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 12)
-                        .frame(maxWidth: .infinity, minHeight: 88)
+                        .frame(maxWidth: .infinity, minHeight: compacto ? 58 : 88)
                         .background(elegida ? (i == correcta ? Color.azul : .rosa) : .crema, in: .rect(cornerRadius: 18))
                 }
                 .buttonStyle(.plain)
@@ -778,13 +796,20 @@ private struct ElegirTactil: View {
 private struct EscribirTactil: View {
     let cuentas: [Cuenta]
     let teclado: Bool
+    /// Con un dibujo arriba queda menos lugar: lo resuelto va en un solo renglón.
+    var compacto = false
     @Binding var partida: Partida
 
     var body: some View {
         let hechos = partida.hechos
-        VStack(spacing: 12) {
+        VStack(spacing: compacto ? 8 : 12) {
             Spacer(minLength: 0)
-            ForEach(cuentas.indices.filter { $0 <= hechos }, id: \.self) { i in
+            if compacto, hechos > 0, hechos < cuentas.count {
+                HStack(spacing: 18) {
+                    ForEach(0..<hechos, id: \.self) { i in Text("\(cuentas[i].antes) \(cuentas[i].texto)\(cuentas[i].unidad)").font(.titulo(21)).foregroundStyle(Color.azul) }
+                }
+            }
+            ForEach(cuentas.indices.filter { compacto && hechos < cuentas.count ? $0 == hechos : $0 <= hechos }, id: \.self) { i in
                 CuentaView(cuenta: cuentas[i], escrito: i < hechos ? cuentas[i].texto : partida.escrito, resuelta: i < hechos, casi: i == hechos && partida.estado == .casi)
             }
             Spacer(minLength: 0)
@@ -801,7 +826,7 @@ private struct EscribirTactil: View {
         case .enteros: "−"
         case .decimales: "."
         }
-        return Teclado(filas: [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], [extra, "0", Partida.borrar]], partida: $partida)
+        return Teclado(filas: [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], [extra, "0", Partida.borrar]], alto: compacto ? 42 : 48, partida: $partida)
     }
 }
 
