@@ -6,7 +6,8 @@ final class ProgresoTests: XCTestCase {
     private let fracciones = Temario.parada("fracciones")!
 
     private func aprobar(_ id: String, en p: inout Progreso) {
-        for pieza in 0..<3 { for _ in 0..<2 { p.responder(pieza: pieza, bien: true, repaso: 0, de: id) } }
+        p.empezarExamen(de: id, cola: Array(0..<Evaluacion.cuantas))
+        for _ in 0..<Evaluacion.cuantas { p.contestar(bien: true, clase: 0, de: id) }
     }
 
     func testCadaGradoEmpiezaPorSuPrimerTema() {
@@ -37,12 +38,14 @@ final class ProgresoTests: XCTestCase {
         XCTAssertEqual(p.dominados(grado: 1), listos.count)
     }
 
-    func testFallarReiniciaSoloEsaPiezaYAnotaElRepaso() {
+    private func fallar(_ clase: Int, de id: String, en p: inout Progreso) {
+        p.empezarExamen(de: id, cola: Array(0..<Evaluacion.cuantas))
+        p.contestar(bien: false, clase: clase, de: id)
+    }
+
+    func testFallarAnotaElRepaso() {
         var p = Progreso()
-        p.responder(pieza: 0, bien: true, repaso: 0, de: "signos")
-        p.responder(pieza: 1, bien: true, repaso: 0, de: "signos")
-        p.responder(pieza: 1, bien: false, repaso: 2, de: "signos")
-        XCTAssertEqual(p["signos"].aciertos, [1, 0, 0])
+        fallar(2, de: "signos", en: &p)
         XCTAssertEqual(p["signos"].repasar, [2])
         XCTAssertTrue(p.puedeAbrir(2, de: TemaSignos()))
         XCTAssertFalse(p.puedeAbrir(3, de: TemaSignos()))
@@ -53,8 +56,7 @@ final class ProgresoTests: XCTestCase {
     func testRepetirElExamenNoQuitaElTema() {
         var p = Progreso()
         aprobar("signos", en: &p)
-        p.repetirExamen(de: "signos")
-        p.responder(pieza: 0, bien: false, repaso: 1, de: "signos")
+        fallar(1, de: "signos", en: &p)
         XCTAssertEqual(p.estado(signos), .dominado)
         XCTAssertEqual(p.estado(fracciones), .abierto)
     }
@@ -76,7 +78,6 @@ final class ProgresoTests: XCTestCase {
         XCTAssertEqual(p.estado(fracciones), .abierto)
         XCTAssertEqual(p["fracciones"].hechas, [0])
         XCTAssertEqual(p["fracciones"].repasar, [1, 7])
-        XCTAssertEqual(p["fracciones"].aciertos, [1, 0, 0])
         XCTAssertEqual(try JSONDecoder().decode(Progreso.self, from: JSONEncoder().encode(p)), p, "no se convierte dos veces")
     }
 
@@ -131,8 +132,8 @@ final class ProgresoTests: XCTestCase {
         p.terminar(0, de: "fracciones")
         XCTAssertEqual(p.clasesHechas(grado: 1), 4)
         XCTAssertEqual(p.clasesHechas(grado: 2), 0)
-        p.responder(pieza: 0, bien: false, repaso: 1, de: "fracciones")
-        p.responder(pieza: 0, bien: false, repaso: 2, de: "signos")
+        fallar(1, de: "fracciones", en: &p)
+        fallar(2, de: "signos", en: &p)
         XCTAssertEqual(p.repasos.map(\.tema.id), ["signos", "fracciones"])
         XCTAssertEqual(p.repasos.first?.clase, 2)
     }
@@ -169,7 +170,7 @@ final class ProgresoTests: XCTestCase {
     func testLaPracticaIncluyeLoQueCostoTrabajo() {
         var p = Progreso()
         for tema in Temario.construidos { tema.clases.indices.forEach { p.terminar($0, de: tema.id) } }
-        [1, 3, 5].forEach { p.responder(pieza: 0, bien: false, repaso: $0, de: "fracciones") }
+        [1, 3, 5].forEach { fallar($0, de: "fracciones", en: &p) }
         for _ in 0..<50 {
             let deRepaso = Practica.retos(p).filter { $0.tema.id == "fracciones" && [1, 3, 5].contains($0.clase) }
             XCTAssertEqual(deRepaso.count, Practica.deRepaso)

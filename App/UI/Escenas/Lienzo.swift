@@ -127,14 +127,13 @@ struct Escena: View {
     let valores: Valores
     var vista = Vista.completa
     var meta: Double?
-    var aciertos: [Int]?
 
     @Environment(\.accessibilityReduceMotion) private var sinMovimiento
 
     private var posicion: Double { vista == .completa ? tema.resultado(valores) : tema.salida(valores) }
 
     var body: some View {
-        EscenaAnimada(tema: tema, valores: valores, vista: vista, meta: meta, aciertos: aciertos, posicion: posicion)
+        EscenaAnimada(tema: tema, valores: valores, vista: vista, meta: meta, posicion: posicion)
             .animation(sinMovimiento ? nil : .easeInOut(duration: 0.7), value: posicion)
             .aspectRatio(1.5, contentMode: .fit)
             .accessibilityElement()
@@ -148,7 +147,6 @@ private struct EscenaAnimada: View, Animatable {
     let valores: Valores
     let vista: Vista
     let meta: Double?
-    let aciertos: [Int]?
     var posicion: Double
 
     var animatableData: Double {
@@ -172,29 +170,6 @@ private struct EscenaAnimada: View, Animatable {
             case "graficas": EscenaGraficas.dibujar(l, valores, vista, posicion)
             default: l.rect(0, 0, 600, 400, .azul)
             }
-            if let aciertos { luces(l, aciertos) }
         }
     }
-
-    /// Las tres piezas del examen, abajo a la derecha.
-    private func luces(_ l: Lienzo, _ aciertos: [Int]) {
-        let apagada = Color(hex: 0x6D5A82)
-        // Un solo fondo oscuro, para que los nombres se lean sobre cualquier dibujo.
-        l.rect(260, 246, 332, 120, .tinta, radio: 16)
-        for (i, nombre) in Pieza.allCases.map(\.nombre).enumerated() {
-            let x = 317 + Double(i) * 109, lista = aciertos[i] >= Progreso.aciertosPorPieza
-            l.rect(x - 22, 258, 44, 62, .morado, radio: 8)
-            l.elipse(x, 284, 14, 14, lista ? .amarillo : apagada)
-            if lista { l.aro(x, 284, 21, .amarillo, 3) }
-            for j in 0..<2 { l.elipse(x - 7 + Double(j) * 14, 309, 4, 4, aciertos[i] > j ? .amarillo : apagada) }
-            l.texto(nombre, x, 344, 23, .white)
-        }
-    }
-}
-
-enum Pieza: Int, CaseIterable, Identifiable {
-    case arma, corrige, explica
-    var id: Int { rawValue }
-    var nombre: String { ["Arma", "Corrige", "Explica"][rawValue] }
-    var icono: String { ["wrench.adjustable.fill", "pencil.and.scribble", "bubble.left.fill"][rawValue] }
 }

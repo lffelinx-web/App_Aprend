@@ -155,6 +155,8 @@ struct ContenidoEjercicio: View {
 struct NumeroView: View {
     let texto: String
     let tam: CGFloat
+    /// Letra de lo que no es fracción, si no es la de los títulos.
+    var letra: Font?
 
     static func partes(_ t: String) -> (String, String)? {
         let p = t.split(separator: "/", omittingEmptySubsequences: false)
@@ -168,7 +170,7 @@ struct NumeroView: View {
                 .accessibilityElement()
                 .accessibilityLabel(texto)
         } else {
-            Text(texto).font(.titulo(tam))
+            Text(texto).font(letra ?? .titulo(tam))
         }
     }
 }
@@ -239,15 +241,22 @@ struct InstruccionView: View {
 private struct PalabraView: View {
     let texto: String
     let tam: CGFloat
+    var letra: Font?
 
     var body: some View {
-        if let final = texto.last, "?.,".contains(final), NumeroView.partes(String(texto.dropLast())) != nil {
+        let mixto = texto.split(separator: "\u{A0}").map(String.init)
+        if mixto.count == 2, NumeroView.partes(mixto[1]) != nil {
+            HStack(spacing: 3) {
+                NumeroView(texto: mixto[0], tam: tam, letra: letra)
+                NumeroView(texto: mixto[1], tam: tam)
+            }
+        } else if let final = texto.last, "?.,".contains(final), NumeroView.partes(String(texto.dropLast())) != nil {
             HStack(spacing: 2) {
                 NumeroView(texto: String(texto.dropLast()), tam: tam)
-                Text(String(final)).font(.titulo(tam))
+                Text(String(final)).font(letra ?? .titulo(tam))
             }
         } else {
-            NumeroView(texto: texto, tam: tam)
+            NumeroView(texto: texto, tam: tam, letra: letra)
         }
     }
 }
@@ -256,10 +265,12 @@ private struct PalabraView: View {
 struct FraseView: View {
     let texto: String
     let tam: CGFloat
+    var letra: Font?
+
 
     var body: some View {
         RenglonesLayout(espacio: tam * 0.27, entreRenglones: 3) {
-            ForEach(Array(texto.pegado.split(separator: " ").enumerated()), id: \.offset) { _, p in PalabraView(texto: String(p), tam: tam) }
+            ForEach(Array(texto.mixtosUnidos.pegado.split(separator: " ").enumerated()), id: \.offset) { _, p in PalabraView(texto: String(p), tam: tam, letra: letra) }
         }
         .accessibilityElement()
         .accessibilityLabel(texto)

@@ -87,19 +87,24 @@ final class Tienda {
         let argumentos = ProcessInfo.processInfo.arguments
         guard argumentos.contains("-pruebas") else { return }
         var inicial = Progreso()
+        func aprobar(_ id: String) {
+            inicial.empezarExamen(de: id, cola: [0])
+            inicial.contestar(bien: true, clase: 0, de: id)
+        }
         if argumentos.contains("-clases-signos") { TemaSignos().clases.indices.forEach { inicial.terminar($0, de: "signos") } }
         if argumentos.contains("-signos-aprobado") {
             TemaSignos().clases.indices.forEach { inicial.terminar($0, de: "signos") }
-            for pieza in 0..<3 { for _ in 0..<2 { inicial.responder(pieza: pieza, bien: true, repaso: 0, de: "signos") } }
+            aprobar("signos")
         }
         // «-avanzado»: tres temas dominados, el cuarto en su examen y algo que repasar.
         if argumentos.contains("-avanzado") {
             for id in ["signos", "fracciones", "jerarquia", "sucesiones"] {
                 Temario.tema(id)?.clases.indices.forEach { inicial.terminar($0, de: id) }
                 if id == "sucesiones" { continue }
-                for pieza in 0..<3 { for _ in 0..<2 { inicial.responder(pieza: pieza, bien: true, repaso: 0, de: id) } }
+                aprobar(id)
             }
-            inicial.responder(pieza: 0, bien: false, repaso: 1, de: "fracciones")
+            inicial.empezarExamen(de: "fracciones", cola: [0])
+            inicial.contestar(bien: false, clase: 1, de: "fracciones")
         }
         // «-examen jerarquia» abre el examen de ese tema con sus clases terminadas.
         if let i = argumentos.firstIndex(of: "-examen"), argumentos.count > i + 1 {

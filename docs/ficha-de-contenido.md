@@ -5,14 +5,14 @@ Todos los temas llenan estos mismos espacios. Si algo no cabe, se simplifica el 
 ## Reglas
 
 0. **Que se aprenda de verdad.** No se salta ningún paso ni se da nada por sabido: si una clase necesita una idea, antes hay una clase que la enseña. Un tema lleva las clases que hagan falta.
-1. **Un tema, un experimento.** El mismo objeto acompaña desde la primera clase hasta el examen.
+1. **Un tema, un experimento.** El mismo objeto acompaña todas las clases. En el examen ya no está: ahí se ve si la idea se entendió sin él. Aparece después de contestar, en el porqué, si los números caben en el dibujo.
 2. **Primero enseñar, luego pedir.** Ningún ejercicio usa algo que la clase no haya mostrado.
 3. **Primero ver, luego la regla.** El nombre formal aparece después de haberlo visto funcionar.
 4. **Primero el pizarrón, después Gis.** Cada idea se dibuja en silencio y Gis la explica cuando termina el dibujo. Nunca hay que elegir entre mirar y leer.
 5. **El pizarrón muestra y Gis explica.** Arriba va lo mínimo; Gis no repite lo que ya está escrito. La palabra clave lleva el color de su dibujo. El signo de un número suelto va en su círculo (amarillo si es positivo, rosa si es negativo), para no confundirlo con el de la operación. El ejemplo del que sale una regla no se apaga mientras se explica.
-6. **Cada error tiene su repaso.** Todo ejercicio del examen apunta a la clase que explica esa idea.
+6. **Cada error tiene su repaso.** Toda pregunta del examen apunta a la clase que explica esa idea.
 7. **De más a menos ayuda.** Los ejercicios empiezan con dibujo y terminan solo con números. El dibujo se usa cuando ayuda a entender, no de adorno.
-8. **Nada se estrena en el examen.** Cada formato del examen se practica antes en una clase.
+8. **Nada se estrena en el examen.** Toda idea del examen se enseñó antes en una clase. Las preguntas cambian de situación, no de tema.
 
 ## Un tema
 
@@ -20,9 +20,9 @@ Todos los temas llenan estos mismos espacios. Si algo no cabe, se simplifica el 
 |---|---|---|
 | Portada | Nombre y para qué sirve | 28 y 80 |
 | Clases | Las que hagan falta, al menos 4. Cada una agrega un solo paso | |
-| Examen: Arma | Un ejercicio que se toca y otro sin dibujo, con números al azar | 45 |
-| Examen: Corrige | Algo que Estela hizo mal, con un solo error, y su arreglo. El primero con dibujo y el segundo solo con números. Al menos 2 y 3 variantes | 60 lo que dice, 36 por opción |
-| Examen: Explica | Una confusión común y 3 respuestas. Al menos 3 variantes | 90 y 85 |
+| Examen: Resuelve (4) | Una cuenta sola, sin dibujo ni material | 45 la pregunta, 130 el porqué |
+| Examen: Úsalo (4) | Una situación real, con al menos 3 versiones de temas distintos | 110 la situación, 40 por opción |
+| Examen: Ayuda a Estela (2) | «¿En qué se equivocó?», con un solo error posible, y «¿Tiene razón?», con su motivo. La mitad de las veces sí la tiene | 60 y 70 lo que dice, 36 por opción |
 
 ## Una clase
 
@@ -58,3 +58,11 @@ Gis habla corto, no dice «mal» sino «casi», y siempre señala qué paso revi
 | `plano` | Tocar puntos en una cuadrícula |
 | `recta` | Mover «y = 2𝒙 + 3» con dos perillas hasta pasar por los puntos |
 | `corregir` | Encontrar el error de Estela y arreglarlo |
+
+## El examen
+
+- Son 10 preguntas con números al azar (`ExamenX.swift`). Entre todas cubren cada clase del tema, menos la de bienvenida, y ninguna clase sale más de dos veces.
+- Las preguntas no nombran el material de las clases: globos, pesas, jarra, charolas, mesas, cajas, fichas ni balanza. En Gráficas sí se usan el plano y la recta, porque son el tema.
+- Las dos preguntas de Estela tratan ideas distintas, para que una no conteste la otra.
+- Al inventar un error de Estela, revisa que con ningún número haya dos explicaciones ciertas (`testElErrorDeEstelaTieneUnaSolaExplicacion`).
+- Lo que se falla vuelve al final con otros números. Al segundo fallo se propone repasar la clase, sin perder las luces.

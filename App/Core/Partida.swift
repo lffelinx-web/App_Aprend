@@ -190,13 +190,15 @@ struct Partida {
         estado = .jugando
     }
 
-    /// Lo que se contestó, para mostrarlo junto a la respuesta correcta. Es nil si se contesta tocando un dibujo.
+    /// Lo que se contestó, para mostrarlo junto a la respuesta correcta. Es nil si se contesta con el material de las clases.
     var contestado: String? {
         switch tipo {
         case let .elegir(opciones, _): elegida.map { opciones[$0] }
         case let .corregir(c): elegida.map { c.opciones[$0] }
         case let .razon(r): elegida.flatMap { i in dijoSi.map { "\($0 ? "Sí" : "No"). \(r.motivos[i])" } }
         case .escribir: escrito.isEmpty ? nil : escrito + (cuentaActual?.unidad ?? "")
+        case .plano: desviado?.texto
+        case .recta: Recta(sube: perillas[0], empieza: perillas[1]).texto
         default: nil
         }
     }
@@ -207,6 +209,8 @@ struct Partida {
         case let .corregir(c): c.opciones[c.correcta]
         case let .razon(r): "\(r.cierto ? "Sí" : "No"). \(r.motivos[r.correcto])"
         case let .escribir(cuentas): cuentas.last.map { $0.texto + $0.unidad }
+        case let .plano(p): p.puntos.last?.texto
+        case let .recta(r): r.texto
         default: nil
         }
     }

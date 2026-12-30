@@ -52,11 +52,18 @@ struct Planteo {
         Planteo(tipo: tipo, contexto: contexto, situacion: situacion, ejercicio: ejercicio(pregunta, .elegir(opciones, correcta: 0)), porque: porque, clase: clase, muestra: muestra)
     }
 
+    /// Estela dice qué hizo: primero se encuentra su error y luego se arregla.
+    static func corrige(_ tipo: String, _ dice: String, error: String, otras: [String], arregla: String, _ cuenta: Cuenta, porque: String, clase: Int, muestra: Valores? = nil) -> Planteo {
+        Planteo(tipo: tipo, ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
+            dice: dice, error: error, otras: otras, arregla: "Ahora arréglalo: \(arregla)", .escribir([cuenta]), guia: "¡Eso fue! Escribe el resultado correcto.")),
+            guia: "Solo hay un error. Tócalo.", casi: "", bien: ""), porque: porque, clase: clase, muestra: muestra)
+    }
+
     static func razon(_ tipo: String, _ dice: String, cierto: Bool, motivo: String, otros: [String], porque: String, clase: Int, muestra: Valores? = nil) -> Planteo {
         Planteo(tipo: tipo, ejercicio: ejercicio("¿Tiene razón?", .razon(Razon(dice, cierto: cierto, porque: motivo, otros: otros))), porque: porque, clase: clase, muestra: muestra)
     }
 
-    private static func ejercicio(_ instruccion: String, _ tipo: Ejercicio.Tipo) -> Ejercicio {
+    static func ejercicio(_ instruccion: String, _ tipo: Ejercicio.Tipo) -> Ejercicio {
         Ejercicio(instruccion: instruccion, tipo: tipo, guia: "", casi: "", bien: "")
     }
 }
@@ -90,14 +97,19 @@ struct Baraja {
     private let evaluacion: Evaluacion
     private var usados: [String: Int] = [:]
     private var anteriores: [Int: String] = [:]
+    /// Lugares que siempre preguntan la misma clase. Se cuentan una sola vez, desde el principio.
+    private var fijos: Set<Int> = []
 
     /// `salieron` es lo que ya se preguntó, para seguir igual después de una pausa.
     init(_ evaluacion: Evaluacion, salieron: [Intento.Salida] = []) {
         self.evaluacion = evaluacion
         // Las clases que tienen su propio lugar ya cuentan: así, los que pueden escoger cubren las que faltan.
-        for l in evaluacion.lugares {
+        for (i, l) in evaluacion.lugares.enumerated() {
             let clases = Set(l.variantes.map { $0().clase })
-            if clases.count == 1 { usados["clase \(clases.first!)"] = 1 }
+            if clases.count == 1 {
+                fijos.insert(i)
+                usados["clase \(clases.first!)", default: 0] += 1
+            }
         }
         for s in salieron where evaluacion.lugares.indices.contains(s.lugar) {
             if let p = evaluacion.lugares[s.lugar].variantes.lazy.map({ $0() }).first(where: { $0.tipo == s.tipo }) { anotar(p, s.lugar) }
@@ -112,7 +124,7 @@ struct Baraja {
     }
 
     private mutating func anotar(_ p: Planteo, _ lugar: Int) {
-        usados["clase \(p.clase)", default: 0] += 1
+        if !fijos.contains(lugar) { usados["clase \(p.clase)", default: 0] += 1 }
         usados[enSuParte(p, lugar), default: 0] += 1
         if !p.contexto.isEmpty { usados[p.contexto, default: 0] += 1 }
         anteriores[lugar] = p.tipo

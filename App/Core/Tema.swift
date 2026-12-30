@@ -17,49 +17,6 @@ struct Control: Identifiable {
     var id: Clave { clave }
 }
 
-/// Un ejercicio del examen que se resuelve al primer intento.
-struct Reactivo {
-    var clase = ""
-    let ejercicio: Ejercicio
-    let porque: String
-    /// Clase que explica la idea si se equivoca.
-    let repaso: Int
-}
-
-/// Tercera pieza del examen: responder a una confusión de Estela.
-struct Pregunta {
-    let clase: String
-    let dice: String
-    let opciones: [String]
-    let correcta: Int
-    /// Valores con los que el experimento muestra la respuesta. `nil` si el dibujo no puede mostrarla.
-    let muestra: Valores?
-    let porque: String
-    let repaso: Int
-
-    /// Mezcla la respuesta correcta con las otras y recuerda dónde quedó.
-    static func explica(_ clase: String, dice: String, correcta: String, otras: [String],
-                        muestra: Valores?, porque: String, repaso: Int) -> Pregunta {
-        let opciones = ([correcta] + otras).shuffled()
-        return Pregunta(clase: clase, dice: dice, opciones: opciones, correcta: opciones.firstIndex(of: correcta)!, muestra: muestra, porque: porque, repaso: repaso)
-    }
-}
-
-struct Examen {
-    let titulo: String
-    let roto: String
-    let reparado: String
-    /// Lo que se hace en Arma, Corrige y Explica.
-    let acciones: [String]
-    /// Termina la frase «Dominaste X: …».
-    let logro: String
-    /// `aciertos` vale 0 o 1: el primer ejercicio se toca y el segundo se resuelve sin dibujo.
-    let arma: (_ aciertos: Int) -> Reactivo
-    /// Igual que en Arma: el primero lleva dibujo y el segundo solo números.
-    let corrige: (_ aciertos: Int, _ anterior: String?) -> Reactivo
-    let explica: (_ anterior: String?) -> Pregunta
-}
-
 /// Un tema es un solo experimento más el contenido que se construye sobre él.
 protocol Tema {
     var id: String { get }
@@ -69,9 +26,8 @@ protocol Tema {
     var libre: Valores { get }
     /// Las clases, en orden. Al terminarlas toca el examen.
     var clases: [Leccion] { get }
-    var examen: Examen { get }
-    /// El examen de 10 preguntas. Mientras un tema no lo tenga, usa el anterior.
-    var evaluacion: Evaluacion? { get }
+    /// El examen de 10 preguntas.
+    var evaluacion: Evaluacion { get }
 
     /// Corrige combinaciones imposibles, como llenar más partes de las que hay.
     func ajustar(_ v: Valores) -> Valores
@@ -91,7 +47,6 @@ protocol Tema {
 
 extension Tema {
     var crecimientos: [Int: [Int]] { [:] }
-    var evaluacion: Evaluacion? { nil }
     func ajustar(_ v: Valores) -> Valores { v }
     func rango(_ control: Control, _ v: Valores) -> ClosedRange<Int> { control.rango }
     func salida(_ v: Valores) -> Double { 0 }

@@ -2,7 +2,7 @@ import XCTest
 @testable import Aprend
 
 /// Comprueba que cada tema respeta la ficha de contenido (docs/ficha-de-contenido.md)
-/// y que sus exámenes tienen solución. Las clases se revisan en LeccionTests.
+/// con lo que comparten sus clases. Las lecciones se revisan en LeccionTests y los exámenes, en ExamenTests.
 final class ContenidoTests: XCTestCase {
     private func cabe(_ texto: String, _ maximo: Int, _ que: String, linea: UInt = #line) {
         XCTAssertTrue((1...maximo).contains(texto.count), "\(que): \(texto.count) de \(maximo) letras → «\(texto)»", line: linea)
@@ -23,38 +23,6 @@ final class ContenidoTests: XCTestCase {
         let casos: [(Double, String)] = [(1.0 / 2, "0.5"), (1.0 / 3, "0.333…"), (2.0 / 3, "0.666…"), (1.0 / 8, "0.125"), (3.0 / 5, "0.6"),
                                          (7.0 / 10, "0.7"), (1, "1"), (0, "0"), (5.0 / 3, "1.666…"), (1.0 / 7, "0.142…"), (1.0 / 20, "0.05"), (-0.5, "−0.5"), (-0.75, "−0.75"), (-1.2, "−1.2"), (-3, "−3")]
         for (x, texto) in casos { XCTAssertEqual(decimal(x), texto) }
-    }
-
-    func testMilExamenesAlAzarSonCorrectos() {
-        for tema in Temario.construidos {
-            for i in 0..<1000 {
-                for r in [tema.examen.arma(i % 2), tema.examen.corrige(i % 2, nil)] {
-                    cabe(r.ejercicio.instruccion, 45, "instrucción")
-                    cabe(r.porque, 130, "porqué")
-                    XCTAssertTrue(tema.clases.indices.contains(r.repaso))
-                    var partida = Partida(r.ejercicio)
-                    if case let .corregir(c) = r.ejercicio.tipo {
-                        revisar(c)
-                        XCTAssertEqual(c.dibujo != nil, i % 2 == 0, "el primero lleva dibujo y el segundo no")
-                    } else {
-                        let paso: Bool
-                        switch r.ejercicio.tipo { case .reducir, .traducir, .balanza, .plano: paso = true; default: paso = partida.necesitaComprobar }
-                        XCTAssertTrue(paso, "en el examen no se debe revelar la respuesta antes de comprobar")
-                    }
-                    partida.resolver()
-                    XCTAssertEqual(partida.estado, .listo, r.ejercicio.instruccion)
-                    XCTAssertFalse(partida.fallo, r.ejercicio.instruccion)
-                }
-                let p = tema.examen.explica(nil)
-                cabe(p.dice, 90, "duda")
-                p.opciones.forEach { cabe($0, 85, "respuesta") }
-                XCTAssertEqual(Set(p.opciones).count, 3)
-                XCTAssertTrue(p.opciones.indices.contains(p.correcta))
-                cabe(p.porque, 130, "porqué")
-                if let muestra = p.muestra { XCTAssertEqual(tema.ajustar(muestra), muestra) }
-                XCTAssertTrue(tema.clases.indices.contains(p.repaso))
-            }
-        }
     }
 
     private func revisar(_ c: Correccion) {
@@ -88,60 +56,28 @@ final class ContenidoTests: XCTestCase {
 
     func testCorregirPideElErrorYLuegoElArreglo() {
         for tema in Temario.construidos {
-            let r = tema.examen.corrige(1, nil)
-            guard case let .corregir(c) = r.ejercicio.tipo else { return XCTFail() }
-            var p = Partida(r.ejercicio)
-            p.elegir((c.correcta + 1) % 3)
-            XCTAssertEqual(p.estado, .casi)
-            XCTAssertTrue(p.fallo)
-            p.elegir(c.correcta)
-            XCTAssertEqual(p.estado, .jugando, "falta arreglarlo")
-            XCTAssertEqual(p.instruccion, c.instruccionArreglo)
-            XCTAssertTrue(p.necesitaComprobar)
+            for case let (e, .corregir(c)) in tema.clases.flatMap(\.ejercicios).map({ ($0, $0.tipo) }) {
+                revisar(c)
+                var p = Partida(e)
+                p.elegir((c.correcta + 1) % 3)
+                XCTAssertEqual(p.estado, .casi)
+                XCTAssertTrue(p.fallo)
+                p.elegir(c.correcta)
+                XCTAssertEqual(p.estado, .jugando, "falta arreglarlo")
+                XCTAssertEqual(p.instruccion, c.instruccionArreglo)
+            }
+            XCTAssertTrue(tema.clases.last!.ejercicios.contains { if case .corregir = $0.tipo { true } else { false } }, "se practica en clase antes del examen")
         }
-        XCTAssertTrue(Temario.construidos.allSatisfy { tema in
-            tema.clases.last!.ejercicios.contains { if case .corregir(let c) = $0.tipo { revisar(c); return true } else { return false } }
-        }, "se practica en clase antes del examen")
     }
 
-    /// Con ciertos números, dos explicaciones distintas dan el mismo resultado y las dos serían ciertas.
-    func testElErrorDeEstelaTieneUnaSolaExplicacion() {
-        // Recibe los números de lo que dice Estela, en orden, y calcula lo que daría cada una de las otras opciones.
-        let otras: [String: ([Int]) -> [Int]] = [
-            "repartir": { n in [n[2] % n[0] == 0 ? n[2] / n[0] : -1, (n[2] + n[1]) / n[0]] },
-            "sumo": { n in [n[2] - n[1]] },
-            "division": { n in [n[1] - n[0], n[1]] },
-            "negativa": { n in [n[0] + n[1], n[1]] },
-            "alreves": { n in [n[0] + n[1], n[0] + 1] },
-            "restar": { n in [n[0] + n[1] * n[2]] },
-            "empate": { n in [n[0] - n[1] * n[2]] },
-            "fijo": { n in [n[1] * (n[0] + 10) / 100] },
-            "parte": { n in [n[1] % n[0] == 0 ? n[1] / n[0] : -1] },
-            "signo": { n in [n[0] + n[1]] },
-        ]
-        var vistas: Set<String> = []
-        for tema in Temario.construidos {
-            for i in 0..<2000 {
-                let r = tema.examen.corrige(i % 2, nil)
-                guard let calcula = otras[r.clase], case let .corregir(c) = r.ejercicio.tipo, ["ecuaciones", "graficas", "jerarquia", "proporciones", "signos"].contains(tema.id) else { continue }
-                let n = c.dice.split { !$0.isNumber }.compactMap { Int($0) }
-                guard n.count > 2 else { XCTFail(c.dice); continue }
-                vistas.insert(r.clase)
-                XCTAssertFalse(calcula(n).contains(n.last!), "dos respuestas ciertas: \(c.dice)")
-            }
-        }
-        XCTAssertEqual(vistas, Set(otras.keys))
-    }
-
-    func testDosEjerciciosSeguidosNoSonDeLaMismaClase() {
-        for tema in Temario.construidos {
-            var anterior: String?
-            for _ in 0..<100 {
-                let r = tema.examen.corrige(1, anterior)
-                XCTAssertNotEqual(r.clase, anterior)
-                anterior = r.clase
-            }
-        }
+    func testEscrituraDeFracciones() {
+        XCTAssertTrue("Lleva 3/4.".llevaFraccion)
+        XCTAssertFalse("6 ÷ 2 = 3".llevaFraccion)
+        XCTAssertEqual("Una receta lleva 2 1/4 tazas".mixtosUnidos, "Una receta lleva 2\u{A0}1/4 tazas")
+        XCTAssertEqual("Queda 3/4 y 5".mixtosUnidos, "Queda 3/4 y 5")
+        XCTAssertEqual(Cuenta("7 − 9 =", -2).sinResolver, "7 − 9")
+        XCTAssertEqual(Cuenta("6/8 =", 3, "/4").sinResolver, "6/8 = ▢/4")
+        XCTAssertEqual(Cuenta("2(𝒙 + 3) = 2𝒙 +", 6).sinResolver, "2(𝒙 + 3) = 2𝒙 + ▢")
     }
 
     func testTrazos() {

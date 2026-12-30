@@ -2,7 +2,7 @@ import Foundation
 
 /// El examen de Números con signo. Cada pregunta trae números al azar y se contesta sin el elevador.
 extension TemaSignos {
-    var evaluacion: Evaluacion? { Self.evaluacion }
+    var evaluacion: Evaluacion { Self.evaluacion }
 
     private static let evaluacion = Evaluacion(
         logro: "los comparas, haces las cuatro operaciones y los usas en problemas de verdad.",
@@ -139,9 +139,8 @@ extension TemaSignos {
     // MARK: Ayuda a Estela
 
     private static func corrige(_ tipo: String, _ cuenta: String, salio: Int, bien: Int, error: String, otras: [String], porque: String, clase: Int, muestra: Valores? = nil) -> Planteo {
-        Planteo(tipo: tipo, ejercicio: Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
-            dice: "Hice \(cuenta) y me salió \(num(salio)).", error: error, otras: otras, arregla: "Ahora arréglalo: \(cuenta)", .escribir([Cuenta("\(cuenta) =", bien)]), guia: "¡Eso fue! Escribe el resultado correcto.")),
-            guia: "Solo hay un error. Tócalo.", casi: "", bien: ""), porque: "\(porque) \(cuenta) = \(num(bien)).", clase: clase, muestra: muestra)
+        .corrige(tipo, "Hice \(cuenta) y me salió \(num(salio)).", error: error, otras: otras, arregla: cuenta, Cuenta("\(cuenta) =", bien),
+                 porque: "\(porque) \(cuenta) = \(num(bien)).", clase: clase, muestra: muestra)
     }
 
     private static func sumaMalSinDibujo() -> Planteo {

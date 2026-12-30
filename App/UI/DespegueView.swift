@@ -158,7 +158,7 @@ struct DespegueView: View {
     private func enunciado(_ p: Planteo, _ partida: Partida) -> some View {
         if !p.situacion.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
-                Text(p.situacion.pegado).accessibilityLabel(p.situacion)
+                Escrito(texto: p.situacion, tam: 21, letra: .titulo(21))
                 Text(partida.instruccion).foregroundStyle(Color.rosa).accessibilityAddTraits(.isHeader)
             }
             .font(.titulo(21))
@@ -171,7 +171,7 @@ struct DespegueView: View {
         } else if case .razon = partida.tipo {
             EmptyView()
         } else {
-            Text(partida.instruccion).font(.titulo(25, .title)).fixedSize(horizontal: false, vertical: true)
+            Escrito(texto: partida.instruccion, tam: 25, letra: .titulo(25, .title))
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 20)
                 .padding(.top, 18)
@@ -200,7 +200,7 @@ struct DespegueView: View {
                         if let contestado = r.contestado { TarjetaRespuesta(quien: "Tú contestaste", texto: contestado, bien: false) }
                         if let solucion = r.solucion { TarjetaRespuesta(quien: r.bien ? "Tú contestaste" : "La respuesta era", texto: solucion, bien: true) }
                         Text("¿Por qué?").font(.titulo(21)).padding(.top, 6).accessibilityAddTraits(.isHeader)
-                        Text(p.porque.pegado).accessibilityLabel(p.porque).font(.texto(17)).fixedSize(horizontal: false, vertical: true)
+                        Escrito(texto: p.porque, tam: 19, letra: .texto(17))
                         if let m = p.muestra { Escena(tema: tema, valores: m).accessibilityIdentifier("dibujo-del-porque").clipShape(.rect(cornerRadius: 18)).padding(.top, 4) }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -245,11 +245,11 @@ struct DespegueView: View {
         switch p.ejercicio.tipo {
         case let .corregir(c): tarjetaDeEstela(c.dice)
         case let .razon(r): tarjetaDeEstela(r.dice)
-        case let .escribir(cuentas) where p.situacion.isEmpty: tarjeta { Text(cuentas[0].antes.pegado.replacingOccurrences(of: "=", with: "").trimmingCharacters(in: .whitespaces)).font(.titulo(24)) }
+        case let .escribir(cuentas) where p.situacion.isEmpty: tarjeta { Escrito(texto: cuentas[0].sinResolver, tam: 24, letra: .titulo(24)) }
         default:
             tarjeta {
-                Text(p.situacion.pegado).accessibilityLabel(p.situacion)
-                Text(p.ejercicio.instruccion).font(.fuerte())
+                if !p.situacion.isEmpty { Escrito(texto: p.situacion, tam: 19, letra: .texto(17)) }
+                Escrito(texto: p.ejercicio.instruccion, tam: 19, letra: .fuerte())
             }
         }
     }
@@ -268,13 +268,28 @@ struct DespegueView: View {
             Estela(sonrie: true).frame(width: 48, height: 48)
             VStack(alignment: .leading, spacing: 1) {
                 Text("Estela dijo").font(.fuerte(14, .footnote))
-                Text(dice.pegado).accessibilityLabel(dice).fixedSize(horizontal: false, vertical: true)
+                Escrito(texto: dice, tam: 19, letra: .texto(17))
             }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 11)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.amarillo, in: .rect(cornerRadius: 18))
+    }
+}
+
+/// Un texto del examen. Si trae fracciones, van con su raya.
+private struct Escrito: View {
+    let texto: String
+    let tam: CGFloat
+    let letra: Font
+
+    var body: some View {
+        if texto.llevaFraccion {
+            FraseView(texto: texto, tam: tam, letra: letra)
+        } else {
+            Text(texto.pegado).font(letra).accessibilityLabel(texto).fixedSize(horizontal: false, vertical: true)
+        }
     }
 }
 
@@ -292,7 +307,7 @@ struct TarjetaRespuesta: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
                 Text(quien).font(.fuerte(14, .footnote))
-                Text(texto.pegado).accessibilityLabel(texto).fixedSize(horizontal: false, vertical: true)
+                Escrito(texto: texto, tam: 19, letra: .texto(17))
             }
         }
         .padding(.horizontal, 13)

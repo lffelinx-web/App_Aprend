@@ -349,11 +349,13 @@ struct Cuenta {
 
     /// La respuesta escrita.
     var texto: String { teclas == .decimales ? decimal(respuesta) : num(Int(respuesta)) }
-    /// Lo que va después del número: « metros», « °C».
-    var unidad: String { despues.hasPrefix(" ") ? despues : "" }
+    /// La cuenta como se preguntó: «−7 + 4», o «6/8 = ▢/4» si después del hueco sigue algo.
+    var sinResolver: String { despues.isEmpty && antes.hasSuffix(" =") ? String(antes.dropLast(2)) : antes + (antes.hasSuffix("/") ? "▢" : " ▢") + despues }
+    /// Lo que va después del número: « metros», « °C», «/4», «𝒙».
+    var unidad: String { despues }
 
-    init(_ antes: String, decimal: Double) {
-        (self.antes, despues, respuesta, teclas) = (antes, "", decimal, .decimales)
+    init(_ antes: String, decimal: Double, _ despues: String = "") {
+        (self.antes, self.despues, respuesta, teclas) = (antes, despues, decimal, .decimales)
     }
 }
 

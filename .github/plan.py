@@ -16,7 +16,7 @@ MAS_DE_UN_ARCHIVO = {'ClasesConversiones': 'Fracciones', 'LeccionBajoCero': 'Sig
 # Pantallas propias, que ninguna clase usa. Lo que no esté aquí cuenta como compartido.
 AJENOS = re.compile(r'(docs/|Tests/|README|\.gitignore|Package\.swift|fastlane/|App/Resources/Assets'
                     r'|App/Core/(Evaluacion|Practica|Progreso|Temario)\.swift'
-                    r'|App/UI/(AprendApp|CaminoView|CuadernoView|DespegueView|ExamenView|InicioView|MateriasView|PracticaView|TemaView|Tienda|Controles)\.swift'
+                    r'|App/UI/(AprendApp|CaminoView|CuadernoView|DespegueView|InicioView|MateriasView|PracticaView|TemaView|Tienda|Controles)\.swift'
                     r'|App/Core/Temas/Examen\w+\.swift|App/UI/Escenas/Ilustraciones\.swift|UITests/RecorridoTests\.swift)')
 
 

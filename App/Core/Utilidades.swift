@@ -23,9 +23,8 @@ func decimal(_ x: Double) -> String {
 
 func igual(_ a: Double, _ b: Double) -> Bool { abs(a - b) < 1e-9 }
 
-/// Crea un ejercicio al azar que no sea de la misma clase que el anterior.
-func otroDistinto<T>(_ creadores: [() -> T], de anterior: String?, clase: (T) -> String) -> T {
-    var ejercicio: T
-    repeat { ejercicio = creadores.randomElement()!() } while clase(ejercicio) == anterior
-    return ejercicio
+extension String {
+    var llevaFraccion: Bool { contains(#/\d\/\d/#) }
+    /// Un entero y su fracción no se separan: «2 1/4».
+    var mixtosUnidos: String { replacing(#/(\d) (\d+\/\d+)/#) { "\($0.1)\u{A0}\($0.2)" } }
 }

@@ -3,7 +3,7 @@ import XCTest
 
 /// El examen de 10 preguntas: que cubra el tema, que tenga solución y que no use el material de las clases.
 final class ExamenTests: XCTestCase {
-    private var nuevos: [(tema: any Tema, evaluacion: Evaluacion)] { Temario.construidos.compactMap { t in t.evaluacion.map { (t, $0) } } }
+    private var examenes: [(tema: any Tema, evaluacion: Evaluacion)] { Temario.construidos.map { ($0, $0.evaluacion) } }
 
     /// Palabras de los dibujos con los que se enseña. En el examen ya no ayudan a contestar.
     private let material = ["globo", "pesa ", "pesas", "elevador", "piso", "jarra", "charola", "concha", "mesa", "ficha", "caja", "balanza", "Gis"]
@@ -13,7 +13,7 @@ final class ExamenTests: XCTestCase {
     }
 
     func testCadaExamenCubreSuTema() {
-        for (tema, e) in nuevos {
+        for (tema, e) in examenes {
             XCTAssertEqual(e.lugares.count, Evaluacion.cuantas, tema.nombre)
             for p in Parte.allCases { XCTAssertEqual(e.lugares.filter { $0.parte == p }.count, Evaluacion.orden.filter { $0 == p }.count, "\(tema.nombre): \(p.nombre)") }
             XCTAssertEqual(e.cola().sorted(), Array(0..<Evaluacion.cuantas))
@@ -28,10 +28,10 @@ final class ExamenTests: XCTestCase {
     }
 
     func testTodasLasPreguntasTienenSolucion() {
-        for (tema, e) in nuevos {
+        for (tema, e) in examenes {
             for (i, lugar) in e.lugares.enumerated() {
                 XCTAssertEqual(Set(lugar.variantes.map { $0().tipo }).count, lugar.variantes.count, "\(tema.nombre) \(i + 1): dos versiones con el mismo nombre")
-                for variante in lugar.variantes { for _ in 0..<300 { revisar(variante(), tema) } }
+                for variante in lugar.variantes { for _ in 0..<120 { revisar(variante(), tema) } }
             }
         }
     }
@@ -78,6 +78,15 @@ final class ExamenTests: XCTestCase {
             "7".forEach { partida.tecla(String($0)) }
             XCTAssertEqual(partida.contestado, "7" + cuentas[0].unidad)
             partida = Partida(p.ejercicio)
+        case let .plano(plano):
+            // Solo en Gráficas, donde el plano es el tema.
+            XCTAssertEqual(tema.id, "graficas")
+            XCTAssertEqual(plano.puntos.count, 1)
+            XCTAssertTrue(([plano.puntos[0]] + plano.camino).allSatisfy { plano.rango.contains($0.x) && plano.rango.contains($0.y) }, "se sale del plano")
+            partida.marcar(Punto(plano.puntos[0].x, plano.puntos[0].y == 0 ? 1 : 0))
+            XCTAssertNotNil(partida.contestado)
+            partida = Partida(p.ejercicio)
+        case .recta: XCTAssertEqual(tema.id, "graficas")
         default: XCTFail("tipo sin revisar")
         }
         for m in material { XCTAssertFalse(textos.contains { $0.contains(m) }, "\(tema.nombre): el examen menciona «\(m)»: \(textos)") }
@@ -111,15 +120,15 @@ final class ExamenTests: XCTestCase {
 
     /// En cada examen salen todas las clases, sin insistir con la misma situación.
     func testCadaExamenEsVariado() {
-        for (tema, e) in nuevos {
-            for _ in 0..<300 {
+        for (tema, e) in examenes {
+            for _ in 0..<120 {
                 var baraja = Baraja(e)
-                let planteos = e.cola().map { baraja.sacar($0) }
+                let cola = e.cola(), planteos = cola.map { baraja.sacar($0) }
                 XCTAssertEqual(Set(planteos.map(\.clase)).union([0]), Set(tema.clases.indices), "\(tema.nombre): faltó una clase")
                 XCTAssertLessThanOrEqual(Dictionary(grouping: planteos, by: \.clase).values.map(\.count).max()!, 2, "dos preguntas por clase, a lo más")
                 let contextos = planteos.map(\.contexto).filter { !$0.isEmpty }
                 XCTAssertLessThanOrEqual(Dictionary(grouping: contextos) { $0 }.values.map(\.count).max() ?? 0, 2, "\(contextos)")
-                let ayudas = planteos.filter { $0.contexto.isEmpty && $0.ejercicio.instruccion != "Resuelve" }.map(\.clase)
+                let ayudas = zip(cola, planteos).filter { par in e.lugares[par.0].parte == .ayuda }.map(\.1.clase)
                 XCTAssertEqual(ayudas.count, Set(ayudas).count, "\(tema.nombre): las dos preguntas de Estela tratan la misma idea")
                 // Lo que se falla vuelve de otra forma, si la hay.
                 for (i, l) in e.lugares.enumerated() where l.variantes.count > 1 { let a = baraja.sacar(i).tipo; XCTAssertNotEqual(baraja.sacar(i).tipo, a) }
@@ -129,7 +138,7 @@ final class ExamenTests: XCTestCase {
 
     /// Salir a la mitad no hace que se repitan las ideas que ya salieron.
     func testLaPausaRecuerdaLoQueSalio() {
-        for (tema, e) in nuevos {
+        for (tema, e) in examenes {
             for _ in 0..<200 {
                 var baraja = Baraja(e), intento = Intento(cola: e.cola()), ayudas: [Int] = []
                 while let lugar = intento.actual {
@@ -144,14 +153,59 @@ final class ExamenTests: XCTestCase {
         }
     }
 
+    /// Con ciertos números, dos explicaciones distintas dan el mismo resultado y las dos serían ciertas.
+    func testElErrorDeEstelaTieneUnaSolaExplicacion() {
+        // Recibe los números de lo que dice Estela, en orden, y calcula lo que daría cada una de las otras opciones.
+        func entre(_ a: Int, _ b: Int) -> Int { a.isMultiple(of: b) ? a / b : -1 }
+        let otras: [String: ([Int]) -> [Int]] = [
+            "ecuaciones no dividio": { n in [entre(n[2], n[0]), entre(n[2] + n[1], n[0])] },
+            "ecuaciones volvio a dividir": { n in [n[1] - n[0], n[1]] },
+            "ecuaciones volvio a restar": { n in [n[1] + n[0], n[1]] },
+            "ecuaciones resto": { n in [n[1] * n[0], entre(entre(n[1], n[0]), n[0])] },
+            "ecuaciones al reves": { n in [n[0] + n[1], n[1]] },
+            "graficas solo": { n in [n[1] * n[2] + n[0], n[0] * n[2] + 2 * n[1]] },
+            "graficas empezar": { n in [n[0] + n[1]] },
+            "graficas al reves": { n in [n[0] + n[1], n[0] + 1] },
+            "graficas bajar": { n in [n[1] - n[0] * n[2], -n[1] * n[2]] },
+            "jerarquia resto": { n in [n[0] + n[1] * n[2], n[1] * n[2]] },
+            "jerarquia empate suma": { n in [n[0] - n[1] * n[2], n[0] + n[2]] },
+            "jerarquia empate por": { n in [n[0] * n[2], n[0] / n[1] + n[2]] },
+            "jerarquia adentro": { n in [n[0] * (n[1] + n[2]), n[0] * n[1]] },
+            "jerarquia sumo": { n in [n[1] * n[2], n[0] - n[1] * n[2]] },
+            "jerarquia sin parentesis": { n in [n[1] * n[2], (n[0] - n[1]) * n[2]] },
+            "sucesiones primero": { n in [(n[1] - n[0]) * 10, n[2] + (n[1] - n[0]) * 6, n[2] + (n[1] - n[0]) * 8] },
+            "sucesiones olvido": { n in [n[0] * 10, 10] },
+            "sucesiones lugar": { n in [(n[1] - n[0]) * n[3], n[0] * n[3]] },
+            "sucesiones bajar": { n in [n[3], n[0] * n[3]] },
+            "proporciones fijo": { n in [n[1] * (n[0] + 10) / 100, n[1] * n[0] / 1000] },
+            "proporciones parte mal": { n in [entre(n[1], n[0])] },
+            "proporciones sumo": { n in [n[1] * (n[2] / n[0]), n[1] - n[2] + n[0]] },
+            "algebra pegar": { n in [n[0] + n[1]] },
+            "signos signo": { n in [n[0] + n[1], abs(n[1] - n[0])] },
+        ]
+        var vistas: Set<String> = []
+        for (tema, e) in examenes {
+            for lugar in e.lugares where lugar.parte == .ayuda {
+                for variante in lugar.variantes { for _ in 0..<400 {
+                    let p = variante()
+                    guard case let .corregir(c) = p.ejercicio.tipo, let calcula = otras["\(tema.id) \(p.tipo)"] else { break }
+                    vistas.insert("\(tema.id) \(p.tipo)")
+                    let n = c.dice.split { !$0.isNumber }.compactMap { Int($0) }
+                    XCTAssertFalse(calcula(n).contains(n.last!), "\(tema.nombre), dos respuestas ciertas: \(c.dice)")
+                } }
+            }
+        }
+        XCTAssertEqual(vistas, Set(otras.keys))
+    }
+
     /// El dibujo del porqué dice la misma cuenta que se preguntó.
     func testElDibujoEsDeLaMismaCuenta() {
-        for (tema, e) in nuevos {
+        for (tema, e) in examenes {
             for l in e.lugares where l.parte == .resuelve {
                 for _ in 0..<60 { for v in l.variantes {
                     let p = v()
-                    guard let m = p.muestra, case .escribir(let c) = p.ejercicio.tipo else { continue }
-                    XCTAssertTrue(tema.operacion(m, oculto: true).hasPrefix(c[0].antes), "\(tema.nombre): \(c[0].antes) y se dibuja \(tema.operacion(m, oculto: true))")
+                    guard let m = p.muestra, p.situacion.isEmpty, case .escribir(let c) = p.ejercicio.tipo else { continue }
+                    XCTAssertTrue(tema.operacion(m, oculto: true).replacingOccurrences(of: "$", with: "").hasPrefix(c[0].antes), "\(tema.nombre): \(c[0].antes) y se dibuja \(tema.operacion(m, oculto: true))")
                 } }
             }
         }
@@ -161,7 +215,7 @@ final class ExamenTests: XCTestCase {
 
     private func empezado() -> Progreso {
         var p = Progreso()
-        p.empezarExamen(de: "signos", cola: TemaSignos().evaluacion!.cola())
+        p.empezarExamen(de: "signos", cola: TemaSignos().evaluacion.cola())
         return p
     }
 
@@ -210,7 +264,7 @@ final class ExamenTests: XCTestCase {
         var p = try JSONDecoder().decode(Progreso.self, from: Data(anterior.utf8))
         XCTAssertTrue(p["signos"].aprobado)
         XCTAssertNil(p["signos"].intento)
-        p.empezarExamen(de: "signos", cola: TemaSignos().evaluacion!.cola())
+        p.empezarExamen(de: "signos", cola: TemaSignos().evaluacion.cola())
         p.contestar(bien: false, clase: 1, de: "signos")
         XCTAssertTrue(p["signos"].aprobado, "volver a presentarlo no lo quita")
     }

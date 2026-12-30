@@ -3,8 +3,6 @@ import Foundation
 struct AvanceTema: Codable, Equatable {
     /// Clases terminadas.
     var hechas: Set<Int> = []
-    /// Aciertos seguidos en Arma, Corrige y Explica. Con 2 la pieza queda reparada.
-    var aciertos = [0, 0, 0]
     var aprobado = false
     /// Clases cuya idea costó trabajo.
     var repasar: Set<Int> = []
@@ -19,14 +17,13 @@ struct AvanceTema: Codable, Equatable {
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         hechas = try c.decode(Set<Int>.self, forKey: .hechas)
-        aciertos = try c.decode([Int].self, forKey: .aciertos)
         aprobado = try c.decode(Bool.self, forKey: .aprobado)
         repasar = try c.decode(Set<Int>.self, forKey: .repasar)
         formato = try c.decodeIfPresent(Int.self, forKey: .formato) ?? 1
         intento = try? c.decodeIfPresent(Intento.self, forKey: .intento)
     }
 
-    /// Pasa el avance de versiones anteriores a las clases de ahora. El examen y las piezas reparadas no cambian.
+    /// Pasa el avance de versiones anteriores a las clases de ahora. Un tema aprobado sigue aprobado.
     fileprivate mutating func convertir(_ tema: any Tema) {
         if formato == 1 {
             let misiones = hechas
@@ -42,15 +39,10 @@ struct AvanceTema: Codable, Equatable {
         }
         formato = Self.formatoActual
     }
-
-    func reparada(_ pieza: Int) -> Bool { aciertos[pieza] >= Progreso.aciertosPorPieza }
-    var siguientePieza: Int? { aciertos.indices.first { !reparada($0) } }
 }
 
 /// Todo lo que la app recuerda de quien aprende. Se guarda solo en su teléfono.
 struct Progreso: Codable, Equatable {
-    static let aciertosPorPieza = 2
-
     enum EstadoParada: Equatable { case dominado, abierto, cerrado, enPreparacion }
 
     var grado = 1
@@ -115,20 +107,7 @@ struct Progreso: Codable, Equatable {
 
     // MARK: Examen
 
-    /// Un error reinicia solo esa pieza y anota la idea que hay que repasar.
-    mutating func responder(pieza: Int, bien: Bool, repaso: Int, de id: String) {
-        var avance = self[id]
-        if bien {
-            avance.aciertos[pieza] = min(avance.aciertos[pieza] + 1, Self.aciertosPorPieza)
-        } else {
-            avance.aciertos[pieza] = 0
-            avance.repasar.insert(repaso)
-        }
-        if avance.siguientePieza == nil { avance.aprobado = true }
-        temas[id] = avance
-    }
-
-    /// Empieza el examen de 10 preguntas, o uno nuevo si ya se había terminado.
+    /// Empieza el examen de 10 preguntas, o uno nuevo si ya se había terminado. El tema dominado no se pierde.
     mutating func empezarExamen(de id: String, cola: [Int]) {
         temas[id, default: AvanceTema()].intento = Intento(cola: cola)
     }
@@ -140,10 +119,5 @@ struct Progreso: Codable, Equatable {
         temas[id]?.intento = intento
         if !bien { temas[id]?.repasar.insert(clase) }
         if intento.actual == nil { temas[id]?.aprobado = true }
-    }
-
-    /// Volver a presentar el examen no quita el tema dominado.
-    mutating func repetirExamen(de id: String) {
-        temas[id, default: AvanceTema()].aciertos = [0, 0, 0]
     }
 }

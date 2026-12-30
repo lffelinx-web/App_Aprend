@@ -32,7 +32,7 @@ class PruebaDePantalla: XCTestCase {
     func resolver() {
         for _ in 0..<3 {
             tocar("resolver")
-            for siguiente in ["Seguir", "Otro ejercicio", "Siguiente pieza: Corrige", "Siguiente pieza: Explica", "Siguiente pregunta", "¡Despegar!"] where app.buttons[siguiente].firstMatch.exists && app.buttons[siguiente].firstMatch.isEnabled { return }
+            for siguiente in ["Seguir", "Siguiente pregunta", "¡Despegar!"] where app.buttons[siguiente].firstMatch.exists && app.buttons[siguiente].firstMatch.isEnabled { return }
         }
     }
 
@@ -323,24 +323,37 @@ final class RecorridoTests: PruebaDePantalla {
         captura("19-recta-listo")
     }
 
-    /// Los exámenes de jerarquía en adelante, de principio a fin.
-    func testExamenesNuevos() {
-        for (i, (tema, final)) in [("jerarquia", "Panadería en orden"), ("sucesiones", "Fiesta lista"), ("algebra", "Traductor reparado"),
-                                      ("ecuaciones", "Balanza en equilibrio"), ("proporciones", "Tienda en orden"), ("graficas", "Mapa completo")].enumerated() {
+    /// Una pregunta del examen, bien contestada.
+    private func acertar() {
+        if app.buttons["razon-correcta"].exists {
+            tocar("razon-correcta")
+            tocar("correcta")
+            tocar("Comprobar")
+        } else {
+            if app.staticTexts["¿En qué se equivocó Estela?"].exists { tocar("correcta") }
+            resolver()
+        }
+    }
+
+    private func pregunta(_ i: Int) {
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Pregunta \(i) de 10'")).firstMatch.waitForExistence(timeout: 20))
+    }
+
+    /// El examen de los demás temas, de principio a fin.
+    func testExamenDeCadaTema() {
+        for (n, tema) in ["fracciones", "jerarquia", "sucesiones", "algebra", "ecuaciones", "proporciones", "graficas"].enumerated() {
             abrir("-examen", tema)
-            captura("6\(i)-examen-\(tema)-1")
             tocar("Empezar")
-            for (pieza, siguiente) in [("arma", "Siguiente pieza: Corrige"), ("corrige", "Siguiente pieza: Explica"), ("explica", "Ver el resultado")] {
-                for vez in 1...2 {
-                    if pieza != "arma" { XCTAssertTrue(app.buttons["correcta"].firstMatch.waitForExistence(timeout: 20)) }
-                    captura("6\(i)-examen-\(tema)-\(pieza)-\(vez)")
-                    if pieza != "arma" { tocar("correcta") }
-                    if pieza != "explica" { resolver() }
-                    if vez == 2 || pieza == "explica" { captura("6\(i)-examen-\(tema)-\(pieza)-\(vez)-listo") }
-                    tocar(vez == 1 ? "Otro ejercicio" : siguiente)
-                }
+            for i in 1...10 {
+                pregunta(i)
+                captura("6\(n)-examen-\(tema)-\(i < 10 ? "0" : "")\(i)")
+                acertar()
+                aparece("¡Luz encendida!")
+                captura("6\(n)-examen-\(tema)-\(i < 10 ? "0" : "")\(i)-luz")
+                tocar(i < 10 ? "Siguiente pregunta" : "¡Despegar!")
             }
-            aparece(final)
+            aparece("10 de 10 a la primera")
+            captura("6\(n)-examen-\(tema)-final")
         }
     }
 
@@ -500,16 +513,9 @@ final class RecorridoTests: PruebaDePantalla {
         tocar("Empezar")
         var vistos = 0
         for i in 1...6 {
-            XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Pregunta \(i) de 10'")).firstMatch.waitForExistence(timeout: 20))
+            pregunta(i)
             XCTAssertFalse(app.images["dibujo-del-porque"].exists)
-            if app.buttons["razon-correcta"].exists {
-                tocar("razon-correcta")
-                tocar("correcta")
-                tocar("Comprobar")
-            } else {
-                if app.buttons["correcta"].exists, app.staticTexts["¿En qué se equivocó Estela?"].exists { tocar("correcta") }
-                resolver()
-            }
+            acertar()
             aparece("¡Luz encendida!")
             if app.images["dibujo-del-porque"].exists {
                 vistos += 1
