@@ -380,7 +380,6 @@ private struct IndiceView: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(h.hoja.leccion.titulo), página \(h.hoja.numero). \(h.fragmento)")
     }
 
@@ -426,9 +425,9 @@ private struct IndiceView: View {
     private func renglon(_ numero: Int, _ nombre: String, pagina: Int?) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             Text("\(numero)").font(.titulo(17)).padding(.horizontal, 7).padding(.vertical, 1).background(pagina == nil ? Color.crema : .amarillo, in: .rect(cornerRadius: 7))
-            Text(nombre).font(.titulo(18))
+            Text(nombre).font(.titulo(18)).layoutPriority(1)
             Puntitos()
-            if let pagina { Text("\(pagina)").font(.fuerte(15)) }
+            if let pagina { Text("\(pagina)").font(.fuerte(15)).fixedSize() }
         }
         .multilineTextAlignment(.leading)
     }
@@ -454,9 +453,9 @@ private struct IndiceView: View {
                 ForEach(c.clases, id: \.numero) { hoja in
                     Button { ir(hoja.numero) } label: {
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
-                            Text(hoja.leccion.titulo).font(.texto(16)).multilineTextAlignment(.leading)
+                            Text(hoja.leccion.titulo).font(.texto(16)).multilineTextAlignment(.leading).layoutPriority(1)
                             Puntitos()
-                            Text("\(hoja.numero)").font(.fuerte(14))
+                            Text("\(hoja.numero)").font(.fuerte(14)).fixedSize()
                         }
                         .frame(minHeight: 38)
                         .padding(.leading, 30)
@@ -464,7 +463,6 @@ private struct IndiceView: View {
                         .contentShape(.rect)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityElement(children: .ignore)
                     .accessibilityLabel("\(hoja.leccion.titulo), página \(hoja.numero)")
                 }
             }
