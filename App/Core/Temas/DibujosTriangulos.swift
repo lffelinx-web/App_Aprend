@@ -61,4 +61,22 @@ extension Trazo {
     static func opciones(_ textos: [String], x: Double = 206, _ tam: Double = 46) -> [Trazo] {
         textos.enumerated().map { i, t in texto(t, x, 170 + Double(i) * 90, tam, en: Double(i) * 0.2) }
     }
+
+    /// Los vértices de un triángulo con la base acostada, si se saben sus dos ángulos de abajo.
+    static func conAngulos(_ b: Lugar, base: Double, _ izquierdo: Double, _ derecho: Double) -> [Lugar] {
+        let lado = base * sin(derecho * .pi / 180) / sin((180 - izquierdo - derecho) * .pi / 180)
+        return [b, Lugar(b.x + base, b.y), b.a(lado, izquierdo)]
+    }
+
+    /// Las tres puntas recortadas y puestas en un mismo lugar, una junto a otra.
+    static func juntas(_ t: [Lugar], en o: Lugar, _ r: Double, en inicio: Double = 0) -> [Trazo] {
+        let abren = [apertura(t[1], t[2], t[0]).abre, apertura(t[2], t[0], t[1]).abre, apertura(t[0], t[1], t[2]).abre]
+        let tintas: [Tinta] = [.rosa, .gis, .amarillo]
+        var g = 0.0, r2: [Trazo] = []
+        for i in 0..<3 {
+            r2.append(abre(o, r, abren[i], giro: g, tintas[i], en: inicio + Double(i) * 0.3))
+            g += abren[i]
+        }
+        return r2
+    }
 }

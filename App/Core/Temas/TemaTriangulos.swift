@@ -22,7 +22,7 @@ struct TemaTriangulos: Tema {
     func resultado(_ v: Valores) -> Double { Double(v[.ladoA]! * 100 + v[.ladoB]! * 10 + v[.ladoC]!) }
     func operacion(_ v: Valores, oculto: Bool) -> String { oculto ? "¿?" : Self.palitos(v).cierra ? "Sí cierra" : "No alcanza" }
 
-    let clases: [Leccion] = [Leccion.tresLados, Leccion.siempreCierran, Leccion.porSusLados]
+    let clases: [Leccion] = [Leccion.tresLados, Leccion.siempreCierran, Leccion.porSusLados, Leccion.porSusAngulos, Leccion.losTresJuntan, Leccion.elAnguloQueFalta]
     /// Falta: se escribe cuando estén todas las clases.
     var evaluacion: Evaluacion { Evaluacion(logro: "clasificas y trazas triángulos y cuadriláteros.", lugares: []) }
     let misionesDeCadaClase: [Set<Int>] = []
