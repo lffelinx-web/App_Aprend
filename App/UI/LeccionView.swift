@@ -109,7 +109,7 @@ struct LeccionView: View {
         .safeAreaInset(edge: .top, spacing: 0) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Tu apunte de hoy").font(.titulo(31, .largeTitle)).accessibilityAddTraits(.isHeader)
-                Text("Se guardó en tu cuaderno.").font(.texto(15, .subheadline))
+                Text(Cuaderno(tienda.progreso).numero(de: indice, tema.id).map { "Se guardó en la página \($0) de tu cuaderno." } ?? "Se guardó en tu cuaderno.").font(.texto(15, .subheadline))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 20)

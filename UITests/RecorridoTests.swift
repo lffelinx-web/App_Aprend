@@ -103,6 +103,48 @@ final class RecorridoTests: PruebaDePantalla {
         captura("08-cuaderno")
     }
 
+    /// La libreta: abrir un capítulo, pasar hojas con el dedo y con la esquina, y buscar.
+    func testCuaderno() {
+        abrir("-avanzado")
+        app.tabBars.buttons["Cuaderno"].tap()
+        aparece("Índice")
+        captura("80-cuaderno-indice")
+        app.buttons["Fracciones y decimales, 13 clases"].tap()
+        captura("81-cuaderno-fracciones")
+        let clase = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'De mixto a impropia, página'")).firstMatch
+        XCTAssertTrue(clase.waitForExistence(timeout: 20))
+        clase.tap()
+        hay("Pasa 2 1/3 a tercios")
+        sleep(1)
+        captura("82-cuaderno-metodo")
+        let hoja = app.scrollViews.firstMatch
+        hoja.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).press(forDuration: 0.1, thenDragTo: hoja.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.5)))
+        aparece("¿Por qué funciona?")
+        sleep(1)
+        captura("83-cuaderno-porque")
+        app.buttons["Pasar la página"].firstMatch.tap()
+        hay("Pasa 7/3 a número mixto")
+        sleep(1)
+        captura("84-cuaderno-siguiente")
+        app.buttons["Índice"].firstMatch.tap()
+        let campo = app.textFields.firstMatch
+        XCTAssertTrue(campo.waitForExistence(timeout: 20))
+        sleep(1)
+        campo.tap()
+        campo.typeText("mixto")
+        aparece("Palabras que ya conoces")
+        captura("85-cuaderno-buscar")
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'De impropia a mixto, página'")).firstMatch.tap()
+        hay("Pasa 7/3 a número mixto")
+        sleep(1)
+        captura("86-cuaderno-encontrado")
+    }
+
+    /// Un texto con fracciones: se dibuja por palabras, pero se lee completo.
+    private func hay(_ texto: String) {
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", texto)).firstMatch.waitForExistence(timeout: 20), "No aparece «\(texto)»")
+    }
+
     /// Los ejercicios nuevos, también a mano.
     func testEjerciciosDeFracciones() {
         abrir("-signos-aprobado", "-ir", "fracciones", "0")

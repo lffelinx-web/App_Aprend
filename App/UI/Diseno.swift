@@ -9,6 +9,7 @@ extension Color {
     static let amarillo = Color(hex: 0xFFCF33)
     static let crema = Color(hex: 0xFFF1C2)
     static let rosa = Color(hex: 0xD01755)
+    static let rosaClaro = Color(hex: 0xFFB9CF)
     static let azul = Color(hex: 0x1B5CC0)
     static let azulOscuro = Color(hex: 0x12438F)
     static let morado = Color(hex: 0x4A3764)

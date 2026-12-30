@@ -29,6 +29,7 @@ struct TemaFracciones: Tema {
 
     let clases: [Leccion] = [Leccion.queEsUnaFraccion, Leccion.cualEsMasGrande, Leccion.comparaCualquiera, Leccion.masDeUnEntero, Leccion.deMixtoAImpropia, Leccion.deImpropiaAMixto, Leccion.hazlaMasSimple, Leccion.loQueDiceElPunto,
                              Leccion.diezOCien, Leccion.aDecimalDividiendo, Leccion.lasQueNoTerminan, Leccion.deDecimalAFraccion, Leccion.siempreHayOtro]
+    var paginas: [Pagina] { Self.cuaderno }
     let crecimientos = [2: [0, 1, 6, 8], 10: [0, 1, 3, 4, 5, 6, 7, 8, 9], 11: [0, 1, 2, 3, 6, 7, 8, 9, 10, 11, 12]]
     let misionesDeCadaClase: [Set<Int>] = [[0], [4, 5], [1, 2, 3], [6]]
     let claseDeCadaRepaso = [1, 2, 2]

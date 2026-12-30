@@ -33,6 +33,9 @@ Todos los temas llenan estos mismos espacios. Si algo no cabe, se simplifica el 
 | Pizarrón (de 6 a 9 pasos) | Un problema real, resolverlo juntos, el nombre y la regla, un «te toca», la duda de Estela y su respuesta | De 1 a 3 frases por paso, 70 letras cada una; dibujo de 3.6 segundos como máximo por frase |
 | Ejercicios (5) | Instrucción y tres mensajes de Gis: guía, casi y bien | 45 y 75 |
 | Apunte | Un dibujo, 2 ideas y el error común | 50 por idea, 60 el error |
+| Cuaderno, primera hoja | La idea, el dibujo del apunte y un ejemplo resuelto de 2 a 5 pasos | 45 el título, 85 por paso, 24 la cuenta |
+| Cuaderno, segunda hoja | Por qué funciona, otro ejemplo y el error común | 200 el porqué |
+| Cuaderno, palabras | Solo las que se enseñan en esa clase; aparte, otras formas de buscarla | |
 
 Gis habla corto, no dice «mal» sino «casi», y siempre señala qué paso revisar.
 

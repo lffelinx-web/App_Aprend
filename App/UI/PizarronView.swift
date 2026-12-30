@@ -75,6 +75,7 @@ private struct DibujoGis: View, Animatable {
     let ancho: Double
     var tiempo: Double
     var atenuado = false
+    var papel = false
 
     var animatableData: Double {
         get { tiempo }
@@ -92,8 +93,17 @@ private struct DibujoGis: View, Animatable {
         }
     }
 
-    private func color(_ tinta: Trazo.Tinta) -> Color {
-        switch tinta {
+    /// En papel, el amarillo solo sirve para rellenar: escrito no se lee.
+    private func color(_ tinta: Trazo.Tinta, relleno: Bool) -> Color {
+        if papel {
+            return switch tinta {
+            case .gis: .tinta
+            case .amarillo: relleno ? .amarillo : .azul
+            case .rosa: relleno ? Color(hex: 0xFF8FAB) : .rosa
+            case .tenue: .tinta.opacity(0.3)
+            }
+        }
+        return switch tinta {
         case .gis: Color(hex: 0xFBF7E6)
         case .amarillo: .amarillo
         case .rosa: Color(hex: 0xFF8FAB)
@@ -103,7 +113,9 @@ private struct DibujoGis: View, Animatable {
 
     private func pintar(_ trazo: Trazo, _ gc: GraphicsContext, avance: Double) {
         var c = gc
-        let tinta = color(trazo.tinta)
+        var relleno = false
+        if case .relleno = trazo.forma { relleno = true }
+        let tinta = color(trazo.tinta, relleno: relleno)
         switch trazo.forma {
         case let .linea(svg, grosor):
             c.stroke(Lienzo.camino(svg).trimmedPath(from: 0, to: avance), with: .color(tinta), style: StrokeStyle(lineWidth: grosor, lineCap: .round, lineJoin: .round))
@@ -127,7 +139,18 @@ private struct DibujoGis: View, Animatable {
     }
 }
 
-/// Lo que queda en el cuaderno después de una clase.
+/// Un dibujo del pizarrón pasado a la hoja: sin marco y con tinta.
+struct LapizView: View {
+    let trazos: [Trazo]
+    let ancho: Double
+    let alto: Double
+
+    var body: some View {
+        DibujoGis(trazos: trazos, ancho: ancho, tiempo: .greatestFiniteMagnitude, papel: true).aspectRatio(ancho / alto, contentMode: .fit)
+    }
+}
+
+/// Lo que se lleva de una clase al terminarla.
 struct ApunteView: View {
     let apunte: Apunte
 

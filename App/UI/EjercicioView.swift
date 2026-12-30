@@ -260,7 +260,7 @@ struct InstruccionView: View {
 }
 
 /// Una palabra; si es una fracción, con su raya aunque lleve un signo de puntuación pegado.
-private struct PalabraView: View {
+struct PalabraView: View {
     let texto: String
     let tam: CGFloat
     var letra: Font?
@@ -272,7 +272,7 @@ private struct PalabraView: View {
                 NumeroView(texto: mixto[0], tam: tam, letra: letra)
                 NumeroView(texto: mixto[1], tam: tam)
             }
-        } else if let final = texto.last, "?.,".contains(final), NumeroView.partes(String(texto.dropLast())) != nil {
+        } else if let final = texto.last, "?.,:".contains(final), NumeroView.partes(String(texto.dropLast())) != nil {
             HStack(spacing: 2) {
                 NumeroView(texto: String(texto.dropLast()), tam: tam)
                 Text(String(final)).font(letra ?? .titulo(tam))

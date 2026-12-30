@@ -28,6 +28,8 @@ protocol Tema {
     var clases: [Leccion] { get }
     /// El examen de 10 preguntas.
     var evaluacion: Evaluacion { get }
+    /// Lo que cada clase deja escrito en el cuaderno. Las que falten muestran solo su apunte.
+    var paginas: [Pagina] { get }
 
     /// Corrige combinaciones imposibles, como llenar más partes de las que hay.
     func ajustar(_ v: Valores) -> Valores
@@ -47,6 +49,7 @@ protocol Tema {
 
 extension Tema {
     var crecimientos: [Int: [Int]] { [:] }
+    var paginas: [Pagina] { [] }
     func ajustar(_ v: Valores) -> Valores { v }
     func rango(_ control: Control, _ v: Valores) -> ClosedRange<Int> { control.rango }
     func salida(_ v: Valores) -> Double { 0 }
