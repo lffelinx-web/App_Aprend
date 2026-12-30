@@ -68,6 +68,7 @@ final class CuadernoTests: XCTestCase {
     private func valor(_ texto: String) -> Double? {
         // «(−5)» es un número con su signo, no una cuenta aparte.
         let lado = texto.replacingOccurrences(of: #"\((−?\d+)\)"#, with: "$1", options: .regularExpression)
+            .replacingOccurrences(of: "°", with: "").replacingOccurrences(of: " %", with: " ÷ 100")
         if lado.contains("(") { return Double(Expresion(lado.trimmingCharacters(in: .whitespaces)).valor) }
         var suma = 0.0, producto: Double?, signo = "+", previoEsNumero = false
         for t in lado.split(separator: " ").map(String.init) {
@@ -105,14 +106,14 @@ final class CuadernoTests: XCTestCase {
         XCTAssertEqual(valor("3 × (2 + 4)"), 18)
         XCTAssertEqual(valor("2 1/3")!, 7.0 / 3, accuracy: 1e-9)
         var revisadas = 0
-        for p in Temario.construidos.flatMap(\.paginas) {
+        for tema in Temario.construidos { for p in tema.paginas {
             for c in (p.ejemplo.pasos + p.otro.pasos).compactMap(\.cuenta) {
                 let signos = c.filter { "=<>".contains($0) }
                 guard !signos.isEmpty else { continue }
                 let textos = c.split(whereSeparator: { "=<>".contains($0) }).map(String.init)
                 if c.contains(where: \.isLetter) {
                     // Si los dos lados llevan 𝒙, tienen que valer lo mismo con cualquier número. Si no, es una ecuación o «𝒙 = 4».
-                    guard signos == "=", textos.allSatisfy({ $0.contains("𝒙") }) else { continue }
+                    guard tema.id == "algebra", signos == "=", textos.allSatisfy({ $0.contains("𝒙") }) else { continue }
                     for x in [5, 12] {
                         let (a, b) = (valor(cambiar(textos[0], x)), valor(cambiar(textos[1], x)))
                         XCTAssertNotNil(a, "no se entiende «\(c)»")
@@ -130,8 +131,31 @@ final class CuadernoTests: XCTestCase {
                     revisadas += 1
                 }
             }
+        } }
+        XCTAssertGreaterThan(revisadas, 300)
+    }
+
+    /// En un mismo ejemplo, todas las ecuaciones tienen que resolverse con el mismo número.
+    func testLasEcuacionesDeUnEjemploTienenLaMismaRespuesta() {
+        var revisadas = 0
+        for p in TemaEcuaciones().paginas {
+            for e in [p.ejemplo, p.otro] where p.clase != "Deshacer una división" || e.titulo != "Las cuatro contrarias" {
+                let ecuaciones = ([e.titulo.replacingOccurrences(of: "Resuelve ", with: "")] + e.pasos.compactMap(\.cuenta)).filter { $0.contains("𝒙") && $0.contains("=") }
+                XCTAssertGreaterThan(ecuaciones.count, 0, e.titulo)
+                let sirven = stride(from: -20.0, through: 40, by: 0.5).filter { x in
+                    ecuaciones.allSatisfy { ec in
+                        let lados = ec.split(separator: "=").map { lado in
+                            valor(String(lado).replacingOccurrences(of: #"(\d)(?=𝒙)"#, with: "$1 × ", options: .regularExpression)
+                                .replacingOccurrences(of: "𝒙", with: "\(x)").replacingOccurrences(of: "-", with: "−"))
+                        }
+                        return lados.count == 2 && lados[0] != nil && lados[0] == lados[1]
+                    }
+                }
+                XCTAssertEqual(sirven.count, 1, "«\(e.titulo)»: \(ecuaciones) → \(sirven)")
+                revisadas += ecuaciones.count
+            }
         }
-        XCTAssertGreaterThan(revisadas, 100)
+        XCTAssertGreaterThan(revisadas, 30)
     }
 
     // MARK: Libro

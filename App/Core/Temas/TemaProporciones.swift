@@ -30,6 +30,7 @@ struct TemaProporciones: Tema {
 
     let clases: [Leccion] = [Leccion.crecenJuntas, Leccion.multiplicarODividir, Leccion.elValorDeUno, Leccion.deCadaCien, Leccion.cincoYQuince,
                              Leccion.tresNombres, Leccion.quePorcentaje, Leccion.losDescuentos, Leccion.losAumentos]
+    var paginas: [Pagina] { Self.cuaderno }
     let crecimientos = [8: [0, 2, 3, 7]]
     let misionesDeCadaClase: [Set<Int>] = []
     let claseDeCadaRepaso: [Int] = []

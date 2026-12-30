@@ -22,6 +22,7 @@ struct TemaAngulos: Tema {
     let clases: [Leccion] = [Leccion.queEsUnAngulo, Leccion.cuantosGrados, Leccion.elTransportador, Leccion.puntosYNombres,
                              Leccion.losQueSeCompletan, Leccion.rectasQueSeCruzan, Leccion.elCompas, Leccion.laMitadJusta, Leccion.partirUnAngulo,
                              Leccion.copiarUnAngulo, Leccion.elCaminoMasCorto, Leccion.rectasQueNoSeTocan]
+    var paginas: [Pagina] { Self.cuaderno }
     let misionesDeCadaClase: [Set<Int>] = []
     let claseDeCadaRepaso: [Int] = []
 }

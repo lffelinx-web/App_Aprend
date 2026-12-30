@@ -34,6 +34,7 @@ struct TemaGraficas: Tema {
 
     let clases: [Leccion] = [Leccion.dondeEsta, Leccion.elMapaCompleto, Leccion.deLaTablaALaRecta, Leccion.dosLetras, Leccion.leerUnaGrafica,
                              Leccion.queTanRapidoSube, Leccion.dondeEmpieza, Leccion.esProporcionalONo, Leccion.rectasQueBajan]
+    var paginas: [Pagina] { Self.cuaderno }
     let crecimientos = [9: [0, 2, 5, 6]]
     let misionesDeCadaClase: [Set<Int>] = []
     let claseDeCadaRepaso: [Int] = []

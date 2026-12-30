@@ -32,6 +32,7 @@ struct TemaEcuaciones: Tema {
 
     let clases: [Leccion] = [Leccion.laBalanza, Leccion.masDeUnaCaja, Leccion.deRegreso, Leccion.deshacerUnaDivision, Leccion.dosPasosConResta,
                              Leccion.cajasEnLosDosLados, Leccion.historiasConEquis, Leccion.respuestasInesperadas]
+    var paginas: [Pagina] { Self.cuaderno }
     let crecimientos = [7: [0, 1, 2, 5]]
     let misionesDeCadaClase: [Set<Int>] = []
     let claseDeCadaRepaso: [Int] = []
