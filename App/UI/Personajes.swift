@@ -94,7 +94,7 @@ struct GisView: View {
         boca(l)
     }
 
-    /// En su traje de astronauta. La cara llena la burbuja y las branquias quedan dentro.
+    /// En su traje de astronauta. La cabeza se une al traje por el cuello y el paliacate: sin ellos parece que flota.
     private func conTraje(_ l: Lienzo, _ t: Double) {
         typealias G = GisView
         let blanco = Color(hex: 0xF6F9FF), gris = Color(hex: 0xC6D4EE), aro = Color(hex: 0x9DB2D8), guante = Color(hex: 0x7646B4)
@@ -109,25 +109,28 @@ struct GisView: View {
             b.elipse(-64, -8, 14, 14, guante)
             b.linea("M-74-16L-80-23M-65-20L-66-30M-55-17L-50-26", guante, 10, redonda: true)
         }
-        l.linea("M158 176Q182 184 180 208", gris, 27, redonda: true)
-        l.elipse(179, 218, 14, 14, guante)
         l.forma("M78 160Q62 216 78 238Q88 250 120 250Q152 250 162 238Q178 216 162 160z", blanco)
-        l.forma("M162 160Q178 216 162 238Q152 250 128 250Q150 232 146 160z", gris)
-        l.rect(96, 196, 48, 30, .white, radio: 10)
-        l.marco(96, 196, 48, 30, gris, 4, radio: 10)
-        l.elipse(110, 211, 6, 6, .amarillo)
-        l.linea("M123 206h10M123 216h10", G.violeta, 5, redonda: true)
+        l.forma("M163 160Q179.5 216 163 239Q152 251 127 250.5Q150 232 146 160z", gris)
+        l.linea("M164 182Q184 192 178 212", Color(hex: 0xAFC1E3), 26, redonda: true)
+        l.elipse(175, 221, 15, 15, guante)
+        l.rect(88, 196, 48, 30, .white, radio: 10)
+        l.marco(88, 196, 48, 30, gris, 4, radio: 10)
+        l.elipse(102, 211, 6, 6, .amarillo)
+        l.linea("M115 206h10M115 216h10", G.violeta, 5, redonda: true)
 
         let vidrio = Path(ellipseIn: CGRect(x: 0, y: -12, width: 240, height: 184))
-        l.elipse(120, 163, 58, 17, aro)
+        l.elipse(120, 165, 64, 18, aro)
         l.gc.fill(vidrio, with: .color(Color(hex: 0x33609F).opacity(0.8)))
-        l.en(12, 19.7 + sin(t * 2) * 1.2, escala: 0.9) {
+        l.forma("M64 116Q76 146 64 170H176Q164 146 176 116z", G.sombra)
+        l.forma("M66 140Q120 168 174 140Q178 152 176 166Q120 190 64 166Q62 152 66 140z", .amarillo)
+        for (x, y) in [(76.0, 153.0), (97, 160), (120, 162), (143, 160), (164, 153)] { l.elipse(x, y, 2.6, 2.6, .white) }
+        l.en(12, 20.7 + sin(t * 2) * 1.2, escala: 0.9) {
             branquias($0, [(188, 58, -38), (196, 84, -6), (188, 108, 14)], escala: 0.8)
             cabeza($0, t)
         }
         l.gc.stroke(vidrio, with: .color(Color(hex: 0xE6F0FF)), lineWidth: 6)
-        l.linea("M66 159Q120 178 174 159", blanco, 15, redonda: true)
-        l.linea("M74 160Q120 175 166 160", .amarillo, 4.5, redonda: true)
+        l.linea("M54 168Q120 196 186 168", aro, 15, redonda: true)
+        l.linea("M54 163Q120 191 186 163", blanco, 14, redonda: true)
         l.linea("M34 36Q52 12 84 3", .white, 9, redonda: true)
     }
 
