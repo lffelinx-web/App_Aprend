@@ -64,6 +64,7 @@ final class CuadernoTests: XCTestCase {
 
     /// Resuelve de izquierda a derecha, con × y ÷ primero. Dos números juntos son un mixto: «2 1/3».
     private func valor(_ lado: String) -> Double? {
+        if lado.contains("(") { return Double(Expresion(lado.trimmingCharacters(in: .whitespaces)).valor) }
         var suma = 0.0, producto: Double?, signo = "+", previoEsNumero = false
         for t in lado.split(separator: " ").map(String.init) {
             if "+−×÷".contains(t), t.count == 1 {
@@ -87,6 +88,7 @@ final class CuadernoTests: XCTestCase {
     func testLasCuentasEstanBien() {
         XCTAssertEqual(valor("2 × 3 + 1"), 7)
         XCTAssertEqual(valor("7 − 6"), 1)
+        XCTAssertEqual(valor("3 × (2 + 4)"), 18)
         XCTAssertEqual(valor("2 1/3")!, 7.0 / 3, accuracy: 1e-9)
         var revisadas = 0
         for p in Temario.construidos.flatMap(\.paginas) {
@@ -103,7 +105,7 @@ final class CuadernoTests: XCTestCase {
                 }
             }
         }
-        XCTAssertGreaterThan(revisadas, 50)
+        XCTAssertGreaterThan(revisadas, 100)
     }
 
     // MARK: Libro
