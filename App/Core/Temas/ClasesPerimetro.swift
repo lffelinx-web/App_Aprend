@@ -187,7 +187,7 @@ extension Leccion {
             trazos: [.rueda(Lugar(76, 69), 52, .rosa, grosor: 6), .seg(Lugar(24, 69), Lugar(128, 69), .amarillo, grosor: 6), .texto("10", 76, 58, 26, .amarillo), .texto("π × diámetro", 236, 44, 28, .amarillo), .texto("3.14 × 10", 236, 82, 27), .texto("= 31.4", 236, 120, 30, .rosa)],
             descripcion: "Un círculo con diámetro de 10. Su orilla mide pi por diámetro: 31.4.",
             ideas: [.init(titulo: "Orilla = π × diámetro.", detalle: "También: 2 × π × radio"), .init(titulo: "Diámetro = orilla ÷ π.", detalle: "94.2 ÷ 3.14 = 30")],
-            errorComun: "Multiplicar π por el radio y olvidar el 2."),
+            errorComun: "Multiplicar π por el radio y olvidar el\u{A0}2."),
         sigue: "Sigue: ya sabes rodear. Ahora toca cubrir.")
 
     // MARK: Dibujos

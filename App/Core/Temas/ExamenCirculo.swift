@@ -65,7 +65,9 @@ extension TemaCirculo {
     }
 
     private static func romboide() -> Planteo {
-        let h = Int.random(in: 4...8), b = Int.random(in: 6...12), lado = h + Int.random(in: 1...3)
+        let h = Int.random(in: 4...8), lado = h + Int.random(in: 1...3)
+        // Si la base midiera lo mismo que el lado inclinado, confundirlos daría el resultado correcto.
+        let b = (6...12).filter { $0 != lado }.randomElement()!
         return .escribe("romboide", "Un romboide tiene base de \(b) cm, altura de \(h) cm y lado inclinado de \(lado) cm.", "¿Cuál es su área?", Cuenta("Mide", b * h, " cm²"),
                         porque: "Con un corte se vuelve rectángulo: base × altura, \(b) × \(h) = \(b * h). El lado inclinado no se usa.", clase: 7).con(.corte)
     }

@@ -57,12 +57,12 @@ extension TemaCirculo {
             .init("…y repítelo dos veces.", "2 × 7 = 14"),
         ]),
         porque: "El perímetro es toda la orilla. Si todos los lados miden igual, sumar muchas veces lo mismo es multiplicar: 6 lados de 4 son 6 × 4 = 24.",
-        otro: .init(titulo: "Una L a la que le faltan dos medidas", pasos: [
-            .init("De ancho hay 8 abajo y 3 arriba. Resta.", "8 − 3 = 5"),
-            .init("De alto hay 6 de un lado y 2 del otro. Resta.", "6 − 2 = 4"),
-            .init("Suma los seis lados. Primero tres…", "8 + 2 + 5 = 15"),
+        otro: .init(titulo: "Una L sin dos de sus medidas", pasos: [
+            .init("Abajo mide 8 y arriba 3. Resta.", "8 − 3 = 5"),
+            .init("Un lado mide 6 y el otro 2. Resta.", "6 − 2 = 4"),
+            .init("Suma los seis. Primero tres…", "8 + 2 + 5 = 15"),
             .init("…y luego los otros.", "15 + 4 + 3 + 6 = 28"),
-            .init("El rectángulo completo también mide 28: solo doblaste el listón.", "8 + 6 + 8 + 6 = 28"),
+            .init("El rectángulo completo mide igual.", "8 + 6 + 8 + 6 = 28"),
         ]),
         palabras: ["perímetro", "regular", "orilla"], tambien: ["contorno", "cerca", "marco", "sumar lados", "rodear"])
 
@@ -116,7 +116,7 @@ extension TemaCirculo {
 
     private static let romboide = Pagina(
         clase: "Corta y mueve",
-        ejemplo: .init(titulo: "Un romboide de base 6 y altura 4", pasos: [
+        ejemplo: .init(titulo: "Romboide: base 6 y altura 4", pasos: [
             .init("Corta derechito el triángulo de una orilla."),
             .init("Muévelo al otro lado: queda un rectángulo."),
             .init("Tiene la misma base y la misma altura.", "6 × 4 = 24"),
@@ -131,13 +131,13 @@ extension TemaCirculo {
 
     private static let triangulo = Pagina(
         clase: "La mitad de un romboide",
-        ejemplo: .init(titulo: "Un triángulo de base 6 y altura 4", pasos: [
+        ejemplo: .init(titulo: "Triángulo: base 6 y altura 4", pasos: [
             .init("Con otro igual, de cabeza, haces un romboide."),
             .init("El romboide cubre base por altura.", "6 × 4 = 24"),
             .init("Tu triángulo es la mitad.", "24 ÷ 2 = 12"),
         ]),
         porque: "Se divide entre 2 porque dos triángulos iguales siempre hacen un romboide. Así no tienes que memorizar la fórmula: la puedes dibujar.",
-        otro: .init(titulo: "Un triángulo rectángulo de 3, 4 y 5", pasos: [
+        otro: .init(titulo: "Triángulo rectángulo: 3, 4 y 5", pasos: [
             .init("Busca los dos lados que hacen la esquina de 90°.", "4 y 3"),
             .init("Uno es la base y el otro, la altura.", "4 × 3 = 12"),
             .init("Saca la mitad. El 5 no se usa.", "12 ÷ 2 = 6"),
@@ -161,7 +161,7 @@ extension TemaCirculo {
 
     private static let rombo = Pagina(
         clase: "El rombo y sus diagonales",
-        ejemplo: .init(titulo: "Un rombo con diagonales de 8 y 6", pasos: [
+        ejemplo: .init(titulo: "Rombo: diagonales de 8 y 6", pasos: [
             .init("Enciérralo en un rectángulo de 8 por 6.", "8 × 6 = 48"),
             .init("El rombo ocupa la mitad.", "48 ÷ 2 = 24"),
             .init("Diagonal por diagonal, entre 2.", "8 × 6 ÷ 2 = 24"),
@@ -184,10 +184,10 @@ extension TemaCirculo {
             .init("Súmalas.", "16 + 12 = 28"),
         ]),
         porque: "Cualquier figura de lados rectos se puede partir en rectángulos y triángulos. No importa por dónde la cortes: los pedazos siempre suman lo mismo.",
-        otro: .init(titulo: "Un hexágono de lado 4 y apotema 3.5", pasos: [
-            .init("El apotema va del centro a la mitad de un lado.", "3.5"),
-            .init("Un triángulo de los 6.", "4 × 3.5 ÷ 2 = 7"),
-            .init("Los seis.", "6 × 7 = 42"),
+        otro: .init(titulo: "Hexágono: lado 4, apotema 3.5", pasos: [
+            .init("Apotema: del centro a medio lado.", "3.5"),
+            .init("Uno de sus 6 triángulos.", "4 × 3.5 ÷ 2 = 7"),
+            .init("Los seis juntos.", "6 × 7 = 42"),
             .init("De un jalón: perímetro por apotema, entre 2.", "24 × 3.5 ÷ 2 = 42"),
         ]),
         palabras: ["apotema", "regular", "perímetro", "rectángulos"], tambien: ["polígonos", "hexágono", "pentágono", "figuras compuestas", "irregular"])
@@ -217,11 +217,11 @@ extension TemaCirculo {
             .init("Son 60 metros.", "60 m"),
         ]),
         porque: "Rodear usa una medida y sale en metros. Cubrir multiplica dos medidas y sale en metros cuadrados. El π no cuenta: es un número, no una medida.",
-        otro: .init(titulo: "Un jardín de 10 m × 10 m con alberca", pasos: [
-            .init("Todo el jardín.", "10 × 10 = 100"),
+        otro: .init(titulo: "Un jardín con alberca redonda", pasos: [
+            .init("Todo el jardín, de 10 m por 10 m.", "10 × 10 = 100"),
             .init("La alberca tiene radio de 5. Radio por radio.", "5 × 5 = 25"),
             .init("Por π.", "3.14 × 25 = 78.5"),
-            .init("El pasto es todo menos la alberca.", "100 − 78.5 = 21.5"),
+            .init("El pasto: todo menos la alberca.", "100 − 78.5 = 21.5"),
         ]),
         palabras: ["rodeo", "cubro", "metros", "metros cuadrados"], tambien: ["perímetro o área", "cuál uso", "decidir", "problemas"])
 }

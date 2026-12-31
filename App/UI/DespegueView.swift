@@ -159,7 +159,7 @@ struct DespegueView: View {
         if !p.situacion.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
                 Escrito(texto: p.situacion, tam: 21, letra: .titulo(21))
-                Text(partida.instruccion).foregroundStyle(Color.rosa).accessibilityAddTraits(.isHeader)
+                Text(partida.instruccion.pegado).foregroundStyle(Color.rosa).accessibilityLabel(partida.instruccion).accessibilityAddTraits(.isHeader)
             }
             .font(.titulo(21))
             .fixedSize(horizontal: false, vertical: true)

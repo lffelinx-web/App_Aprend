@@ -8,7 +8,7 @@ final class ClasesTests: PruebaDePantalla {
                                   "Revísalo", "Se mide", "Se puede, pero…", "Vamos a probar", "¡Bien visto!", "¡Buen ojo!", "¡Sí se puede!", "¡Qué buena!"]
 
     private func recorrer(_ tema: String, _ clases: ClosedRange<Int>, desde numero: Int) {
-        for clase in clases {
+        for clase in clases where Self.pedida(tema, clase) {
             abrir("-signos-aprobado", "-ir", tema, "\(clase)")
             tocar("Empezar la clase")
             var paso = 1
@@ -36,6 +36,13 @@ final class ClasesTests: PruebaDePantalla {
             aparece("Tu apunte de hoy")
             captura("\(numero + clase)-\(tema)-\(clase + 1)-z-apunte")
         }
+    }
+
+    /// `plan.py` manda solo las clases que cambiaron: «algebra:0,3;signos:2». Un tema que no viene se recorre completo.
+    private static func pedida(_ tema: String, _ clase: Int) -> Bool {
+        let temas = (ProcessInfo.processInfo.environment["CLASES"] ?? "").split(separator: ";").map { $0.split(separator: ":") }
+        guard let suyas = temas.first(where: { $0.first.map(String.init) == tema }), suyas.count == 2 else { return true }
+        return suyas[1].split(separator: ",").contains { Int($0) == clase }
     }
 
     func testClasesDeSignos() { recorrer("signos", 1...9, desde: 30) }

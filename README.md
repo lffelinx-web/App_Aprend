@@ -45,7 +45,7 @@ Para agregar un tema: escribir su archivo y sus clases en `App/Core/Temas` sigui
 
 ## Compilación
 
-El proyecto se genera con XcodeGen y se compila en GitHub Actions sobre macOS, sin necesidad de una Mac propia. Cada subida corre las pruebas y deja un IPA sin firmar. Las ramas de trabajo recorren además, en pantalla, las clases de los temas que cambiaron; si cambia una pieza que usan todas, como el pizarrón, se recorren todas (lo decide `.github/plan.py`). Un cambio pasa a `main` cuando su rama ya terminó bien. Para pedir la vuelta completa: *Actions › Compilar Axonauta › Run workflow*. Las pantallas de la última versión se ven en la [rama `capturas`](../../tree/capturas).
+El proyecto se genera con XcodeGen y se compila en GitHub Actions sobre macOS, sin necesidad de una Mac propia. Cada subida corre las pruebas y deja un IPA sin firmar. Las ramas de trabajo recorren además, en pantalla, las clases y los exámenes que cambiaron desde la última vuelta completa; si cambia una pieza que usan todas, como el pizarrón, se recorren todas (lo decide `.github/plan.py`). Un cambio pasa a `main` cuando su rama ya terminó bien: si es exactamente la misma app, ahí solo se firma y se envía a TestFlight. Para pedir la vuelta completa: *Actions › Compilar Axonauta › Run workflow*. Las pantallas de la última versión se ven en la [rama `capturas`](../../tree/capturas).
 
 El proyecto, el identificador y el repositorio conservan el nombre interno `Aprend`. En una Mac: `brew install xcodegen && xcodegen generate && open Aprend.xcodeproj`. El núcleo también se prueba sin Xcode con `swift test`.
 
