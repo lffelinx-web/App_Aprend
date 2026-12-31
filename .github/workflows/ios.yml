@@ -84,7 +84,16 @@ jobs:
             PRUEBAS=()
             for prueba in ${{ matrix.pruebas }}; do PRUEBAS+=("-only-testing:AprendUITests/ClasesTests/$prueba"); done
           fi
-          xcodebuild -project Aprend.xcodeproj -scheme Aprend -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath build-tests -resultBundlePath TestResults.xcresult CODE_SIGN_IDENTITY=- "${PRUEBAS[@]}" test
+          correr() { xcodebuild -project Aprend.xcodeproj -scheme Aprend -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath build-tests -resultBundlePath TestResults.xcresult CODE_SIGN_IDENTITY=- "${PRUEBAS[@]}" test 2>&1 | tee pruebas.log; }
+          # A veces el simulador arranca a medias y no llega a probar nada: solo en ese caso se intenta otra vez.
+          if ! correr; then
+            grep -q 'failed to initialize for UI testing' pruebas.log || exit 1
+            echo "::notice::El simulador no terminó de arrancar; se intenta otra vez."
+            rm -rf TestResults.xcresult
+            xcrun simctl shutdown "$DEVICE" || true
+            xcrun simctl bootstatus "$DEVICE" -b
+            correr
+          fi
       # Al publicar no hace falta esta copia: fastlane compila la firmada, y hacerlo dos veces tarda de más.
       - name: Compilar IPA sin firmar
         if: matrix.parte == 'recorrido' && github.ref != 'refs/heads/main'
