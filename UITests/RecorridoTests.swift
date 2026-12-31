@@ -389,19 +389,19 @@ final class RecorridoTests: PruebaDePantalla {
 
     /// El examen de los demás temas, de principio a fin.
     func testExamenDeCadaTema() {
-        for (n, tema) in ["fracciones", "jerarquia", "sucesiones", "algebra", "ecuaciones", "proporciones", "graficas", "angulos", "triangulos"].enumerated() {
+        for (n, tema) in ["fracciones", "jerarquia", "sucesiones", "algebra", "ecuaciones", "proporciones", "graficas", "angulos", "triangulos", "circulo"].enumerated() {
             abrir("-examen", tema)
             tocar("Empezar")
             for i in 1...10 {
                 pregunta(i)
-                captura("6\(n)-examen-\(tema)-\(i < 10 ? "0" : "")\(i)")
+                captura("\(60 + n)-examen-\(tema)-\(i < 10 ? "0" : "")\(i)")
                 acertar()
                 aparece("¡Luz encendida!")
-                captura("6\(n)-examen-\(tema)-\(i < 10 ? "0" : "")\(i)-luz")
+                captura("\(60 + n)-examen-\(tema)-\(i < 10 ? "0" : "")\(i)-luz")
                 tocar(i < 10 ? "Siguiente pregunta" : "¡Despegar!")
             }
             aparece("10 de 10 a la primera")
-            captura("6\(n)-examen-\(tema)-final")
+            captura("\(60 + n)-examen-\(tema)-final")
         }
     }
 

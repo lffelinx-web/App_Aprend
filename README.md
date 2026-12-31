@@ -26,7 +26,8 @@ Está hecha en SwiftUI, sin dependencias externas. Funciona sin conexión, no pi
 | 1.º · 8. Gráficas y rectas | Una cubeta que se llena y dibuja su recta | Listo |
 | 1.º · 9. Ángulos y trazos | Un acordeón que se abre, y una hoja para trazar con compás y regla | Listo |
 | 1.º · 10. Triángulos y cuadriláteros | Palitos unidos por las puntas, y la hoja para trazar | Listo |
-| Los otros 27 | | En preparación |
+| 1.º · 11. Círculo, perímetro y área | Un patio con losetas y listón, y una rueda que se jala | Listo |
+| Los otros 25 | | En preparación |
 
 ## Estructura
 
