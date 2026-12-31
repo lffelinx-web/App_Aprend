@@ -27,9 +27,9 @@ struct TemaSucesiones: Tema {
         return "\(v[.juntas] == 1 ? "\(n) × \(porMesa + 2)" : "\(n) × \(porMesa) + 2") = \(oculto ? "?" : num(Self.sillas(v)))"
     }
 
-    let clases: [Leccion] = [Leccion.deCuantoEnCuanto, Leccion.laTabla, Leccion.delMasAlPor, Leccion.laRegla, Leccion.conPalitos, Leccion.reglasQueRestan, Leccion.listasQueBajan, Leccion.laReglaConN, Leccion.estaEnLaLista]
+    let clases: [Leccion] = [Leccion.deCuantoEnCuanto, Leccion.laTabla, Leccion.delMasAlPor, Leccion.elLugarCero, Leccion.laRegla, Leccion.conPalitos, Leccion.reglasQueRestan, Leccion.listasQueBajan, Leccion.laReglaConN, Leccion.estaEnLaLista]
     var paginas: [Pagina] { Self.cuaderno }
-    let crecimientos = [5: [0, 1, 3, 7]]
+    let crecimientos = [5: [0, 1, 3, 7], 12: [0, 1, 2, 4, 5, 6, 7, 8, 9]]
     let misionesDeCadaClase: [Set<Int>] = []
     let claseDeCadaRepaso: [Int] = []
 }

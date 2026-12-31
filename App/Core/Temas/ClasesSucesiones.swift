@@ -95,7 +95,7 @@ extension Leccion {
             ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Se puede, pero son ~20 lugares~. Es fácil equivocarse.", [.texto("+2 +2 +2 +2 +2", 171, 110, 38, .rosa), .texto("+2 +2 +2 +2 …", 171, 170, 38, .rosa, en: 0.6)], ve: "+ 2 muchas veces."),
-                Frase("Hay un atajo con *×*. Lo aprendes en las próximas 2 clases.", [.texto("20 mesas", 112, 290, 46), .texto("×", 262, 306, 100, .amarillo, en: 0.3), .texto("próximamente", 171, 376, 38, .amarillo, en: 0.6)].fijos, ve: "20 mesas y un signo de multiplicar. Próximamente."),
+                Frase("Hay un atajo con *×*. Lo aprendes en las próximas 3 clases.", [.texto("20 mesas", 112, 290, 46), .texto("×", 262, 306, 100, .amarillo, en: 0.3), .texto("próximamente", 171, 376, 38, .amarillo, en: 0.6)].fijos, ve: "20 mesas y un signo de multiplicar. Próximamente."),
             ]),
             Paso(frases: [
                 Frase("Hoy practica con *listas cortas*: ahí sumar sale rápido.", juntar(
@@ -126,72 +126,6 @@ extension Leccion {
             ideas: [.init(titulo: "El lugar dice la posición.", detalle: "Lugar 3: el tercero de la lista"), .init(titulo: "El número es lo que hay ahí.", detalle: "En el lugar 3 está el 8")],
             errorComun: "Confundir el lugar con el número que está ahí."),
         sigue: "Sigue: un atajo para no sumar tanto.")
-
-    static let laRegla = Leccion(
-        titulo: "Encuentra la regla",
-        saludo: "¿Te acuerdas de las 20 mesas de Estela? ¡Hoy sale!",
-        promesa: "Vas a encontrar la regla de una lista con dos preguntas.",
-        idea: "El extra es lo que iría antes del primero.",
-        pasos: [
-            Paso(frases: [
-                Frase("Cada mesa pone *2 sillas*, y hay ~2 en las puntas~.", Trazo.mesas(3, x: 102, y: 60, lado: 46, puntas: .rosa).fijos, ve: "Tres mesas juntas: una silla arriba y otra abajo de cada una, y una en cada punta."),
-                Frase("Con 20 mesas son *20 por 2*, ~más 2~. ¡42 sillas!", [.texto("20 × 2", 118, 240, 62, .amarillo), .texto("+ 2", 262, 240, 62, .rosa, en: 0.5), .texto("= 42", 171, 340, 80, en: 1)], ve: "20 × 2 + 2 = 42."),
-            ]),
-            Paso(frases: [
-                Frase("Esa es la regla *de esta lista*. Otra lista tiene otra.", [.texto("4  6  8  10", 171, 140, 56), .texto("lugar × 2 + 2", 171, 270, 54, .amarillo, en: 0.6)], ve: "4, 6, 8 y 10. Lugar × 2 + 2."),
-            ]),
-            Paso(frases: [
-                Frase("Primera pregunta: ¿de cuánto en cuánto va? *De 4 en 4*.", juntar(
-                    lugares([1, 2, 3, 4], x: 70), numeros([5, 9, 13, 17], x: 70),
-                    (0..<3).flatMap { i -> [Trazo] in
-                        let x = 74 + Double(i) * 72
-                        return [.linea("M\(x) 184Q\(x + 32) 218 \(x + 64) 184", .amarillo, en: 0.9 + Double(i) * 0.3, dura: 0.3), .texto("+ 4", x + 32, 240, 30, .amarillo, en: 1.1 + Double(i) * 0.3)]
-                    }).fijos, ve: "En los lugares 1, 2, 3 y 4 están 5, 9, 13 y 17. Aumenta de 4 en 4."),
-                Frase("Entonces la regla empieza con *lugar por 4*.", [.texto("lugar × 4", 171, 340, 70, .amarillo)], ve: "Lugar × 4."),
-            ]),
-            Paso(frases: [
-                Frase("Segunda: ¿qué iría ~antes del 5~? 5 menos 4: un 1.", juntar(
-                    lugares([1, 2, 3], x: 130), numeros([5, 9, 13], x: 130),
-                    [.linea("M124 186Q90 222 58 190M58 190l2 18M58 190l18 3", .rosa, en: 0.9), .texto("- 4", 92, 240, 30, .rosa, en: 1.2), .texto("0", 52, 100, 30, .rosa, en: 1.4), .texto("1", 52, 160, 56, .rosa, en: 1.6)]).fijos, ve: "Una flecha va del 5 hacia atrás: menos 4. En el lugar 0 iría un 1."),
-                Frase("Ese ~1~ es lo que se suma.", [.texto("lugar × 4", 136, 340, 58, .amarillo), .texto("+ 1", 288, 340, 58, .rosa, en: 0.4)], ve: "Lugar × 4 + 1."),
-            ]),
-            Paso(frases: [
-                Frase("¿Por qué sirve? En el lugar 0, *el × da cero*…", [Trazo.texto("0 × 4 + 1", 171, 130, 64).comoFijo, .subraya(50, 170, y: 150, en: 0.6), .texto("0", 110, 226, 64, .amarillo, en: 1)], ve: "En 0 × 4 + 1, la parte 0 × 4 está subrayada. Abajo dice 0."),
-                Frase("…así que ahí ~solo queda el extra~.", [.texto("+ 1", 236, 226, 64, .rosa), .texto("= 1", 171, 340, 84, .rosa, en: 0.6)], ve: "0 + 1 = 1."),
-            ]),
-            Paso(frases: [
-                Frase("¿Cuál es la regla de *8, 11, 14, 17*? Tócala.", juntar(
-                    [.texto("8  11  14  17", 171, 78, 52, .amarillo)],
-                    zip(["× 3 + 2", "× 3 + 5", "× 8 + 3"], 0...).map { .texto($0, 130, 180 + Double($1) * 84, 46, en: 0.5 + Double($1) * 0.2) }), ve: "8, 11, 14 y 17. Abajo, tres reglas: × 3 + 2, × 3 + 5 y × 8 + 3."),
-            ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(280, 164), (280, 248), (280, 332)], correcto: 1, marca: "sí",
-                              bien: "¡Eso! Va de 3 en 3, y antes del 8 iría un 5.", casi: "Casi. ¿De cuánto en cuánto va? ¿Y qué iría antes del 8?")),
-            Paso(voz: .estela, frases: [
-                Frase("Con las mesas sumamos 2. ¿Entonces siempre se suma 2?", [.texto("+ 2", 171, 180, 96, .rosa), .texto("¿siempre?", 171, 290, 60, en: 0.6)], ve: "+ 2. ¿Siempre?"),
-            ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
-            Paso(frases: [
-                Frase("No: *lo que multiplica* y ~lo que se suma~ cambian.", juntar(regla("4, 6, 8", "× 2", "+ 2", y: 80, en: 0), regla("5, 9, 13", "× 4", "+ 1", y: 150, en: 0.7), regla("8, 11, 14", "× 3", "+ 5", y: 220, en: 1.4)), ve: "Tres listas con su regla. 4, 6, 8: × 2 + 2. 5, 9, 13: × 4 + 1. 8, 11, 14: × 3 + 5."),
-                Frase("Compruébala: en 5, 9, 13, *el lugar 3* debe dar 13.", [.texto("3 × 4 + 1 = 13", 171, 340, 54, .amarillo)], ve: "3 × 4 + 1 = 13."),
-            ], boton: "¡A practicar!"),
-        ],
-        ejercicios: [
-            Ejercicio(instruccion: "Arma la regla de 7, 10, 13, 16", tipo: .regla(Regla(por: 3, mas: 4)),
-                      guia: "¿De cuánto en cuánto va? ¿Qué iría antes del 7?", casi: "Casi. Compara tu lista con la que buscas.", bien: "Va de 3 en 3, y antes del 7 iría un 4."),
-            Ejercicio(instruccion: "Las dos preguntas de 6, 11, 16, 21", tipo: .escribir([Cuenta("Cada vez aumenta:", 5), Cuenta("Antes del 6 iría:", 1), Cuenta("Lugar 10:", 51)]),
-                      guia: "Con las dos primeras armas la regla.", casi: "Casi. Resta dos números seguidos: 11 menos 6.", bien: "Lugar × 5 + 1. En el lugar 10 hay 51."),
-            Ejercicio(instruccion: "Arma la regla de 9, 11, 13, 15", tipo: .regla(Regla(por: 2, mas: 7)),
-                      guia: "Haz las dos preguntas.", casi: "Casi. Antes del 9 iría 9 menos lo que aumenta.", bien: "Va de 2 en 2, y antes del 9 iría un 7."),
-            Ejercicio(instruccion: "¿Cuál es la regla de 5, 10, 15, 20?", tipo: .elegir(["Lugar × 5 + 2", "Lugar × 5 + 5", "Lugar × 5"], correcta: 2),
-                      guia: "¿Qué iría antes del 5? 5 menos 5.", casi: "Casi. Prueba tu regla con el lugar 1: debe dar 5.", bien: "Antes del 5 iría un 0: no se suma nada."),
-            Ejercicio(instruccion: "Usa la regla: lugar × 4 + 1", tipo: .escribir([Cuenta("Lugar 10:", 41), Cuenta("Lugar 50:", 201), Cuenta("Lugar 100:", 401)]),
-                      guia: "Primero multiplica por 4 y luego suma 1.", casi: "Casi. Primero el ×, después el +.", bien: "¡Listo! El lugar 100, sin escribir la lista."),
-        ],
-        apunte: Apunte(
-            trazos: [.texto("5, 9, 13, 17", 167, 42, 38), .texto("¿de cuánto en cuánto?", 130, 84, 26, .amarillo), .texto("× 4", 294, 84, 34, .amarillo), .texto("¿qué iría antes?", 130, 124, 26, .rosa), .texto("+ 1", 294, 124, 34, .rosa)],
-            descripcion: "5, 9, 13 y 17. ¿De cuánto en cuánto? × 4. ¿Qué iría antes? + 1.",
-            ideas: [.init(titulo: "1. ¿De cuánto en cuánto va?", detalle: "5, 9, 13 va de 4 en 4: lugar × 4"), .init(titulo: "2. ¿Qué iría antes del primero?", detalle: "5 − 4 = 1: lugar × 4 + 1")],
-            errorComun: "Usar la misma regla en todas las listas."),
-        sigue: "Sigue: sacar la regla de un dibujo.")
 
     static let laReglaConN = Leccion(
         titulo: "Una letra para el lugar",
@@ -236,7 +170,7 @@ extension Leccion {
             Ejercicio(instruccion: "Cuadrados de palitos: 4, 7, 10. ¿Cuál es?", tipo: .elegir(["n × 4", "n + 3", "n × 3 + 1"], correcta: 2),
                       guia: "3 por cuadrado, y el de la orilla.", casi: "Casi. Pruébala con n = 2: debe dar 7.", bien: "Si n = 2: 2 × 3 + 1 = 7."),
             Ejercicio(instruccion: "Escribe lo que falta en la regla", tipo: .escribir([Cuenta("6, 11, 16: n ×", 5, "+ 1"), Cuenta("9, 12, 15: n × 3 +", 6), Cuenta("8, 16, 24: n ×", 8)]),
-                      guia: "Haz las dos preguntas en cada lista.", casi: "Casi. ¿Qué te falta: lo que multiplica o el extra?", bien: "¡Listo! Ya escribes reglas con n."),
+                      guia: "Haz los mismos pasos con cada lista.", casi: "Casi. ¿Qué te falta: lo que multiplica o el extra?", bien: "¡Listo! Ya escribes reglas con n."),
         ],
         apunte: Apunte(
             trazos: [.texto("n × 4 + 1", 167, 48, 42, .amarillo), .texto("n = 7", 70, 112, 32, .rosa), .flecha(116, 102, 146, 102), .texto("7 × 4 + 1 = 29", 240, 112, 28)],
@@ -246,19 +180,6 @@ extension Leccion {
         sigue: "Sigue: usar la regla de regreso.")
 
     // MARK: Dibujos
-
-    private static func lugares(_ n: [Int], x: Double) -> [Trazo] {
-        zip(n, 0...).map { .texto("\($0)", x + Double($1) * 72, 100, 30, .tenue, en: Double($1) * 0.1) }
-    }
-
-    private static func numeros(_ n: [Int], x: Double) -> [Trazo] {
-        zip(n, 0...).map { .texto("\($0)", x + Double($1) * 72, 160, 52, en: 0.2 + Double($1) * 0.15) }
-    }
-
-    /// Una lista con su regla en un renglón.
-    private static func regla(_ lista: String, _ por: String, _ mas: String, y: Double, en inicio: Double) -> [Trazo] {
-        [.texto(lista, 88, y, 36, en: inicio), .flecha(170, y - 11, 196, y - 11, .gis, en: inicio + 0.2), .texto(por, 242, y, 42, .amarillo, en: inicio + 0.4), .texto(mas, 304, y, 42, .rosa, en: inicio + 0.6)]
-    }
 
     private static func fila(_ numeros: [Int], y: Double, _ tinta: Trazo.Tinta, en inicio: Double = 0.2) -> [Trazo] {
         zip(numeros, 0...).map { .texto("\($0)", 130 + Double($1) * 54, y, 42, tinta, en: inicio + Double($1) * 0.2) }

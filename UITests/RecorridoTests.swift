@@ -231,16 +231,22 @@ final class RecorridoTests: PruebaDePantalla {
         aparece("Con 3 mesas caben 8 personas.")
         captura("15-mesas-listo")
 
-        abrir("-practicar", "-ir", "sucesiones", "3")
+        abrir("-practicar", "-ir", "sucesiones", "4")
+        // El primero va paso por paso; el segundo arma la misma regla.
+        for tecla in ["3", "4", "7"] {
+            tocar(tecla)
+            tocar("Comprobar")
+        }
+        tocar("Seguir")
         tocar("Subir lo que multiplica")
         captura("16-regla-casi")
         tocar("Subir lo que multiplica")
         tocar("Subir lo que se suma", veces: 4)
         tocar("Comprobar")
-        aparece("Va de 3 en 3, y antes del 7 iría un 4.")
+        aparece("Va de 3 en 3, y en el lugar 0 iría un 4.")
 
         // Una regla que resta: el extra baja del cero.
-        abrir("-practicar", "-ir", "sucesiones", "5")
+        abrir("-practicar", "-ir", "sucesiones", "6")
         for teclas in [["Signo menos", "1"], ["Signo menos", "3"], ["0"]] {
             teclas.forEach { tocar($0) }
             tocar("Comprobar")
@@ -402,7 +408,7 @@ final class RecorridoTests: PruebaDePantalla {
     /// Inicio, Materias y el camino de quien ya lleva tres temas dominados.
     func testInicioYSecciones() {
         abrir("-avanzado")
-        aparece("3 de 12 temas dominados · 43 clases")
+        aparece("3 de 12 temas dominados · 44 clases")
         captura("02-inicio-avanzado")
 
         app.tabBars.buttons["Materias"].tap()

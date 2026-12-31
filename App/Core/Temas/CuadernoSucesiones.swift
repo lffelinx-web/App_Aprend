@@ -1,6 +1,6 @@
 /// El capítulo de Sucesiones en el cuaderno. Dice lo mismo que las clases, con los mismos ejemplos.
 extension TemaSucesiones {
-    static let cuaderno: [Pagina] = [deCuanto, tabla, delMas, regla, figura, restan, bajan, letra, esta]
+    static let cuaderno: [Pagina] = [deCuanto, tabla, delMas, cero, regla, figura, restan, bajan, letra, esta]
 
     private static let deCuanto = Pagina(
         clase: "¿De cuánto en cuánto?",
@@ -50,19 +50,35 @@ extension TemaSucesiones {
         ]),
         palabras: ["regla", "extra"], tambien: ["patrón", "multiplicar", "secuencia", "regla general"])
 
+    private static let cero = Pagina(
+        clase: "El truco del lugar 0",
+        ejemplo: .init(titulo: "¿Cuál es el extra de 5, 8, 11?", pasos: [
+            .init("Mira cuánto aumenta de un número al que sigue.", "8 − 5 = 3"),
+            .init("Da un paso atrás: quítale eso al primero.", "5 − 3 = 2"),
+            .init("Lo que queda iría en el lugar 0. Ese es el extra.", "extra: 2"),
+        ]),
+        porque: "En el lugar 0 multiplicas por cero, y eso da cero. Lo único que queda es el extra. El lugar 0 no está en la lista: solo lo imaginas para hallarlo.",
+        otro: .init(titulo: "¿Y el de 4, 8, 12?", pasos: [
+            .init("Aumenta de 4 en 4.", "8 − 4 = 4"),
+            .init("Un paso atrás desde el primero.", "4 − 4 = 0"),
+            .init("El extra es 0: esa lista es puro ×.", "lugar × 4"),
+        ]),
+        palabras: ["extra", "lugar 0"], tambien: ["término independiente", "antes del primero", "secuencia", "restar"])
+
     private static let regla = Pagina(
         clase: "Encuentra la regla",
-        ejemplo: .init(titulo: "La regla de 5, 9, 13, 17", pasos: [
-            .init("Uno: ¿de cuánto en cuánto va? De 4 en 4.", "lugar × 4"),
-            .init("Dos: ¿qué iría antes del primero? Quítale 4 al 5.", "5 − 4 = 1"),
-            .init("Ese 1 es lo que se suma.", "lugar × 4 + 1"),
-            .init("Comprueba con el lugar 3. ¡Sí es 13!", "3 × 4 + 1 = 13"),
+        ejemplo: .init(titulo: "¿Cuántas personas caben con 20 mesas?", pasos: [
+            .init("Paso 1: 4, 6, 8, 10 aumenta de 2 en 2. Eso multiplica.", "lugar × 2"),
+            .init("Paso 2: en el lugar 0 iría un 2. Es el extra y se suma.", "4 − 2 = 2"),
+            .init("Paso 3: junta las dos partes.", "lugar × 2 + 2"),
+            .init("Paso 4: compruébala con el lugar 1.", "1 × 2 + 2 = 4"),
+            .init("Úsala con el 20: primero el × y luego el +.", "20 × 2 + 2 = 42"),
         ]),
-        porque: "Antes del primero está el lugar 0. Ahí la multiplicación da cero, así que solo queda el extra. Por eso ese número es el que se suma.",
-        otro: .init(titulo: "La regla de 8, 11, 14, 17", pasos: [
-            .init("Va de 3 en 3.", "lugar × 3"),
-            .init("Antes del 8 iría un 5.", "8 − 3 = 5"),
-            .init("La regla es lugar × 3 + 5. Compruébala con el lugar 2.", "2 × 3 + 5 = 11"),
+        porque: "Cada mesa pone 2 sillas: por eso multiplicas. Las 2 de las puntas están siempre, con pocas mesas o con muchas: por eso se suman una sola vez.",
+        otro: .init(titulo: "La regla de 8, 11, 14", pasos: [
+            .init("Aumenta de 3 en 3.", "lugar × 3"),
+            .init("En el lugar 0 iría un 5.", "8 − 3 = 5"),
+            .init("La regla es lugar × 3 + 5. Comprueba con el lugar 2.", "2 × 3 + 5 = 11"),
             .init("Ya puedes saltar al lugar 100.", "100 × 3 + 5 = 305"),
         ]),
         palabras: ["regla", "extra"], tambien: ["regla general", "fórmula", "patrón", "término general", "enésimo"])

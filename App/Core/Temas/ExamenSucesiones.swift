@@ -17,7 +17,9 @@ extension TemaSucesiones {
             .init(.usalo, [paginas, butacas, entrenamiento]),
             .init(.ayuda, [porElPrimeroMal, olvidoSumarMal, dioElLugarMal, sumoAlBajarMal]),
             .init(.ayuda, [dobleLugarFalso, noEstaCierto, cualquierLugarCierto, porElPrimeroFalso, primeroDeLaReglaCierto, bajoCeroFalso]),
-        ])
+        ],
+        // El truco del lugar 0 se usa en todas las que piden la regla.
+        sinPregunta: [0, 3])
 
     /// Una lista que sube, con su cuenta para llegar a un lugar lejano.
     private static func lista(por: Int, mas: Int) -> String { (1...4).map { "\(por * $0 + mas)" }.joined(separator: ", ") + "…" }
@@ -28,25 +30,25 @@ extension TemaSucesiones {
     private static func listaQueSube() -> Planteo {
         let k = Int.random(in: 3...8), b = (1...9).filter { $0 != k }.randomElement()!, n = [10, 12, 15, 20].randomElement()!
         return .escribe("sube", lista(por: k, mas: b), "¿Qué número va en el lugar \(n)?", Cuenta("", k * n + b),
-                        porque: "Va de \(k) en \(k), y antes del \(k + b) iría un \(b). En el lugar \(n): \(n) × \(k) + \(b) = \(k * n + b).", clase: 3)
+                        porque: "Va de \(k) en \(k), y antes del \(k + b) iría un \(b). En el lugar \(n): \(n) × \(k) + \(b) = \(k * n + b).", clase: 4)
     }
 
     private static func reglaQueResta() -> Planteo {
         let k = Int.random(in: 4...8), b = Int.random(in: 1...(k - 1)), n = [10, 12, 20].randomElement()!
         return .escribe("resta", lista(por: k, mas: -b), "¿Qué número va en el lugar \(n)?", Cuenta("", k * n - b),
-                        porque: "Va de \(k) en \(k), y antes del \(k - b) iría un −\(b). En el lugar \(n): \(n) × \(k) − \(b) = \(k * n - b).", clase: 5)
+                        porque: "Va de \(k) en \(k), y antes del \(k - b) iría un −\(b). En el lugar \(n): \(n) × \(k) − \(b) = \(k * n - b).", clase: 6)
     }
 
     private static func listaQueBaja() -> Planteo {
         let d = Int.random(in: 3...7), antes = d * 5 + Int.random(in: 1...12)
         return .escribe("baja", (1...4).map { "\(antes - d * $0)" }.joined(separator: ", ") + "…", "¿Qué número va en el lugar 10?", Cuenta("", antes - 10 * d),
-                        porque: "Baja de \(d) en \(d), y antes del \(antes - d) iría un \(antes). En el lugar 10: \(antes) − \(d) × 10 = \(num(antes - 10 * d)).", clase: 6)
+                        porque: "Baja de \(d) en \(d), y antes del \(antes - d) iría un \(antes). En el lugar 10: \(antes) − \(d) × 10 = \(num(antes - 10 * d)).", clase: 7)
     }
 
     private static func reglaConLetra() -> Planteo {
         let k = Int.random(in: 3...9), b = Int.random(in: 1...9), n = Int.random(in: 11...20), resta = Bool.random(), sale = resta ? k * n - b : k * n + b
         return .escribe("letra", "La regla de una lista es \(k)n \(resta ? "−" : "+") \(b).", "¿Qué número va en el lugar \(n)?", Cuenta("", sale),
-                        porque: "La n es el lugar: \(k) × \(n) \(resta ? "−" : "+") \(b) = \(sale).", clase: 7)
+                        porque: "La n es el lugar: \(k) × \(n) \(resta ? "−" : "+") \(b) = \(sale).", clase: 8)
     }
 
     // MARK: Úsalo
@@ -74,7 +76,7 @@ extension TemaSucesiones {
     /// Figuras pegadas que comparten una parte.
     private static func figura(_ tipo: String, _ k: Int, _ situacion: String, _ pregunta: (Int) -> String, _ unidad: String) -> Planteo {
         let n = Int.random(in: 8...20)
-        return .escribe(tipo, de: tipo, situacion, pregunta(n), Cuenta("", k * n + 1, " \(unidad)"), porque: "Cada uno nuevo agrega \(k), y el primero usa uno más: \(n) × \(k) + 1 = \(k * n + 1).", clase: 4)
+        return .escribe(tipo, de: tipo, situacion, pregunta(n), Cuenta("", k * n + 1, " \(unidad)"), porque: "Cada uno nuevo agrega \(k), y el primero usa uno más: \(n) × \(k) + 1 = \(k * n + 1).", clase: 5)
     }
 
     private static func triangulos() -> Planteo { figura("triangulos", 2, "Se arman triángulos pegados en fila. Uno usa 3 palillos, dos usan 5 y tres usan 7.", { "¿Cuántos palillos usan \($0) triángulos?" }, "palillos") }
@@ -83,7 +85,7 @@ extension TemaSucesiones {
 
     /// Se sabe a cuánto llegó y se busca el lugar.
     private static func deRegreso(_ tipo: String, de contexto: String, _ b: Int, _ k: Int, _ n: Int, _ situacion: String, _ pregunta: String, _ unidad: String) -> Planteo {
-        .escribe(tipo, de: contexto, situacion, pregunta, Cuenta("", n, " \(unidad)"), porque: "De regreso: primero quita lo fijo, \(b + k * n) − \(b) = \(k * n). Luego reparte: \(k * n) ÷ \(k) = \(n).", clase: 8)
+        .escribe(tipo, de: contexto, situacion, pregunta, Cuenta("", n, " \(unidad)"), porque: "De regreso: primero quita lo fijo, \(b + k * n) − \(b) = \(k * n). Luego reparte: \(k * n) ÷ \(k) = \(n).", clase: 9)
     }
 
     private static func taxi() -> Planteo {
@@ -140,7 +142,7 @@ extension TemaSucesiones {
     private static func olvidoSumarMal() -> Planteo {
         let (k, b) = dos()
         return mal("olvido", 10, tres(por: k, mas: b), salio: k * 10, bien: k * 10 + b, error: "Se le olvidó sumar al final", otras: ["Multiplicó por el primer número", "Dio el lugar, no el número"],
-                   porque: "Antes del \(k + b) iría un \(b), y falta sumarlo: 10 × \(k) + \(b) = \(k * 10 + b).", clase: 3)
+                   porque: "Antes del \(k + b) iría un \(b), y falta sumarlo: 10 × \(k) + \(b) = \(k * 10 + b).", clase: 4)
     }
 
     private static func dioElLugarMal() -> Planteo {
@@ -152,25 +154,25 @@ extension TemaSucesiones {
     private static func sumoAlBajarMal() -> Planteo {
         let d = Int.random(in: 2...5), antes = d * 6 + Int.random(in: 1...9), bien = antes - 6 * d
         return mal("bajar", 6, (1...3).map { "\(antes - d * $0)" }.joined(separator: ", "), salio: antes + 6 * d, bien: bien, error: "Sumó, pero la lista baja", otras: ["Dio el lugar, no el número", "Multiplicó por el primer número"],
-                   porque: "Baja de \(d) en \(d), y antes del \(antes - d) iría un \(antes): \(antes) − \(d) × 6 = \(bien).", clase: 6)
+                   porque: "Baja de \(d) en \(d), y antes del \(antes - d) iría un \(antes): \(antes) − \(d) × 6 = \(bien).", clase: 7)
     }
 
     private static func dobleLugarFalso() -> Planteo {
         let (k, b) = dos()
         return .razon("doble", "En \(tres(por: k, mas: b))… el lugar 10 es el doble del lugar 5.", cierto: false, motivo: "El \(b) que se suma no se duplica.", otros: ["10 es el doble de 5.", "El lugar 10 solo aumenta \(k)."],
-                      porque: "El lugar 5 es 5 × \(k) + \(b) = \(5 * k + b). El lugar 10 es 10 × \(k) + \(b) = \(10 * k + b), y no \(10 * k + 2 * b).", clase: 3)
+                      porque: "El lugar 5 es 5 × \(k) + \(b) = \(5 * k + b). El lugar 10 es 10 × \(k) + \(b) = \(10 * k + b), y no \(10 * k + 2 * b).", clase: 4)
     }
 
     private static func noEstaCierto() -> Planteo {
         let k = [3, 6, 7, 9].randomElement()!, n = k * Int.random(in: 11...15) + Int.random(in: 1..<k)
         return .razon("no esta", "El \(n) no está en \(k), \(2 * k), \(3 * k), \(4 * k)…", cierto: true, motivo: "\(n) entre \(k) no da exacto.", otros: ["\(n) es demasiado grande.", "La lista termina en \(4 * k)."],
-                      porque: "La lista son los múltiplos de \(k). \(n / k) × \(k) = \(n / k * k) y \(n / k + 1) × \(k) = \((n / k + 1) * k): se salta el \(n).", clase: 8)
+                      porque: "La lista son los múltiplos de \(k). \(n / k) × \(k) = \(n / k * k) y \(n / k + 1) × \(k) = \((n / k + 1) * k): se salta el \(n).", clase: 9)
     }
 
     private static func cualquierLugarCierto() -> Planteo {
         let (k, b) = dos()
         return .razon("cualquiera", "Con \(k)n + \(b) puedo saber qué va en el lugar 500.", cierto: true, motivo: "La n puede ser cualquier lugar.", otros: ["La n siempre vale 500.", "Hay que escribir los 500 números."],
-                      porque: "Pones 500 en lugar de la n: \(k) × 500 + \(b) = \(k * 500 + b). No hace falta escribir toda la lista.", clase: 7)
+                      porque: "Pones 500 en lugar de la n: \(k) × 500 + \(b) = \(k * 500 + b). No hace falta escribir toda la lista.", clase: 8)
     }
 
     private static func porElPrimeroFalso() -> Planteo {
@@ -181,12 +183,12 @@ extension TemaSucesiones {
     private static func primeroDeLaReglaCierto() -> Planteo {
         let k = Int.random(in: 3...8), b = Int.random(in: 1..<k)
         return .razon("primer numero", "La lista de \(k)n − \(b) empieza en \(k - b).", cierto: true, motivo: "En el lugar 1, la n vale 1.", otros: ["Se restan los dos números siempre.", "Las listas empiezan en el menor."],
-                      porque: "El primer lugar es n = 1: \(k) × 1 − \(b) = \(k - b).", clase: 5)
+                      porque: "El primer lugar es n = 1: \(k) × 1 − \(b) = \(k - b).", clase: 6)
     }
 
     private static func bajoCeroFalso() -> Planteo {
         let d = Int.random(in: 2...4), a = d * 4
         return .razon("bajo cero", "La lista \(a), \(a - d), \(a - 2 * d)… se acaba al llegar al cero.", cierto: false, motivo: "Puede seguir con negativos.", otros: ["Después del cero ya no hay nada.", "Nunca llega al cero."],
-                      porque: "Después del 0 se sigue restando \(d): −\(d), −\(2 * d), −\(3 * d)… La regla sirve igual.", clase: 6)
+                      porque: "Después del 0 se sigue restando \(d): −\(d), −\(2 * d), −\(3 * d)… La regla sirve igual.", clase: 7)
     }
 }

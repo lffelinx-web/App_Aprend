@@ -88,7 +88,7 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("La regla sale del dibujo: *lugar × 3*, ~más 1~.", [.texto("lugar × 3", 130, 130, 56, .amarillo), .texto("+ 1", 288, 130, 56, .rosa, en: 0.5)], ve: "Lugar × 3 + 1."),
-                Frase("Con las dos preguntas sale *lo mismo*.", [.texto("4  7  10", 171, 230, 56), .texto("de 3 en 3: × 3", 171, 300, 36, .amarillo, en: 0.6), .texto("antes del 4: 1", 171, 356, 36, .amarillo, en: 1.1)], ve: "4, 7 y 10. De 3 en 3: por 3. Antes del 4: 1."),
+                Frase("Con los pasos que ya sabes sale *lo mismo*.", [.texto("4  7  10", 171, 230, 56), .texto("de 3 en 3: × 3", 171, 300, 36, .amarillo, en: 0.6), .texto("antes del 4: 1", 171, 356, 36, .amarillo, en: 1.1)], ve: "4, 7 y 10. De 3 en 3: por 3. Antes del 4: 1."),
             ]),
             Paso(frases: [
                 Frase("Triángulos: *3, 5, 7* palitos. ¿Cuál es la regla? Tócala.", juntar(
@@ -121,20 +121,20 @@ extension Leccion {
             descripcion: "Tres cuadrados de palitos: 3 × 3 + 1. La regla es lugar × 3 + 1.",
             ideas: [.init(titulo: "Lo que se repite, multiplica.", detalle: "Cada cuadrado pone 3 palitos"), .init(titulo: "Lo que está una sola vez, se suma.", detalle: "El palito de la orilla: + 1")],
             errorComun: "Contar dos veces el palito que comparten."),
-        sigue: "Sigue: ¿y si antes del primero hay un negativo?")
+        sigue: "Sigue: ¿y si en el lugar 0 va un negativo?")
 
     static let reglasQueRestan = Leccion(
         titulo: "Reglas que restan",
         saludo: "¿Te acuerdas de los negativos? Hoy nos van a ayudar.",
         promesa: "Vas a encontrar reglas que restan en vez de sumar.",
-        idea: "Si antes iría un negativo, la regla resta.",
+        idea: "Si en el lugar 0 va un negativo, la regla resta.",
         pasos: [
             Paso(frases: [
-                Frase("Hazle las dos preguntas a esta lista: *2, 5, 8, 11*.", [Trazo.texto("2  5  8  11", 171, 120, 66).comoFijo], ve: "2, 5, 8 y 11."),
+                Frase("Hazle los mismos pasos a esta lista: *2, 5, 8, 11*.", [Trazo.texto("2  5  8  11", 171, 120, 66).comoFijo], ve: "2, 5, 8 y 11."),
                 Frase("¿De cuánto en cuánto va? *De 3 en 3*: por 3.", [.texto("lugar × 3", 171, 250, 62, .amarillo)], ve: "Lugar × 3."),
             ]),
             Paso(frases: [
-                Frase("¿Qué iría *antes del 2*? 2 menos 3…", juntar(
+                Frase("¿Qué iría *en el lugar 0*? 2 menos 3…", juntar(
                     Trazo.recta(x: 100, cero: 214, paso: 56, -2...3).fijos,
                     [.encerrar(x: 70, y: 102, .amarillo, en: 0.9)],
                     Trazo.saltos(3, x: 114, desde: 102, paso: 56, en: 1.2, cada: 0.5)), ve: "En la recta, tres saltos hacia abajo desde el 2."),
@@ -169,7 +169,7 @@ extension Leccion {
             Ejercicio(instruccion: "¿Cuál es la regla de 4, 10, 16, 22?", tipo: .elegir(["Lugar × 6 − 2", "Lugar × 6 + 2", "Lugar × 4 + 6"], correcta: 0),
                       guia: "4 menos 6. ¿Qué da?", casi: "Casi. Pruébala con el lugar 1: debe dar 4.", bien: "6 − 2 = 4, 12 − 2 = 10…"),
             Ejercicio(instruccion: "Arma la regla de 1, 5, 9, 13", tipo: .regla(Regla(por: 4, mas: -3)),
-                      guia: "Haz las dos preguntas.", casi: "Casi. Antes del 1 iría 1 − 4.", bien: "Va de 4 en 4, y antes del 1 iría un −3."),
+                      guia: "Son los mismos pasos.", casi: "Casi. Antes del 1 iría 1 − 4.", bien: "Va de 4 en 4, y antes del 1 iría un −3."),
             Ejercicio(instruccion: "Usa la regla: lugar × 5 − 2", tipo: .escribir([Cuenta("Lugar 4:", 18), Cuenta("Lugar 10:", 48), Cuenta("Lugar 100:", 498)]),
                       guia: "Primero multiplica por 5 y luego quita 2.", casi: "Casi. Primero el ×, después la resta.", bien: "¡Listo! Ya usas reglas que restan."),
         ],
@@ -225,7 +225,7 @@ extension Leccion {
                       guia: "Primero mira cuánto baja cada vez.", casi: "Casi. Resta lo mismo que en los anteriores.", bien: "Bajan 4, 5 y 3."),
             Ejercicio(instruccion: "¿De cuánto en cuánto baja 40, 33, 26?", tipo: .elegir(["De 6 en 6", "De 3 en 3", "De 7 en 7"], correcta: 2),
                       guia: "¿Cuánto le quitas al 40 para llegar al 33?", casi: "Casi. Compruébalo del 33 al 26.", bien: "40 − 7 = 33, y 33 − 7 = 26."),
-            Ejercicio(instruccion: "Las dos preguntas de 18, 16, 14, 12", tipo: .escribir([Cuenta("Cada vez baja:", 2), Cuenta("Antes del 18 iría:", 20), Cuenta("Lugar 5:", 10)]),
+            Ejercicio(instruccion: "Los mismos pasos con 18, 16, 14, 12", tipo: .escribir([Cuenta("Cada vez baja:", 2), Cuenta("Antes del 18 iría:", 20), Cuenta("Lugar 5:", 10)]),
                       guia: "Para ir hacia atrás, súmale lo que baja.", casi: "Casi. Antes del 18 iría uno más grande.", bien: "20 − 2 × lugar."),
             Ejercicio(instruccion: "¿Cuál es la regla de 25, 20, 15, 10?", tipo: .elegir(["25 − 5 × lugar", "30 − 5 × lugar", "30 + 5 × lugar"], correcta: 1),
                       guia: "¿Qué iría antes del 25?", casi: "Casi. Pruébala con el lugar 1: debe dar 25.", bien: "30 − 5 = 25, 30 − 10 = 20…"),
