@@ -78,7 +78,18 @@ jobs:
         run: |
           set -o pipefail
           DEVICE=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(v["udid"] for group in d["devices"].values() for v in group if v["name"].startswith("iPhone")))')
-          xcrun simctl bootstatus "$DEVICE" -b
+          # A veces el simulador se queda arrancando para siempre: a los LIMITE segundos se apaga, se limpia y se enciende otra vez.
+          LIMITE=1200
+          encender() {
+            for intento in 1 2 3; do
+              perl -e 'alarm shift; exec @ARGV' "$LIMITE" xcrun simctl bootstatus "$DEVICE" -b && return 0
+              echo "::notice::El simulador no arrancó en el intento $intento."
+              xcrun simctl shutdown "$DEVICE" || true
+              xcrun simctl erase "$DEVICE" || true
+            done
+            return 1
+          }
+          encender
           PRUEBAS=("-skip-testing:AprendUITests/ClasesTests")
           if [ '${{ matrix.parte }}' != recorrido ]; then
             PRUEBAS=()
@@ -91,7 +102,7 @@ jobs:
             echo "::notice::El simulador no terminó de arrancar; se intenta otra vez."
             rm -rf TestResults.xcresult
             xcrun simctl shutdown "$DEVICE" || true
-            xcrun simctl bootstatus "$DEVICE" -b
+            encender
             correr
           fi
       # Al publicar no hace falta esta copia: fastlane compila la firmada, y hacerlo dos veces tarda de más.
