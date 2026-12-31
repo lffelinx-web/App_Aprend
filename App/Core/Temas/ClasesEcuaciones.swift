@@ -91,7 +91,8 @@ extension Leccion {
             ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("2𝒙 son *dos cajas*. No hay un 2 suelto que quitar.", juntar(Trazo.caja(x: 70, y: 70, lado: 84, "𝒙"), Trazo.caja(x: 190, y: 70, lado: 84, "𝒙", en: 0.4)).fijos, ve: "Dos cajas con una x."),
-                Frase("Se reparten las 8: ~4 para cada una~.", [.texto("8 ÷ 2 = 4", 171, 310, 76, .rosa)], ve: "8 ÷ 2 = 4."),
+                Frase("Se reparten las 8: ~4 para cada una~.", [.texto("8 ÷ 2 = 4", 171, 246, 62, .rosa)], ve: "8 ÷ 2 = 4."),
+                Frase("Entonces *𝒙 vale 4*, no 6.", [.texto("𝒙 = 4", 171, 350, 80, .amarillo)], ve: "x = 4."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [

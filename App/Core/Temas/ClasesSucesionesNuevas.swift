@@ -216,8 +216,9 @@ extension Leccion {
                 Frase("Va de 3 en 3. Entonces es lugar × 3 más algo, ¿no?", [.texto("20  17  14", 171, 150, 60), .texto("lugar × 3 + ¿?", 171, 280, 50, .rosa, en: 0.6)], ve: "20, 17 y 14. Lugar × 3 + un signo de interrogación."),
             ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
-                Frase("Con lugar × 3 *la lista sube*: 3, 6, 9.", [.texto("3  6  9", 130, 130, 62, .amarillo), .flecha(280, 160, 280, 70, en: 0.6)], ve: "3, 6 y 9, con una flecha hacia arriba."),
-                Frase("Si la lista baja, ~cada lugar quita~.", [.texto("20  17  14", 130, 300, 56, .rosa), .flecha(292, 250, 292, 340, .rosa, en: 0.6)], ve: "20, 17 y 14, con una flecha hacia abajo."),
+                Frase("Con lugar × 3 *la lista sube*: 3, 6, 9.", [.texto("3  6  9", 130, 104, 58, .amarillo), .flecha(280, 126, 280, 44, en: 0.6)], ve: "3, 6 y 9, con una flecha hacia arriba."),
+                Frase("Si la lista baja, ~cada lugar quita~.", [.texto("20  17  14", 130, 230, 56, .rosa), .flecha(292, 172, 292, 254, .rosa, en: 0.6)], ve: "20, 17 y 14, con una flecha hacia abajo."),
+                Frase("Tu 3 está bien, pero se le quita al 23: *23 − 3 × lugar*.", [.texto("23 - 3 × lugar", 171, 350, 50, .amarillo)], ve: "23 − 3 × lugar."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [

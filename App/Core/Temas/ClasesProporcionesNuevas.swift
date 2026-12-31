@@ -35,7 +35,8 @@ extension Leccion {
             ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("¿2 kilos por ~casi lo mismo que 6~? ¡Qué caro!", juntar(renglones(["6 kg", "2 kg"], ["$90", "$86"]), [.tacha(186, 290, y: 166, .rosa, en: 0.9)]), ve: "2 kilos, 86 pesos, tachado."),
-                Frase("Ni sumar ni restar: aquí *se multiplica o se divide*.", [.texto("×  o  ÷", 171, 320, 76, .amarillo)], ve: "Por o entre."),
+                Frase("Ni sumar ni restar: aquí *se multiplica o se divide*.", [.texto("×  o  ÷", 171, 278, 66, .amarillo)], ve: "Por o entre."),
+                Frase("De 6 a 2 fue *entre 3*. El precio también: ~$30~.", [.texto("90 ÷ 3 = 30", 171, 364, 56, .rosa)], ve: "90 ÷ 3 = 30."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [
@@ -198,8 +199,9 @@ extension Leccion {
                 Frase("Son 12 alumnos. ¿No es el 12 %?", [.texto("12 alumnos", 171, 160, 56), .texto("¿12 %?", 171, 280, 76, .rosa, en: 0.6)], ve: "12 alumnos. ¿12 por ciento?"),
             ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
-                Frase("El 12 % serían 12 ~de cada 100~. Aquí hay 40.", [.texto("12 de 100", 171, 120, 60, .rosa), .tacha(60, 282, y: 102, .gis, en: 0.6)], ve: "12 de 100, tachado."),
-                Frase("*12 de 40* es lo mismo que *30 de 100*.", [.texto("12 de 40", 171, 240, 60, .amarillo), .texto("= 30 de 100", 171, 330, 54, .amarillo, en: 0.6)], ve: "12 de 40 = 30 de 100."),
+                Frase("El 12 % serían 12 ~de cada 100~. Aquí hay 40.", [.texto("12 de 100", 171, 94, 56, .rosa), .tacha(66, 276, y: 77, .gis, en: 0.6)], ve: "12 de 100, tachado."),
+                Frase("*12 de 40* es lo mismo que *30 de 100*.", [.texto("12 de 40", 171, 190, 56, .amarillo), .texto("= 30 de 100", 171, 260, 52, .amarillo, en: 0.6)], ve: "12 de 40 = 30 de 100."),
+                Frase("Así que es ~el 30 %~, no el 12.", [.texto("30 %", 171, 366, 80, .rosa)], ve: "30 por ciento."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [

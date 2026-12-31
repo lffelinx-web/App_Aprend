@@ -219,8 +219,9 @@ extension Leccion {
                 Frase("Entonces 3𝒙 + 3 son 6𝒙, ¿no? Porque 3 y 3 son 6.", [.texto("3𝒙 + 3", 171, 160, 84), .texto("6𝒙", 171, 300, 96, .rosa, en: 0.6)], ve: "3x + 3. Abajo, 6x."),
             ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
-                Frase("Prueba con un 2 en la caja. 3𝒙 + 3 da *9*.", [.texto("3 × 2 + 3 = 9", 171, 130, 58, .amarillo)], ve: "3 × 2 + 3 = 9."),
-                Frase("Y 6𝒙 da ~12~. No es lo mismo: no se pueden juntar.", [.texto("6 × 2 = 12", 171, 260, 58, .rosa)], ve: "6 × 2 = 12."),
+                Frase("Prueba con un 2 en la caja. 3𝒙 + 3 da *9*.", [.texto("3 × 2 + 3 = 9", 171, 108, 58, .amarillo)], ve: "3 × 2 + 3 = 9."),
+                Frase("Y 6𝒙 da ~12~. No es lo mismo: no se pueden juntar.", [.texto("6 × 2 = 12", 171, 210, 58, .rosa)], ve: "6 × 2 = 12."),
+                Frase("Así que 3𝒙 + 3 *ya se queda así*.", [.texto("3𝒙 + 3", 171, 340, 84, .amarillo)], ve: "3x + 3."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [

@@ -33,8 +33,9 @@ extension Leccion {
                 Frase("Ahí dice entre 3. Entonces yo divido 5 entre 3, ¿no?", [.texto("𝒙 ÷ 3 = 5", 171, 160, 72), .texto("5 ÷ 3 = 1.666…", 171, 280, 50, .rosa, en: 0.6)], ve: "x ÷ 3 = 5. Abajo, 5 ÷ 3 = 1.666…"),
             ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
-                Frase("Eso es ~repartir otra vez~, y tú quieres regresar.", [.texto("÷ 3", 100, 130, 64, .rosa), .texto("÷ 3", 240, 130, 64, .rosa, en: 0.4), .tacha(190, 290, y: 110, .gis, en: 0.9)], ve: "÷ 3 y otro ÷ 3, tachado."),
-                Frase("Multiplicar y dividir son *contrarias*.", [.texto("×", 84, 310, 90, .amarillo), .flecha(130, 270, 214, 270, .gis, en: 0.4), .flecha(214, 300, 130, 300, .gis, en: 0.7), .texto("÷", 262, 310, 90, .amarillo, en: 0.9)], ve: "Por y entre, con flechas de ida y vuelta."),
+                Frase("Eso es ~repartir otra vez~, y tú quieres regresar.", [.texto("÷ 3", 100, 110, 64, .rosa), .texto("÷ 3", 240, 110, 64, .rosa, en: 0.4), .tacha(190, 290, y: 90, .gis, en: 0.9)], ve: "÷ 3 y otro ÷ 3, tachado."),
+                Frase("Multiplicar y dividir son *contrarias*.", [.texto("×", 84, 242, 84, .amarillo), .flecha(130, 202, 214, 202, .gis, en: 0.4), .flecha(214, 232, 130, 232, .gis, en: 0.7), .texto("÷", 262, 242, 84, .amarillo, en: 0.9)], ve: "Por y entre, con flechas de ida y vuelta."),
+                Frase("Entonces multiplicas: ~5 por 3 son 15~.", [.texto("𝒙 = 15", 171, 354, 78, .rosa)], ve: "x = 15."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [
