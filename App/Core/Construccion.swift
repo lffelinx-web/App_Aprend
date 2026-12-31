@@ -285,6 +285,13 @@ extension Construccion {
                             solucion: [.abrir(b, hasta: b.hacia(c, 0.68)), .clavar(c), .unir(x[0], x[1]), .unir(a, m)], guias: guias, regla: .segmento, alFinal: [.init("M", m)])
     }
 
+    /// Con AB y BC puestos, se copian los dos lados que faltan para que los opuestos midan igual.
+    static func paralelogramo(_ a: Lugar, _ b: Lugar, _ c: Lugar, guias: [String]) -> Construccion {
+        let d = Lugar(a.x + c.x - b.x, a.y + c.y - b.y)
+        return Construccion(puntos: [.init("A", a), .init("B", b), .init("C", c)], rayas: [Rayon(a: a, b: b), Rayon(a: b, b: c)], metas: [.triangulo(a, c, cimas: [d])],
+                            solucion: [.abrir(b, hasta: c), .clavar(a), .abrir(b, hasta: a), .clavar(c), .unir(a, d), .unir(c, d)], guias: guias, regla: .segmento, alFinal: [.init("D", d)])
+    }
+
     /// El círculo que pasa por A, B y C: su centro es el cruce de dos mediatrices. Sirven cualesquiera dos.
     static func circuncirculo(_ a: Lugar, _ b: Lugar, _ c: Lugar, r: Double, guias: [String]) -> Construccion {
         func mediatriz(_ p: Lugar, _ q: Lugar) -> (Lugar, Lugar) {

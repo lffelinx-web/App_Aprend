@@ -912,7 +912,7 @@ private struct CorregirTactil: View {
                             .font(.fuerte(17))
                             .multilineTextAlignment(.leading)
                             .foregroundStyle(elegida ? .white : Color.tinta)
-                            .frame(maxWidth: .infinity, minHeight: correccion.dibujo == nil ? 68 : 52, alignment: .leading)
+                            .frame(maxWidth: .infinity, minHeight: correccion.dibujo == nil && partida.lamina == nil ? 68 : 52, alignment: .leading)
                             .padding(.horizontal, 16)
                             .background(elegida ? Color.rosa : .crema, in: .rect(cornerRadius: 14))
                     }

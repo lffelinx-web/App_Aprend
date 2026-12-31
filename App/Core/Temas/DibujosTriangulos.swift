@@ -29,11 +29,11 @@ extension Trazo {
     }
 
     /// Las rayitas que dicen cuáles lados son iguales.
-    static func rayitas(_ a: Lugar, _ b: Lugar, _ cuantas: Int = 1, _ tinta: Tinta = .amarillo, en inicio: Double = 0) -> [Trazo] {
+    static func rayitas(_ a: Lugar, _ b: Lugar, _ cuantas: Int = 1, _ tinta: Tinta = .amarillo, largo: Double = 11, en inicio: Double = 0) -> [Trazo] {
         let g = a.rumbo(a: b), m = a.hacia(b, 0.5)
         return (0..<cuantas).map { i in
-            let p = m.a((Double(i) - Double(cuantas - 1) / 2) * 10, g)
-            return seg(p.a(11, g + 90), p.a(11, g - 90), tinta, grosor: 5, en: inicio, dura: 0.2)
+            let p = m.a((Double(i) - Double(cuantas - 1) / 2) * (largo < 9 ? 7 : 10), g)
+            return seg(p.a(largo, g + 90), p.a(largo, g - 90), tinta, grosor: largo < 9 ? 3.5 : 5, en: inicio, dura: 0.2)
         }
     }
 
@@ -93,5 +93,63 @@ extension Trazo {
             g += abren[i]
         }
         return r2
+    }
+
+    // MARK: Cuatro lados
+
+    /// Las flechitas que dicen cuáles lados son paralelos.
+    static func paralelos(_ a: Lugar, _ b: Lugar, _ cuantas: Int = 1, _ tinta: Tinta = .amarillo, en inicio: Double = 0) -> [Trazo] {
+        let g = a.rumbo(a: b), m = a.hacia(b, 0.5)
+        return (0..<cuantas).flatMap { i in
+            let p = m.a((Double(i) - Double(cuantas - 1) / 2) * 13 + 5, g)
+            return [seg(p.a(15, g + 145), p, tinta, grosor: 5, en: inicio, dura: 0.15), seg(p, p.a(15, g - 145), tinta, grosor: 5, en: inicio + 0.15, dura: 0.15)]
+        }
+    }
+
+    /// Las letras de una figura, por fuera de cada vértice.
+    static func nombres(_ p: [Lugar], _ tinta: Tinta = .gis, _ tam: Double = 34, lejos: Double = 26, letras: [String] = ["A", "B", "C", "D"], en inicio: Double = 0) -> [Trazo] {
+        let c = Lugar.centro(p)
+        return zip(p, letras).map { v, t in
+            let q = v.a(lejos, c.rumbo(a: v))
+            return texto(t, q.x, q.y + tam * 0.32, tam, tinta, en: inicio)
+        }
+    }
+
+    /// El ángulo de un vértice de la figura, pintado.
+    static func esquina(_ p: [Lugar], _ i: Int, _ r: Double, _ tinta: Tinta, en inicio: Double = 0) -> Trazo { entre(p[i], p[(i + 1) % p.count], p[(i + p.count - 1) % p.count], r, tinta, en: inicio) }
+
+    /// Los grados de un vértice de la figura.
+    static func mideEsquina(_ t: String, _ p: [Lugar], _ i: Int, _ r: Double, _ tinta: Tinta = .gis, _ tam: Double = 28, en inicio: Double = 0) -> Trazo {
+        mideEntre(t, p[i], p[(i + 1) % p.count], p[(i + p.count - 1) % p.count], r, tinta, tam, en: inicio)
+    }
+
+    /// Un cuadrito en cada vértice.
+    static func rectos(_ p: [Lugar], _ lado: Double = 22, _ tinta: Tinta = .amarillo, en inicio: Double = 0) -> [Trazo] {
+        p.indices.map { i in cuadrito(p[i], giro: apertura(p[i], p[(i + 1) % p.count], p[(i + p.count - 1) % p.count]).giro, lado, tinta, en: inicio + Double(i) * 0.12) }
+    }
+
+    /// Rayitas en los cuatro lados: las que se piden para el primero y el segundo, y se repiten en sus opuestos.
+    static func iguales(_ p: [Lugar], _ uno: Int = 1, _ dos: Int = 2, _ tinta: Tinta = .gis, largo: Double = 11, en inicio: Double = 0) -> [Trazo] {
+        (0..<4).flatMap { i in rayitas(p[i], p[(i + 1) % 4], i.isMultiple(of: 2) ? uno : dos, tinta, largo: largo, en: inicio + Double(i) * 0.12) }
+    }
+
+    static func diagonales(_ p: [Lugar], _ una: Tinta = .amarillo, _ otra: Tinta = .rosa, grosor: Double = 6, en inicio: Double = 0) -> [Trazo] {
+        [seg(p[0], p[2], una, grosor: grosor, en: inicio), seg(p[1], p[3], otra, grosor: grosor, en: inicio + 0.3)]
+    }
+}
+
+extension Lugar {
+    static func centro(_ p: [Lugar]) -> Lugar { Lugar(p.map(\.x).reduce(0, +) / Double(p.count), p.map(\.y).reduce(0, +) / Double(p.count)) }
+
+    /// Los vértices de un paralelogramo, desde el de abajo a la izquierda y dando la vuelta.
+    static func paralelogramo(_ a: Lugar, _ ancho: Double, _ lado: Double, _ grados: Double) -> [Lugar] {
+        let d = a.a(lado, grados)
+        return [a, Lugar(a.x + ancho, a.y), Lugar(d.x + ancho, d.y), d]
+    }
+
+    /// La misma figura, girada sobre su centro.
+    static func girada(_ p: [Lugar], _ grados: Double) -> [Lugar] {
+        let c = centro(p)
+        return p.map { c.a(c.distancia(a: $0), c.rumbo(a: $0) + grados) }
     }
 }
