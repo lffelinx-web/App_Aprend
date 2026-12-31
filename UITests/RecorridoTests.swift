@@ -402,7 +402,7 @@ final class RecorridoTests: PruebaDePantalla {
     /// Inicio, Materias y el camino de quien ya lleva tres temas dominados.
     func testInicioYSecciones() {
         abrir("-avanzado")
-        aparece("3 de 12 temas dominados · 42 clases")
+        aparece("3 de 12 temas dominados · 43 clases")
         captura("02-inicio-avanzado")
 
         app.tabBars.buttons["Materias"].tap()
