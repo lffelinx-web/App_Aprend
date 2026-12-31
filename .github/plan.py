@@ -13,7 +13,8 @@ import json, math, os, re, subprocess, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POR_MAC = 19  # clases que recorre una Mac en poco más de una hora
-MAS_DE_UN_ARCHIVO = {'ClasesArea': 'Circulo', 'ClasesSucesionesRegla': 'Sucesiones', 'ClasesConversiones': 'Fracciones', 'LeccionBajoCero': 'Signos', 'ClasesTrazos': 'Angulos', 'ClasesTrazosNuevas': 'Angulos',
+MAS_DE_UN_ARCHIVO = {'ClasesArea': 'Circulo', 'ClasesAreaFiguras': 'Circulo', 'ClasesAreaCirculo': 'Circulo', 'ClasesPerimetro': 'Circulo', 'DibujosCirculo': 'Circulo',
+                      'ClasesSucesionesRegla': 'Sucesiones', 'ClasesConversiones': 'Fracciones', 'LeccionBajoCero': 'Signos', 'ClasesTrazos': 'Angulos', 'ClasesTrazosNuevas': 'Angulos',
                       'DibujosAngulos': 'Angulos', 'ClasesTriangulosAngulos': 'Triangulos', 'ClasesTriangulosTrazos': 'Triangulos', 'ClasesTriangulosRectas': 'Triangulos',
                       'ClasesTriangulosCirculos': 'Triangulos', 'ClasesCuadrilateros': 'Triangulos', 'ClasesCuadrilaterosNuevas': 'Triangulos', 'DibujosTriangulos': 'Triangulos'}
 # Pantallas propias, que ninguna clase usa. Lo que no esté aquí cuenta como compartido.

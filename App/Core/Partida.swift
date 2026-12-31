@@ -44,6 +44,8 @@ struct Partida {
     private(set) var palitos = (izquierdo: 30.0, derecho: 30.0)
     /// Lo que mide el patio, en losetas.
     private(set) var patio = (base: 2, altura: 1)
+    /// Cuánto lleva la rueda: 0 es la salida y 1, una vuelta completa.
+    private(set) var vuelta = 0.0
     /// Grados que lleva abierto el acordeón.
     private(set) var abierto = 0
     private var movio = false
@@ -98,7 +100,7 @@ struct Partida {
         switch tipo {
         case let .elevador(e): !e.marca
         case .jarra, .barra, .barras, .casita, .escribir, .mesas, .regla, .recta, .caja, .razon, .abrir, .patio: true
-        case .ordenar, .comparar, .elegir, .corregir, .reducir, .traducir, .balanza, .plano, .angulos, .construir, .cerrar, .mira: false
+        case .ordenar, .comparar, .elegir, .corregir, .reducir, .traducir, .balanza, .plano, .angulos, .construir, .cerrar, .rodar, .mira: false
         }
     }
 
@@ -339,6 +341,18 @@ struct Partida {
         estado = .jugando
     }
 
+    // MARK: Rueda
+
+    mutating func rodar(a parte: Double) {
+        guard case .rodar = tipo, estado != .listo else { return }
+        vuelta = min(max(parte, 0), 1)
+        // Al final se acomoda sola, para que la marca quede justo abajo.
+        if vuelta > 0.985 {
+            vuelta = 1
+            calificar(true)
+        }
+    }
+
     // MARK: Regla y compás
 
     var mesa: Mesa? {
@@ -502,6 +516,7 @@ struct Partida {
             comprobar()
         case let .angulos(a): a.toques.forEach { tocarAngulo($0) }
         case let .construir(c): c.solucion.forEach { trazar($0) }
+        case .rodar: rodar(a: 1)
         case .mira: break
         case let .cerrar(p):
             if let c = p.cerrados {

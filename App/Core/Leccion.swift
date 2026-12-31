@@ -219,6 +219,8 @@ struct Ejercicio {
         case cerrar(Palitos)
         /// Jalar la esquina hasta que el patio lleve las losetas que se piden.
         case patio(Patio)
+        /// Rodar una rueda una vuelta completa para ver cuántos diámetros avanza.
+        case rodar
         /// Una pregunta sobre un dibujo.
         indirect case mira(Lamina, Ejercicio.Tipo)
         /// Decir si Estela tiene razón y elegir el motivo.

@@ -5,7 +5,7 @@ import XCTest
 final class ClasesTests: PruebaDePantalla {
     /// Lo que puede decir el botón de cada paso.
     private static let botones = ["Seguir", "Vamos a ver", "Explícame", "¡Buena idea!", "Buena pregunta", "¡A practicar!", "Compáralas", "Hay un truco", "Mira el centro",
-                                  "Revísalo", "Se mide", "Se puede, pero…", "Vamos a probar", "¡Bien visto!", "¡Buen ojo!", "¡Sí se puede!"]
+                                  "Revísalo", "Se mide", "Se puede, pero…", "Vamos a probar", "¡Bien visto!", "¡Buen ojo!", "¡Sí se puede!", "¡Qué buena!"]
 
     private func recorrer(_ tema: String, _ clases: ClosedRange<Int>, desde numero: Int) {
         for clase in clases {
@@ -53,14 +53,25 @@ final class ClasesTests: PruebaDePantalla {
     }
 
     func testClasesDeCirculo() {
-        recorrer("circulo", 0...0, desde: 160)
+        recorrer("circulo", 0...13, desde: 160)
+        // La rueda se jala hasta que da una vuelta.
+        abrir("-practicar", "-ir", "circulo", "4")
+        let rueda = app.otherElements["Rueda"].firstMatch
+        XCTAssertTrue(rueda.waitForExistence(timeout: 20))
+        let sale = rueda.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        sale.press(forDuration: 0.1, thenDragTo: sale.withOffset(CGVector(dx: 130, dy: 0)))
+        captura("164-circulo-5-dedo-1")
+        let sigue = rueda.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        sigue.press(forDuration: 0.1, thenDragTo: sigue.withOffset(CGVector(dx: 300, dy: 0)))
+        aparece("3 diámetros y un pedacito. ¡Eso es π!")
+        captura("164-circulo-5-dedo-2")
         // La esquina del patio se jala con el dedo.
-        abrir("-practicar", "-ir", "circulo", "0")
+        abrir("-practicar", "-ir", "circulo", "6")
         let patio = app.otherElements["patio"].firstMatch
         XCTAssertTrue(patio.waitForExistence(timeout: 20))
-        captura("160-circulo-1-dedo-1")
+        captura("166-circulo-7-dedo-1")
         app.otherElements["Esquina: largo"].firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 0.1, thenDragTo: patio.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.45)))
-        captura("160-circulo-1-dedo-2")
+        captura("166-circulo-7-dedo-2")
     }
 
     func testClasesDeTriangulos() {

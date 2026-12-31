@@ -19,7 +19,8 @@ struct TemaCirculo: Tema {
     func resultado(_ v: Valores) -> Double { Double(Patio.area(v[.base]!, v[.altura]!)) }
     func operacion(_ v: Valores, oculto: Bool) -> String { "\(v[.base]!) × \(v[.altura]!)" + (oculto ? "" : " = \(Patio.area(v[.base]!, v[.altura]!)) m²") }
 
-    let clases: [Leccion] = [Leccion.lasLosetas]
+    let clases: [Leccion] = [Leccion.laOrillaYLoDeAdentro, Leccion.lasRectasDelCirculo, Leccion.trazaTuCirculo, Leccion.elListon, Leccion.queEsPi, Leccion.laVueltaCompleta,
+                              Leccion.lasLosetas, Leccion.cortaYMueve, Leccion.laMitadDeUnRomboide, Leccion.dosTrapeciosJuntos, Leccion.elRomboYSusDiagonales, Leccion.figurasConMuchosLados, Leccion.elCirculoEnRebanadas, Leccion.listonOLosetas]
     /// Falta: se escribe cuando estén todas las clases.
     var evaluacion: Evaluacion { Evaluacion(logro: "mides la orilla y lo de adentro de una figura.", lugares: []) }
     let misionesDeCadaClase: [Set<Int>] = []

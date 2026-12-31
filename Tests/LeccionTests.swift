@@ -176,6 +176,22 @@ final class LeccionTests: XCTestCase {
         XCTAssertTrue(Patio(losetas: 12, liston: 16).soluciones.allSatisfy { $0.base * $0.altura == 12 && $0.base + $0.altura == 8 })
     }
 
+    func testLaRuedaTerminaAlDarUnaVuelta() {
+        var p = ejercicio(.rodar)
+        p.rodar(a: -0.4)
+        XCTAssertEqual(p.vuelta, 0)
+        p.rodar(a: 0.7)
+        XCTAssertEqual(p.estado, .jugando)
+        p.rodar(a: 0.3)
+        XCTAssertEqual(p.vuelta, 0.3, "se puede regresar")
+        p.rodar(a: 0.99)
+        XCTAssertEqual(p.vuelta, 1, "la marca queda justo abajo")
+        XCTAssertEqual(p.estado, .listo)
+        XCTAssertFalse(p.fallo)
+        p.rodar(a: 0.2)
+        XCTAssertEqual(p.vuelta, 1, "ya no se mueve")
+    }
+
     /// Cada trazo se puede hacer tocando puntos que ya existen, y nada se sale de la hoja.
     private func seAlcanza(_ c: Construccion, _ que: String) {
         XCTAssertTrue(c.puntos.allSatisfy { $0.lugar.enLaHoja }, que)
