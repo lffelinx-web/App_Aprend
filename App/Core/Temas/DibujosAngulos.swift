@@ -158,7 +158,8 @@ extension Trazo {
         }
         func fila(_ radio: Double, _ tinta: Tinta, alReves: Bool, _ cuando: Double) -> [Trazo] {
             stride(from: 0, through: 180, by: 30).map { g in
-                let p = c.a(r * radio, Double(g) == 0 ? 4 : g == 180 ? 176 : Double(g))
+                // Los de las orillas van un poco más arriba, para no encimarse en la línea de abajo.
+                let sube = radio < 1 ? 11.0 : 4, p = c.a(r * radio, g == 0 ? sube : g == 180 ? 180 - sube : Double(g))
                 return texto("\(alReves ? 180 - g : g)", p.x, p.y + r * 0.05, r * 0.155, tinta, en: cuando)
             }
         }
