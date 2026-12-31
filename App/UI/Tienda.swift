@@ -111,6 +111,11 @@ final class Tienda {
             Temario.tema(argumentos[i + 1])?.clases.indices.forEach { inicial.terminar($0, de: argumentos[i + 1]) }
             ruta = [.tema(argumentos[i + 1]), .examen(argumentos[i + 1])]
         }
+        // «-cuaderno circulo» abre la libreta con todas las páginas de ese tema.
+        if let i = argumentos.firstIndex(of: "-cuaderno"), argumentos.count > i + 1 {
+            Temario.tema(argumentos[i + 1])?.clases.indices.forEach { inicial.terminar($0, de: argumentos[i + 1]) }
+            pestana = .cuaderno
+        }
         progreso = inicial
         // «-ir signos 1» abre directamente esa clase.
         if let i = argumentos.firstIndex(of: "-ir"), argumentos.count > i + 2, let clase = Int(argumentos[i + 2]) { ruta = [.clase(argumentos[i + 1], clase)] }

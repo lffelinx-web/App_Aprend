@@ -103,6 +103,22 @@ final class RecorridoTests: PruebaDePantalla {
         captura("08-cuaderno")
     }
 
+    /// Todas las páginas del último tema que se escribió, una por una.
+    func testCuadernoDelTemaNuevo() {
+        abrir("-cuaderno", "circulo")
+        let primera = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'La orilla y lo de adentro, página'")).firstMatch
+        XCTAssertTrue(primera.waitForExistence(timeout: 20))
+        primera.tap()
+        for hoja in 1...28 {
+            sleep(1)
+            captura("87-cuaderno-circulo-\(hoja < 10 ? "0" : "")\(hoja)")
+            guard hoja < 28 else { break }
+            let pasar = app.buttons.matching(identifier: "Pasar la página").allElementsBoundByIndex.last { $0.isHittable }
+            XCTAssertNotNil(pasar, "la hoja \(hoja) no se puede pasar")
+            pasar?.tap()
+        }
+    }
+
     /// La libreta: abrir un capítulo, pasar hojas con el dedo y con la esquina, y buscar.
     func testCuaderno() {
         abrir("-avanzado")
