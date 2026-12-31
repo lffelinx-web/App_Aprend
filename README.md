@@ -9,7 +9,7 @@ Está hecha en SwiftUI, sin dependencias externas. Funciona sin conexión, no pi
 - **Inicio:** seguir donde se quedó, practicar ejercicios mezclados, jugar con los experimentos y repasar lo que costó trabajo.
 - **Materias:** Matemáticas de los tres grados. Física y Química vienen después.
 - **Camino:** 12 temas por grado (1.º, 2.º y 3.º), basados en el Programa Sintético de la Fase 6 de la SEP (Plan 2022).
-- **Tema:** un solo experimento y de 8 a 15 clases con Gis, un ajolote que enseña en un pizarrón animado. Primero se dibuja cada idea y, cuando termina, Gis la explica.
+- **Tema:** un solo experimento y de 8 a 17 clases con Gis, un ajolote que enseña en un pizarrón animado. Primero se dibuja cada idea y, cuando termina, Gis la explica.
 - **Clase:** primero enseña, después vienen 5 ejercicios que se resuelven tocando el dibujo, con cada vez menos ayuda, y al final queda un apunte.
 - **Examen obligatorio:** abre el siguiente tema. No tiene reloj ni calificación: son 10 preguntas y cada acierto enciende una luz; lo que se falla vuelve al final con otros números. *Resuelve* (cuentas sin dibujo), *Úsalo* (situaciones reales) y *Ayuda a Estela* (encontrar su error o decir si tiene razón).
 - **Cuaderno:** una libreta que se escribe sola con cada clase terminada: índice, páginas que se pasan con el dedo y buscador. También señala qué clases conviene repasar.
