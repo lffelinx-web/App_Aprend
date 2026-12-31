@@ -113,8 +113,8 @@ extension Leccion {
                       guia: "¿Cuánto pone cada uno? ¿Qué queda en la orilla?", casi: "Casi. Compara tu lista con la que buscas.", bien: "2 por triángulo y 1 en la orilla."),
             Ejercicio(instruccion: "Mesas largas: junta para 18 personas", tipo: .mesas(Mesas(mesas: 4, larga: true)),
                       guia: "Cada mesa larga pone 4 sillas. Las puntas, 2.", casi: "Casi. Cuenta 4 por mesa y 2 más de las puntas.", bien: "4 × 4 + 2 = 18. Otra figura, otra regla."),
-            Ejercicio(instruccion: "Triángulos pegados: ¿cuántos palitos?", tipo: .mira(Lamina(juntar(Trazo.triangulos(4, x: 22, y: 44, lado: 66), [.texto("3, 5, 7, 9…", 262, 84, 30)]), ve: "Cuatro triángulos pegados, hechos con palitos. Con 1, 2, 3 y 4 triángulos se usan 3, 5, 7 y 9 palitos."), .escribir([Cuenta("6 triángulos:", 13), Cuenta("10 triángulos:", 21), Cuenta("50 triángulos:", 101)])),
-                      guia: "Usa la regla que armaste.", casi: "Casi. Multiplica por 2 y suma 1.", bien: "¡Listo! Ya sacas la regla de un dibujo."),
+            Ejercicio(instruccion: "Triángulos pegados: ¿cuántos palitos?", tipo: .mira(Lamina(juntar(Trazo.triangulos(4, x: 22, y: 26, lado: 66), [.texto("4 triángulos:", 262, 52, 24), .texto("9 palitos", 262, 82, 26, .amarillo), .texto("1, 2, 3, 4 triángulos: 3, 5, 7, 9 palitos", 167, 130, 19)]), ve: "Cuatro triángulos pegados, hechos con palitos. Con 1, 2, 3 y 4 triángulos se usan 3, 5, 7 y 9 palitos."), .escribir([Cuenta("6 triángulos:", 13), Cuenta("10 triángulos:", 21), Cuenta("50 triángulos:", 101)])),
+                      guia: "¿Cuántos agrega cada triángulo? ¿Y cuántos van aparte?", casi: "Casi. Multiplica por 2 y suma 1.", bien: "¡Listo! Ya sacas la regla de un dibujo."),
         ],
         apunte: Apunte(
             trazos: juntar(Trazo.palitos(3, x: 14, y: 38, lado: 46, orilla: .rosa, .amarillo), [.texto("3 × 3", 216, 56, 40, .amarillo), .texto("+ 1", 298, 56, 40, .rosa), .texto("lugar × 3 + 1", 246, 114, 27)]),
