@@ -96,7 +96,7 @@ extension TemaEcuaciones {
         otro: .init(titulo: "Resuelve 5𝒙 = 2𝒙 + 9", pasos: [
             .init("Quita 2𝒙 de los dos lados.", "3𝒙 = 9"),
             .init("Divide entre 3.", "𝒙 = 3"),
-            .init("Si la 𝒙 queda a la derecha, voltea la balanza: es lo mismo.", "8 = 2𝒙"),
+            .init("Si la 𝒙 queda a la derecha, voltea la balanza: es lo mismo.", "9 = 3𝒙"),
         ]),
         palabras: ["voltear", "los dos lados"], tambien: ["agrupar", "términos semejantes", "despejar", "resolver", "x"])
 
