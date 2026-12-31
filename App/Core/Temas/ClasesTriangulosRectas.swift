@@ -39,7 +39,7 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("Trázala con compás: es *la perpendicular* desde A.", juntar(Trazo.figura([pA, pB, pC]), [.letra("A", pA, 0, -14), .arco(pA, 216, 246, 294, .tenue, en: 0.4), .arco(pQ, 110, -64, -24, .tenue, en: 0.9), .arco(pR, 110, 204, 244, .tenue, en: 1.2), .seg(pA, Lugar(171, 344), .amarillo, grosor: 6, en: 1.6), .cuadrito(Lugar(171, 270), 22, en: 2)]).fijos, ve: "Un arco desde A corta la base dos veces. Dos arcos iguales se cruzan abajo, y la raya de A al cruce es la altura."),
-                Frase("La vas a usar para saber ~cuánto espacio~ hay adentro.", [.texto("espacio", 124, 252, 23, .rosa)], ve: "Lo de adentro del triángulo."),
+                Frase("En el próximo tema te dirá ~cuánto espacio~ hay adentro.", [.texto("espacio", 124, 252, 23, .rosa)], ve: "Lo de adentro del triángulo."),
             ]),
             Paso(frases: [
                 Frase("¿Cuál raya es *la altura* desde A?", juntar(Trazo.figura([kA, kB, kC]), [.letra("A", kA, 0, -14), .seg(kA, Lugar(82, 300), en: 0.8), .seg(kA, Lugar(172, 300), en: 1), .seg(kA, Lugar(262, 300), en: 1.2)]), ve: "Del vértice A salen tres rayas hacia la base. La primera cae derecho."),

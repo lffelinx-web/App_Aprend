@@ -95,7 +95,15 @@ extension Leccion {
             ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Se puede, pero son ~20 lugares~. Es fácil equivocarse.", [.texto("+2 +2 +2 +2 +2", 171, 110, 38, .rosa), .texto("+2 +2 +2 +2 …", 171, 170, 38, .rosa, en: 0.6)], ve: "+ 2 muchas veces."),
-                Frase("Hay un atajo, y empieza con *una multiplicación*.", [.texto("×", 171, 330, 130, .amarillo)], ve: "Un signo de multiplicar."),
+                Frase("Hay un atajo con *×*. Lo aprendes en las próximas 2 clases.", [.texto("20 mesas", 112, 290, 46), .texto("×", 262, 306, 100, .amarillo, en: 0.3), .texto("próximamente", 171, 376, 38, .amarillo, en: 0.6)].fijos, ve: "20 mesas y un signo de multiplicar. Próximamente."),
+            ]),
+            Paso(frases: [
+                Frase("Hoy practica con *listas cortas*: ahí sumar sale rápido.", juntar(
+                    (0..<4).map { .texto("\(4 + $0 * 2)", 56 + Double($0) * 76, 190, 58, .amarillo, en: Double($0) * 0.3) },
+                    (0..<3).flatMap { i -> [Trazo] in
+                        let x = 60 + Double(i) * 76
+                        return [.linea("M\(x) 208Q\(x + 36) 244 \(x + 72) 208", .rosa, en: 0.2 + Double(i) * 0.3, dura: 0.3), .texto("+ 2", x + 36, 268, 32, .rosa, en: 0.3 + Double(i) * 0.3)]
+                    }), ve: "4, 6, 8 y 10. Entre un número y el siguiente, + 2."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [
@@ -121,7 +129,7 @@ extension Leccion {
 
     static let laRegla = Leccion(
         titulo: "Encuentra la regla",
-        saludo: "¡Ahora son 20 mesas! Hay que calcular rápido.",
+        saludo: "¿Te acuerdas de las 20 mesas de Estela? ¡Hoy sale!",
         promesa: "Vas a encontrar la regla de una lista con dos preguntas.",
         idea: "El extra es lo que iría antes del primero.",
         pasos: [
