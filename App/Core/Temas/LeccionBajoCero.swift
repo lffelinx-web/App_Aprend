@@ -4,7 +4,7 @@ extension Leccion {
     /// Números con signo, lección 1: leer y escribir negativos.
     static let bajoCero = Leccion(
         titulo: "¿Qué hay abajo del cero?",
-        saludo: "Hola, soy Gis. Hoy vamos a contar más abajo del cero.",
+        saludo: "¿Qué hay después del 0? Hoy vamos a contar más abajo.",
         promesa: "Vas a aprender a leer y escribir números negativos.",
         idea: "Bajo cero se cuenta con signo menos.",
         pasos: [

@@ -118,6 +118,40 @@ final class RecorridoTests: PruebaDePantalla {
         captura("08-cuaderno")
     }
 
+    /// Lo primero que ve quien acaba de instalar la app.
+    func testBienvenida() {
+        abrir("-bienvenida")
+        aparece("¡Hola! Soy Gis.")
+        captura("04-bienvenida-1")
+        caben("¡Hola, Gis!", "bienvenida 1")
+        tocar("¡Hola, Gis!")
+        captura("04-bienvenida-2")
+        caben("Seguir", "bienvenida 2")
+        tocar("Seguir")
+        captura("04-bienvenida-3")
+        caben("Primero quiero ver la app", "bienvenida 3")
+        tocar("Empezar mi primera clase")
+        XCTAssertTrue(app.buttons["Empezar la clase"].firstMatch.waitForExistence(timeout: 20))
+        // Con el dedo, y sin entrar a la clase.
+        abrir("-bienvenida")
+        aparece("¡Hola! Soy Gis.")
+        app.swipeLeft()
+        XCTAssertTrue(app.buttons["Seguir"].firstMatch.waitForExistence(timeout: 20))
+        app.swipeLeft()
+        tocar("Primero quiero ver la app")
+        aparece("¡Hola!")
+        // Se puede volver a ver desde Ajustes, y con avance no ofrece la primera clase.
+        abrir("-signos-aprobado")
+        tocar("Ajustes")
+        tocar("Ver la bienvenida")
+        tocar("¡Hola, Gis!")
+        tocar("Seguir")
+        XCTAssertFalse(app.buttons["Empezar mi primera clase"].exists)
+        captura("04-bienvenida-4-ajustes")
+        tocar("Volver a la app")
+        aparece("¡Hola!")
+    }
+
     /// Todas las páginas de los temas que se escribieron en esta versión, una por una.
     func testCuadernoDelTemaNuevo() {
         for (numero, tema, clase, hojas) in [(87, "circulo", "La orilla y lo de adentro", 28), (88, "fracciones", "¿Qué es una fracción?", 34)] {

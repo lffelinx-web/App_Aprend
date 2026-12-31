@@ -32,10 +32,12 @@ enum Pestana: Hashable { case inicio, materias, camino, cuaderno }
 /// Estado de la app: el progreso guardado y en qué pantalla está.
 @Observable
 final class Tienda {
-    private static let llave = "progreso.v1"
+    private static let llave = "progreso.v1", llaveVista = "bienvenida.v1"
 
     var progreso: Progreso { didSet { guardar() } }
     var pestana = Pestana.inicio
+    /// Solo sale la primera vez, o cuando se pide en Ajustes.
+    var bienvenida = false
     /// Cada sección recuerda sus pantallas: al salir de una clase se vuelve a donde se abrió.
     var rutas: [Pestana: [Ruta]] = [:]
     /// Las de la sección que se está viendo.
@@ -47,6 +49,8 @@ final class Tienda {
     init() {
         let datos = UserDefaults.standard.data(forKey: Self.llave)
         progreso = datos.flatMap { try? JSONDecoder().decode(Progreso.self, from: $0) } ?? Progreso()
+        // Quien ya tiene avance no la necesita.
+        bienvenida = progreso == Progreso() && !UserDefaults.standard.bool(forKey: Self.llaveVista)
         #if DEBUG
         prepararPruebas()
         #endif
@@ -60,6 +64,14 @@ final class Tienda {
         progreso = Progreso()
         rutas = [:]
         pestana = .inicio
+    }
+
+    func terminarBienvenida(conClase: Bool) {
+        UserDefaults.standard.set(true, forKey: Self.llaveVista)
+        pestana = .inicio
+        ruta = []
+        if conClase, let tema = progreso.actual(grado: progreso.grado)?.tema { continuar(tema) }
+        bienvenida = false
     }
 
     func irAlCamino() {
@@ -86,6 +98,7 @@ final class Tienda {
     private func prepararPruebas() {
         let argumentos = ProcessInfo.processInfo.arguments
         guard argumentos.contains("-pruebas") else { return }
+        bienvenida = argumentos.contains("-bienvenida")
         var inicial = Progreso()
         func aprobar(_ id: String) {
             inicial.empezarExamen(de: id, cola: [0])

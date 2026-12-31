@@ -356,7 +356,7 @@ struct Luces: View {
 }
 
 /// El cielo del camino, con sus estrellas siempre en el mismo sitio.
-private struct Cielo: View {
+struct Cielo: View {
     var body: some View {
         Canvas { gc, tam in
             let l = Lienzo(gc: gc)
