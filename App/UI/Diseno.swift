@@ -100,6 +100,11 @@ struct Operacion: View {
     }
 }
 
+/// El iPhone SE y otros de menos de 700 puntos de alto: ahí Gis y el teclado se aprietan un poco.
+@MainActor enum Pantalla {
+    static let chica = UIScreen.main.bounds.height < 700
+}
+
 extension String {
     /// Une cada signo con sus números para que una cuenta no se parta entre dos renglones.
     /// Las fracciones se dejan igual, porque se dibujan con su raya.

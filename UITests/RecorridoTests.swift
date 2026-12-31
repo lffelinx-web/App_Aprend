@@ -45,6 +45,9 @@ class PruebaDePantalla: XCTestCase {
         let b = app.buttons[boton].firstMatch
         guard b.exists else { return }
         let marco = b.frame, todo = app.windows.firstMatch.frame
+        // Se sigue adelante para encontrar todas de una vez.
+        continueAfterFailure = true
+        defer { continueAfterFailure = false }
         XCTAssertTrue(marco.minX >= 0 && marco.maxX <= todo.maxX && marco.maxY <= todo.maxY, "\(pantalla): se sale de la pantalla, \(marco) en \(todo)")
     }
 

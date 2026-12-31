@@ -64,14 +64,14 @@ struct EjercicioView: View {
         let listo = partida.estado == .listo
         return VStack(spacing: 10) {
             HStack(spacing: 10) {
-                GisView(cara: listo ? .risa : .anima, pose: listo ? .arriba : .baja).frame(width: 84)
+                GisView(cara: listo ? .risa : .anima, pose: listo ? .arriba : .baja).frame(width: Pantalla.chica ? 58 : 84)
                 Text(partida.mensaje.pegado)
                     .accessibilityLabel(partida.mensaje)
                     .font(.fuerte(17))
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(minHeight: 84)
+            .frame(minHeight: Pantalla.chica ? 58 : 84)
             if partida.necesitaComprobar, !listo {
                 BotonComprobar(partida: $partida)
             } else if !partida.buscandoError {
@@ -148,7 +148,7 @@ struct ContenidoEjercicio: View {
             case .ordenar(let numeros): OrdenarTactil(numeros: numeros, ayuda: ayuda, partida: $partida)
             case .comparar(let pares): CompararTactil(pares: pares, ayuda: ayuda, partida: $partida)
             case .elegir(let opciones, let correcta): ElegirTactil(opciones: opciones, correcta: correcta, ayuda: ayuda, compacto: conLamina, partida: $partida)
-            case .escribir(let cuentas): EscribirTactil(cuentas: cuentas, teclado: !bloqueado, compacto: conLamina, partida: $partida)
+            case .escribir(let cuentas): EscribirTactil(cuentas: cuentas, teclado: !bloqueado, compacto: conLamina || Pantalla.chica, partida: $partida)
             case .reducir(let r): ReducirTactil(reduccion: r, partida: $partida)
             case .mesas(let m): MesasTactil(mesas: m, partida: $partida)
             case .regla(let r): ReglaTactil(regla: r, examen: examen, partida: $partida)
@@ -803,7 +803,7 @@ private struct ElegirTactil: View {
 private struct EscribirTactil: View {
     let cuentas: [Cuenta]
     let teclado: Bool
-    /// Con un dibujo arriba queda menos lugar: lo resuelto va en un solo renglón.
+    /// Con un dibujo arriba o en un teléfono chico queda menos lugar: lo resuelto va en un solo renglón.
     var compacto = false
     @Binding var partida: Partida
 
