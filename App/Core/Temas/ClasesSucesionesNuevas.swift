@@ -105,15 +105,15 @@ extension Leccion {
             ], cara: .risa, pose: .arriba, boton: "¡A practicar!"),
         ],
         ejercicios: [
-            Ejercicio(instruccion: "Cuadrados pegados: ¿cuántos palitos?", tipo: .escribir([Cuenta("4 cuadrados:", 13), Cuenta("5 cuadrados:", 16), Cuenta("20 cuadrados:", 61)]),
-                      guia: "3 por cuadrado, y el de la orilla.", casi: "Casi. Multiplica por 3 y suma 1.", bien: "13, 16 y 61 palitos."),
+            Ejercicio(instruccion: "Cuadrados pegados: ¿cuántos palitos?", tipo: .mira(Lamina(juntar(Trazo.palitos(3, x: 26, y: 22, lado: 62, orilla: .rosa, .amarillo), [.texto("3 por cuadrado", 118, 126, 25, .amarillo), .texto("+ 1", 274, 66, 40, .rosa), .texto("de la orilla", 274, 100, 22, .rosa)]), ve: "Tres cuadrados pegados, hechos con palitos. Cada uno pone 3 palitos y hay 1 más en la orilla."), .escribir([Cuenta("4 cuadrados:", 13), Cuenta("5 cuadrados:", 16), Cuenta("20 cuadrados:", 61)])),
+                      guia: "Multiplica y al final suma el de la orilla.", casi: "Casi. Multiplica por 3 y suma 1.", bien: "13, 16 y 61 palitos."),
             Ejercicio(instruccion: "Triángulos: 3, 5, 7… ¿Cuánto agrega cada uno?", tipo: .elegir(["3 palitos", "2 palitos", "1 palito"], correcta: 1),
                       guia: "Comparte un lado con el de junto.", casi: "Casi. ¿Cuánto hay del 3 al 5?", bien: "Cada triángulo nuevo agrega 2."),
             Ejercicio(instruccion: "Triángulos: arma la regla de 3, 5, 7, 9", tipo: .regla(Regla(por: 2, mas: 1)),
                       guia: "¿Cuánto pone cada uno? ¿Qué queda en la orilla?", casi: "Casi. Compara tu lista con la que buscas.", bien: "2 por triángulo y 1 en la orilla."),
             Ejercicio(instruccion: "Mesas largas: junta para 18 personas", tipo: .mesas(Mesas(mesas: 4, larga: true)),
                       guia: "Cada mesa larga pone 4 sillas. Las puntas, 2.", casi: "Casi. Cuenta 4 por mesa y 2 más de las puntas.", bien: "4 × 4 + 2 = 18. Otra figura, otra regla."),
-            Ejercicio(instruccion: "Ahora los triángulos", tipo: .escribir([Cuenta("6 triángulos:", 13), Cuenta("10 triángulos:", 21), Cuenta("50 triángulos:", 101)]),
+            Ejercicio(instruccion: "Triángulos pegados: ¿cuántos palitos?", tipo: .mira(Lamina(juntar(Trazo.triangulos(4, x: 22, y: 44, lado: 66), [.texto("3, 5, 7, 9…", 262, 84, 30)]), ve: "Cuatro triángulos pegados, hechos con palitos. Con 1, 2, 3 y 4 triángulos se usan 3, 5, 7 y 9 palitos."), .escribir([Cuenta("6 triángulos:", 13), Cuenta("10 triángulos:", 21), Cuenta("50 triángulos:", 101)])),
                       guia: "Usa la regla que armaste.", casi: "Casi. Multiplica por 2 y suma 1.", bien: "¡Listo! Ya sacas la regla de un dibujo."),
         ],
         apunte: Apunte(

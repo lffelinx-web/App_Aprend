@@ -47,8 +47,8 @@ extension Leccion {
                       guia: "Si una se duplica, ¿la otra también?", casi: "Casi. Piensa qué pasa si una se duplica.", bien: "El doble de kilos cuesta el doble."),
             Ejercicio(instruccion: "3 jugos cuestan $24", tipo: .escribir([Cuenta("6 jugos: $", 48), Cuenta("9 jugos: $", 72), Cuenta("30 jugos: $", 240)]),
                       guia: "6 es el doble de 3.", casi: "Casi. ¿Cuántas veces cabe 3?", bien: "$48, $72 y $240."),
-            Ejercicio(instruccion: "2 tazas de arroz llevan 4 de agua", tipo: .escribir([Cuenta("Para 4 de arroz:", 8), Cuenta("Para 6 de arroz:", 12), Cuenta("Para 10 de arroz:", 20)]),
-                      guia: "¿Cuántas tazas de agua? Multiplica las dos por lo mismo.", casi: "Casi. Si el arroz se duplica, el agua también.", bien: "¡Listo! 8, 12 y 20 tazas de agua."),
+            Ejercicio(instruccion: "2 de arroz llevan 4 de agua. ¿Cuánta agua va?", tipo: .escribir([Cuenta("Para 4 de arroz:", 8), Cuenta("Para 6 de arroz:", 12), Cuenta("Para 10 de arroz:", 20)]),
+                      guia: "Son tazas. Multiplica las dos por lo mismo.", casi: "Casi. Si el arroz se duplica, el agua también.", bien: "¡Listo! 8, 12 y 20 tazas de agua."),
         ],
         apunte: Apunte(
             trazos: [.texto("2 kg", 96, 50, 34), .texto("$30", 238, 50, 34), .texto("6 kg", 96, 116, 34, .amarillo), .texto("$90", 238, 116, 34, .amarillo), .flecha(40, 40, 40, 108, .rosa), .texto("× 3", 292, 84, 30, .rosa), .flecha(166, 104, 196, 104, .gis), .flecha(166, 38, 196, 38, .gis)],

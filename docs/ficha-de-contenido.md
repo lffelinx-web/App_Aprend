@@ -37,6 +37,8 @@ Todos los temas llenan estos mismos espacios. Si algo no cabe, se simplifica el 
 | Cuaderno, segunda hoja | Por qué funciona, otro ejemplo y el error común | 200 el porqué |
 | Cuaderno, palabras | Solo las que se enseñan en esa clase; aparte, otras formas de buscarla | |
 
+Lo que hace falta para contestar va arriba, en la instrucción o en un dibujo. Gis, abajo, solo da la pista: quien no lea su mensaje también tiene que poder resolverlo.
+
 Gis habla corto, no dice «mal» sino «casi», y siempre señala qué paso revisar.
 
 ## Tipos de ejercicio
