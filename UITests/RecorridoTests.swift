@@ -115,19 +115,21 @@ final class RecorridoTests: PruebaDePantalla {
         captura("08-cuaderno")
     }
 
-    /// Todas las páginas del último tema que se escribió, una por una.
+    /// Todas las páginas de los temas que se escribieron en esta versión, una por una.
     func testCuadernoDelTemaNuevo() {
-        abrir("-cuaderno", "circulo")
-        let primera = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'La orilla y lo de adentro, página'")).firstMatch
-        XCTAssertTrue(primera.waitForExistence(timeout: 20))
-        primera.tap()
-        for hoja in 1...28 {
-            sleep(1)
-            captura("87-cuaderno-circulo-\(hoja < 10 ? "0" : "")\(hoja)")
-            guard hoja < 28 else { break }
-            let pasar = app.buttons.matching(identifier: "Pasar la página").allElementsBoundByIndex.last { $0.isHittable }
-            XCTAssertNotNil(pasar, "la hoja \(hoja) no se puede pasar")
-            pasar?.tap()
+        for (numero, tema, clase, hojas) in [(87, "circulo", "La orilla y lo de adentro", 28), (88, "fracciones", "¿Qué es una fracción?", 34)] {
+            abrir("-cuaderno", tema)
+            let primera = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "\(clase), página")).firstMatch
+            XCTAssertTrue(primera.waitForExistence(timeout: 20))
+            primera.tap()
+            for hoja in 1...hojas {
+                sleep(1)
+                captura("\(numero)-cuaderno-\(tema)-\(hoja < 10 ? "0" : "")\(hoja)")
+                guard hoja < hojas else { break }
+                let pasar = app.buttons.matching(identifier: "Pasar la página").allElementsBoundByIndex.last { $0.isHittable }
+                XCTAssertNotNil(pasar, "la hoja \(hoja) no se puede pasar")
+                pasar?.tap()
+            }
         }
     }
 
@@ -307,7 +309,7 @@ final class RecorridoTests: PruebaDePantalla {
 
     /// La división paso a paso y las barras de más de un entero.
     func testCasitaYBarrasAMano() {
-        abrir("-practicar", "-ir", "fracciones", "3")
+        abrir("-practicar", "-ir", "fracciones", "5")
         tocar("Pedazo 4 de la barra 1")
         tocar("Comprobar")
         aparece("Casi. Cuenta los pedazos: deben ser 7.")
@@ -316,7 +318,7 @@ final class RecorridoTests: PruebaDePantalla {
         tocar("Comprobar")
         aparece("Una barra completa y 3 pedazos más.")
 
-        abrir("-practicar", "-ir", "fracciones", "9")
+        abrir("-practicar", "-ir", "fracciones", "13")
         tocar("5 ÷ 8")
         tocar("Seguir")
         aparece("¿Cuántas veces cabe el 4 en 30?")

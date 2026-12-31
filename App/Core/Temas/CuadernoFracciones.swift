@@ -1,6 +1,6 @@
 /// El capítulo de Fracciones en el cuaderno. Dice lo mismo que las clases, con los mismos ejemplos.
 extension TemaFracciones {
-    static let cuaderno: [Pagina] = [queEs, cualEsMas, cualquierPar, masDeUno, aImpropia, aMixto, masSimple, elPunto, con10o100, dividiendo, sinFin, aFraccion, enMedio]
+    static let cuaderno: [Pagina] = [queEs, cualEsMas, valenIgual, igualar, cualquierPar, masDeUno, aImpropia, aMixto, masSimple, entreQue, elPunto, con10o100, recorrer, dividiendo, sinFin, aFraccion, enMedio]
 
     private static let queEs = Pagina(
         clase: "¿Qué es una fracción?",
@@ -25,28 +25,60 @@ extension TemaFracciones {
             .init("El pedazo de la que tiene menos partes es más grande.", "1/3 > 1/4"),
         ]),
         porque: "Es el mismo chocolate. Si lo repartes entre más amigos, a cada quien le toca menos. Por eso 1/8 es más chico que 1/4, aunque 8 sea más que 4.",
-        otro: .init(titulo: "Una fracción que valga lo mismo que 1/2", pasos: [
-            .init("Multiplica el de abajo por el número que quieras.", "2 × 4 = 8"),
+        otro: .init(titulo: "Ordena 1/6, 1/2 y 1/10", pasos: [
+            .init("De todas tomas un pedazo: fíjate solo en el de abajo."),
+            .init("La de 10 partes tiene el pedazo más chico.", "1/10"),
+            .init("Luego la de 6, y al final la de 2.", "1/10 < 1/6 < 1/2"),
+        ]),
+        palabras: ["tercio", "cuarto"], tambien: ["comparar", "mayor", "menor", "ordenar"])
+
+    private static let valenIgual = Pagina(
+        clase: "Valen lo mismo",
+        ejemplo: .init(titulo: "Una que valga lo mismo que 1/2", pasos: [
+            .init("Elige un número: el 4. Multiplica el de abajo.", "2 × 4 = 8"),
             .init("Multiplica el de arriba por el mismo.", "1 × 4 = 4"),
             .init("Hay más pedazos, pero más chicos: llegan al mismo lugar.", "1/2 = 4/8"),
         ]),
-        palabras: ["tercio", "cuarto", "octavos"], tambien: ["equivalentes", "comparar", "mayor", "menor"])
+        porque: "Si cortas cada pedazo en 4, hay 4 veces más partes en total y también 4 veces más de las que tomas. No agregaste ni quitaste nada: solo la cortaste más.",
+        otro: .init(titulo: "¿Cuánto falta en 2/3 = ▢/6?", pasos: [
+            .init("Mira abajo: ¿por cuánto se multiplicó el 3 para llegar a 6?", "3 × 2 = 6"),
+            .init("Arriba va por lo mismo.", "2 × 2 = 4"),
+            .init("Son equivalentes: valen igual.", "2/3 = 4/6"),
+        ]),
+        palabras: ["equivalentes", "doble"], tambien: ["octavos", "fracciones iguales", "multiplicar"])
+
+    private static let igualar = Pagina(
+        clase: "Iguala los pedazos",
+        ejemplo: .init(titulo: "¿Qué es más: 1/2 o 3/4?", pasos: [
+            .init("Unos son mitades y otros, cuartos: no se pueden contar juntos."),
+            .init("El 2 cabe justo en el 4: cambia solo 1/2.", "2 × 2 = 4"),
+            .init("Arriba va por lo mismo.", "1/2 = 2/4"),
+            .init("Ya son cuartos. Cuenta: 2 contra 3.", "2/4 < 3/4"),
+        ]),
+        porque: "Contar pedazos solo sirve si miden lo mismo. 3 octavos son más pedazos que 1 medio, pero son tan chicos que no llegan ni a la mitad.",
+        otro: .init(titulo: "¿Qué es más: 1/2 o 3/8?", pasos: [
+            .init("El 2 cabe justo en el 8: 4 veces.", "2 × 4 = 8"),
+            .init("Pasa 1/2 a octavos.", "1/2 = 4/8"),
+            .init("Cuenta: 4 contra 3.", "1/2 > 3/8"),
+        ]),
+        palabras: ["pedazos iguales", "contar"], tambien: ["comparar", "mayor", "menor", "mismo denominador"])
 
     private static let cualquierPar = Pagina(
         clase: "Compara cualquier par",
         ejemplo: .init(titulo: "¿Qué es más: 2/3 o 3/4?", pasos: [
-            .init("Multiplica cada una por el número de abajo de la otra. 2/3 va por 4, arriba y abajo.", "2/3 = 8/12"),
+            .init("Busca un número común para los de abajo, el 3 y el 4. Multiplícalos.", "3 × 4 = 12"),
+            .init("Para llegar a 12, 2/3 va por 4, arriba y abajo.", "2/3 = 8/12"),
             .init("Y 3/4 va por 3, arriba y abajo.", "3/4 = 9/12"),
-            .init("Ya son pedazos iguales: gana la que tiene más arriba.", "8/12 < 9/12"),
+            .init("Ya son pedazos iguales: cuenta los de arriba.", "8/12 < 9/12"),
             .init("Entonces gana 3/4.", "2/3 < 3/4"),
         ]),
-        porque: "No se pueden comparar pedazos de distinto tamaño. Al multiplicar arriba y abajo por lo mismo, la fracción vale igual: solo cortas sus pedazos más chicos, hasta que los de las dos miden lo mismo.",
-        otro: .init(titulo: "A veces basta con cambiar una: 1/2 y 3/4", pasos: [
-            .init("El 2 cabe justo en el 4: con cuartos alcanza.", "2 × 2 = 4"),
-            .init("Solo cambia 1/2, arriba y abajo por 2.", "1/2 = 2/4"),
-            .init("Compara arriba.", "2/4 < 3/4"),
+        porque: "Cortando tercios solo salen números de la tabla del 3; cortando cuartos, de la del 4. El 12 está en las dos: con 12 pedazos, los de una miden igual que los de la otra.",
+        otro: .init(titulo: "Con las listas: 1/4 y 1/6", pasos: [
+            .init("Escribe la tabla de cada uno.", "4, 8, 12 y 6, 12"),
+            .init("El primero que está en las dos es el 12.", "común: 12"),
+            .init("1/4 va por 3, y 1/6 va por 2.", "3/12 > 2/12"),
         ]),
-        palabras: ["pedazos iguales"], tambien: ["comparar", "denominador común", "mayor", "menor", "ordenar"])
+        palabras: ["número común", "denominadores"], tambien: ["comparar", "denominador común", "mayor", "menor", "ordenar", "mínimo común múltiplo"])
 
     private static let masDeUno = Pagina(
         clase: "Más de un entero",
@@ -102,13 +134,27 @@ extension TemaFracciones {
             .init("En el 2 y en el 3 solo cabe el 1. Ya terminaste.", "2/3"),
         ]),
         porque: "Dividir arriba y abajo entre lo mismo es juntar pedazos. 6 de 8 rebanadas, juntas de dos en dos, son 3 de 4. Es la misma cantidad con números más chicos.",
-        otro: .init(titulo: "¿Entre cuál divido? Prueba en orden", pasos: [
-            .init("Entre 2, si los dos son pares.", "6/8 = 3/4"),
-            .init("Entre 3, si las cifras de cada uno suman un número de la tabla del 3.", "9/12 = 3/4"),
-            .init("Entre 5, si los dos terminan en 0 o en 5.", "10/15 = 2/3"),
-            .init("2, 3, 5, 7 y 11 son primos. En 2.º verás por qué bastan."),
+        otro: .init(titulo: "¿Cómo sé que ya terminé? 3/5", pasos: [
+            .init("En el 3 solo caben justo el 1 y el 3."),
+            .init("El 3 no cabe justo en el 5.", "5 ÷ 3: sobran 2"),
+            .init("Solo queda el 1, y entre 1 no cambia nada.", "3/5"),
         ]),
-        palabras: ["más simple", "primos", "pares"], tambien: ["simplificar", "reducir", "divisores", "irreducible"])
+        palabras: ["más simple"], tambien: ["simplificar", "reducir", "irreducible"])
+
+    private static let entreQue = Pagina(
+        clase: "¿Entre qué divido?",
+        ejemplo: .init(titulo: "Las tres pistas", pasos: [
+            .init("Entre 2: los dos terminan en 0, 2, 4, 6 u 8.", "6/8 = 3/4"),
+            .init("Entre 3: las cifras de cada uno suman 3, 6, 9… de la tabla del 3.", "9/12 = 3/4"),
+            .init("Entre 5: los dos terminan en 0 o en 5.", "10/15 = 2/3"),
+        ]),
+        porque: "¿Por qué sumar las cifras? El 51 son 5 dieces y 1. De cada diez, 9 se reparten entre 3 y sobra 1. Sobran 5, más el 1 suelto: 6. Y el 6 sí se reparte.",
+        otro: .init(titulo: "Repite hasta que nada quepa: 12/18", pasos: [
+            .init("Los dos son pares: entre 2.", "12/18 = 6/9"),
+            .init("El 9 no es par, pero los dos están en la tabla del 3.", "6/9 = 2/3"),
+            .init("En el 2 y el 3 ya nada cabe. Terminaste.", "12/18 = 2/3"),
+        ]),
+        palabras: ["pares", "suma sus cifras", "tabla del 3"], tambien: ["divisores", "simplificar", "criterios de divisibilidad"])
 
     private static let elPunto = Pagina(
         clase: "Lo que dice el punto",
@@ -132,15 +178,30 @@ extension TemaFracciones {
             .init("¿Por cuánto va el 4 para llegar a 100? Divide.", "100 ÷ 4 = 25"),
             .init("Arriba va por lo mismo.", "3 × 25 = 75"),
             .init("Ya quedó en centésimos.", "3/4 = 75/100"),
-            .init("100 tiene 2 ceros: el punto se recorre 2 lugares a la izquierda.", "75/100 = 0.75"),
+            .init("Se lee «75 centésimos».", "75/100 = 0.75"),
         ]),
-        porque: "Lo que va después del punto son décimos y centésimos. Si abajo queda 10 o 100, ya la puedes escribir con punto. Cada lugar que se recorre es dividir entre 10.",
-        otro: .init(titulo: "Con 10, y cuando quedan huecos", pasos: [
+        porque: "Lo que va después del punto son décimos y centésimos. Si abajo queda 10 o 100, ya la puedes escribir con punto.",
+        otro: .init(titulo: "Con 10, y las que no llegan", pasos: [
             .init("Para 3/5 basta el 10: arriba y abajo por 2.", "3/5 = 6/10 = 0.6"),
-            .init("Si queda un hueco, se llena con 0.", "7/100 = 0.07"),
             .init("1/3 no llega a 10 ni a 100. Esa se divide."),
         ]),
-        palabras: ["recorrer el punto"], tambien: ["convertir", "recorre", "décimos", "centésimos"])
+        palabras: ["llegar a 100"], tambien: ["convertir", "décimos", "centésimos"])
+
+    private static let recorrer = Pagina(
+        clase: "Recorre el punto",
+        ejemplo: .init(titulo: "Escribe 75/100 con punto", pasos: [
+            .init("Cuenta los ceros de abajo: el 100 tiene 2."),
+            .init("El punto del 75 está al final, escondido.", "75 = 75.0"),
+            .init("Recórrelo 2 lugares a la izquierda.", "75/100 = 0.75"),
+        ]),
+        porque: "Cada lugar que se recorre es dividir entre 10. Dividir entre 100 es dividir entre 10 dos veces: por eso son dos lugares.",
+        otro: .init(titulo: "Cuando queda un hueco: 7/100", pasos: [
+            .init("Son 2 lugares, pero el 7 solo tiene una cifra."),
+            .init("El hueco se llena con un 0.", "7/100 = 0.07"),
+            .init("Con 10 es un solo lugar.", "7/10 = 0.7"),
+            .init("Solo cuentan los ceros de abajo.", "30/100 = 0.3"),
+        ]),
+        palabras: ["recorrer el punto", "hueco"], tambien: ["recorre", "ceros", "dividir entre 10"])
 
     private static let dividiendo = Pagina(
         clase: "A decimal, dividiendo",

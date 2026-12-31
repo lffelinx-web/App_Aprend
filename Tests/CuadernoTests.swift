@@ -183,7 +183,7 @@ final class CuadernoTests: XCTestCase {
         XCTAssertEqual(Set(titulos("mixto").prefix(3)), ["De mixto a impropia", "De impropia a mixto", "Más de un entero"])
         XCTAssertEqual(titulos("MIXTOS"), titulos("mixto"))
         XCTAssertEqual(titulos("numerador").first, "¿Qué es una fracción?")
-        XCTAssertEqual(titulos("primos").first, "Hazla más simple")
+        XCTAssertEqual(titulos("divisores").first, "¿Entre qué divido?")
         XCTAssertEqual(titulos("simplificar").first, "Hazla más simple")
         XCTAssertEqual(titulos("periodico"), ["Las que nunca terminan"])
         XCTAssertEqual(titulos("centesimos").first, "Lo que dice el punto")
