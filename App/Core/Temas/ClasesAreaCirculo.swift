@@ -52,7 +52,7 @@ extension Leccion {
                       guia: "Es el mismo número, dos veces.", casi: "Casi. No es el doble: es radio por radio.", bien: "Es el primer paso para cubrir un círculo."),
             Ejercicio(instruccion: "¿Cuánto cubre? Usa π = 3.14", tipo: .mira(Lamina([.rueda(cL, 60), .bola(cL, r: 6), .seg(cL, Lugar(227, 75), .amarillo, grosor: 6), .texto("5 m", 195, 66, 23, .amarillo)], ve: "Un círculo con radio de 5 metros."), .escribir([Cuenta("Radio × radio:", 25), Cuenta("Área:", decimal: 78.5, " m²")])),
                       guia: "Primero 5 × 5. Después, por 3.14.", casi: "Casi. 3.14 × 25: es la cuarta parte de 314.", bien: "3.14 × 25 = 78.5 metros cuadrados."),
-            Ejercicio(instruccion: "Rebanadas en fila: el alto es…", tipo: .elegir(["El diámetro", "El radio", "La orilla"], correcta: 1),
+            Ejercicio(instruccion: "Con sus rebanadas en fila, el alto es…", tipo: .elegir(["El diámetro", "El radio", "La orilla"], correcta: 1),
                       guia: "¿Cuánto mide una rebanada de la punta a la orilla?", casi: "Casi. La punta era el centro del círculo.", bien: "Del centro a la orilla: un radio."),
             Ejercicio(instruccion: "Ojo con la medida. ¿Cuánto cubre?", tipo: .mira(Lamina([.rueda(cL, 60), .seg(Lugar(107, 75), Lugar(227, 75), .amarillo, grosor: 6), .texto("20 m", 167, 64, 25, .amarillo)], ve: "Un círculo. De lado a lado mide 20 metros."), .escribir([Cuenta("Radio:", 10, " m"), Cuenta("Radio × radio:", 100), Cuenta("Área:", 314, " m²")])),
                       guia: "La raya cruza todo el círculo. ¿Es el radio?", casi: "Casi. Primero saca la mitad: ese es el radio.", bien: "Radio 10: 3.14 × 100 = 314 metros cuadrados."),

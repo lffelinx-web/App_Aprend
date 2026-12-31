@@ -109,7 +109,7 @@ extension Leccion {
             Ejercicio(instruccion: "Rueda la llanta una vuelta completa", tipo: .rodar,
                       guia: "Jálala a la derecha. Cuenta los diámetros amarillos.", casi: "Casi. Falta para la vuelta completa.", bien: "3 diámetros y un pedacito. ¡Eso es π!"),
             Ejercicio(instruccion: "¿Cuántos diámetros caben en la orilla?", tipo: .elegir(["2 exactos", "3 y un pedacito", "4 y un pedacito"], correcta: 1),
-                      guia: "Recuerda la llanta que dio una vuelta.", casi: "Casi. Es lo que vale π.", bien: "3.14 veces, en cualquier círculo."),
+                      guia: "Estira la orilla y acomoda diámetros junto a ella.", casi: "Casi. Es lo que vale π.", bien: "3.14 veces, en cualquier círculo."),
             Ejercicio(instruccion: "Divide la orilla entre el diámetro", tipo: .escribir([Cuenta("31.4 ÷ 10 =", decimal: 3.14), Cuenta("314 ÷ 100 =", decimal: 3.14)]),
                       guia: "Entre 10, el punto se recorre un lugar. Entre 100, dos.", casi: "Casi. Fíjate dónde queda el punto.", bien: "Dos círculos distintos y el mismo número: π."),
             Ejercicio(instruccion: "Una glorieta mide 100 m de lado a lado", tipo: .elegir(["Su orilla mide unos 200 m", "Su orilla mide unos 1000 m", "Su orilla mide unos 314 m"], correcta: 2),

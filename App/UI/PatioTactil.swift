@@ -8,8 +8,8 @@ struct PatioTactil: View {
 
     var body: some View {
         GeometryReader { g in
-            let lado = min((Double(g.size.width) - 84) / Double(Patio.bases.upperBound), (Double(g.size.height) - 76) / Double(Patio.alturas.upperBound), 44)
-            let x = (Double(g.size.width) - Double(Patio.bases.upperBound) * lado) / 2 + 16, y = (Double(g.size.height) + Double(Patio.alturas.upperBound) * lado) / 2 - 8
+            let lado = min((Double(g.size.width) - 110) / Double(Patio.bases.upperBound), (Double(g.size.height) - 76) / Double(Patio.alturas.upperBound), 44)
+            let x = (Double(g.size.width) - Double(Patio.bases.upperBound) * lado) / 2 + 29, y = (Double(g.size.height) + Double(Patio.alturas.upperBound) * lado) / 2 - 8
             let esquina = CGPoint(x: x + Double(partida.patio.base) * lado, y: y - Double(partida.patio.altura) * lado)
             Canvas { gc, tam in
                 let l = Lienzo(gc: gc)
@@ -42,6 +42,7 @@ struct PatioTactil: View {
         .accessibilityLabel("Patio de \(partida.patio.base) por \(partida.patio.altura) metros")
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
+        .frame(maxHeight: .infinity)
         .sensoryFeedback(.selection, trigger: partida.patio.base * 10 + partida.patio.altura)
     }
 

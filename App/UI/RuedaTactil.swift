@@ -52,6 +52,7 @@ struct RuedaTactil: View {
         .accessibilityIdentifier("rueda")
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
+        .frame(maxHeight: .infinity)
         .sensoryFeedback(.selection, trigger: Int(partida.vuelta * .pi))
     }
 
