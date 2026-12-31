@@ -37,7 +37,7 @@ extension TemaEcuaciones {
 
     private static func division() -> Planteo {
         let k = Int.random(in: 3...9), t = Int.random(in: 4...12)
-        return resuelve("division", "𝒙 ÷ \(k) = \(t)", k * t, porque: "Una división se deshace multiplicando: \(t) × \(k) = \(t * k).", clase: 3)
+        return resuelve("division", "𝒙 ÷ \(k) = \(t)", k * t, porque: "Una división se deshace multiplicando: \(k)(\(t)) = \(t * k).", clase: 3)
     }
 
     private static func multiplicaYResta() -> Planteo {
@@ -116,7 +116,7 @@ extension TemaEcuaciones {
 
     /// Algo se reparte y se sabe cuánto le toca a cada uno.
     private static func toca(_ tipo: String, de contexto: String, _ k: Int, _ t: Int, _ situacion: String, _ pregunta: String, _ unidad: String) -> Planteo {
-        .escribe(tipo, de: contexto, situacion, pregunta, Cuenta("", k * t, " \(unidad)"), porque: "Es 𝒙 ÷ \(k) = \(t). Una división se deshace multiplicando: \(t) × \(k) = \(t * k).", clase: 3)
+        .escribe(tipo, de: contexto, situacion, pregunta, Cuenta("", k * t, " \(unidad)"), porque: "Es 𝒙 ÷ \(k) = \(t). Una división se deshace multiplicando: \(k)(\(t)) = \(t * k).", clase: 3)
     }
 
     private static func reparto() -> Planteo {
@@ -163,7 +163,7 @@ extension TemaEcuaciones {
     private static func volvioADividir() -> Planteo {
         let k = Int.random(in: 2...5), t = k * Int.random(in: 3...6)
         return mal("volvio a dividir", "𝒙 ÷ \(k) = \(t)", salio: t / k, bien: t * k, error: "Volvió a dividir", otras: ["Restó en vez de dividir", "Se le olvidó el \(k)"],
-                   porque: "Una división se deshace multiplicando: \(t) × \(k) = \(t * k).", clase: 3)
+                   porque: "Una división se deshace multiplicando: \(k)(\(t)) = \(t * k).", clase: 3)
     }
 
     private static func restoAlReves() -> Planteo {
@@ -181,7 +181,7 @@ extension TemaEcuaciones {
     private static func comprobarCierto() -> Planteo {
         let x = Int.random(in: 3...9), b = Int.random(in: 1...6)
         return .razon("comprobar", "Si 2𝒙 + \(b) = \(2 * x + b), puedo comprobar que 𝒙 = \(x).", cierto: true, motivo: "Pones el \(x) en lugar de la 𝒙.", otros: ["Todas las respuestas están bien.", "Toda 𝒙 vale \(x)."],
-                      porque: "2 × \(x) + \(b) = \(2 * x + b). Los dos lados dan lo mismo, así que está bien.", clase: 0, muestra: dibujo(x, 2, b))
+                      porque: "2(\(x)) + \(b) = \(2 * x + b). Los dos lados dan lo mismo, así que está bien.", clase: 0, muestra: dibujo(x, 2, b))
     }
 
     private static func negativaFalso() -> Planteo {

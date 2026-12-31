@@ -77,7 +77,7 @@ extension Leccion {
                 Frase("…y luego ~divido entre 2~.", [.texto("𝒙 = 4", 171, 330, 78, .rosa)], ve: "x = 4."),
             ]),
             Paso(frases: [
-                Frase("Compruebo: *2 por 4* son 8, y ~más 3~, 11.", [.texto("2 × 4", 82, 190, 50, .amarillo), .texto("+ 3", 184, 190, 50, .rosa, en: 0.5), .texto("= 11", 278, 190, 50, en: 0.9), .palomita(171, 300, en: 1.3)], ve: "2 × 4 + 3 = 11, con una palomita."),
+                Frase("Compruebo: *2 por 4* son 8, y ~más 3~, 11.", [.texto("2(4)", 82, 190, 50, .amarillo), .texto("+ 3", 184, 190, 50, .rosa, en: 0.5), .texto("= 11", 278, 190, 50, en: 0.9), .palomita(171, 300, en: 1.3)], ve: "2 por 4 + 3 = 11, con una palomita."),
             ]),
             Paso(frases: [
                 Frase("En *3𝒙 + 2 = 14*, ¿qué se quita primero? Tócalo.", juntar(
@@ -91,7 +91,8 @@ extension Leccion {
             ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("2𝒙 son *dos cajas*. No hay un 2 suelto que quitar.", juntar(Trazo.caja(x: 70, y: 70, lado: 84, "𝒙"), Trazo.caja(x: 190, y: 70, lado: 84, "𝒙", en: 0.4)).fijos, ve: "Dos cajas con una x."),
-                Frase("Se reparten las 8: ~4 para cada una~.", [.texto("8 ÷ 2 = 4", 171, 310, 76, .rosa)], ve: "8 ÷ 2 = 4."),
+                Frase("Se reparten las 8: ~4 para cada una~.", [.texto("8 ÷ 2 = 4", 171, 246, 62, .rosa)], ve: "8 ÷ 2 = 4."),
+                Frase("Entonces *𝒙 vale 4*, no 6.", [.texto("𝒙 = 4", 171, 350, 80, .amarillo)], ve: "x = 4."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [
@@ -102,7 +103,7 @@ extension Leccion {
             Ejercicio(instruccion: "5𝒙 = 20. ¿Qué haces?", tipo: .elegir(["Restar 5", "Dividir entre 5", "Multiplicar por 5"], correcta: 1),
                       guia: "5𝒙 son 5 cajas iguales.", casi: "Casi. No hay un 5 suelto: son 5 veces 𝒙.", bien: "20 entre 5 son 4: 𝒙 = 4."),
             Ejercicio(instruccion: "Resuelve 2𝒙 + 5 = 17", tipo: .escribir([Cuenta("2𝒙 =", 12), Cuenta("𝒙 =", 6)]),
-                      guia: "Un paso por renglón. ¿Qué queda sin el 5?", casi: "Casi. Primero quita 5 y luego divide entre 2.", bien: "2 × 6 + 5 = 17. ¡Sí da!"),
+                      guia: "Un paso por renglón. ¿Qué queda sin el 5?", casi: "Casi. Primero quita 5 y luego divide entre 2.", bien: "2(6) + 5 = 17. ¡Sí da!"),
             Ejercicio(instruccion: "¿Cuánto vale 𝒙?", tipo: .escribir([Cuenta("4𝒙 = 28, 𝒙 =", 7), Cuenta("3𝒙 + 1 = 16, 𝒙 =", 5), Cuenta("2𝒙 + 9 = 29, 𝒙 =", 10)]),
                       guia: "Primero lo suelto, luego reparte.", casi: "Casi. Comprueba: pon tu número en la 𝒙.", bien: "¡Listo! Ya puedes con dos pasos."),
         ],
@@ -189,7 +190,7 @@ extension Leccion {
                 Frase("Reparto el 6 entre las 2 cajas: ~𝒙 = 3~.", [.texto("𝒙 = 3", 171, 320, 76, .rosa)], ve: "x = 3."),
             ]),
             Paso(frases: [
-                Frase("Compruebo *los dos lados* con el 3. Aquí da 10…", [.texto("3 × 3 + 1 = 10", 171, 120, 52, .amarillo)], ve: "3 × 3 + 1 = 10."),
+                Frase("Compruebo *los dos lados* con el 3. Aquí da 10…", [.texto("3(3) + 1 = 10", 171, 120, 52, .amarillo)], ve: "3 por 3 + 1 = 10."),
                 Frase("…y acá, ~también 10~.", [.texto("3 + 7 = 10", 171, 220, 52, .rosa), .palomita(171, 300, en: 0.6)], ve: "3 + 7 = 10, con una palomita."),
             ]),
             Paso(frases: [
@@ -200,7 +201,7 @@ extension Leccion {
             Paso(frases: [
                 Frase("La 𝒙 quedó a la derecha. *Voltea la balanza*.", [Trazo.texto("8 = 2𝒙", 171, 90, 60), .texto("2𝒙 = 8", 171, 180, 60, .amarillo, en: 0.6), .linea("M58 76Q20 122 58 168M44 156l14 12 6-18", .amarillo, en: 0.3)].fijos, ve: "8 = 2x es lo mismo que 2x = 8."),
                 Frase("8 entre 2: ~𝒙 = 4~.", [Trazo.texto("𝒙 = 4", 171, 270, 64, .rosa)].fijos, ve: "x = 4."),
-                Frase("Compruebo con el 4: *16 de los dos lados*.", [.texto("8 + 8 = 16", 88, 356, 30), .texto("4 × 4 = 16", 258, 356, 30, en: 0.4)], ve: "8 + 8 = 16 y 4 × 4 = 16."),
+                Frase("Compruebo con el 4: *16 de los dos lados*.", [.texto("8 + 8 = 16", 88, 356, 30), .texto("4(4) = 16", 258, 356, 30, en: 0.4)], ve: "8 + 8 = 16 y 4 por 4 = 16."),
             ]),
             Paso(frases: [
                 Frase("En *7𝒙 = 4𝒙 + 12*, ¿qué quitas de los dos lados? Tócalo.", juntar(

@@ -141,7 +141,8 @@ extension Leccion {
             ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Así ~gastaste también los 3~ que te regalaron.", [.texto("10 - 7", 171, 110, 66, .rosa), .tacha(96, 246, y: 90, .gis, en: 0.6)], ve: "10 − 7, tachado."),
-                Frase("El menos solo le toca *al 4*. El 3 se suma.", [Trazo.texto("10", 60, 280, 62).comoFijo, .texto("- 4", 154, 280, 62, .amarillo, en: 0.3), .texto("+ 3", 264, 280, 62, .rosa, en: 0.8)], ve: "10, − 4 y + 3."),
+                Frase("El menos solo le toca *al 4*. El 3 se suma.", [Trazo.texto("10", 60, 230, 62).comoFijo, .texto("- 4", 154, 230, 62, .amarillo, en: 0.3), .texto("+ 3", 264, 230, 62, .rosa, en: 0.8)], ve: "10, − 4 y + 3."),
+                Frase("10 menos 4 son 6, y 6 más 3 son *9*.", [.texto("= 9", 171, 350, 84, .amarillo)], ve: "= 9."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [
@@ -191,8 +192,9 @@ extension Leccion {
                 Frase("¿El × no va antes? Siempre lo dicen primero: «por y entre».", [.texto("3 × 2 = 6", 171, 150, 60, .rosa), .texto("12 ÷ 6 = 2", 171, 260, 60, .rosa, en: 0.7)], ve: "3 × 2 = 6 y 12 ÷ 6 = 2."),
             ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
-                Frase("Te llevaste 2 charolas de 4. ¿~Solo 2 conchas~? No puede ser.", juntar(Trazo.charolas(2, de: 4, x: 86, y: 40), [.texto("= 2", 130, 210, 60, .rosa, en: 0.9), .tacha(80, 180, y: 192, .gis, en: 1.4)]), ve: "Dos charolas de 4. = 2, tachado."),
-                Frase("Se dicen en ese orden, pero *son del mismo equipo*.", [.linea("M70 262H272V360H70z", .amarillo, grosor: 5), .texto("× ÷", 171, 332, 70, .amarillo, en: 0.6)], ve: "× y ÷ dentro del mismo marco."),
+                Frase("Te llevaste 2 charolas de 4. ¿~Solo 2 conchas~? No puede ser.", juntar(Trazo.charolas(2, de: 4, x: 86, y: 30), [.texto("= 2", 171, 176, 56, .rosa, en: 0.9), .tacha(122, 220, y: 158, .gis, en: 1.4)]), ve: "Dos charolas de 4. = 2, tachado."),
+                Frase("Se dicen en ese orden, pero *son del mismo equipo*.", [.linea("M86 208H256V290H86z", .amarillo, grosor: 5), .texto("× ÷", 171, 269, 62, .amarillo, en: 0.6)], ve: "× y ÷ dentro del mismo marco."),
+                Frase("Va primero el ÷: 12 entre 3 son 4, y ~4 por 2 son 8~.", [.texto("4 × 2 = 8", 171, 366, 62, .rosa)], ve: "4 × 2 = 8."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [

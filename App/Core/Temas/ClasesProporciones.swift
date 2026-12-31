@@ -89,8 +89,9 @@ extension Leccion {
                 Frase("El paquete grande cuesta más. Mejor compro el chico, ¿no?", [.texto("chico: $48", 171, 160, 56), .texto("grande: $56", 171, 260, 56, .rosa, en: 0.5)], ve: "Chico, 48 pesos. Grande, 56 pesos."),
             ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
-                Frase("Cuesta más porque *trae más*: 8 en vez de 6.", [.texto("48 ÷ 6 = 8", 171, 130, 58).comoFijo, .texto("56 ÷ 8 = 7", 171, 220, 58, .amarillo, en: 0.6)], ve: "48 ÷ 6 = 8 y 56 ÷ 8 = 7."),
-                Frase("Compara ~el precio de uno~, no el del paquete.", [.texto("7 < 8", 171, 340, 84, .rosa)], ve: "7 es menor que 8."),
+                Frase("Cuesta más porque *trae más*: 8 en vez de 6.", [.texto("48 ÷ 6 = 8", 171, 98, 56).comoFijo, .texto("56 ÷ 8 = 7", 171, 176, 56, .amarillo, en: 0.6)], ve: "48 ÷ 6 = 8 y 56 ÷ 8 = 7."),
+                Frase("Compara ~el precio de uno~, no el del paquete.", [.texto("7 < 8", 171, 274, 72, .rosa)], ve: "7 es menor que 8."),
+                Frase("Cada jugo sale en 7, no en 8: *conviene el grande*.", [.texto("el grande", 171, 362, 60, .amarillo)], ve: "El grande."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [

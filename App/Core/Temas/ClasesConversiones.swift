@@ -100,7 +100,8 @@ extension Leccion {
             ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("3/3 es ~un solo entero~, y aquí hay más de 2.", juntar([.texto("3/3 = 1", 171, 100, 62, .rosa)], tresBarras(2, 1, y: 160, en: 0.6)).fijos, ve: "3/3 es 1. Arriba había dos barras completas y un pedazo."),
-                Frase("Cada entero trae 3 tercios. *Por eso se multiplica*.", [.texto("2 × 3 + 1 = 7", 171, 330, 54, .amarillo)], ve: "2 por 3 más 1 son 7."),
+                Frase("Cada entero trae 3 tercios. *Por eso se multiplica*.", [.texto("2 × 3 + 1 = 7", 171, 304, 54, .amarillo)], ve: "2 por 3 más 1 son 7."),
+                Frase("Son 7 tercios: ~7/3~, no 3/3.", [.texto("7/3", 171, 380, 66, .rosa)], ve: "7/3."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [

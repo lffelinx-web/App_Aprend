@@ -23,12 +23,12 @@ extension TemaAlgebra {
 
     private static func cambiarLaEquis() -> Planteo {
         let x = Int.random(in: 4...12), k = Int.random(in: 3...8), b = Int.random(in: 2...9)
-        return .escribe("valor", "𝒙 = \(x)", "¿Cuánto es \(k)𝒙 + \(b)?", Cuenta("", k * x + b), porque: "\(k)𝒙 quiere decir \(k) por 𝒙: \(k) × \(x) + \(b) = \(k * x + b).", clase: 1, muestra: x <= 9 && k == 3 && b <= 5 ? v(x, k, b) : nil)
+        return .escribe("valor", "𝒙 = \(x)", "¿Cuánto es \(k)𝒙 + \(b)?", Cuenta("", k * x + b), porque: "\(k)𝒙 quiere decir \(k) por 𝒙: \(k)(\(x)) + \(b) = \(k * x + b).", clase: 1, muestra: x <= 9 && k == 3 && b <= 5 ? v(x, k, b) : nil)
     }
 
     private static func sinElParentesis() -> Planteo {
         let k = Int.random(in: 3...8), b = Int.random(in: 2...9)
-        return .calcula("abrir", Cuenta("\(k)(𝒙 + \(b)) = \(k)𝒙 +", k * b), porque: "El \(k) multiplica a los dos de adentro. \(k) × 𝒙 es \(k)𝒙, y \(k) × \(b) = \(k * b).", clase: 6)
+        return .calcula("abrir", Cuenta("\(k)(𝒙 + \(b)) = \(k)𝒙 +", k * b), porque: "El \(k) multiplica a los dos de adentro. \(k) por 𝒙 es \(k)𝒙, y \(k)(\(b)) = \(k * b).", clase: 6)
     }
 
     private static func juntar() -> Planteo {
@@ -40,7 +40,7 @@ extension TemaAlgebra {
 
     private static func conElParentesis() -> Planteo {
         let x = Int.random(in: 3...9), k = Int.random(in: 2...6), b = Int.random(in: 2...8)
-        return .escribe("grupo", "𝒙 = \(x)", "¿Cuánto es \(k)(𝒙 + \(b))?", Cuenta("", k * (x + b)), porque: "Primero el paréntesis: \(x) + \(b) = \(x + b). Luego \(k) × \(x + b) = \(k * (x + b)).", clase: 5, muestra: k <= 3 && b <= 5 ? v(x, k, b, grupos: true) : nil)
+        return .escribe("grupo", "𝒙 = \(x)", "¿Cuánto es \(k)(𝒙 + \(b))?", Cuenta("", k * (x + b)), porque: "Primero el paréntesis: \(x) + \(b) = \(x + b). Luego \(k)(\(x + b)) = \(k * (x + b)).", clase: 5, muestra: k <= 3 && b <= 5 ? v(x, k, b, grupos: true) : nil)
     }
 
     // MARK: Úsalo
@@ -96,7 +96,7 @@ extension TemaAlgebra {
     private static func cancha() -> Planteo {
         let b = Int.random(in: 2...6)
         return .elige("cancha", de: "deporte", "Una cancha es un cuadrado. Cada lado mide 𝒙 + \(b) metros.", "¿Cómo se escribe su perímetro?", ["4𝒙 + \(4 * b)", "4𝒙 + \(b)", "2𝒙 + \(2 * b)"],
-                      porque: "Son cuatro lados iguales: 4(𝒙 + \(b)). Al abrir el paréntesis, 4 × \(b) = \(4 * b): queda 4𝒙 + \(4 * b).", clase: 8)
+                      porque: "Son cuatro lados iguales: 4(𝒙 + \(b)). Al abrir el paréntesis, 4(\(b)) = \(4 * b): queda 4𝒙 + \(4 * b).", clase: 8)
     }
 
     private static func datos() -> Planteo {
@@ -122,13 +122,13 @@ extension TemaAlgebra {
     private static func pegoLosNumeros() -> Planteo {
         let x = Int.random(in: 3...9), k = Int.random(in: 2...6)
         return .corrige("pegar", "Con 𝒙 = \(x), calculé \(k)𝒙 y me salió \(k)\(x).", error: "Pegó los números", otras: ["Sumó en vez de multiplicar", "Puso otro número en la 𝒙"],
-                        arregla: "si 𝒙 = \(x)", Cuenta("\(k)𝒙 =", k * x), porque: "\(k)𝒙 quiere decir \(k) veces 𝒙: \(k) × \(x) = \(k * x).", clase: 1, muestra: k <= 3 ? v(x, k, 0) : nil)
+                        arregla: "si 𝒙 = \(x)", Cuenta("\(k)𝒙 =", k * x), porque: "\(k)𝒙 quiere decir \(k) veces 𝒙: \(k)(\(x)) = \(k * x).", clase: 1, muestra: k <= 3 ? v(x, k, 0) : nil)
     }
 
     private static func juntoTodo() -> Planteo {
         let a = Int.random(in: 2...5), b = Int.random(in: 2...6), x = Int.random(in: 3...6)
         return .corrige("juntar", "Hice más corta \(a)𝒙 + \(b) y me quedó \(a + b)𝒙.", error: "Juntó la 𝒙 con el número solo", otras: ["Pegó los números", "Se le olvidó el \(b)"],
-                        arregla: "si 𝒙 = \(x)", Cuenta("\(a)𝒙 + \(b) =", a * x + b), porque: "\(a) × \(x) + \(b) = \(a * x + b), pero \(a + b)𝒙 daría \((a + b) * x). El \(b) no lleva 𝒙, así que va aparte.", clase: 7, muestra: a <= 3 && b <= 5 ? v(x, a, b) : nil)
+                        arregla: "si 𝒙 = \(x)", Cuenta("\(a)𝒙 + \(b) =", a * x + b), porque: "\(a)(\(x)) + \(b) = \(a * x + b), pero \(a + b)𝒙 daría \((a + b) * x). El \(b) no lleva 𝒙, así que va aparte.", clase: 7, muestra: a <= 3 && b <= 5 ? v(x, a, b) : nil)
     }
 
     private static func restoAlReves() -> Planteo {
@@ -140,7 +140,7 @@ extension TemaAlgebra {
     private static func abrioAMedias() -> Planteo {
         let k = Int.random(in: 2...7), b = Int.random(in: 2...8)
         return .corrige("abrir", "Abrí \(k)(𝒙 + \(b)) y me quedó \(k)𝒙 + \(b).", error: "No multiplicó el \(b)", otras: ["Se le olvidó la 𝒙", "Pegó los números"],
-                        arregla: "¿cuánto se suma?", Cuenta("\(k)(𝒙 + \(b)) = \(k)𝒙 +", k * b), porque: "El \(k) multiplica a los dos de adentro: \(k) × \(b) = \(k * b).", clase: 6)
+                        arregla: "¿cuánto se suma?", Cuenta("\(k)(𝒙 + \(b)) = \(k)𝒙 +", k * b), porque: "El \(k) multiplica a los dos de adentro: \(k)(\(b)) = \(k * b).", clase: 6)
     }
 
     private static func soloDosLados() -> Planteo {
@@ -158,7 +158,7 @@ extension TemaAlgebra {
     private static func dobleDeLaSumaFalso() -> Planteo {
         let b = Int.random(in: 3...5)
         return .razon("doble suma", "«El doble de la suma de un número y \(b)» es 2𝒙 + \(b).", cierto: false, motivo: "La suma lleva paréntesis.", otros: ["Doble quiere decir 2𝒙.", "Se escribe \(b)𝒙 + 2."],
-                      porque: "Se duplica toda la suma: 2(𝒙 + \(b)). Con un 4 da 2 × \(4 + b) = \(2 * (4 + b)); en cambio, 2𝒙 + \(b) da \(8 + b).", clase: 5, muestra: v(4, 2, b, grupos: true))
+                      porque: "Se duplica toda la suma: 2(𝒙 + \(b)). Con un 4 da 2(\(4 + b)) = \(2 * (4 + b)); en cambio, 2𝒙 + \(b) da \(8 + b).", clase: 5, muestra: v(4, 2, b, grupos: true))
     }
 
     private static func juntarCierto() -> Planteo {
@@ -170,18 +170,18 @@ extension TemaAlgebra {
     private static func abrirCierto() -> Planteo {
         let k = Int.random(in: 2...5), b = Int.random(in: 2...6)
         return .razon("abrir bien", "\(k)(𝒙 + \(b)) es lo mismo que \(k)𝒙 + \(k * b).", cierto: true, motivo: "El \(k) multiplica a los de adentro.", otros: ["Los paréntesis no cambian nada.", "El \(k) solo multiplica a la 𝒙."],
-                      porque: "\(k) × 𝒙 es \(k)𝒙, y \(k) × \(b) = \(k * b). Los dos de adentro se multiplican.", clase: 6)
+                      porque: "\(k) por 𝒙 es \(k)𝒙, y \(k)(\(b)) = \(k * b). Los dos de adentro se multiplican.", clase: 6)
     }
 
     private static func dosVecesCierto() -> Planteo {
         let x = Int.random(in: 3...9)
         return .razon("dos veces", "𝒙 + 𝒙 es lo mismo que 2𝒙.", cierto: true, motivo: "2𝒙 quiere decir 2 veces 𝒙.", otros: ["Sumar y multiplicar es lo mismo.", "La 𝒙 siempre vale 2."],
-                      porque: "Con un \(x): \(x) + \(x) = \(2 * x), y 2 × \(x) = \(2 * x). Pasa con cualquier número.", clase: 1, muestra: v(x, 2, 0))
+                      porque: "Con un \(x): \(x) + \(x) = \(2 * x), y 2(\(x)) = \(2 * x). Pasa con cualquier número.", clase: 1, muestra: v(x, 2, 0))
     }
 
     private static func numeroSueltoFalso() -> Planteo {
         let k = Int.random(in: 3...6), b = (2...9).filter { $0 != k }.randomElement()!
         return .razon("leer", "En \(k)𝒙 + \(b), el \(b) también se multiplica por la 𝒙.", cierto: false, motivo: "Solo el \(k) va junto a la 𝒙.", otros: ["Todos los números van con la 𝒙.", "En \(k)𝒙 no se multiplica nada."],
-                      porque: "\(k)𝒙 es \(k) por 𝒙, y al final se suma \(b). Con un 2: \(k) × 2 + \(b) = \(k * 2 + b).", clase: 4)
+                      porque: "\(k)𝒙 es \(k) por 𝒙, y al final se suma \(b). Con un 2: \(k)(2) + \(b) = \(k * 2 + b).", clase: 4)
     }
 }

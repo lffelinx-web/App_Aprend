@@ -175,7 +175,7 @@ extension Leccion {
                 Frase("…y ~el 2~, lo que sube en cada paso.", [.flecha(138, 270, 138, 200, .rosa), .texto("sube", 130, 312, 36, .rosa, en: 0.4)], ve: "Otra flecha señala el 2: sube."),
             ]),
             Paso(frases: [
-                Frase("¿Te acuerdas de las mesas? *Es la misma regla*.", [.texto("lugar × 2 + 2", 171, 150, 52), .texto("y = 2𝒙 + 2", 171, 270, 68, .amarillo, en: 0.7)], ve: "Lugar × 2 + 2. Abajo, y = 2x + 2."),
+                Frase("¿Te acuerdas de las mesas? *Es la misma regla*.", [.texto("mesas: 2n + 2", 171, 150, 48), .texto("y = 2𝒙 + 2", 171, 270, 68, .amarillo, en: 0.7)], ve: "Mesas: 2n + 2. Abajo, y = 2x + 2."),
             ]),
             Paso(frases: [
                 Frase("¿Cuál recta es *y = 𝒙 + 4*? Tócala.", juntar(ejes.trazos(), [ejes.recta((0, 0), (2, 8), .gis, en: 0.6), ejes.recta((0, 4), (4, 8), .gis, en: 0.9), ejes.recta((0, 0), (5, 5), .gis, en: 1.2)]), ve: "Tres rectas: dos salen del cero y una del 4. Hay un lugar para tocar en cada punta."),

@@ -18,11 +18,12 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("Abro 3 cajas. En cada una hay *un 5*.", juntar(Trazo.caja(x: 34, y: 80, lado: 74, "5"), Trazo.caja(x: 134, y: 80, lado: 74, "5", en: 0.4), Trazo.caja(x: 234, y: 80, lado: 74, "5", en: 0.8)).fijos, ve: "Tres cajas con un 5."),
-                Frase("3𝒙 es ~3 por 5~: 15.", [.texto("3 × 5 = 15", 171, 290, 70, .rosa)], ve: "3 × 5 = 15."),
+                Frase("Cambio la 𝒙 por *el 5*, entre paréntesis.", [.texto("3𝒙", 86, 250, 66), .flecha(140, 228, 186, 228, .gis, en: 0.4), .texto("3(5)", 254, 250, 66, .amarillo, en: 0.7)], ve: "3x se vuelve 3 y, entre paréntesis, 5."),
+                Frase("Pegado también multiplica: ~3 por 5 son 15~.", [.texto("3(5) = 15", 171, 356, 72, .rosa)], ve: "3 por 5 = 15."),
             ]),
             Paso(frases: [
                 Frase("Ahora 2 cajas *y 3 fichas*: 2𝒙 + 3.", juntar(Trazo.caja(x: 34, y: 60, lado: 70, "𝒙"), Trazo.caja(x: 128, y: 60, lado: 70, "𝒙", en: 0.3), Trazo.bolitas(3, x: 234, y: 96, r: 13, paso: 34, en: 0.8), [.texto("2𝒙 + 3", 171, 210, 64, .amarillo, en: 1.3)]).fijos, ve: "Dos cajas y 3 fichas: 2x + 3."),
-                Frase("Si 𝒙 es 4: ~primero el paquete~, 2 por 4. Luego más 3.", [.texto("2 × 4 + 3", 171, 300, 54, .rosa), .texto("= 8 + 3 = 11", 171, 370, 54, .rosa, en: 0.7)], ve: "2 × 4 + 3 = 8 + 3 = 11."),
+                Frase("Si 𝒙 es 4: ~primero el paquete~, 2 por 4. Luego más 3.", [.texto("2(4) + 3", 171, 300, 54, .rosa), .texto("= 8 + 3 = 11", 171, 370, 54, .rosa, en: 0.7)], ve: "2 por 4 + 3 = 8 + 3 = 11."),
             ]),
             Paso(frases: [
                 Frase("Si *𝒙 = 4*, ¿cuánto es 2𝒙? Tócalo.", juntar([.texto("𝒙 = 4", 171, 78, 56, .amarillo)], opciones(["8", "24", "6"], tam: 58, x: 110)), ve: "x = 4. Abajo, 8, 24 y 6."),
@@ -34,25 +35,25 @@ extension Leccion {
             ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("2𝒙 son *dos cajas*, y en cada una hay un 4.", juntar(Trazo.caja(x: 70, y: 80, lado: 84, "4"), Trazo.caja(x: 190, y: 80, lado: 84, "4", en: 0.5)).fijos, ve: "Dos cajas con un 4."),
-                Frase("Por eso se multiplica: ~2 por 4~.", [.texto("2 × 4 = 8", 171, 310, 76, .rosa)], ve: "2 × 4 = 8."),
+                Frase("Para eso va el paréntesis: 2(4) no es 24, ~es 2 por 4~.", [.texto("2(4) = 8", 171, 310, 80, .rosa)], ve: "2 por 4 = 8."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [
             Ejercicio(instruccion: "3 cajas iguales y 4 fichas. ¿Cómo se escribe?", tipo: .elegir(["3𝒙 + 4", "𝒙 + 3 + 4", "4𝒙 + 3"], correcta: 0),
                       guia: "3 cajas iguales son 3 veces 𝒙.", casi: "Casi. El número pegado a la 𝒙 dice cuántas cajas hay.", bien: "3𝒙 son las cajas, y + 4, las fichas."),
             Ejercicio(instruccion: "Ahora con 2 cajas: que dé 9", tipo: .caja(Caja(veces: 2, mas: 1, meta: 9)),
-                      guia: "Las dos cajas guardan el mismo número.", casi: "Casi. Prueba con otro número.", bien: "2 × 4 + 1 = 9. En cada caja va un 4."),
+                      guia: "Las dos cajas guardan el mismo número.", casi: "Casi. Prueba con otro número.", bien: "2(4) + 1 = 9. En cada caja va un 4."),
             Ejercicio(instruccion: "¿Cómo se escribe más corto n × 6?", tipo: .elegir(["n + 6", "n6", "6n"], correcta: 2),
                       guia: "El número va adelante de la letra.", casi: "Casi. Es 6 veces n.", bien: "6n: 6 veces n."),
-            Ejercicio(instruccion: "Con 3 cajas y 2 fichas: que dé 14", tipo: .caja(Caja(veces: 3, mas: 2, meta: 14)),
-                      guia: "Cada vez que cambias la caja, cambian las tres.", casi: "Casi. Prueba con otro número.", bien: "3 × 4 + 2 = 14."),
+            Ejercicio(instruccion: "Si 𝒙 = 4, 3𝒙 se vuelve 3(4). ¿Cuánto es?", tipo: .elegir(["34", "12", "7"], correcta: 1),
+                      guia: "Un número pegado al paréntesis multiplica.", casi: "Casi. Son 3 cajas con un 4 cada una.", bien: "3(4) es 3 por 4: 12."),
             Ejercicio(instruccion: "Si 𝒙 = 10, ¿cuánto es?", tipo: .escribir([Cuenta("3𝒙 =", 30), Cuenta("5𝒙 =", 50), Cuenta("2𝒙 + 1 =", 21)]),
                       guia: "Acuérdate: 3𝒙 es 3 por lo que vale 𝒙.", casi: "Casi. Un número pegado a la 𝒙 multiplica.", bien: "¡Listo! Ya calculas varias veces 𝒙."),
         ],
         apunte: Apunte(
             trazos: juntar(Trazo.caja(x: 24, y: 34, lado: 52, "𝒙"), Trazo.caja(x: 94, y: 34, lado: 52, "𝒙"), Trazo.bolitas(3, x: 178, y: 62, r: 9, paso: 24, .rosa), [.texto("2𝒙", 238, 124, 38, .amarillo), .texto("+ 3", 292, 124, 38, .rosa), .texto("se escribe", 120, 122, 26)]),
             descripcion: "Dos cajas con x y 3 fichas se escriben 2x + 3.",
-            ideas: [.init(titulo: "2𝒙 quiere decir 2 veces 𝒙.", detalle: "Si 𝒙 = 4, 2𝒙 es 8"), .init(titulo: "El número va adelante, pegado.", detalle: "n × 4 se escribe 4n")],
+            ideas: [.init(titulo: "2𝒙 quiere decir 2 veces 𝒙.", detalle: "Si 𝒙 = 4: 2(4) = 8"), .init(titulo: "El número va adelante, pegado.", detalle: "n × 4 se escribe 4n")],
             errorComun: "Pegar los números: si 𝒙 = 4, 2𝒙 no es 24."),
         sigue: "Sigue: traducir frases completas.")
 
@@ -98,7 +99,7 @@ extension Leccion {
                       guia: "Partir en tres partes iguales.", casi: "Casi. 3𝒙 es el triple, no la tercera parte.", bien: "𝒙 ÷ 3: se reparte entre 3."),
             Ejercicio(instruccion: "Luis tiene 𝒙 años y Ana, 4 menos que él", tipo: .elegir(["4 − 𝒙", "𝒙 − 4", "𝒙 + 4"], correcta: 1),
                       guia: "Si Luis tuviera 10, ¿cuántos tendría Ana?", casi: "Casi. A los años de Luis les quitas 4.", bien: "𝒙 − 4: si Luis tiene 10, Ana tiene 6."),
-            Ejercicio(instruccion: "Traduce la frase a símbolos", tipo: .traducir(Traduccion(["7 menos que", "el triple de", "un número"], [("3", 1), ("𝒙", 2), ("− 7", 0)], otras: ["7", "+ 3", "÷ 3"], prueba: "3 × 4 − 7 = 5")),
+            Ejercicio(instruccion: "Traduce la frase a símbolos", tipo: .traducir(Traduccion(["7 menos que", "el triple de", "un número"], [("3", 1), ("𝒙", 2), ("− 7", 0)], otras: ["7", "+ 3", "÷ 3"], prueba: "3(4) − 7 = 5")),
                       guia: "¿A quién se le quitan los 7? Eso va primero.", casi: "Casi. Los 7 se quitan al final.", bien: "Se escribe 3𝒙 − 7. Con el 4 da 5."),
             Ejercicio(instruccion: "Un número vale 12. ¿Cuánto es…", tipo: .escribir([Cuenta("su mitad?", 6), Cuenta("su tercera parte?", 4), Cuenta("5 menos que él?", 7)]),
                       guia: "Traduce primero y luego haz la cuenta.", casi: "Casi. Mitad: entre 2. Tercera parte: entre 3.", bien: "¡Listo! Ya no te engañan las frases."),
@@ -182,8 +183,8 @@ extension Leccion {
                 Frase("El 2 ~le toca a cada uno~ de adentro.", [.linea("M78 88Q112 48 154 84M138 78l16 6 0-17", .rosa, grosor: 5), .linea("M78 88Q150 4 238 82M221 76l17 6-1-18", .rosa, grosor: 5, en: 0.6)], ve: "Dos flechas salen del 2: una llega a la x y otra al 3."),
             ]),
             Paso(frases: [
-                Frase("Compruébalo con un 5. Con paréntesis: *16*.", [.texto("2 × (5 + 3)", 171, 90, 54), .texto("= 2 × 8 = 16", 171, 156, 50, .amarillo, en: 0.6)], ve: "2 × (5 + 3) = 2 × 8 = 16."),
-                Frase("Ya abierto: ~también 16~.", [.texto("2 × 5 + 6", 171, 270, 54), .texto("= 10 + 6 = 16", 171, 336, 50, .rosa, en: 0.6)], ve: "2 × 5 + 6 = 10 + 6 = 16."),
+                Frase("Compruébalo con un 5. Con paréntesis: *16*.", [.texto("2(5 + 3)", 171, 90, 54), .texto("= 2(8) = 16", 171, 156, 50, .amarillo, en: 0.6)], ve: "2 por 5 + 3 = 2 por 8 = 16."),
+                Frase("Ya abierto: ~también 16~.", [.texto("2(5) + 6", 171, 270, 54), .texto("= 10 + 6 = 16", 171, 336, 50, .rosa, en: 0.6)], ve: "2 por 5 + 6 = 10 + 6 = 16."),
             ]),
             Paso(frases: [
                 Frase("¿Para qué abrirlo? Aquí *no puedes juntar* el 6 con el 4…", [Trazo.texto("2(𝒙 + 3) + 4", 171, 100, 58)].fijos, ve: "2(x + 3) + 4."),
@@ -246,7 +247,7 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("Si luego mides y *𝒙 = 5*, ya puedes calcularlo.", [.texto("𝒙 = 5", 171, 110, 66, .amarillo)], ve: "x = 5."),
-                Frase("2 por 5 son 10, más 6: ~16~.", [.texto("2 × 5 + 6", 171, 220, 60), .texto("= 16", 171, 320, 84, .rosa, en: 0.6)], ve: "2 × 5 + 6 = 16."),
+                Frase("2 por 5 son 10, más 6: ~16~.", [.texto("2(5) + 6", 171, 220, 60), .texto("= 16", 171, 320, 84, .rosa, en: 0.6)], ve: "2 por 5 + 6 = 16."),
             ]),
             Paso(frases: [
                 Frase("Este triángulo mide *𝒙, 𝒙 y 4*. ¿Su perímetro? Tócalo.", juntar(triangulo, opciones(["𝒙 + 4", "2𝒙 + 4", "6𝒙"], tam: 50, x: 120, y: 206, paso: 78)), ve: "Un triángulo con lados x, x y 4. Abajo, x + 4, 2x + 4 y 6x."),
