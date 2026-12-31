@@ -9,19 +9,26 @@ concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  # Elige qué clases se recorren: solo las de los temas que cambiaron. La vuelta completa se pide con «Run workflow».
+  # Elige qué se recorre: solo las clases y los exámenes que cambiaron. La vuelta completa se pide con «Run workflow».
   plan:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # `actions: read` es para saber qué cambios ya pasaron sus pruebas.
+    permissions:
+      contents: read
+      actions: read
     outputs:
       matriz: ${{ steps.plan.outputs.matriz }}
       completa: ${{ steps.plan.outputs.completa }}
+      probado: ${{ steps.plan.outputs.probado }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           filter: blob:none
       - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 .github/plan.py | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash
   build:
@@ -30,6 +37,7 @@ jobs:
     runs-on: macos-26-intel
     timeout-minutes: 210
     # `recorrido` corre siempre; en `main` es la única, y además firma y envía: las clases ya pasaron en la rama de trabajo.
+    # Si esa misma app ya pasó completa (`probado`), en `main` tampoco se repite el recorrido.
     strategy:
       fail-fast: false
       matrix:
@@ -61,7 +69,12 @@ jobs:
       - name: Generar proyecto
         run: herramientas/xcodegen/bin/xcodegen generate
       - name: Probar en simulador
+        if: needs.plan.outputs.probado != 'true'
         shell: bash
+        # Xcode le quita `TEST_RUNNER_` y se lo pasa a las pruebas. Vacío quiere decir todo.
+        env:
+          TEST_RUNNER_CLASES: ${{ matrix.clases }}
+          TEST_RUNNER_EXAMENES: ${{ matrix.examenes }}
         run: |
           set -o pipefail
           DEVICE=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(v["udid"] for group in d["devices"].values() for v in group if v["name"].startswith("iPhone")))')
@@ -91,7 +104,7 @@ jobs:
           name: Aprend-sin-firmar
           path: entrega/*.ipa
       - name: Sacar capturas de pantalla
-        if: always()
+        if: always() && needs.plan.outputs.probado != 'true'
         run: xcrun xcresulttool export attachments --path TestResults.xcresult --output-path capturas && sips -Z 1311 capturas/*.png >/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()

@@ -387,9 +387,10 @@ final class RecorridoTests: PruebaDePantalla {
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Pregunta \(i) de 10'")).firstMatch.waitForExistence(timeout: 20))
     }
 
-    /// El examen de los demás temas, de principio a fin.
+    /// El examen de los demás temas, de principio a fin. `plan.py` manda solo los que cambiaron; vacío son todos.
     func testExamenDeCadaTema() {
-        for (n, tema) in ["fracciones", "jerarquia", "sucesiones", "algebra", "ecuaciones", "proporciones", "graficas", "angulos", "triangulos"].enumerated() {
+        let pedidos = (ProcessInfo.processInfo.environment["EXAMENES"] ?? "").split(separator: ",").map(String.init)
+        for (n, tema) in ["fracciones", "jerarquia", "sucesiones", "algebra", "ecuaciones", "proporciones", "graficas", "angulos", "triangulos"].enumerated() where pedidos.isEmpty || pedidos.contains(tema) {
             abrir("-examen", tema)
             tocar("Empezar")
             for i in 1...10 {
