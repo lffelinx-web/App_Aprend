@@ -39,13 +39,13 @@ extension TemaTriangulos {
     }
 
     private static func puntaDelIsosceles() -> Planteo {
-        let a = medida(46...72)
+        let a = medida(46...64)
         return .escribe("punta", "En un isósceles, cada ángulo de la base mide \(a)°.", "¿Cuánto mide el otro ángulo?", Cuenta("Mide", 180 - 2 * a, "°"),
                         porque: "Los dos de la base juntan \(a) + \(a) = \(2 * a). A 180 le faltan 180 − \(2 * a) = \(180 - 2 * a).", clase: 5).con(.triangulo(a, a, "\(a)°", "\(a)°", "\(180 - 2 * a)°", iguales: true))
     }
 
     private static func baseDelIsosceles() -> Planteo {
-        let a = medida(46...72), c = 180 - 2 * a
+        let a = medida(46...64), c = 180 - 2 * a
         return .escribe("base", "En un isósceles, los dos lados iguales forman un ángulo de \(c)°.", "¿Cuánto mide cada ángulo de la base?", Cuenta("Mide", a, "°"),
                         porque: "Quedan 180 − \(c) = \(2 * a) para los dos de la base, que son iguales: \(2 * a) ÷ 2 = \(a).", clase: 5).con(.triangulo(a, a, "\(a)°", "\(a)°", "\(c)°", iguales: true))
     }
@@ -76,7 +76,7 @@ extension TemaTriangulos {
     }
 
     private static func cuarto() -> Planteo {
-        let a = medida(66...84), b = medida(76...94), d = medida(98...112), c = 360 - a - b - d
+        let a = medida(71...84), b = medida(76...94), d = medida(98...108), c = 360 - a - b - d
         return sobre("cuarto", .cuatro(a, b, d), "¿Cuánto mide el que falta?", Cuenta("Mide", c, "°"),
                      porque: "Los cuatro juntan 360°. Suma los tres: \(a) + \(b) + \(d) = \(a + b + d). Y resta: 360 − \(a + b + d) = \(c).", clase: 14)
     }
@@ -265,8 +265,8 @@ private extension Lamina {
 
     /// Una figura de cuatro lados con tres ángulos conocidos.
     static func cuatro(_ a: Int, _ b: Int, _ d: Int) -> Lamina {
-        let p = Lugar(80, 134), q = Lugar(262, 134), s = p.a(88, Double(a)), r = Lugar.cruce(q, q.a(50, 180 - Double(b)), s, s.a(50, Double(a + d) - 180)), t = [p, q, r, s]
-        return Lamina(juntar(Trazo.figura(t), [.mideEsquina("\(a)°", t, 0, 34, .amarillo, 20), .mideEsquina("\(b)°", t, 1, 34, .amarillo, 20), .mideEsquina("\(d)°", t, 3, 32, .amarillo, 20), .mideEsquina("¿?", t, 2, 32, .rosa, 25)]),
+        let p = Lugar(80, 134), q = Lugar(262, 134), s = p.a(92, Double(a)), r = Lugar.cruce(q, q.a(50, 180 - Double(b)), s, s.a(50, Double(a + d) - 180)), t = [p, q, r, s]
+        return Lamina(juntar(Trazo.figura(t), [.mideEsquina("\(a)°", t, 0, 34, .amarillo, 20), .mideEsquina("\(b)°", t, 1, 29, .amarillo, 20), .mideEsquina("\(d)°", t, 3, 32, .amarillo, 20), .mideEsquina("¿?", t, 2, 26, .rosa, 23)]),
                       ve: "Una figura de cuatro lados con ángulos de \(a), \(b) y \(d) grados. Falta uno.")
     }
 
