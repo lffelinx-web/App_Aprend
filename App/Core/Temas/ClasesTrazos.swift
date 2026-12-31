@@ -149,6 +149,11 @@ extension Leccion {
                 Frase("Los dos pedazos ~miden igual~.", [.abre(vP, 74, 30, .rosa), .abre(vP, 74, 30, giro: 30, .rosa, en: 0.4), .seg(vP, vP.a(90, 30), .amarillo, grosor: 6, en: 0.7)], ve: "Los dos pedazos del ángulo, pintados de rosa."),
             ]),
             Paso(frases: [
+                Frase("¿Por qué sale? P y Q están *igual de lejos* del vértice…", juntar(Trazo.angulo(vP, 262, 60), [.bola(pP), .bola(pQ), .bola(pR), .letra("P", pP, 14, 46, .gis, 34), .letra("Q", pQ, -32, 2, .gis, 34), .letra("R", pR, 30, 12, .gis, 34), .seg(vP, pP, .amarillo, grosor: 8, en: 0.6), .seg(vP, pQ, .amarillo, grosor: 8, en: 0.9)]).fijos, ve: "Del vértice a P y del vértice a Q hay lo mismo."),
+                Frase("…y también ~igual de lejos de R~: no moviste el compás.", [Trazo.seg(pP, pR, .rosa, grosor: 8), .seg(pQ, pR, .rosa, grosor: 8, en: 0.3)].fijos, ve: "De P a R y de Q a R también hay lo mismo."),
+                Frase("Si doblas la hoja por en medio, *P cae justo en Q*.", [.seg(vP, vP.a(290, 30), .tenue, grosor: 6), .texto("un lado sobre el otro", 200, 60, 30, .amarillo, en: 0.4)], ve: "Al doblar por la bisectriz, un lado queda sobre el otro."),
+            ]),
+            Paso(frases: [
                 Frase("Si el ángulo mide 60°, cada pedazo mide *30°*.", juntar(Trazo.angulo(vP, 262, 60), [.seg(vP, vP.a(290, 30), .amarillo, en: 0.6), .grados("30°", vP, 120, 14, .amarillo, 34, en: 0.9), .grados("30°", vP, 120, 45, .amarillo, 34, en: 1.1), .texto("60 ÷ 2 = 30", 196, 74, 44, .amarillo, en: 1.4)]), ve: "60 entre 2 son 30."),
             ]),
             Paso(voz: .estela, frases: [
@@ -174,7 +179,7 @@ extension Leccion {
             Ejercicio(instruccion: "La mitad mide 35°. ¿Y el ángulo completo?", tipo: .escribir([Cuenta("Mide", 70, "°")]),
                       guia: "Son dos pedazos iguales.", casi: "Casi. Si una mitad es 35, faltan otros 35.", bien: "35 + 35 = 70."),
             Ejercicio(instruccion: "¿Qué parte un ángulo en dos iguales?", tipo: .elegir(["La bisectriz", "La mediatriz", "El transportador"], correcta: 0),
-                      guia: "Acuérdate de lo que preguntó Estela.", casi: "Casi. Esa parte un segmento, o solo mide.", bien: "Bisectriz, para ángulos."),
+                      guia: "Una es para ángulos y otra, para segmentos.", casi: "Casi. Esa parte un segmento, o solo mide.", bien: "Bisectriz, para ángulos."),
         ],
         apunte: Apunte(
             trazos: juntar(Trazo.angulo(Lugar(40, 118), 150, 50), [.seg(Lugar(40, 118), Lugar(40, 118).a(160, 25), .amarillo, grosor: 5), .abre(Lugar(40, 118), 44, 25, .rosa), .abre(Lugar(40, 118), 44, 25, giro: 25, .rosa), .seg(Lugar(40, 118), Lugar(40, 118).a(60, 25), .amarillo), .texto("bisectriz", 262, 66, 30, .amarillo), .texto("dos iguales", 262, 104, 24, .rosa)]),

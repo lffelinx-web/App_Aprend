@@ -180,24 +180,35 @@ extension Leccion {
                 Frase("…y acá, ~1 caja~ y 7 fichas.", juntar(Trazo.caja(x: 194, y: 162, lado: 34, "𝒙", .rosa), Trazo.monton(7, x: 248, y: 197, r: 7, en: 0.4)), ve: "A la derecha, 1 caja y 7 fichas."),
             ]),
             Paso(frases: [
-                Frase("Quito *una caja* de cada lado.", [Trazo.texto("3𝒙 + 1 = 𝒙 + 7", 171, 90, 54).comoFijo, .texto("2𝒙 + 1 = 7", 171, 180, 60, .amarillo, en: 0.7)], ve: "3x + 1 = x + 7. Abajo, 2x + 1 = 7."),
-                Frase("Y ya es ~como las de antes~.", [.texto("2𝒙 = 6", 171, 270, 60, .rosa), .texto("𝒙 = 3", 171, 360, 66, .rosa, en: 0.7)], ve: "2x = 6 y x = 3."),
+                Frase("En números: 𝒙 *de los dos lados*.", [Trazo.texto("3𝒙 + 1 = 𝒙 + 7", 171, 100, 54)].fijos, ve: "3x + 1 = x + 7."),
+                Frase("Quito *una 𝒙* de cada lado. De 3𝒙 quedan 2𝒙.", [Trazo.texto("- 𝒙", 58, 166, 40, .rosa), .texto("- 𝒙", 226, 166, 40, .rosa, en: 0.3), .texto("2𝒙 + 1 = 7", 171, 250, 60, .amarillo, en: 0.8)].fijos, ve: "Menos x en cada lado. Queda 2x + 1 = 7."),
+                Frase("¡Ya solo hay 𝒙 de un lado! ~Una así ya la sabes hacer~.", [.palomita(171, 340)], ve: "Una palomita."),
+            ]),
+            Paso(frases: [
+                Frase("Primero lo suelto: quito 1. *Quedan 6*.", [Trazo.texto("2𝒙 + 1 = 7", 171, 100, 54), .texto("2𝒙 = 6", 171, 200, 60, .amarillo, en: 0.6)].fijos, ve: "2x + 1 = 7. Abajo, 2x = 6."),
+                Frase("Reparto el 6 entre las 2 cajas: ~𝒙 = 3~.", [.texto("𝒙 = 3", 171, 320, 76, .rosa)], ve: "x = 3."),
             ]),
             Paso(frases: [
                 Frase("Compruebo *los dos lados* con el 3. Aquí da 10…", [.texto("3 × 3 + 1 = 10", 171, 120, 52, .amarillo)], ve: "3 × 3 + 1 = 10."),
                 Frase("…y acá, ~también 10~.", [.texto("3 + 7 = 10", 171, 220, 52, .rosa), .palomita(171, 300, en: 0.6)], ve: "3 + 7 = 10, con una palomita."),
             ]),
             Paso(frases: [
-                Frase("A veces la 𝒙 queda *del lado derecho*.", [.texto("9 = 3𝒙", 171, 130, 80, .amarillo)], ve: "9 = 3x."),
-                Frase("Es lo mismo: ~la balanza se puede voltear~.", [.texto("3𝒙 = 9", 171, 270, 80, .rosa), .linea("M50 116Q14 180 50 244M36 230l14 14 8-18", .rosa, en: 0.6)], ve: "3x = 9."),
+                Frase("Otra: 2𝒙 + 8 = 4𝒙. *¿Cuál 𝒙 quito?*", [Trazo.texto("2𝒙 + 8 = 4𝒙", 171, 100, 56)].fijos, ve: "2x + 8 = 4x."),
+                Frase("La que tiene menos: ~2𝒙 de cada lado~.", [Trazo.texto("- 2𝒙", 74, 166, 40, .rosa), .texto("- 2𝒙", 280, 166, 40, .rosa, en: 0.3), .texto("8 = 2𝒙", 171, 260, 66, .amarillo, en: 0.8)].fijos, ve: "Menos 2x en cada lado. Queda 8 = 2x."),
+                Frase("Si quito 4𝒙, a la izquierda *no me alcanzan*.", [.texto("2𝒙 - 4𝒙 …", 171, 350, 44), .tacha(70, 272, y: 336, en: 0.5)], ve: "2x − 4x, tachado."),
             ]),
             Paso(frases: [
-                Frase("En *5𝒙 = 2𝒙 + 9*, ¿qué quitas de los dos lados? Tócalo.", juntar(
-                    [.texto("5𝒙 = 2𝒙 + 9", 171, 78, 54, .amarillo)],
-                    zip(["9", "2𝒙", "5𝒙"], 0...).map { .texto($0, 116, 180 + Double($1) * 84, 58, en: 0.5 + Double($1) * 0.2) }), ve: "5x = 2x + 9. Abajo, 9, 2x y 5x."),
+                Frase("La 𝒙 quedó a la derecha. *Voltea la balanza*.", [Trazo.texto("8 = 2𝒙", 171, 90, 60), .texto("2𝒙 = 8", 171, 180, 60, .amarillo, en: 0.6), .linea("M58 76Q20 122 58 168M44 156l14 12 6-18", .amarillo, en: 0.3)].fijos, ve: "8 = 2x es lo mismo que 2x = 8."),
+                Frase("8 entre 2: ~𝒙 = 4~.", [Trazo.texto("𝒙 = 4", 171, 270, 64, .rosa)].fijos, ve: "x = 4."),
+                Frase("Compruebo con el 4: *16 de los dos lados*.", [.texto("8 + 8 = 16", 88, 356, 30), .texto("4 × 4 = 16", 258, 356, 30, en: 0.4)], ve: "8 + 8 = 16 y 4 × 4 = 16."),
+            ]),
+            Paso(frases: [
+                Frase("En *7𝒙 = 4𝒙 + 12*, ¿qué quitas de los dos lados? Tócalo.", juntar(
+                    [.texto("7𝒙 = 4𝒙 + 12", 171, 78, 54, .amarillo)],
+                    zip(["12", "4𝒙", "7𝒙"], 0...).map { .texto($0, 116, 180 + Double($1) * 84, 58, en: 0.5 + Double($1) * 0.2) }), ve: "7x = 4x + 12. Abajo, 12, 4x y 7x."),
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 1, marca: "1.º",
-                              bien: "¡Eso! Queda 3𝒙 = 9, y la 𝒙 vale 3.", casi: "Casi. Busca las 𝒙 que se repiten en los dos lados.")),
+                              bien: "¡Eso! Queda 3𝒙 = 12, y la 𝒙 vale 4.", casi: "Casi. Busca las 𝒙 que se repiten, y quita la menor.")),
             Paso(voz: .estela, frases: [
                 Frase("Yo voy probando: 1, luego 2, luego 3… hasta que salga.", [.texto("𝒙 = 1", 171, 120, 60), .tacha(100, 242, y: 102, en: 0.4), .texto("𝒙 = 2", 171, 220, 60, en: 0.8), .tacha(100, 242, y: 202, en: 1.2), .texto("𝒙 = 3", 171, 330, 72, .amarillo, en: 1.6)], ve: "x = 1 y x = 2, tachados. Abajo, x = 3."),
             ], cara: .sorpresa, pose: .baja, boton: "Vamos a ver", estelaSonrie: true),
@@ -223,7 +234,7 @@ extension Leccion {
         apunte: Apunte(
             trazos: [.texto("3𝒙 + 1 = 𝒙 + 7", 116, 44, 30), .texto("2𝒙 + 1 = 7", 116, 84, 30, .amarillo), .texto("𝒙 = 3", 116, 124, 30, .rosa), .texto("quito 𝒙", 278, 84, 28, .amarillo)],
             descripcion: "3x + 1 = x + 7. Quito una x: 2x + 1 = 7. Y x = 3.",
-            ideas: [.init(titulo: "Junta las 𝒙 de un solo lado.", detalle: "5𝒙 = 2𝒙 + 9, quito 2𝒙: 3𝒙 = 9"), .init(titulo: "La balanza se puede voltear.", detalle: "9 = 3𝒙 es lo mismo que 3𝒙 = 9")],
+            ideas: [.init(titulo: "Junta las 𝒙 de un solo lado.", detalle: "7𝒙 = 4𝒙 + 12, quito 4𝒙: 3𝒙 = 12"), .init(titulo: "La balanza se puede voltear.", detalle: "8 = 2𝒙 es lo mismo que 2𝒙 = 8")],
             errorComun: "Quitar la 𝒙 de un solo lado."),
         sigue: "Sigue: ecuaciones en historias de verdad.")
 }

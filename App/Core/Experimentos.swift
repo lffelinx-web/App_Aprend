@@ -263,6 +263,8 @@ struct Plano {
     var tabla = false
     /// Una gráfica ya dibujada, para leerla.
     var camino: [Punto] = []
+    /// Lo que cuenta cada eje: el acostado y el parado.
+    var ejes: [String] = []
 }
 
 /// «y = 2𝒙 + 3»: cuánto sube en cada paso y dónde empieza.

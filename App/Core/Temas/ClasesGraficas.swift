@@ -88,11 +88,11 @@ extension Leccion {
             ], cara: .risa, pose: .arriba, boton: "¡A practicar!"),
         ],
         ejercicios: [
-            Ejercicio(instruccion: "Toca los puntos de la tabla", tipo: .plano(Plano(puntos: [Punto(1, 2), Punto(2, 4), Punto(3, 6), Punto(4, 8)], tabla: true)),
+            Ejercicio(instruccion: "Toca los puntos de la tabla", tipo: .plano(Plano(puntos: [Punto(1, 2), Punto(2, 4), Punto(3, 6), Punto(4, 8)], tabla: true, ejes: ["minutos", "litros"])),
                       guia: "Cada columna es un punto: primero 𝒙, luego y.", casi: "Casi. 𝒙 va a la derecha; y, hacia arriba.", bien: "Quedaron en fila: forman una recta."),
             Ejercicio(instruccion: "Caen 2 litros por minuto. ¿Cuántos hay?", tipo: .escribir([Cuenta("En 5 min, litros:", 10), Cuenta("En 7 min, litros:", 14), Cuenta("En 0 min, litros:", 0)]),
                       guia: "Son 2 por los minutos.", casi: "Casi. Multiplica los minutos por 2.", bien: "10, 14 y 0."),
-            Ejercicio(instruccion: "Otra llave: toca los puntos de su tabla", tipo: .plano(Plano(puntos: [Punto(0, 0), Punto(2, 2), Punto(4, 4), Punto(6, 6)], tabla: true)),
+            Ejercicio(instruccion: "Otra llave: toca los puntos de su tabla", tipo: .plano(Plano(puntos: [Punto(0, 0), Punto(2, 2), Punto(4, 4), Punto(6, 6)], tabla: true, ejes: ["minutos", "litros"])),
                       guia: "Esta echa 1 litro por minuto.", casi: "Casi. Mira la tabla: 𝒙 y y valen lo mismo.", bien: "También es una recta, y sale del cero."),
             Ejercicio(instruccion: "Caen 2 litros por minuto. ¿Qué punto va?", tipo: .elegir(["(3, 5)", "(4, 8)", "(6, 3)"], correcta: 1),
                       guia: "Primero los minutos, luego los litros.", casi: "Casi. Los litros deben ser el doble de los minutos.", bien: "En 4 minutos, 8 litros."),
