@@ -36,7 +36,7 @@ extension Leccion {
                 Frase("El romboide, ninguna: ~solo se parten a la mitad~.", juntar(Trazo.figura(dA), Trazo.diagonales(dA, .rosa, .rosa, en: 0.6), [.texto("romboide", 171, 384, 32, .rosa, en: 1.2)]), ve: "Un romboide. Una diagonal es más larga y no se cruzan a 90 grados."),
             ]),
             Paso(voz: .estela, frases: [
-                Frase("¿Y el papalote? Sus palitos también van a 90°.", juntar(Trazo.figura(kA, .rosa, grosor: 6), Trazo.diagonales(kA, .gis, .gis, en: 0.6), [.cuadrito(kO, giro: 0, 22, en: 1.1), .linea("M171 336Q150 352 171 368T171 400", .rosa, en: 1.2)]), ve: "Un papalote. Sus dos palitos se cruzan a 90 grados."),
+                Frase("¿Y el papalote? Sus palitos también van a 90°.", juntar(Trazo.figura(kA, .rosa, grosor: 6), Trazo.diagonales(kA, .gis, .gis, en: 0.6), [.cuadrito(kO, giro: 0, 22, en: 1.1), .linea("M171 336Q150 352 171 368Q192 384 171 400", .rosa, en: 1.2)]), ve: "Un papalote. Sus dos palitos se cruzan a 90 grados."),
             ], cara: .piensa, pose: .barbilla, boton: "¡Buen ojo!", estelaSonrie: true),
             Paso(frases: [
                 Frase("Sí, pero *solo un palito* queda partido a la mitad.", juntar(Trazo.figura(kA), Trazo.diagonales(kA, .rosa, .amarillo, en: 0.5), [.cuadrito(kO, giro: 0, 22, .gis, en: 1)], Trazo.rayitas(kA[1], kO, 1, en: 1.1), Trazo.rayitas(kO, kA[3], 1, en: 1.2), [.texto("corto", 268, 88, 28, .rosa, en: 1.4), .texto("largo", 268, 256, 28, .rosa, en: 1.5)]).fijos, ve: "El palito acostado queda a la mitad. El parado queda con un pedazo corto y uno largo."),

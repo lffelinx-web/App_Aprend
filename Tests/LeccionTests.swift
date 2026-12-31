@@ -64,6 +64,7 @@ final class LeccionTests: XCTestCase {
                         XCTAssertTrue(y - tam * 0.6 >= 0 && y <= h, "\(l.titulo): «\(s)» se sale en vertical")
                     case let .linea(svg, _), let .puntos(svg), let .relleno(svg):
                         XCTAssertGreaterThan(TrazoSVG.leer(svg).count, 1, svg)
+                        XCTAssertNil(svg.rangeOfCharacter(from: CharacterSet(charactersIn: "TtSsAa")), "curva que la app no sabe dibujar: \(svg)")
                     }
                 }
             }
