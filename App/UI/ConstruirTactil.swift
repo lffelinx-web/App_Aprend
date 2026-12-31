@@ -206,7 +206,9 @@ private struct HojaDibujo: View, Animatable {
         for (i, c) in mesa.circulos.enumerated() {
             let ultimo = i == mesa.circulos.count - 1, nuevo = ultimo && !terminaConRegla
             let vuelta = Path { p in p.addArc(center: punto(c.centro), radius: c.radio, startAngle: .degrees(-90), endAngle: .degrees(270), clockwise: false) }
-            l.gc.stroke(vuelta.trimmedPath(from: 0, to: nuevo ? avance : 1), with: .color(Self.tintaDelCompas.opacity(listo ? 0.28 : ultimo ? 1 : 0.5)), lineWidth: 2.5)
+            let logrado = ultimo && listo && construccion.resaltaCirculo
+            let color: Color = logrado ? .rosa : Self.tintaDelCompas.opacity(listo ? 0.28 : ultimo ? 1 : 0.5)
+            l.gc.stroke(vuelta.trimmedPath(from: 0, to: nuevo ? avance : 1), with: .color(color), lineWidth: logrado ? 5 : 2.5)
         }
         for r in construccion.rayas {
             let (a, b) = r.dibujada

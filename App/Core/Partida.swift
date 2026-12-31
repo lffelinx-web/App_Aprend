@@ -75,8 +75,10 @@ struct Partida {
     }
 
     private var correccion: Correccion? {
-        guard case let .corregir(c) = ejercicio.tipo else { return nil }
-        return c
+        switch ejercicio.tipo {
+        case let .corregir(c), let .mira(_, .corregir(c)): c
+        default: nil
+        }
     }
 
     private var arreglando: Bool {

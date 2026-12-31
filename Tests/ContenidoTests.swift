@@ -56,14 +56,16 @@ final class ContenidoTests: XCTestCase {
 
     func testCorregirPideElErrorYLuegoElArreglo() {
         for tema in Temario.construidos {
-            for case let (e, .corregir(c)) in tema.clases.flatMap(\.ejercicios).map({ ($0, $0.tipo) }) {
+            for case let (e, .corregir(c)) in tema.clases.flatMap(\.ejercicios).map({ e in if case let .mira(_, t) = e.tipo { (e, t) } else { (e, e.tipo) } }) {
                 revisar(c)
                 var p = Partida(e)
+                XCTAssertTrue(p.buscandoError, "primero se busca el error")
                 p.elegir((c.correcta + 1) % 3)
                 XCTAssertEqual(p.estado, .casi)
                 XCTAssertTrue(p.fallo)
                 p.elegir(c.correcta)
                 XCTAssertEqual(p.estado, .jugando, "falta arreglarlo")
+                XCTAssertFalse(p.buscandoError)
                 XCTAssertEqual(p.instruccion, c.instruccionArreglo)
             }
             XCTAssertTrue(tema.clases.last!.ejercicios.contains { if case .corregir = $0.tipo { true } else { false } }, "se practica en clase antes del examen")

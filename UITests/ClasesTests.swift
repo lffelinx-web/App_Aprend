@@ -12,7 +12,7 @@ final class ClasesTests: PruebaDePantalla {
             abrir("-signos-aprobado", "-ir", tema, "\(clase)")
             tocar("Empezar la clase")
             var paso = 1
-            while !app.buttons["resolver"].exists, paso < 20 {
+            while !app.buttons["resolver"].exists, paso < 30 {
                 if app.buttons["correcta"].exists { tocar("correcta") }
                 captura("\(numero + clase)-\(tema)-\(clase + 1)-paso-\(paso < 10 ? "0" : "")\(paso)")
                 let boton = Self.botones.first { app.buttons[$0].exists }

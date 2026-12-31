@@ -107,6 +107,8 @@ struct Construccion {
     let solucion: [Accion]
     /// Lo que dice Gis después de cada trazo. Si es corta, se queda en la última.
     var guias: [String] = []
+    /// Lo que se buscaba era un círculo: al terminar se resalta entre los demás trazos.
+    var resaltaCirculo = false
     /// Cómo quedan las rayas de la regla.
     var regla = Rayon.Clase.recta
     /// Lugares que se nombran al terminar.
@@ -202,7 +204,7 @@ extension Construccion {
 
     /// Todos los puntos que están tan lejos de A como B.
     static func circulo(_ a: Lugar, _ b: Lugar, guias: [String]) -> Construccion {
-        Construccion(puntos: [.init("A", a), .init("B", b)], rayas: [Rayon(a: a, b: b)], metas: [.circulo(Circulo(centro: a, radio: a.distancia(a: b)))], solucion: [.abrir(a, hasta: b)], guias: guias)
+        Construccion(puntos: [.init("A", a), .init("B", b)], rayas: [Rayon(a: a, b: b)], metas: [.circulo(Circulo(centro: a, radio: a.distancia(a: b)))], solucion: [.abrir(a, hasta: b)], guias: guias, resaltaCirculo: true)
     }
 
     static func mediatriz(_ a: Lugar, _ b: Lugar, guias: [String]) -> Construccion {
@@ -300,6 +302,6 @@ extension Construccion {
         }
         let ab = mediatriz(a, b), bc = mediatriz(b, c), o = Lugar.cruce(ab.0, ab.1, bc.0, bc.1)
         return Construccion(puntos: [.init("A", a), .init("B", b), .init("C", c)], rayas: [Rayon(a: a, b: b), Rayon(a: b, b: c), Rayon(a: c, b: a)], metas: [.circulo(Circulo(centro: o, radio: o.distancia(a: a)))],
-                            ayudan: [ab, bc, mediatriz(c, a)], solucion: [.abrir(a, hasta: a.hacia(b, r / a.distancia(a: b))), .clavar(b), .clavar(c), .unir(ab.0, ab.1), .unir(bc.0, bc.1), .abrir(o, hasta: a)], guias: guias, alFinal: [.init("O", o)])
+                            ayudan: [ab, bc, mediatriz(c, a)], solucion: [.abrir(a, hasta: a.hacia(b, r / a.distancia(a: b))), .clavar(b), .clavar(c), .unir(ab.0, ab.1), .unir(bc.0, bc.1), .abrir(o, hasta: a)], guias: guias, resaltaCirculo: true, alFinal: [.init("O", o)])
     }
 }
