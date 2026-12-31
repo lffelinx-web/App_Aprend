@@ -104,7 +104,8 @@ struct BotonResolver: View {
     var body: some View {
         #if DEBUG
         if Pruebas.activas {
-            Button { partida.resolver() } label: { Color.white.opacity(0.01).frame(width: 24, height: 24) }
+            // Las cuentas van de una en una, para revisar también las pantallas de en medio.
+            Button { if partida.cuentaActual != nil { partida.resolverCuenta() } else { partida.resolver() } } label: { Color.white.opacity(0.01).frame(width: 24, height: 24) }
                 .accessibilityIdentifier("resolver")
         }
         #endif
@@ -819,7 +820,12 @@ private struct EscribirTactil: View {
             }
             // Tres cuentas con fracciones no caben una debajo de otra con el teclado: las resueltas van juntas arriba.
             if juntas {
-                HStack(spacing: 28) { ForEach(0..<hechos, id: \.self) { i in CuentaView(cuenta: cuentas[i], escrito: cuentas[i].texto, resuelta: true, casi: false).fixedSize() } }
+                // Lado a lado si caben; si no, una debajo de otra y más chicas. Nunca más anchas que la pantalla.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 28) { resueltas(hechos, tam: 25) }
+                    HStack(spacing: 20) { resueltas(hechos, tam: 21) }
+                    VStack(spacing: 6) { resueltas(hechos, tam: 19) }
+                }
             }
             ForEach(cuentas.indices.filter { (compacto || juntas) && hechos < cuentas.count ? $0 == hechos : $0 <= hechos }, id: \.self) { i in
                 CuentaView(cuenta: cuentas[i], escrito: i < hechos ? cuentas[i].texto : partida.escrito, resuelta: i < hechos, casi: i == hechos && partida.estado == .casi)
@@ -830,6 +836,10 @@ private struct EscribirTactil: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
         .frame(maxHeight: .infinity)
+    }
+
+    private func resueltas(_ hechos: Int, tam: CGFloat) -> some View {
+        ForEach(0..<hechos, id: \.self) { i in CuentaView(cuenta: cuentas[i], escrito: cuentas[i].texto, resuelta: true, casi: false, tamano: tam).fixedSize() }
     }
 
     private func teclas(_ cuenta: Cuenta) -> some View {
@@ -848,8 +858,9 @@ private struct CuentaView: View {
     let escrito: String
     let resuelta: Bool
     let casi: Bool
+    var tamano: CGFloat?
 
-    private var tam: CGFloat { resuelta ? 25 : 34 }
+    private var tam: CGFloat { tamano ?? (resuelta ? 25 : 34) }
 
     var body: some View {
         RenglonesLayout(espacio: 9) {

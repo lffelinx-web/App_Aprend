@@ -531,12 +531,16 @@ struct Partida {
         case let .corregir(c):
             elegir(c.correcta)
             resolver()
-        case let .escribir(cuentas):
-            for c in cuentas {
-                (c.teclas == .decimales ? decimal(c.respuesta) : num(Int(c.respuesta))).forEach { tecla(String($0)) }
-                comprobar()
-            }
+        case .escribir: while cuentaActual != nil { resolverCuenta() }
         }
+    }
+
+    /// Solo la cuenta que sigue.
+    mutating func resolverCuenta() {
+        guard let c = cuentaActual else { return }
+        escrito = ""
+        (c.teclas == .decimales ? decimal(c.respuesta) : num(Int(c.respuesta))).forEach { tecla(String($0)) }
+        comprobar()
     }
 
     private mutating func llevar(a metas: [Int]) {

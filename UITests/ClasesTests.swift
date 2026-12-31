@@ -29,8 +29,10 @@ final class ClasesTests: PruebaDePantalla {
                     tocar("correcta")
                     captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)-arreglo")
                 }
-                resolver()
+                caben("Comprobar", "\(tema) \(clase + 1), ejercicio \(ejercicio)")
+                resolver("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)")
                 captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)-listo")
+                caben("Seguir", "\(tema) \(clase + 1), ejercicio \(ejercicio) resuelto")
                 tocar("Seguir")
             }
             aparece("Tu apunte de hoy")

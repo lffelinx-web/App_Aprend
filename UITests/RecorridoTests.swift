@@ -28,12 +28,24 @@ class PruebaDePantalla: XCTestCase {
         for _ in 0..<veces { boton.tap() }
     }
 
-    /// Resuelve el ejercicio. Si la Mac va muy lenta y el toque se pierde, lo intenta otra vez.
-    func resolver() {
-        for _ in 0..<3 {
+    /// Resuelve el ejercicio; si trae varias cuentas, cada toque resuelve una. Si la Mac va muy lenta y el toque se pierde, lo intenta otra vez.
+    /// Con `nombre`, guarda también las pantallas de en medio.
+    func resolver(_ nombre: String? = nil) {
+        for vez in 1...8 {
             tocar("resolver")
             for siguiente in ["Seguir", "Siguiente pregunta", "¡Despegar!"] where app.buttons[siguiente].firstMatch.exists && app.buttons[siguiente].firstMatch.isEnabled { return }
+            guard let nombre else { continue }
+            captura("\(nombre)-va-\(vez)")
+            caben("Comprobar", nombre)
         }
+    }
+
+    /// Si algo es más ancho o más alto que la pantalla, empuja también a los botones.
+    func caben(_ boton: String, _ pantalla: String) {
+        let b = app.buttons[boton].firstMatch
+        guard b.exists else { return }
+        let marco = b.frame, todo = app.windows.firstMatch.frame
+        XCTAssertTrue(marco.minX >= 0 && marco.maxX <= todo.maxX && marco.maxY <= todo.maxY, "\(pantalla): se sale de la pantalla, \(marco) en \(todo)")
     }
 
     func aparece(_ texto: String) {
