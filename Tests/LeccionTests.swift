@@ -110,6 +110,7 @@ final class LeccionTests: XCTestCase {
                     if !plano.camino.isEmpty { XCTAssertTrue(plano.puntos.allSatisfy(plano.camino.contains), "el punto no está en la gráfica") }
                 }
                 if case let .recta(r) = e.tipo { XCTAssertGreaterThanOrEqual(r.puntos.count, 3, "se necesitan puntos para ver la recta") }
+                if case let .patio(q) = e.tipo { XCTAssertFalse(q.soluciones.isEmpty, "no hay un patio así") }
                 if case let .barra(b) = e.tipo { XCTAssertTrue((1...b.partes).contains(b.meta)) }
                 if case let .angulos(a) = e.tipo {
                     XCTAssertEqual(a.figuras.count, 3)
@@ -152,6 +153,27 @@ final class LeccionTests: XCTestCase {
                 XCTAssertEqual(a.y, b.y, accuracy: 1e-6)
             }
         }
+    }
+
+    func testElPatioSoloAceptaSusLosetas() {
+        var p = ejercicio(.patio(Patio(losetas: 12)))
+        XCTAssertFalse(p.puedeComprobar, "todavía no se mueve")
+        p.extender(5, 2)
+        p.comprobar()
+        XCTAssertEqual(p.estado, .casi)
+        XCTAssertEqual(p.mensaje, "Casi. Llevas 2 filas de 5: 10 losetas.")
+        for (b, a) in [(2, 6), (3, 4), (4, 3), (6, 2)] { XCTAssertTrue(Patio(losetas: 12).sirve(b, a)) }
+        p.extender(4, 3)
+        p.comprobar()
+        XCTAssertEqual(p.estado, .listo)
+        // Con el listón ya no sirve cualquiera.
+        p = ejercicio(.patio(Patio(losetas: 12, liston: 16)))
+        p.extender(4, 3)
+        p.comprobar()
+        XCTAssertEqual(p.mensaje, "Casi. Las losetas están bien, pero el listón mide 14 m.")
+        p.extender(99, 0)
+        XCTAssertTrue(p.patio == (8, 1), "no se sale de la cuadrícula")
+        XCTAssertTrue(Patio(losetas: 12, liston: 16).soluciones.allSatisfy { $0.base * $0.altura == 12 && $0.base + $0.altura == 8 })
     }
 
     /// Cada trazo se puede hacer tocando puntos que ya existen, y nada se sale de la hoja.

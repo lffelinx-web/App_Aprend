@@ -95,6 +95,9 @@ struct Ilustracion: View {
         case "triangulos":
             EscenaTriangulos.poligono(l, Poligono(puntos: [Lugar(0, 56), Lugar(76, 56), Lugar(30, 0)], ve: ""), centro: CGPoint(x: -60, y: 0), escala: 1)
             EscenaTriangulos.poligono(l, Poligono(puntos: [Lugar(0, 52), Lugar(80, 52), Lugar(104, 0), Lugar(24, 0)], ve: ""), centro: CGPoint(x: 62, y: 0), escala: 1)
+        case "circulo":
+            EscenaPatio.patio(l, base: 4, altura: 2, x: -112, y: 32, lado: 32)
+            l.aro(74, 0, 36, .rosa, 7)
         default: break
         }
     }
@@ -117,7 +120,7 @@ extension Tema {
     /// Símbolo del tema en las listas.
     var icono: String {
         ["signos": "plusminus", "fracciones": "chart.pie.fill", "jerarquia": "plus.forwardslash.minus", "sucesiones": "number",
-         "algebra": "shippingbox.fill", "ecuaciones": "equal", "proporciones": "percent", "graficas": "chart.xyaxis.line", "angulos": "angle", "triangulos": "triangle"][id] ?? "book.fill"
+         "algebra": "shippingbox.fill", "ecuaciones": "equal", "proporciones": "percent", "graficas": "chart.xyaxis.line", "angulos": "angle", "triangulos": "triangle", "circulo": "square.grid.3x2"][id] ?? "book.fill"
     }
 }
 

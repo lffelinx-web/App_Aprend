@@ -52,6 +52,17 @@ final class ClasesTests: PruebaDePantalla {
         conElDedo()
     }
 
+    func testClasesDeCirculo() {
+        recorrer("circulo", 0...0, desde: 160)
+        // La esquina del patio se jala con el dedo.
+        abrir("-practicar", "-ir", "circulo", "0")
+        let patio = app.otherElements["patio"].firstMatch
+        XCTAssertTrue(patio.waitForExistence(timeout: 20))
+        captura("160-circulo-1-dedo-1")
+        app.otherElements["Esquina: largo"].firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 0.1, thenDragTo: patio.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.45)))
+        captura("160-circulo-1-dedo-2")
+    }
+
     func testClasesDeTriangulos() {
         recorrer("triangulos", 0...14, desde: 140)
         // Los palitos se jalan de la punta: el izquierdo a su lugar y luego el derecho hasta tocarlo.
