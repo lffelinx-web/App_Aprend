@@ -46,9 +46,9 @@ struct TemaSignos: Tema {
     func operacion(_ v: Valores, oculto: Bool) -> String { "\(Self.expresion(v)) = \(oculto ? "?" : num(Self.llegada(v)))" }
 
     let clases: [Leccion] = [Leccion.bajoCero, Leccion.cualEsMayor, Leccion.subirDesdeAbajo, Leccion.sumarNegativos, Leccion.restarYCruzar, Leccion.restarNegativos,
-                             Leccion.variasDeudas, Leccion.negativoPorNegativo, Leccion.repartirDeudas, Leccion.negativosEnLaVida]
+                             Leccion.variasDeudas, Leccion.negativoPorNegativo, Leccion.repartirDeudas, Leccion.compruebaLaDivision, Leccion.negativosEnLaVida]
     var paginas: [Pagina] { Self.cuaderno }
-    let crecimientos = [3: [0, 3, 5, 9]]
+    let crecimientos = [3: [0, 3, 5, 9], 13: [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]]
     let misionesDeCadaClase: [Set<Int>] = [[0], [1, 3], [2, 4], [5, 6]]
     let claseDeCadaRepaso = [0, 1, 2]
 }

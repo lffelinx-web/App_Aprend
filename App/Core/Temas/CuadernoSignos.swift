@@ -1,6 +1,6 @@
 /// El capítulo de Números con signo en el cuaderno. Dice lo mismo que las clases, con los mismos ejemplos.
 extension TemaSignos {
-    static let cuaderno: [Pagina] = [bajoCero, mayor, desdeAbajo, sumaNegativo, cruzar, restaNegativo, deudas, negativos, repartida, vida]
+    static let cuaderno: [Pagina] = [bajoCero, mayor, desdeAbajo, sumaNegativo, cruzar, restaNegativo, deudas, negativos, repartida, comprobada, vida]
 
     private static let bajoCero = Pagina(
         clase: "¿Qué hay abajo del cero?",
@@ -132,15 +132,30 @@ extension TemaSignos {
             .init("Es una deuda entre 3.", "−12 ÷ 3"),
             .init("Divide sin ver los signos.", "12 ÷ 3 = 4"),
             .init("Son distintos: negativo. A cada uno le tocan 4 de deuda.", "−12 ÷ 3 = −4"),
-            .init("Comprueba multiplicando de regreso.", "3 × (−4) = −12"),
+            .init("Junta las 3 deudas: vuelve la de 12.", "3 × (−4) = −12"),
         ]),
         porque: "Dividir es la pregunta al revés: ¿3 por cuánto da −12? Por −4. Como dividir y multiplicar van juntos, los signos funcionan igual.",
-        otro: .init(titulo: "¿−20 ÷ (−4) es 5 o −5?", pasos: [
-            .init("Los signos son iguales: debe ser positivo.", "−20 ÷ (−4) = 5"),
-            .init("Comprueba con el 5. Sí regresa al −20.", "−4 × 5 = −20"),
-            .init("Con el −5 saldría 20, no −20. Ese no es.", "−4 × (−5) = 20"),
+        otro: .init(titulo: "¿Cómo se lee −12 ÷ (−3)?", pasos: [
+            .init("Pregunta: ¿cuántas deudas de 3 hay en una de 12?"),
+            .init("Hay 4: las juntas y dan la de 12.", "−3 × 4 = −12"),
+            .init("Signos iguales: positivo.", "−12 ÷ (−3) = 4"),
         ]),
-        palabras: ["dividir", "de regreso"], tambien: ["división de enteros", "comprobación", "leyes de los signos", "regla de los signos"])
+        palabras: ["dividir", "contrarias"], tambien: ["división de enteros", "leyes de los signos", "regla de los signos"])
+
+    private static let comprobada = Pagina(
+        clase: "Comprueba tu división",
+        ejemplo: .init(titulo: "¿−20 ÷ (−4) es 5?", pasos: [
+            .init("Toma lo que te salió.", "5"),
+            .init("Multiplícalo por el número entre el que dividiste.", "5 × (−4) = −20"),
+            .init("¿Dio el primero? Sí, −20: está bien.", "−20 ÷ (−4) = 5"),
+        ]),
+        porque: "Dividir y multiplicar son contrarias, como ir y regresar por el mismo camino. Si divides y luego multiplicas por lo mismo, debes volver a donde empezaste.",
+        otro: .init(titulo: "¿Y si puse −5?", pasos: [
+            .init("Haz lo mismo con el −5.", "−5 × (−4) = 20"),
+            .init("Empezaste en −20 y llegaste a 20: no regresaste."),
+            .init("Hay un error. Aquí era el signo.", "−20 ÷ (−4) = 5"),
+        ]),
+        palabras: ["comprobar", "de regreso"], tambien: ["comprobación", "revisar", "división"])
 
     private static let vida = Pagina(
         clase: "Negativos en la vida real",

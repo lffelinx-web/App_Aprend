@@ -47,7 +47,7 @@ final class ClasesTests: PruebaDePantalla {
         return suyas[1].split(separator: ",").contains { Int($0) == clase }
     }
 
-    func testClasesDeSignos() { recorrer("signos", 1...9, desde: 30) }
+    func testClasesDeSignos() { recorrer("signos", 1...10, desde: 30) }
     func testClasesDeFracciones() { recorrer("fracciones", 0...16, desde: 40) }
     func testClasesDeJerarquia() { recorrer("jerarquia", 0...10, desde: 50) }
     func testClasesDeSucesiones() { recorrer("sucesiones", 0...9, desde: 70) }
