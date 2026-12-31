@@ -85,6 +85,31 @@ final class ContenidoTests: XCTestCase {
         XCTAssertEqual(Cuenta("2(𝒙 + 3) = 2𝒙 +", 6).sinResolver, "2(𝒙 + 3) = 2𝒙 + ▢")
     }
 
+    /// Junto a la 𝒙, multiplicar se escribe 2(5): el × se confunde con la letra.
+    func testElPorNoSeMezclaConLaEquis() {
+        for tema in Temario.construidos where ["algebra", "ecuaciones", "graficas"].contains(tema.id) {
+            var textos: [String] = []
+            for l in tema.clases {
+                textos += [l.idea, l.saludo, l.promesa, l.sigue, l.apunte.descripcion, l.apunte.errorComun] + l.apunte.ideas.flatMap { [$0.titulo, $0.detalle] }
+                let frases = l.pasos.flatMap(\.frases)
+                textos += frases.flatMap { [$0.texto, $0.ve] }
+                for t in frases.flatMap(\.trazos) + l.apunte.trazos { if case let .texto(s, _, _, _, _) = t.forma { textos.append(s) } }
+                for e in l.ejercicios {
+                    textos += [e.instruccion, e.guia, e.casi, e.bien]
+                    if case let .elegir(o, _) = e.tipo { textos += o }
+                    if case let .traducir(f) = e.tipo { textos.append(f.prueba) }
+                    if case let .caja(c) = e.tipo { textos.append(c.cuenta(4)) }
+                }
+            }
+            for p in tema.paginas { textos += [p.porque] + (p.ejemplo.pasos + p.otro.pasos).flatMap { [$0.texto, $0.cuenta ?? ""] } }
+            for v in tema.evaluacion.lugares.flatMap(\.variantes) { let p = v(); textos += [p.situacion, p.porque, p.ejercicio.instruccion] }
+            // Solo se queda donde Gis explica por qué ya no se escribe.
+            for t in textos where !t.contains("n × ") && !t.contains("sin ×") && !t.contains("el ×") && !t.contains("El ×") {
+                XCTAssertFalse(t.contains("×"), "\(tema.nombre): «\(t)»")
+            }
+        }
+    }
+
     func testTrazos() {
         XCTAssertEqual(TrazoSVG.leer("M-7 0Q-9-26 0-44l.5.5h2V3z"),
                        [.mover(-7, 0), .cuadratica(-9, -26, 0, -44), .linea(0.5, -43.5), .linea(2.5, -43.5), .linea(2.5, 3), .cerrar])

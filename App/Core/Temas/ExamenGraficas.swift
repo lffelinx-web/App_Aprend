@@ -33,7 +33,7 @@ extension TemaGraficas {
 
     private static func sacarLaY() -> Planteo {
         let k = Int.random(in: 2...9), b = Int.random(in: 1...12), x = Int.random(in: 3...10)
-        return .escribe("sacar", "\(Recta(sube: k, empieza: b).texto)", "Si 𝒙 = \(x), ¿cuánto vale y?", Cuenta("y =", k * x + b), porque: "Pon \(x) en lugar de la 𝒙: \(k) × \(x) + \(b) = \(k * x + b).", clase: 3)
+        return .escribe("sacar", "\(Recta(sube: k, empieza: b).texto)", "Si 𝒙 = \(x), ¿cuánto vale y?", Cuenta("y =", k * x + b), porque: "Pon \(x) en lugar de la 𝒙: \(k)(\(x)) + \(b) = \(k * x + b).", clase: 3)
     }
 
     private static func armarLaRecta() -> Planteo {
@@ -44,14 +44,14 @@ extension TemaGraficas {
 
     private static func rectaQueBaja() -> Planteo {
         let k = Int.random(in: 2...6), x = Int.random(in: 3...8), b = k * x + Int.random(in: -6...12)
-        return .escribe("baja", "y = \(b) − \(k)𝒙", "Si 𝒙 = \(x), ¿cuánto vale y?", Cuenta("y =", b - k * x), porque: "Primero \(k) × \(x) = \(k * x), y eso se quita: \(b) − \(k * x) = \(num(b - k * x)).", clase: 8)
+        return .escribe("baja", "y = \(b) − \(k)𝒙", "Si 𝒙 = \(x), ¿cuánto vale y?", Cuenta("y =", b - k * x), porque: "Primero \(k)(\(x)) = \(k * x), y eso se quita: \(b) − \(k * x) = \(num(b - k * x)).", clase: 8)
     }
 
     // MARK: Úsalo
 
     /// Qué punto de la gráfica corresponde a lo que se cuenta.
     private static func pareja(_ tipo: String, de contexto: String, _ x: Int, _ k: Int, _ situacion: String, _ pregunta: String, porque: String) -> Planteo {
-        .elige(tipo, de: contexto, situacion, pregunta, [Punto(x, k * x).texto, Punto(k * x, x).texto, Punto(x, k + x).texto], porque: "\(porque) \(x) × \(k) = \(k * x). Primero va la 𝒙: \(Punto(x, k * x).texto).", clase: 2)
+        .elige(tipo, de: contexto, situacion, pregunta, [Punto(x, k * x).texto, Punto(k * x, x).texto, Punto(x, k + x).texto], porque: "\(porque) \(k)(\(x)) = \(k * x). Primero va la 𝒙: \(Punto(x, k * x).texto).", clase: 2)
     }
 
     private static func llave() -> Planteo {
@@ -122,13 +122,13 @@ extension TemaGraficas {
     private static func olvidoElSolo() -> Planteo {
         let k = Int.random(in: 2...6), x = Int.random(in: 2...8), b = (1...9).filter { $0 != k && $0 * x + k != k * x }.randomElement()!, r = Recta(sube: k, empieza: b)
         return .corrige("solo", "En \(r.texto), con 𝒙 = \(x), me salió y = \(k * x).", error: "Se le olvidó sumar el \(b)", otras: ["Cambió los dos números", "Sumó dos veces el \(b)"],
-                        arregla: r.texto, Cuenta("Si 𝒙 = \(x), y =", r.y(x)), porque: "Falta el número que va solo: \(k) × \(x) + \(b) = \(r.y(x)).", clase: 3)
+                        arregla: r.texto, Cuenta("Si 𝒙 = \(x), y =", r.y(x)), porque: "Falta el número que va solo: \(k)(\(x)) + \(b) = \(r.y(x)).", clase: 3)
     }
 
     private static func confundioEmpezar() -> Planteo {
         let k = Int.random(in: 1...3) + 1, b = (0...4).filter { $0 != k && $0 > 0 }.randomElement()!, r = Recta(sube: k, empieza: b)
         return .corrige("empezar", "Dije que la recta \(r.texto) empieza en \(k).", error: "Dijo lo que sube, no dónde empieza", otras: ["Sumó los dos números", "Leyó la recta al revés"],
-                        arregla: r.texto, Cuenta("Empieza en:", b), porque: "Con 𝒙 = 0, \(k) × 0 + \(b) = \(b): ahí empieza. El \(k) es lo que sube en cada paso.", clase: 6, muestra: k <= 3 ? recta(k, b) : nil)
+                        arregla: r.texto, Cuenta("Empieza en:", b), porque: "Con 𝒙 = 0, \(k)(0) + \(b) = \(b): ahí empieza. El \(k) es lo que sube en cada paso.", clase: 6, muestra: k <= 3 ? recta(k, b) : nil)
     }
 
     private static func leyoAlReves() -> Planteo {
@@ -140,7 +140,7 @@ extension TemaGraficas {
     private static func sumoAlBajar() -> Planteo {
         let k = Int.random(in: 2...5), x = Int.random(in: 2...6), b = k * x + Int.random(in: 1...9)
         return .corrige("bajar", "En y = \(b) − \(k)𝒙, con 𝒙 = \(x), me salió y = \(b + k * x).", error: "Sumó en vez de restar", otras: ["Cambió los dos números", "Se le olvidó el \(b)"],
-                        arregla: "y = \(b) − \(k)𝒙", Cuenta("Si 𝒙 = \(x), y =", b - k * x), porque: "Primero \(k) × \(x) = \(k * x), y eso se quita: \(b) − \(k * x) = \(b - k * x).", clase: 8)
+                        arregla: "y = \(b) − \(k)𝒙", Cuenta("Si 𝒙 = \(x), y =", b - k * x), porque: "Primero \(k)(\(x)) = \(k * x), y eso se quita: \(b) − \(k * x) = \(b - k * x).", clase: 8)
     }
 
     private static func mismoPuntoFalso() -> Planteo {
@@ -163,7 +163,7 @@ extension TemaGraficas {
     private static func cualquierEquisCierto() -> Planteo {
         let r = Recta(sube: .random(in: 2...5), empieza: .random(in: 1...9))
         return .razon("cualquiera", "En \(r.texto), la 𝒙 puede valer 100.", cierto: true, motivo: "Tú escoges cuánto vale la 𝒙.", otros: ["La 𝒙 siempre vale 100.", "La y siempre vale lo mismo."],
-                      porque: "Con dos letras, tú escoges la 𝒙 y la regla te da la y: \(r.sube) × 100 + \(r.empieza) = \(r.y(100)).", clase: 3)
+                      porque: "Con dos letras, tú escoges la 𝒙 y la regla te da la y: \(r.sube)(100) + \(r.empieza) = \(r.y(100)).", clase: 3)
     }
 
     private static func bajaCierto() -> Planteo {

@@ -14,10 +14,10 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("Para regresar, *junto los 3 montones*.", juntar(montones.fijos, [.linea("M20 44H322V204H20z", .amarillo, grosor: 5, en: 0.8)]), ve: "Un marco encierra los tres montones."),
-                Frase("3 veces 5: ~eran 15~.", [.texto("5 × 3 = 15", 171, 310, 72, .rosa)], ve: "5 × 3 = 15."),
+                Frase("3 veces 5: ~eran 15~.", [.texto("3(5) = 15", 171, 310, 76, .rosa)], ve: "3 por 5 = 15."),
             ]),
             Paso(frases: [
-                Frase("En la ecuación, multiplico por 3 *los dos lados*.", [Trazo.texto("𝒙 ÷ 3 = 5", 171, 110, 66).comoFijo, .texto("× 3", 100, 186, 46, .amarillo, en: 0.6), .texto("× 3", 272, 186, 46, .amarillo, en: 0.8)], ve: "x ÷ 3 = 5, con × 3 en cada lado."),
+                Frase("En la ecuación, multiplico por 3 *los dos lados*.", [Trazo.texto("𝒙 ÷ 3 = 5", 171, 110, 66).comoFijo, .texto("por 3", 104, 186, 42, .amarillo, en: 0.6), .texto("por 3", 268, 186, 42, .amarillo, en: 0.8)], ve: "x ÷ 3 = 5, con por 3 en cada lado."),
                 Frase("Y la 𝒙 ~se queda sola~.", [.texto("𝒙 = 15", 171, 320, 78, .rosa)], ve: "x = 15."),
             ]),
             Paso(frases: [
@@ -34,7 +34,7 @@ extension Leccion {
             ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
                 Frase("Eso es ~repartir otra vez~, y tú quieres regresar.", [.texto("÷ 3", 100, 110, 64, .rosa), .texto("÷ 3", 240, 110, 64, .rosa, en: 0.4), .tacha(190, 290, y: 90, .gis, en: 0.9)], ve: "÷ 3 y otro ÷ 3, tachado."),
-                Frase("Multiplicar y dividir son *contrarias*.", [.texto("×", 84, 242, 84, .amarillo), .flecha(130, 202, 214, 202, .gis, en: 0.4), .flecha(214, 232, 130, 232, .gis, en: 0.7), .texto("÷", 262, 242, 84, .amarillo, en: 0.9)], ve: "Por y entre, con flechas de ida y vuelta."),
+                Frase("Multiplicar y dividir son *contrarias*.", [.texto("por", 74, 234, 56, .amarillo), .flecha(126, 206, 190, 206, .gis, en: 0.4), .flecha(190, 234, 126, 234, .gis, en: 0.7), .texto("entre", 262, 234, 56, .amarillo, en: 0.9)], ve: "Por y entre, con flechas de ida y vuelta."),
                 Frase("Entonces multiplicas: ~5 por 3 son 15~.", [.texto("𝒙 = 15", 171, 354, 78, .rosa)], ve: "x = 15."),
             ], boton: "¡A practicar!"),
         ],
@@ -45,15 +45,15 @@ extension Leccion {
                       guia: "Junta otra vez los montones.", casi: "Casi. Comprueba: divide tu número.", bien: "16, 15 y 40."),
             Ejercicio(instruccion: "Reparten dulces entre 6 y tocan 7. ¿Cuál es?", tipo: .elegir(["6𝒙 = 7", "𝒙 − 6 = 7", "𝒙 ÷ 6 = 7"], correcta: 2),
                       guia: "Lo que no sabes es cuántos dulces eran.", casi: "Casi. Repartir es dividir.", bien: "𝒙 = 42 dulces."),
-            Ejercicio(instruccion: "¿Cuáles NO son contrarias?", tipo: .elegir(["+ y ×", "+ y −", "× y ÷"], correcta: 0),
-                      guia: "Una contraria deshace a la otra.", casi: "Casi. Esas sí se deshacen entre ellas.", bien: "El + se deshace con −, no con ×."),
+            Ejercicio(instruccion: "¿Cuáles NO son contrarias?", tipo: .elegir(["Sumar y multiplicar", "Sumar y restar", "Multiplicar y dividir"], correcta: 0),
+                      guia: "Una contraria deshace a la otra.", casi: "Casi. Esas sí se deshacen entre ellas.", bien: "Sumar se deshace restando, no multiplicando."),
             Ejercicio(instruccion: "¿Cuánto vale 𝒙?", tipo: .escribir([Cuenta("5𝒙 = 45, 𝒙 =", 9), Cuenta("𝒙 ÷ 3 = 6, 𝒙 =", 18), Cuenta("𝒙 − 3 = 6, 𝒙 =", 9)]),
                       guia: "¿Qué operación hay? Usa su contraria.", casi: "Casi. Comprueba: pon tu número en la 𝒙.", bien: "¡Listo! Ya sabes las cuatro contrarias."),
         ],
         apunte: Apunte(
-            trazos: [.texto("+", 40, 62, 52, .amarillo), .flecha(66, 40, 112, 40), .flecha(112, 58, 66, 58), .texto("-", 136, 62, 52, .amarillo), .texto("×", 200, 62, 52, .rosa), .flecha(224, 40, 270, 40, .rosa), .flecha(270, 58, 224, 58, .rosa), .texto("÷", 296, 62, 52, .rosa), .texto("𝒙 ÷ 3 = 5, 𝒙 = 15", 167, 118, 34)],
+            trazos: [.texto("+", 40, 62, 52, .amarillo), .flecha(66, 40, 112, 40), .flecha(112, 58, 66, 58), .texto("-", 136, 62, 52, .amarillo), .texto("por", 188, 58, 27, .rosa), .flecha(212, 40, 250, 40, .rosa), .flecha(250, 58, 212, 58, .rosa), .texto("entre", 287, 58, 27, .rosa), .texto("𝒙 ÷ 3 = 5, 𝒙 = 15", 167, 118, 34)],
             descripcion: "Más y menos son contrarias. Por y entre también. x ÷ 3 = 5, x = 15.",
-            ideas: [.init(titulo: "Una división, multiplicando.", detalle: "𝒙 ÷ 3 = 5, por 3: 𝒙 = 15"), .init(titulo: "Cada operación tiene su contraria.", detalle: "+ con −, y × con ÷")],
+            ideas: [.init(titulo: "Una división, multiplicando.", detalle: "𝒙 ÷ 3 = 5, por 3: 𝒙 = 15"), .init(titulo: "Cada operación tiene su contraria.", detalle: "+ con −, y por con entre")],
             errorComun: "Volver a dividir en vez de multiplicar."),
         sigue: "Sigue: dos pasos cuando hay una resta.")
 
@@ -70,7 +70,7 @@ extension Leccion {
                 Frase("Se escribe *así*.", [.texto("2𝒙 - 3 = 11", 171, 330, 72, .amarillo)], ve: "2x − 3 = 11."),
             ]),
             Paso(frases: [
-                Frase("Esto fue lo que pasó: *por 2*, y luego *menos 3*.", [Trazo.texto("𝒙", 30, 190, 48), .flecha(52, 110, 142, 110, .amarillo, en: 0.3), .texto("× 2", 98, 88, 42, .amarillo, en: 0.6), .flecha(192, 110, 282, 110, .amarillo, en: 0.9), .texto("- 3", 238, 88, 42, .amarillo, en: 1.2), .texto("11", 308, 190, 48, en: 1.5)].fijos, ve: "De x, por 2 y menos 3, se llega a 11."),
+                Frase("Esto fue lo que pasó: *por 2*, y luego *menos 3*.", [Trazo.texto("𝒙", 30, 190, 48), .flecha(52, 110, 142, 110, .amarillo, en: 0.3), .texto("por 2", 98, 88, 36, .amarillo, en: 0.6), .flecha(192, 110, 282, 110, .amarillo, en: 0.9), .texto("- 3", 238, 88, 42, .amarillo, en: 1.2), .texto("11", 308, 190, 48, en: 1.5)].fijos, ve: "De x, por 2 y menos 3, se llega a 11."),
                 Frase("De regreso, empiezo por lo último: ~más 3~, y ~entre 2~.", [.flecha(282, 270, 192, 270, .rosa), .texto("+ 3", 238, 248, 42, .rosa, en: 0.4), .flecha(142, 270, 52, 270, .rosa, en: 0.8), .texto("÷ 2", 98, 248, 42, .rosa, en: 1.2)], ve: "De regreso: más 3 y entre 2."),
             ]),
             Paso(frases: [
@@ -78,7 +78,7 @@ extension Leccion {
                 Frase("Y ~divido entre 2~: cada boleto cuesta 7.", [.texto("𝒙 = 7", 171, 330, 78, .rosa)], ve: "x = 7."),
             ]),
             Paso(frases: [
-                Frase("Compruebo: *2 por 7* son 14, ~menos 3~, 11.", [.texto("2 × 7", 82, 190, 50, .amarillo), .texto("- 3", 184, 190, 50, .rosa, en: 0.5), .texto("= 11", 278, 190, 50, en: 0.9), .palomita(171, 300, en: 1.3)], ve: "2 × 7 − 3 = 11, con una palomita."),
+                Frase("Compruebo: *2 por 7* son 14, ~menos 3~, 11.", [.texto("2(7)", 82, 190, 50, .amarillo), .texto("- 3", 184, 190, 50, .rosa, en: 0.5), .texto("= 11", 278, 190, 50, en: 0.9), .palomita(171, 300, en: 1.3)], ve: "2 por 7 − 3 = 11, con una palomita."),
             ]),
             Paso(frases: [
                 Frase("En *3𝒙 − 6 = 9*, ¿qué haces primero? Tócalo.", juntar([.texto("3𝒙 - 6 = 9", 171, 78, 56, .amarillo)], opciones(["+ 6", "÷ 3", "- 6"])), ve: "3x − 6 = 9. Abajo, más 6, entre 3 y menos 6."),
@@ -95,11 +95,11 @@ extension Leccion {
         ],
         ejercicios: [
             Ejercicio(instruccion: "Resuelve 2𝒙 − 3 = 11", tipo: .escribir([Cuenta("2𝒙 =", 14), Cuenta("𝒙 =", 7)]),
-                      guia: "Primero deshaz la resta.", casi: "Casi. La contraria de restar es sumar.", bien: "2 × 7 − 3 = 11. ¡Sí da!"),
+                      guia: "Primero deshaz la resta.", casi: "Casi. La contraria de restar es sumar.", bien: "2(7) − 3 = 11. ¡Sí da!"),
             Ejercicio(instruccion: "En 4𝒙 − 5 = 15, ¿qué va primero?", tipo: .elegir(["Restar 5", "Dividir entre 4", "Sumar 5"], correcta: 2),
                       guia: "Lo suelto va primero. ¿Cómo deshaces una resta?", casi: "Casi. El 5 está suelto y se restó.", bien: "Queda 4𝒙 = 20, y 𝒙 = 5."),
             Ejercicio(instruccion: "Resuelve 5𝒙 − 2 = 18", tipo: .escribir([Cuenta("5𝒙 =", 20), Cuenta("𝒙 =", 4)]),
-                      guia: "Un paso por renglón.", casi: "Casi. Suma 2 y luego divide entre 5.", bien: "5 × 4 − 2 = 18. ¡Sí da!"),
+                      guia: "Un paso por renglón.", casi: "Casi. Suma 2 y luego divide entre 5.", bien: "5(4) − 2 = 18. ¡Sí da!"),
             Ejercicio(instruccion: "También sirve aquí: 𝒙 ÷ 2 + 1 = 5", tipo: .escribir([Cuenta("𝒙 ÷ 2 =", 4), Cuenta("𝒙 =", 8)]),
                       guia: "Primero quita el 1, que está suelto.", casi: "Casi. Luego deshaz la división: multiplica.", bien: "8 ÷ 2 + 1 = 5. ¡Sí da!"),
             Ejercicio(instruccion: "¿Cuánto vale 𝒙?", tipo: .escribir([Cuenta("3𝒙 − 4 = 8, 𝒙 =", 4), Cuenta("2𝒙 − 10 = 6, 𝒙 =", 8), Cuenta("6𝒙 − 1 = 29, 𝒙 =", 5)]),
@@ -135,7 +135,7 @@ extension Leccion {
                 Frase("Reparto entre 3: cada jugo cuesta ~10 pesos~.", [.texto("𝒙 = 10", 171, 320, 78, .rosa)], ve: "x = 10."),
             ]),
             Paso(frases: [
-                Frase("Al final, *regresa a la historia*: 3 jugos de 10 son 30…", [.texto("3 × 10 = 30", 171, 130, 58, .amarillo)], ve: "3 × 10 = 30."),
+                Frase("Al final, *regresa a la historia*: 3 jugos de 10 son 30…", [.texto("3(10) = 30", 171, 130, 58, .amarillo)], ve: "3 por 10 = 30."),
                 Frase("…y con el pan, ~40~. ¡Sí es lo que pagaste!", [.texto("30 + 10 = 40", 171, 230, 58, .rosa), .palomita(171, 310, en: 0.7)], ve: "30 + 10 = 40, con una palomita."),
             ]),
             Paso(frases: [
@@ -152,13 +152,13 @@ extension Leccion {
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [
-            Ejercicio(instruccion: "Traduce la historia a símbolos", tipo: .traducir(Traduccion(["2 tacos", "y un agua de 15", "cuestan 55"], [("2𝒙", 0), ("+ 15", 1), ("= 55", 2)], otras: ["𝒙 + 2", "15", "= 15"], prueba: "2 × 20 + 15 = 55")),
+            Ejercicio(instruccion: "Traduce la historia a símbolos", tipo: .traducir(Traduccion(["2 tacos", "y un agua de 15", "cuestan 55"], [("2𝒙", 0), ("+ 15", 1), ("= 55", 2)], otras: ["𝒙 + 2", "15", "= 15"], prueba: "2(20) + 15 = 55")),
                       guia: "No sabes lo que cuesta un taco: es 𝒙.", casi: "Casi. Lee otra vez la parte marcada.", bien: "2𝒙 + 15 = 55. Ahora a resolverla."),
             Ejercicio(instruccion: "¿Cuánto cuesta un taco? 2𝒙 + 15 = 55", tipo: .escribir([Cuenta("2𝒙 =", 40), Cuenta("𝒙 =", 20)]),
                       guia: "Primero quita el agua.", casi: "Casi. Quita 15 y luego reparte entre 2.", bien: "Cada taco cuesta 20 pesos."),
             Ejercicio(instruccion: "Luis ahorra 𝒙 por semana. En 4 juntó 80", tipo: .elegir(["𝒙 + 4 = 80", "4𝒙 = 80", "80𝒙 = 4"], correcta: 1),
                       guia: "Son 4 semanas iguales.", casi: "Casi. 4 veces lo mismo se escribe 4𝒙.", bien: "80 entre 4: ahorra 20 por semana."),
-            Ejercicio(instruccion: "Traduce la historia a símbolos", tipo: .traducir(Traduccion(["El doble de mi edad", "menos 4", "es 20"], [("2𝒙", 0), ("− 4", 1), ("= 20", 2)], otras: ["𝒙 + 2", "+ 4", "= 4"], prueba: "2 × 12 − 4 = 20")),
+            Ejercicio(instruccion: "Traduce la historia a símbolos", tipo: .traducir(Traduccion(["El doble de mi edad", "menos 4", "es 20"], [("2𝒙", 0), ("− 4", 1), ("= 20", 2)], otras: ["𝒙 + 2", "+ 4", "= 4"], prueba: "2(12) − 4 = 20")),
                       guia: "Mi edad es lo que no sabes.", casi: "Casi. Lee otra vez la parte marcada.", bien: "2𝒙 − 4 = 20. Tengo 12 años."),
             Ejercicio(instruccion: "Ahora resuélvelas", tipo: .escribir([Cuenta("4𝒙 = 80, 𝒙 =", 20), Cuenta("2𝒙 − 4 = 20, 𝒙 =", 12), Cuenta("𝒙 + 5 = 17, 𝒙 =", 12)]),
                       guia: "Primero lo suelto y luego reparte.", casi: "Casi. Comprueba: pon tu número en la 𝒙.", bien: "¡Listo! De la historia a la respuesta."),
@@ -190,11 +190,11 @@ extension Leccion {
             Paso(frases: [
                 Frase("Ahora, 5 panes para *2 personas*, en partes iguales.", [Trazo.texto("2𝒙 = 5", 171, 110, 76, .amarillo)].fijos, ve: "2x = 5."),
                 Frase("5 entre 2 no da entero: *2.5*.", [.texto("𝒙 = 2.5", 171, 230, 76, .amarillo)], ve: "x = 2.5."),
-                Frase("Compruebo: ~2 por 2.5 son 5~.", [.texto("2 × 2.5 = 5", 171, 340, 56, .rosa)], ve: "2 × 2.5 = 5."),
+                Frase("Compruebo: ~2 por 2.5 son 5~.", [.texto("2(2.5) = 5", 171, 340, 56, .rosa)], ve: "2 por 2.5 = 5."),
             ]),
             Paso(frases: [
                 Frase("Y si reparto *una deuda*, sigue siendo deuda.", [Trazo.texto("2𝒙 = -8", 171, 120, 72), .texto("𝒙 = -4", 171, 220, 76, .amarillo, en: 0.7)].fijos, ve: "2x = −8. Abajo, x = −4."),
-                Frase("Compruebo: ~2 por −4 son −8~.", [.texto("2 × (-4) = -8", 171, 330, 52, .rosa)], ve: "2 × (−4) = −8."),
+                Frase("Compruebo: ~2 por −4 son −8~.", [.texto("2(-4) = -8", 171, 330, 52, .rosa)], ve: "2 por −4 = −8."),
             ]),
             Paso(frases: [
                 Frase("Con dos pasos es igual. *Quito 12*: 6 menos 12 es −6.", [Trazo.texto("3𝒙 + 12 = 6", 171, 90, 58), .texto("3𝒙 = -6", 171, 180, 62, .amarillo, en: 0.7)].fijos, ve: "3x + 12 = 6. Abajo, 3x = −6."),
@@ -218,7 +218,7 @@ extension Leccion {
             Ejercicio(instruccion: "¿Cuánto vale 𝒙?", tipo: .escribir([Cuenta("𝒙 + 5 = 2, 𝒙 =", -3), Cuenta("𝒙 + 9 = 4, 𝒙 =", -5), Cuenta("𝒙 + 1 = 0, 𝒙 =", -1)]),
                       guia: "Quita de los dos lados, aunque cruces el cero.", casi: "Casi. Es el de la derecha menos el que quitas.", bien: "−3, −5 y −1."),
             Ejercicio(instruccion: "2𝒙 = 7. ¿Cuánto vale 𝒙?", tipo: .elegir(["3", "3.5", "14"], correcta: 1),
-                      guia: "7 entre 2. ¿Sale exacto?", casi: "Casi. Comprueba: 2 por tu número debe dar 7.", bien: "2 × 3.5 = 7."),
+                      guia: "7 entre 2. ¿Sale exacto?", casi: "Casi. Comprueba: 2 por tu número debe dar 7.", bien: "2(3.5) = 7."),
             Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "En 𝒙 + 6 = 2 me salió 𝒙 = 4.", dibujo: nil, error: "Restó al revés: 6 − 2", otras: ["Se le olvidó quitar el 6", "Sumó en vez de restar"],
                 arregla: "Ahora arréglalo: 𝒙 + 6 = 2", .escribir([Cuenta("𝒙 =", -4)]), guia: "¡Eso fue! Ahora sí: 2 menos 6.")),

@@ -107,6 +107,8 @@ final class ExamenTests: XCTestCase {
     /// Las cuentas del porqué: «−4 + 9 = 5».
     private func igualdades(_ t: String) -> [(String, Double)] {
         let trozo = #/((?:\(?−?\d+(?:\.\d+)?\)?)(?: [+−×÷] \(?−?\d+(?:\.\d+)?\)?)+) = (−?\d+(?:\.\d+)?)(?!\d|\.\d| [+−×÷])/#
+        // Pegado también multiplica: «2(5) + 3» es «2 × (5) + 3».
+        let t = t.replacing(#/(\d)(\(−?\d+(?:\.\d+)?\))/#) { "\($0.1) × \($0.2)" }
         return t.matches(of: trozo).map { (String($0.1), Double($0.2.replacingOccurrences(of: "−", with: "-"))!) }
     }
 

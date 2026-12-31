@@ -101,7 +101,7 @@ final class LeccionTests: XCTestCase {
                     XCTAssertEqual(Set(f.fichas).count, f.fichas.count, "fichas repetidas: \(f.fichas)")
                     XCTAssertEqual(Set(f.simbolos.map(\.parte)).count, f.partes.count, "cada parte de la frase se traduce una vez")
                     let lados = f.prueba.components(separatedBy: " = ")
-                    XCTAssertEqual(Expresion(lados[0]).valor, Int(lados[1]), f.prueba)
+                    XCTAssertEqual(Expresion(lados[0].replacing(#/(\d)\((\d+)\)/#) { "\($0.1) × \($0.2)" }.replacing(#/(\d)\(/#) { "\($0.1) × (" }).valor, Int(lados[1]), f.prueba)
                 }
                 if case let .plano(plano) = e.tipo {
                     XCTAssertTrue(plano.puntos.allSatisfy { plano.rango.contains($0.x) && plano.rango.contains($0.y) }, "un punto no cabe en la cuadrícula")

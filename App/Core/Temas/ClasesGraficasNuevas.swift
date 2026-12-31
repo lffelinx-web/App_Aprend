@@ -63,7 +63,7 @@ extension Leccion {
         idea: "Tú escoges la 𝒙, y la regla te da la y.",
         pasos: [
             Paso(frases: [
-                Frase("Caen 2 litros por minuto. *Los litros son 2 × los minutos*.", [.texto("litros", 171, 100, 54, .amarillo), .texto("= 2 × minutos", 171, 180, 50, en: 0.5)], ve: "Litros = 2 × minutos."),
+                Frase("Caen 2 litros por minuto. *Los litros son 2 veces los minutos*.", [.texto("litros", 171, 100, 54, .amarillo), .texto("= 2 veces", 171, 180, 50, en: 0.5), .texto("los minutos", 171, 256, 50, en: 0.9)], ve: "Litros = 2 veces los minutos."),
             ]),
             Paso(frases: [
                 Frase("Son *dos cantidades que cambian*, y cada una lleva su letra.", [.texto("minutos", 110, 120, 48, .amarillo), .texto("𝒙", 270, 122, 64, .amarillo, en: 0.6), .texto("litros", 110, 220, 48, .rosa, en: 0.9), .texto("y", 270, 222, 64, .rosa, en: 1.4)], ve: "Minutos: x. Litros: y."),
@@ -71,7 +71,7 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("Tú escoges *la 𝒙*. Por ejemplo, 3 minutos.", [Trazo.texto("y = 2𝒙", 171, 100, 64).comoFijo, .texto("𝒙 = 3", 171, 190, 60, .amarillo, en: 0.6)], ve: "y = 2x. x = 3."),
-                Frase("Y la regla te da ~la y~: 2 por 3, 6 litros.", [.texto("y = 2 × 3 = 6", 171, 310, 54, .rosa)], ve: "y = 2 × 3 = 6."),
+                Frase("Y la regla te da ~la y~: 2 por 3, 6 litros.", [.texto("y = 2(3) = 6", 171, 310, 54, .rosa)], ve: "y = 2 por 3 = 6."),
             ]),
             Paso(frases: [
                 Frase("Esa pareja es *un punto de la recta*: el (3, 6).", juntar(ejes.trazos().fijos, [ejes.recta((0, 0), (4.6, 9.2), .gis, en: 0.8).comoFijo, ejes.punto(3, 6, r: 13, en: 1.5), .texto("(3, 6)", 250, 226, 38, .amarillo, en: 1.7)]), ve: "La recta y = 2x con el punto 3 coma 6."),
@@ -241,7 +241,7 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("¿Cuándo se vacía? Cuando *la y es cero*.", juntar(ejes.trazos().fijos, [ejes.recta((0, 8), (4, 0), .gis, en: 0.7).comoFijo, ejes.punto(4, 0, r: 13, en: 1.2)]), ve: "Un punto donde la recta llega al eje de abajo: 4 coma 0."),
-                Frase("En el minuto 4: ~8 menos 2 por 4~, 0.", [.texto("8 - 2 × 4 = 0", 214, 60, 34, .rosa)], ve: "8 − 2 × 4 = 0."),
+                Frase("En el minuto 4: ~8 menos 2 por 4~, 0.", [.texto("8 - 2(4) = 0", 214, 60, 34, .rosa)], ve: "8 − 2 por 4 = 0."),
             ]),
             Paso(frases: [
                 Frase("¿Cuál recta es *y = 6 − 𝒙*? Tócala.", juntar(ejes.trazos(), [ejes.recta((0, 0), (4, 8), .gis, en: 0.6), ejes.recta((0, 8), (3, 2), .gis, en: 0.9), ejes.recta((0, 6), (5, 1), .gis, en: 1.2)]), ve: "Tres rectas: una sube desde el cero, otra baja rápido desde el 8 y otra baja despacio desde el 6."),
@@ -273,7 +273,7 @@ extension Leccion {
         apunte: Apunte(
             trazos: juntar(chico.trazos(numeros: false), [chico.recta((0, 3), (3, 0), .rosa), chico.punto(0, 3, r: 8), .texto("y = 8 - 2𝒙", 240, 56, 38), .texto("empieza", 204, 106, 24, .amarillo), .texto("baja", 288, 106, 24, .rosa)]),
             descripcion: "Una recta que baja. y = 8 − 2x: empieza en 8 y baja 2.",
-            ideas: [.init(titulo: "Si baja, la pendiente es negativa.", detalle: "y = 8 − 2𝒙 baja 2 en cada paso"), .init(titulo: "Llega a cero cuando se acaba.", detalle: "8 − 2 × 4 = 0: minuto 4")],
+            ideas: [.init(titulo: "Si baja, la pendiente es negativa.", detalle: "y = 8 − 2𝒙 baja 2 en cada paso"), .init(titulo: "Llega a cero cuando se acaba.", detalle: "8 − 2(4) = 0: minuto 4")],
             errorComun: "Leer 8 − 2𝒙 como si empezara en 2."),
         sigue: "Ya viste todo el tema. ¡Te espera el examen!")
 

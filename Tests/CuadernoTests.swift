@@ -66,8 +66,10 @@ final class CuadernoTests: XCTestCase {
 
     /// Resuelve de izquierda a derecha, con × y ÷ primero. Dos números juntos son un mixto: «2 1/3».
     private func valor(_ texto: String) -> Double? {
+        // Pegado también multiplica: 2(5) es 2 × (5).
+        let texto = texto.replacingOccurrences(of: #"(\d)(?=\()"#, with: "$1 × ", options: .regularExpression)
         // «(−5)» es un número con su signo, no una cuenta aparte.
-        let lado = texto.replacingOccurrences(of: #"\((−?\d+)\)"#, with: "$1", options: .regularExpression)
+        let lado = texto.replacingOccurrences(of: #"\((−?\d+(?:\.\d+)?)\)"#, with: "$1", options: .regularExpression)
             .replacingOccurrences(of: "°", with: "").replacingOccurrences(of: " %", with: " ÷ 100")
         if lado.contains("(") { return Double(Expresion(lado.trimmingCharacters(in: .whitespaces)).valor) }
         var suma = 0.0, producto: Double?, signo = "+", previoEsNumero = false
@@ -102,6 +104,10 @@ final class CuadernoTests: XCTestCase {
         XCTAssertEqual(valor(cambiar("2(𝒙 + 3)", 5)), 16)
         XCTAssertEqual(valor(cambiar("7𝒙 + 2", 5)), 37)
         XCTAssertEqual(valor("2 × 3 + 1"), 7)
+        XCTAssertEqual(valor("2(5) + 3"), 13)
+        XCTAssertEqual(valor("2(−4)"), -8)
+        XCTAssertEqual(valor("2(2.5)"), 5)
+        XCTAssertEqual(valor("3(2 + 4)"), 18)
         XCTAssertEqual(valor("7 − 6"), 1)
         XCTAssertEqual(valor("3 × (2 + 4)"), 18)
         XCTAssertEqual(valor("2 1/3")!, 7.0 / 3, accuracy: 1e-9)

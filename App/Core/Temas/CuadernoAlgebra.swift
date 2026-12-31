@@ -21,14 +21,14 @@ extension TemaAlgebra {
         clase: "Varias cajas iguales",
         ejemplo: .init(titulo: "Si 𝒙 = 4, ¿cuánto es 2𝒙 + 3?", pasos: [
             .init("2𝒙 son 2 cajas iguales: 2 veces\u{A0}𝒙."),
-            .init("Cambia la 𝒙 por 4. Vuelve a escribir el ×.", "2 × 4 + 3"),
-            .init("Primero el paquete.", "2 × 4 = 8"),
+            .init("Cambia la 𝒙 por 4, entre paréntesis.", "2(4) + 3"),
+            .init("Primero el paquete: 2 por 4.", "2(4) = 8"),
             .init("Después, las fichas.", "8 + 3 = 11"),
         ]),
-        porque: "En cada caja hay un 4, y son 2 cajas: por eso multiplicas. El × no se escribe para no confundirlo con la 𝒙, pero ahí está.",
+        porque: "En cada caja hay un 4, y son 2 cajas: por eso multiplicas. El × no se escribe para no confundirlo con la 𝒙. Pegado también multiplica: 2(4) es 2 por 4, no 24.",
         otro: .init(titulo: "n × 6, pero más corto", pasos: [
             .init("El número va adelante de la letra, pegado y sin ×.", "6n"),
-            .init("Si n vale 3, multiplica. No es 63.", "6 × 3 = 18"),
+            .init("Si n vale 3, son 6 por 3. No es 63.", "6(3) = 18"),
         ]),
         palabras: ["veces", "pegado"], tambien: ["coeficiente", "x", "término", "sustituir", "evaluar"])
 
@@ -38,7 +38,7 @@ extension TemaAlgebra {
             .init("El doble es 2 veces.", "2"),
             .init("Un número que no conoces es\u{A0}𝒙.", "2𝒙"),
             .init("Más 3 se queda igual.", "2𝒙 + 3"),
-            .init("Pruébala con el 5: el doble es 10, más 3, 13.", "2 × 5 + 3 = 13"),
+            .init("Pruébala con el 5: el doble es 10, más 3, 13.", "2(5) + 3 = 13"),
         ]),
         porque: "Cada parte de la frase tiene su símbolo. Si la traduces por pedacitos, no tienes que adivinar. No necesitas saber el número: la 𝒙 le guarda su lugar.",
         otro: .init(titulo: "Otras palabras que vas a encontrar", pasos: [
@@ -86,14 +86,14 @@ extension TemaAlgebra {
             .init("Primero se juntan el número y el 3.", "𝒙 + 3"),
             .init("Todo eso va junto: lleva paréntesis.", "(𝒙 + 3)"),
             .init("El doble de todo eso. El 2 pegado multiplica.", "2(𝒙 + 3)"),
-            .init("Pruébala con el 5.", "2 × (5 + 3) = 16"),
+            .init("Pruébala con el 5.", "2(5 + 3) = 16"),
         ]),
         porque: "Sin paréntesis, el 3 va una sola vez. Con paréntesis va dos veces, porque duplicas todo el grupo. Por eso con el 5 una da 13 y la otra, 16.",
         otro: .init(titulo: "Las dos frases, lado a lado", pasos: [
             .init("El triple de un número, más 4.", "3𝒙 + 4"),
             .init("El triple de la suma de un número y 4.", "3(𝒙 + 4)"),
-            .init("Si 𝒙 vale 2, la primera da 10.", "3 × 2 + 4 = 10"),
-            .init("Y la segunda, 18.", "3 × (2 + 4) = 18"),
+            .init("Si 𝒙 vale 2, la primera da 10.", "3(2) + 4 = 10"),
+            .init("Y la segunda, 18.", "3(2 + 4) = 18"),
         ]),
         palabras: ["la suma de", "paréntesis"], tambien: ["lenguaje algebraico", "traducir", "jerarquía", "x"])
 
@@ -102,13 +102,13 @@ extension TemaAlgebra {
         ejemplo: .init(titulo: "Abre 2(𝒙 + 3)", pasos: [
             .init("Son 2 grupos iguales: cada uno con una caja y 3 fichas."),
             .init("El 2 le toca a la 𝒙.", "2𝒙"),
-            .init("Y también le toca al 3.", "2 × 3 = 6"),
+            .init("Y también le toca al 3.", "2(3) = 6"),
             .init("Junta las dos partes.", "2(𝒙 + 3) = 2𝒙 + 6"),
         ]),
         porque: "Es lo mismo que repartir el ×. Si el 2 solo le toca a la 𝒙, te faltan las 3 fichas del otro grupo. Con el 5 se comprueba: las dos dan 16.",
         otro: .init(titulo: "Con una resta: 3(𝒙 − 2)", pasos: [
             .init("El 3 le toca a la 𝒙.", "3𝒙"),
-            .init("Y le toca al 2.", "3 × 2 = 6"),
+            .init("Y le toca al 2.", "3(2) = 6"),
             .init("El signo de en medio se queda igual.", "3(𝒙 − 2) = 3𝒙 − 6"),
         ]),
         palabras: ["abrir", "paréntesis"], tambien: ["distributiva", "repartir", "desarrollar", "expresiones equivalentes", "x"])
@@ -132,7 +132,7 @@ extension TemaAlgebra {
         ejemplo: .init(titulo: "Un rectángulo mide 𝒙 de largo y 3 de ancho", pasos: [
             .init("Los lados de enfrente miden igual. Suma los cuatro.", "𝒙 + 3 + 𝒙 + 3"),
             .init("Junta las 𝒙, y los números aparte.", "2𝒙 + 6"),
-            .init("Si luego mides y 𝒙 vale 5, ya puedes calcularlo.", "2 × 5 + 6 = 16"),
+            .init("Si luego mides y 𝒙 vale 5, ya puedes calcularlo.", "2(5) + 6 = 16"),
         ]),
         porque: "El perímetro es todo el contorno: das la vuelta y sumas cada lado. Con letras es igual, y te sirve para cualquier rectángulo con ese ancho.",
         otro: .init(titulo: "Otras figuras", pasos: [

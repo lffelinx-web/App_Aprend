@@ -148,7 +148,7 @@ struct Caja {
     let meta: Int
     var numero: Int { (meta - mas) / veces }
     var expresion: String { "\(veces == 1 ? "" : "\(veces)")\(equis)\(mas == 0 ? "" : " + \(mas)")" }
-    func cuenta(_ x: Int) -> String { "\(veces == 1 ? "" : "\(veces) × ")\(x)\(mas == 0 ? "" : " + \(mas)") = \(veces * x + mas)" }
+    func cuenta(_ x: Int) -> String { "\(veces == 1 ? "\(x)" : "\(veces)(\(x))")\(mas == 0 ? "" : " + \(mas)") = \(veces * x + mas)" }
 }
 
 /// Una frase partida en pedazos; cada uno se cambia por su símbolo.

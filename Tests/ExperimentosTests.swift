@@ -60,7 +60,7 @@ final class ExperimentosTests: XCTestCase {
         XCTAssertEqual(Recta(sube: -1, empieza: 6).texto, "y = −𝒙 + 6")
         XCTAssertEqual(Recta(sube: -2, empieza: 8).puntos.count, 5)
         XCTAssertEqual(Caja(veces: 2, mas: 3, meta: 13).numero, 5)
-        XCTAssertEqual(Caja(veces: 2, mas: 3, meta: 13).cuenta(4), "2 × 4 + 3 = 11")
+        XCTAssertEqual(Caja(veces: 2, mas: 3, meta: 13).cuenta(4), "2(4) + 3 = 11")
     }
 
     func testTraducirPideLosSimbolosEnOrden() {

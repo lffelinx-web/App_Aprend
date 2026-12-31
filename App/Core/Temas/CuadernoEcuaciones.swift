@@ -24,13 +24,13 @@ extension TemaEcuaciones {
             .init("Primero lo suelto: quita 3 de los dos lados.", "2𝒙 = 8"),
             .init("Son 2 cajas iguales. Reparte el 8 entre las 2.", "8 ÷ 2 = 4"),
             .init("A cada caja le tocan 4.", "𝒙 = 4"),
-            .init("Comprueba en la ecuación del principio.", "2 × 4 + 3 = 11"),
+            .init("Comprueba en la ecuación del principio.", "2(4) + 3 = 11"),
         ]),
         porque: "2𝒙 son dos cajas, no un 2 suelto. Por eso no se resta: se reparte. Y primero quitas las fichas sueltas, para que solo queden cajas.",
         otro: .init(titulo: "Resuelve 3𝒙 + 2 = 14", pasos: [
             .init("Quita 2 de los dos lados.", "3𝒙 = 12"),
             .init("Divide entre 3.", "𝒙 = 4"),
-            .init("Comprueba.", "3 × 4 + 2 = 14"),
+            .init("Comprueba.", "3(4) + 2 = 14"),
         ]),
         palabras: ["lo suelto"], tambien: ["dos pasos", "despejar", "resolver", "dividir", "x"])
 
@@ -54,16 +54,16 @@ extension TemaEcuaciones {
         clase: "Deshacer una división",
         ejemplo: .init(titulo: "Entre 3 amigos tocan 5. ¿Cuántas eran?", pasos: [
             .init("Las fichas son 𝒙, y se repartieron entre 3.", "𝒙 ÷ 3 = 5"),
-            .init("Para regresar, junta los 3 montones: por 3 en los dos lados.", "5 × 3 = 15"),
+            .init("Para regresar, junta los 3 montones: por 3 en los dos lados.", "3(5) = 15"),
             .init("Eran 15 fichas.", "𝒙 = 15"),
             .init("Comprueba.", "15 ÷ 3 = 5"),
         ]),
         porque: "Multiplicar y dividir son contrarias. Si divides otra vez, estás repartiendo más, y tú quieres volver a juntar todo.",
         otro: .init(titulo: "Las cuatro contrarias", pasos: [
-            .init("Un + se deshace con −.", "7 + 2 − 2 = 7"),
-            .init("Un − se deshace con +.", "7 − 2 + 2 = 7"),
-            .init("Un × se deshace con ÷.", "7 × 2 ÷ 2 = 7"),
-            .init("Un ÷ se deshace con ×.", "8 ÷ 2 × 2 = 8"),
+            .init("Sumar se deshace restando.", "7 + 2 − 2 = 7"),
+            .init("Restar se deshace sumando.", "7 − 2 + 2 = 7"),
+            .init("Multiplicar se deshace dividiendo.", "2(7) ÷ 2 = 7"),
+            .init("Dividir se deshace multiplicando.", "2(8 ÷ 2) = 8"),
         ]),
         palabras: ["contrarias", "montones"], tambien: ["operación inversa", "despejar", "pasar multiplicando", "x"])
 
@@ -73,7 +73,7 @@ extension TemaEcuaciones {
             .init("Cada boleto cuesta 𝒙. Primero fue por 2 y luego menos 3.", "2𝒙 − 3 = 11"),
             .init("Deshaz lo último: suma 3 en los dos lados.", "2𝒙 = 14"),
             .init("Ahora lo otro: divide entre 2.", "𝒙 = 7"),
-            .init("Comprueba: cada boleto cuesta 7.", "2 × 7 − 3 = 11"),
+            .init("Comprueba: cada boleto cuesta 7.", "2(7) − 3 = 11"),
         ]),
         porque: "Para regresar por un camino empiezas por donde acabaste. Lo último que le pasó a la 𝒙 fue el menos 3, así que eso se deshace primero.",
         otro: .init(titulo: "Resuelve 𝒙 ÷ 2 + 1 = 5", pasos: [
@@ -89,7 +89,7 @@ extension TemaEcuaciones {
             .init("Quita una caja de cada lado.", "2𝒙 + 1 = 7"),
             .init("Ya es como las de antes. Quita 1.", "2𝒙 = 6"),
             .init("Divide entre 2.", "𝒙 = 3"),
-            .init("Comprueba un lado…", "3 × 3 + 1 = 10"),
+            .init("Comprueba un lado…", "3(3) + 1 = 10"),
             .init("…y el otro. Los dos dan 10.", "3 + 7 = 10"),
         ]),
         porque: "No sabes cuánto hay en una caja, pero todas guardan lo mismo. Si quitas una de cada lado, quitas el mismo peso y la balanza sigue en equilibrio.",
@@ -107,7 +107,7 @@ extension TemaEcuaciones {
             .init("Escríbela como la cuentas: jugos, más pan, son 40.", "3𝒙 + 10 = 40"),
             .init("Quita el pan.", "3𝒙 = 30"),
             .init("Reparte entre 3: cada jugo cuesta 10 pesos.", "𝒙 = 10"),
-            .init("Regresa a la historia: 3 jugos de 10, más el pan.", "3 × 10 + 10 = 40"),
+            .init("Regresa a la historia: 3 jugos de 10, más el pan.", "3(10) + 10 = 40"),
         ]),
         porque: "La 𝒙 se guarda para lo que te preguntan. El total no puede ser 𝒙, porque ese ya lo sabes. Y al final compruebas con la historia, no solo con la cuenta.",
         otro: .init(titulo: "En 5 años Ana tendrá 17. ¿Cuántos tiene?", pasos: [
@@ -129,7 +129,7 @@ extension TemaEcuaciones {
         otro: .init(titulo: "2 personas se reparten 5 panes", pasos: [
             .init("A cada una le toca 𝒙.", "2𝒙 = 5"),
             .init("Divide entre 2. No sale entero.", "5 ÷ 2 = 2.5"),
-            .init("Comprueba. ¡Sí da!", "2 × 2.5 = 5"),
+            .init("Comprueba. ¡Sí da!", "2(2.5) = 5"),
             .init("Piensa en la historia: 2.5 panes sí se puede; 2.5 personas, no."),
         ]),
         palabras: ["negativa", "comprobar"], tambien: ["decimal", "punto", "negativo", "solución", "x"])
