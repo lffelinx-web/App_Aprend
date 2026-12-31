@@ -167,11 +167,11 @@ extension Leccion {
     }
 
     /// Las mesas de la fiesta: lugar arriba y sillas abajo.
-    private static let mesas: [Trazo] = juntar([.texto("mesas", 48, 100, 26), .texto("sillas", 48, 172, 26)], zip([4, 6, 8, 10], 1...).flatMap { n, i -> [Trazo] in [.texto("\(i)", 56 + Double(i) * 64, 100, 34), .texto("\(n)", 56 + Double(i) * 64, 176, 46, en: 0.3)] })
+    private static let mesas: [Trazo] = juntar([.texto("mesas", 48, 100, 26), .texto("sillas", 48, 172, 26)], zip([4, 6, 8, 10], 1...).flatMap { n, i -> [Trazo] in [.texto("\(i)", 56 + Double(i) * 60, 100, 34), .texto("\(n)", 56 + Double(i) * 60, 176, 46, en: 0.3)] })
 
     private static let saltosDeMesas: [Trazo] = (0..<3).flatMap { i -> [Trazo] in
-        let x = 124 + Double(i) * 64
-        return [.linea("M\(x) 190Q\(x + 28) 216 \(x + 54) 190", .amarillo, en: 0.5 + Double(i) * 0.2, dura: 0.3), .texto("+ 2", x + 28, 238, 28, .amarillo, en: 0.6 + Double(i) * 0.2)]
+        let x = 121 + Double(i) * 60
+        return [.linea("M\(x) 190Q\(x + 26) 216 \(x + 50) 190", .amarillo, en: 0.5 + Double(i) * 0.2, dura: 0.3), .texto("+ 2", x + 26, 238, 28, .amarillo, en: 0.6 + Double(i) * 0.2)]
     }
 
     /// Una lista con su regla en un renglón.

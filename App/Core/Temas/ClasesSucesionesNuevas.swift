@@ -107,7 +107,7 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "Cuadrados pegados: ¿cuántos palitos?", tipo: .mira(Lamina(juntar(Trazo.palitos(3, x: 26, y: 22, lado: 62, orilla: .rosa, .amarillo), [.texto("3 por cuadrado", 118, 126, 25, .amarillo), .texto("+ 1", 274, 66, 40, .rosa), .texto("de la orilla", 274, 100, 22, .rosa)]), ve: "Tres cuadrados pegados, hechos con palitos. Cada uno pone 3 palitos y hay 1 más en la orilla."), .escribir([Cuenta("4 cuadrados:", 13), Cuenta("5 cuadrados:", 16), Cuenta("20 cuadrados:", 61)])),
                       guia: "Multiplica y al final suma el de la orilla.", casi: "Casi. Multiplica por 3 y suma 1.", bien: "13, 16 y 61 palitos."),
-            Ejercicio(instruccion: "Triángulos: 3, 5, 7… ¿Cuánto agrega cada uno?", tipo: .elegir(["3 palitos", "2 palitos", "1 palito"], correcta: 1),
+            Ejercicio(instruccion: "¿Cuántos palitos agrega cada triángulo nuevo?", tipo: .mira(Lamina(juntar(Trazo.triangulos(3, x: 34, y: 26, lado: 74), [.texto("3, 5, 7…", 262, 60, 32, .amarillo), .texto("palitos", 262, 92, 24), .texto("con 1, 2 y 3 triángulos", 167, 134, 20)]), ve: "Tres triángulos pegados, hechos con palitos. Con 1, 2 y 3 triángulos se usan 3, 5 y 7 palitos."), .elegir(["3 palitos", "2 palitos", "1 palito"], correcta: 1)),
                       guia: "Comparte un lado con el de junto.", casi: "Casi. ¿Cuánto hay del 3 al 5?", bien: "Cada triángulo nuevo agrega 2."),
             Ejercicio(instruccion: "Triángulos: arma la regla de 3, 5, 7, 9", tipo: .regla(Regla(por: 2, mas: 1)),
                       guia: "¿Cuánto pone cada uno? ¿Qué queda en la orilla?", casi: "Casi. Compara tu lista con la que buscas.", bien: "2 por triángulo y 1 en la orilla."),
