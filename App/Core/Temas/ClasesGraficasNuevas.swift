@@ -152,7 +152,7 @@ extension Leccion {
                       guia: "Busca el 2 abajo y sube hasta la línea.", casi: "Casi. Desde el 2, sube derechito hasta la línea.", bien: "En el minuto 2 lleva 4 cuadras."),
             Ejercicio(instruccion: "Ahora toca cuando lleva 8 cuadras", tipo: .plano(Plano(puntos: [Punto(5, 8)], camino: ida, ejes: ["minutos", "cuadras"])),
                       guia: "Busca el 8 a un lado y sigue hasta la línea.", casi: "Casi. El 8 son cuadras: está en la raya parada.", bien: "Llegó a 8 cuadras en el minuto 5."),
-            Ejercicio(instruccion: "¿Qué pasa si la línea va acostada?", tipo: .elegir(["Va más rápido", "Se detuvo", "Se regresó"], correcta: 1),
+            Ejercicio(instruccion: "La línea de cuadras va acostada. ¿Qué pasó?", tipo: .elegir(["Va más rápido", "Se detuvo", "Se regresó"], correcta: 1),
                       guia: "Pasa el tiempo. ¿Cambian las cuadras?", casi: "Casi. Las cuadras se quedan igual.", bien: "Pasan los minutos, pero no avanza."),
             Ejercicio(instruccion: "Cuadras que le faltan: toca cuando llega", tipo: .plano(Plano(puntos: [Punto(7, 0)], camino: [Punto(0, 6), Punto(3, 6), Punto(7, 0)], ejes: ["minutos", "cuadras que faltan"])),
                       guia: "Cuando llega a casa, ¿cuántas le faltan?", casi: "Casi. Busca dónde la línea llega al 0.", bien: "En el minuto 7 ya le faltan 0 cuadras."),
