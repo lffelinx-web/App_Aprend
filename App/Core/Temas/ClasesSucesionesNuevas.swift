@@ -39,6 +39,11 @@ extension Leccion {
                     return [.flecha(x - 14, 134, x - 14, 214, .rosa, en: 0.6 + Double(i) * 0.3), .texto("+2", x + 16, 186, 30, .rosa, en: 0.8 + Double(i) * 0.3)]
                 }).fijos, ve: "La lista: 5, 8 y 11. A cada uno se le suma 2."),
                 Frase("Ese *extra* también va en la regla. Es la próxima clase.", [.texto("lugar × 3 + ¿?", 171, 366, 50, .amarillo)], ve: "Lugar × 3 + un signo de interrogación."),
+            ]),
+            Paso(frases: [
+                Frase("Ojo: en 3, 6, 9 *el primero* y lo que aumenta son iguales.", juntar(terna([3, 6, 9], y: 100), [.texto("+ 3", 284, 98, 44, .amarillo, en: 0.6), .encerrar(x: 52, y: 84, .amarillo, en: 0.9)]).fijos, ve: "3, 6 y 9, con el 3 del principio encerrado. Aumenta 3."),
+                Frase("Pasa porque ahí no hay extra. En 5, 8, 11 *aumenta 3*, no 5.", juntar(terna([5, 8, 11], y: 210), [.texto("+ 3", 284, 208, 44, .amarillo, en: 0.6)]).fijos, ve: "5, 8 y 11. Aumenta 3."),
+                Frase("Con × 5 saldría 5, 10, 15. ~Multiplica lo que aumenta~.", juntar(terna([5, 10, 15], y: 330, .rosa), [.texto("× 5", 284, 328, 44, .rosa, en: 0.3), .linea("M24 334L318 294", grosor: 6, en: 0.9, dura: 0.3)]), ve: "5, 10 y 15 con × 5, tachado: esa no es la lista."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [
@@ -47,9 +52,9 @@ extension Leccion {
             Ejercicio(instruccion: "¿Cuál es la regla de 6, 12, 18, 24?", tipo: .elegir(["Lugar + 6", "Lugar × 12", "Lugar × 6"], correcta: 2),
                       guia: "¿De cuánto en cuánto va?", casi: "Casi. Prueba con el lugar 2: debe dar 12.", bien: "1 × 6, 2 × 6, 3 × 6…"),
             Ejercicio(instruccion: "Arma la regla de 7, 14, 21, 28", tipo: .regla(Regla(por: 7, mas: 0)),
-                      guia: "Mueve lo que multiplica. El extra es 0.", casi: "Casi. Compara tu lista con la que buscas.", bien: "Va de 7 en 7: lugar × 7."),
+                      guia: "Mueve lo que multiplica. El extra es 0.", casi: "Casi. Compara tu lista con la que buscas.", bien: "Va de 7 en 7, y no hay extra: lugar × 7."),
             Ejercicio(instruccion: "¿Por cuánto multiplica cada lista?", tipo: .escribir([Cuenta("2, 7, 12: ×", 5), Cuenta("10, 14, 18: ×", 4), Cuenta("1, 10, 19: ×", 9)]),
-                      guia: "No importa dónde empieza: mira lo que aumenta.", casi: "Casi. Resta dos números seguidos.", bien: "× 5, × 4 y × 9."),
+                      guia: "Aquí el primero no te sirve: mira lo que aumenta.", casi: "Casi. No es el primero: resta dos números seguidos.", bien: "Aumentan 5, 4 y 9. Eso multiplica, no el primero."),
             Ejercicio(instruccion: "¿Qué le falta a lugar × 4 en 5, 9, 13?", tipo: .elegir(["Sumar 1", "Sumar 5", "Nada"], correcta: 0),
                       guia: "Lugar × 4 da 4, 8, 12. Compáralas.", casi: "Casi. ¿Cuánto hay de 4 a 5? ¿Y de 8 a 9?", bien: "¡Listo! Siempre hay 1 de más."),
         ],
@@ -59,6 +64,9 @@ extension Leccion {
             ideas: [.init(titulo: "Lo que aumenta es lo que multiplica.", detalle: "Va de 3 en 3: lugar × 3"), .init(titulo: "A veces hay un extra.", detalle: "5, 8, 11 tiene 2 más que 3, 6, 9")],
             errorComun: "Multiplicar por el primer número de la lista."),
         sigue: "Sigue: cómo encontrar el extra.")
+
+    /// Los tres primeros de una lista, cada uno en su lugar.
+    private static func terna(_ n: [Int], y: Double, _ tinta: Trazo.Tinta = .gis) -> [Trazo] { n.enumerated().map { i, k in .texto("\(k)", 52 + Double(i) * 76, y, 52, tinta) } }
 
     static let conPalitos = Leccion(
         titulo: "De la figura a la regla",

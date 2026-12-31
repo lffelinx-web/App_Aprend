@@ -46,6 +46,7 @@ extension TemaSucesiones {
             .init("También va de 3 en 3. Prueba con lugar × 3.", "3, 6, 9"),
             .init("Compara: la lista siempre tiene 2 más.", "3 + 2 = 5"),
             .init("Con el siguiente también. Ese 2 es el extra.", "6 + 2 = 8"),
+            .init("Ojo: multiplica lo que aumenta, el 3. No el primero, el 5."),
         ]),
         palabras: ["regla", "extra"], tambien: ["patrón", "multiplicar", "secuencia", "regla general"])
 
