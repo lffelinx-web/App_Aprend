@@ -4,6 +4,15 @@ import Foundation
 extension Lugar {
     /// Hacia dónde queda otro lugar, en grados desde la derecha.
     func rumbo(a otro: Lugar) -> Double { atan2(y - otro.y, otro.x - x) * 180 / .pi }
+
+    /// Dónde cae derecho sobre la recta que pasa por `a` y `b`.
+    func pie(_ a: Lugar, _ b: Lugar) -> Lugar {
+        let (dx, dy) = (b.x - a.x, b.y - a.y)
+        return a.hacia(b, ((x - a.x) * dx + (y - a.y) * dy) / (dx * dx + dy * dy))
+    }
+
+    /// Dónde se cruzan la recta que pasa por `a` y `b` y la que pasa por `c` y `d`.
+    static func cruce(_ a: Lugar, _ b: Lugar, _ c: Lugar, _ d: Lugar) -> Lugar { Rayon(a: a, b: b, clase: .recta).cruces(Rayon(a: c, b: d, clase: .recta)).first ?? a }
 }
 
 extension Trazo {
@@ -55,6 +64,12 @@ extension Trazo {
     static func lapiz(_ cola: Lugar, _ g: Double, _ largo: Double = 96, _ tinta: Tinta = .amarillo, en inicio: Double = 0) -> [Trazo] {
         let cuello = cola.a(largo - 20, g)
         return [seg(cola, cuello, tinta, grosor: 13, en: inicio, dura: 0.3), seg(cuello, cola.a(largo - 7, g), .gis, grosor: 8, en: inicio + 0.3, dura: 0.1), seg(cuello, cola.a(largo, g), .gis, grosor: 4, en: inicio + 0.3, dura: 0.1)]
+    }
+
+    /// La altura desde `v` hasta la recta de `a` y `b`, con su cuadrito.
+    static func altura(_ v: Lugar, _ a: Lugar, _ b: Lugar, _ tinta: Tinta = .amarillo, grosor: Double = 6, cuadro: Double = 24, en inicio: Double = 0) -> [Trazo] {
+        let p = v.pie(a, b)
+        return [seg(v, p, tinta, grosor: grosor, en: inicio), cuadrito(p, giro: p.rumbo(a: v) - 90, cuadro, tinta, en: inicio + 0.4)]
     }
 
     /// Una opción de una pregunta: el texto queda a la derecha del lugar que se toca.

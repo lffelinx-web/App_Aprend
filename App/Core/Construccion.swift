@@ -49,6 +49,8 @@ struct Rayon: Equatable {
     /// Qué tan lejos queda un lugar de la raya, si siguiera sin fin.
     func distancia(a p: Lugar) -> Double { abs((b.x - a.x) * (a.y - p.y) - (a.x - p.x) * (b.y - a.y)) / a.distancia(a: b) }
 
+    func pasa(por p: Lugar, _ q: Lugar) -> Bool { distancia(a: p) < 2 && distancia(a: q) < 2 }
+
     func cruces(_ c: Circulo) -> [Lugar] {
         let (dx, dy) = (b.x - a.x, b.y - a.y), (fx, fy) = (a.x - c.centro.x, a.y - c.centro.y)
         let A = dx * dx + dy * dy, B = 2 * (fx * dx + fy * dy), C = fx * fx + fy * fy - c.radio * c.radio, D = B * B - 4 * A * C
@@ -85,6 +87,8 @@ struct Construccion {
         /// Una raya que pase por alguna de estas parejas.
         case raya([(Lugar, Lugar)])
         case circulo(Circulo)
+        /// Los dos lados que faltan, desde las puntas de la base hasta alguna de estas cimas.
+        case triangulo(Lugar, Lugar, cimas: [Lugar])
     }
 
     struct Nombrado: Equatable {
@@ -163,8 +167,19 @@ struct Mesa {
 
     func cumple(_ meta: Construccion.Meta) -> Bool {
         switch meta {
-        case let .raya(parejas): unidas.contains { r in parejas.contains { r.distancia(a: $0.0) < 2 && r.distancia(a: $0.1) < 2 } }
+        case let .raya(parejas): unidas.contains { r in parejas.contains { r.pasa(por: $0.0, $0.1) } }
         case let .circulo(c): circulos.contains { $0.centro.distancia(a: c.centro) < 2 && abs($0.radio - c.radio) < 3 }
+        case let .triangulo(b, c, cimas): cimas.contains { a in unidas.contains { $0.pasa(por: b, a) } && unidas.contains { $0.pasa(por: c, a) } }
+        }
+    }
+
+    /// La última raya todavía no termina, pero va bien.
+    func vaBien(_ meta: Construccion.Meta) -> Bool {
+        guard let ultima = unidas.last else { return false }
+        return switch meta {
+        case let .raya(parejas): parejas.contains { ultima.pasa(por: $0.0, $0.1) }
+        case .circulo: false
+        case let .triangulo(b, c, cimas): cimas.contains { a in unidas.allSatisfy { $0.pasa(por: b, a) || $0.pasa(por: c, a) } }
         }
     }
 }
@@ -224,5 +239,44 @@ extension Construccion {
         let d = Lugar(p.x + b.x - a.x, p.y + b.y - a.y)
         return Construccion(puntos: [.init("A", a), .init("B", b), .init("P", p)], rayas: [Rayon(a: a, b: b, clase: .recta)], metas: [.raya([(p, d)])],
                             solucion: [.abrir(a, hasta: b), .clavar(p), .abrir(a, hasta: p), .clavar(b), .unir(p, d)], guias: guias, alFinal: [.init("D", d)])
+    }
+
+    /// Un triángulo con su base ya puesta y los otros dos lados sueltos: DE va desde B y FG desde C.
+    static func triangulo(_ b: Lugar, _ c: Lugar, _ d: Lugar, _ e: Lugar, _ f: Lugar, _ g: Lugar, guias: [String]) -> Construccion {
+        let i = d.distancia(a: e), j = f.distancia(a: g)
+        // Al revés sale el mismo triángulo, volteado: también vale.
+        let cimas = [(i, j), (j, i)].flatMap { Circulo(centro: b, radio: $0.0).cruces(Circulo(centro: c, radio: $0.1)) }.filter(\.enLaHoja), a = cimas[0].y <= cimas[1 % cimas.count].y ? cimas[0] : cimas[1]
+        return Construccion(puntos: [.init("B", b), .init("C", c), .init("D", d), .init("E", e), .init("F", f), .init("G", g)], rayas: [Rayon(a: b, b: c), Rayon(a: d, b: e), Rayon(a: f, b: g)],
+                            metas: [.triangulo(b, c, cimas: cimas)], solucion: [.abrir(d, hasta: e), .clavar(b), .abrir(f, hasta: g), .clavar(c), .unir(b, a), .unir(c, a)], guias: guias, regla: .segmento)
+    }
+
+    /// Los tres lados miden lo que la base.
+    static func equilatero(_ b: Lugar, _ c: Lugar, guias: [String]) -> Construccion {
+        let r = b.distancia(a: c), cimas = Circulo(centro: b, radio: r).cruces(Circulo(centro: c, radio: r)).filter(\.enLaHoja), a = cimas.min { $0.y < $1.y }!
+        return Construccion(puntos: [.init("B", b), .init("C", c)], rayas: [Rayon(a: b, b: c)], metas: [.triangulo(b, c, cimas: cimas)],
+                            solucion: [.abrir(b, hasta: c), .clavar(c), .unir(b, a), .unir(c, a)], guias: guias, regla: .segmento)
+    }
+
+    /// El ángulo B ya está puesto. DE y FG se marcan sobre sus lados y se cierra.
+    static func ladoAnguloLado(_ v: Lugar, grados: Double, giro: Double = 0, _ d: Lugar, _ e: Lugar, _ f: Lugar, _ g: Lugar, guias: [String]) -> Construccion {
+        let i = d.distancia(a: e), j = f.distancia(a: g), p = v.a(i, giro), q = v.a(j, giro + grados)
+        return Construccion(puntos: [.init("B", v), .init("D", d), .init("E", e), .init("F", f), .init("G", g)],
+                            rayas: [Rayon(a: v, b: v.a(60, giro), clase: .semirrecta), Rayon(a: v, b: v.a(60, giro + grados), clase: .semirrecta), Rayon(a: d, b: e), Rayon(a: f, b: g)],
+                            metas: [.raya([(p, q), (v.a(j, giro), v.a(i, giro + grados))])], solucion: [.abrir(d, hasta: e), .clavar(v), .abrir(f, hasta: g), .clavar(v), .unir(p, q)], guias: guias, regla: .segmento)
+    }
+
+    /// La altura de A en el triángulo ABC. Si cae afuera, la base ya viene alargada.
+    static func altura(_ a: Lugar, _ b: Lugar, _ c: Lugar, r: Double, guias: [String]) -> Construccion {
+        let recta = Rayon(a: b, b: c, clase: .recta), x = recta.cruces(Circulo(centro: a, radio: r)), pie = x[0].hacia(x[1], 0.5)
+        let base = Rayon(a: b, b: c, clase: Rayon(a: b, b: c).cruces(Circulo(centro: a, radio: r)).count == 2 ? .segmento : .recta)
+        return Construccion(puntos: [.init("A", a), .init("B", b), .init("C", c)], rayas: [base, Rayon(a: a, b: b), Rayon(a: a, b: c)], metas: [.raya([(a, pie)])],
+                            solucion: [.abrir(a, hasta: x[0]), .clavar(x[0]), .clavar(x[1]), .unir(a, a.hacia(pie, 2))], guias: guias, regla: .segmento, recto: (pie, giro: pie.rumbo(a: a) - 90))
+    }
+
+    /// La mediana de A en el triángulo ABC: primero la mitad de BC y luego la raya.
+    static func mediana(_ a: Lugar, _ b: Lugar, _ c: Lugar, guias: [String]) -> Construccion {
+        let r = b.distancia(a: c) * 0.68, x = Circulo(centro: b, radio: r).cruces(Circulo(centro: c, radio: r)), m = b.hacia(c, 0.5)
+        return Construccion(puntos: [.init("A", a), .init("B", b), .init("C", c)], rayas: [Rayon(a: b, b: c), Rayon(a: a, b: b), Rayon(a: a, b: c)], metas: [.raya([(x[0], x[1])]), .raya([(a, m)])],
+                            solucion: [.abrir(b, hasta: b.hacia(c, 0.68)), .clavar(c), .unir(x[0], x[1]), .unir(a, m)], guias: guias, regla: .segmento, alFinal: [.init("M", m)])
     }
 }

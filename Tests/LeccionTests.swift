@@ -195,6 +195,24 @@ final class LeccionTests: XCTestCase {
         XCTAssertEqual(p.estado, .listo)
     }
 
+    /// Un triángulo se cierra con dos rayas: la primera va bien aunque todavía no termine.
+    func testUnTrianguloSeCierraConDosRayas() {
+        let (b, c) = (Lugar(95, 200), Lugar(255, 200))
+        let cierre = Construccion.triangulo(b, c, Lugar(20, 20), Lugar(140, 20), Lugar(200, 20), Lugar(300, 20), guias: [])
+        guard case let .triangulo(_, _, cimas) = cierre.metas[0], case let .unir(_, a) = cierre.solucion[4] else { return XCTFail() }
+        XCTAssertGreaterThanOrEqual(cimas.count, 2, "también vale volteado")
+        var p = ejercicio(.construir(cierre))
+        cierre.solucion.prefix(5).forEach { p.trazar($0) }
+        XCTAssertEqual(p.estado, .jugando)
+        XCTAssertFalse(p.chueco)
+        // Los dos lados llegan a la misma cima.
+        p.trazar(.unir(c, cimas.first { $0.distancia(a: a) > 5 }!))
+        XCTAssertEqual(p.estado, .casi)
+        XCTAssertTrue(p.chueco)
+        p.trazar(.unir(a, c))
+        XCTAssertEqual(p.estado, .listo)
+    }
+
     func testCualquierAberturaSirveParaLaBisectriz() {
         let v = Lugar(60, 250)
         for r in [60.0, 75, 110] {
