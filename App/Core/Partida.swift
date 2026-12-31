@@ -339,7 +339,7 @@ struct Partida {
         let m = c.mesa(trazos)
         if c.metas.allSatisfy(m.cumple) { return calificar(true) }
         estado = .jugando
-        guard case .unir = a, !c.metas.contains(where: m.vaBien) else { return }
+        guard case .unir = a, !c.vaBien(m) else { return }
         chueco = true
         calificar(false)
     }

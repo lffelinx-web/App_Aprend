@@ -101,6 +101,8 @@ struct Construccion {
     let puntos: [Nombrado]
     let rayas: [Rayon]
     let metas: [Meta]
+    /// Rayas que ayudan a llegar aunque no sean la meta: no cuentan como error.
+    var ayudan: [(Lugar, Lugar)] = []
     /// Una forma de hacerlo. Hay más, y todas las que lleguen a la meta valen.
     let solucion: [Accion]
     /// Lo que dice Gis después de cada trazo. Si es corta, se queda en la última.
@@ -118,6 +120,9 @@ struct Construccion {
         acciones.forEach { m.hacer($0, regla: regla) }
         return m
     }
+
+    /// La última raya sirve, aunque todavía no se termine.
+    func vaBien(_ m: Mesa) -> Bool { (metas + [.raya(ayudan)]).contains(where: m.vaBien) }
 }
 
 /// Lo que hay en la hoja. Donde dos trazos se cruzan, nace un punto que se puede usar.
@@ -142,7 +147,7 @@ struct Mesa {
             // Una semirrecta empieza en el punto que ya estaba, aunque se toque al revés.
             let alReves = regla == .semirrecta && base.contains { $0.a == q } && !base.contains { $0.a == p }
             let r = Rayon(a: alReves ? q : p, b: alReves ? p : q, clase: regla)
-            nacer(base.flatMap { $0.cruces(r) })
+            nacer((base + unidas).flatMap { $0.cruces(r) })
             unidas.append(r)
         }
     }
@@ -278,5 +283,16 @@ extension Construccion {
         let r = b.distancia(a: c) * 0.68, x = Circulo(centro: b, radio: r).cruces(Circulo(centro: c, radio: r)), m = b.hacia(c, 0.5)
         return Construccion(puntos: [.init("A", a), .init("B", b), .init("C", c)], rayas: [Rayon(a: b, b: c), Rayon(a: a, b: b), Rayon(a: a, b: c)], metas: [.raya([(x[0], x[1])]), .raya([(a, m)])],
                             solucion: [.abrir(b, hasta: b.hacia(c, 0.68)), .clavar(c), .unir(x[0], x[1]), .unir(a, m)], guias: guias, regla: .segmento, alFinal: [.init("M", m)])
+    }
+
+    /// El círculo que pasa por A, B y C: su centro es el cruce de dos mediatrices. Sirven cualesquiera dos.
+    static func circuncirculo(_ a: Lugar, _ b: Lugar, _ c: Lugar, r: Double, guias: [String]) -> Construccion {
+        func mediatriz(_ p: Lugar, _ q: Lugar) -> (Lugar, Lugar) {
+            let x = Circulo(centro: p, radio: r).cruces(Circulo(centro: q, radio: r))
+            return (x[0], x[1])
+        }
+        let ab = mediatriz(a, b), bc = mediatriz(b, c), o = Lugar.cruce(ab.0, ab.1, bc.0, bc.1)
+        return Construccion(puntos: [.init("A", a), .init("B", b), .init("C", c)], rayas: [Rayon(a: a, b: b), Rayon(a: b, b: c), Rayon(a: c, b: a)], metas: [.circulo(Circulo(centro: o, radio: o.distancia(a: a)))],
+                            ayudan: [ab, bc, mediatriz(c, a)], solucion: [.abrir(a, hasta: a.hacia(b, r / a.distancia(a: b))), .clavar(b), .clavar(c), .unir(ab.0, ab.1), .unir(bc.0, bc.1), .abrir(o, hasta: a)], guias: guias, alFinal: [.init("O", o)])
     }
 }

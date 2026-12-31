@@ -70,12 +70,12 @@ extension Leccion {
     private static let pA = Lugar(171, 70), pB = Lugar(60, 270), pC = Lugar(290, 270), pQ = Lugar(89.4, 270), pR = Lugar(252.6, 270), kA = Lugar(82, 80), kB = Lugar(36, 300), kC = Lugar(316, 300)
     private static let lA = [Lugar(60, 128), Lugar(284, 128), Lugar(136, 18)], lR = [Lugar(120, 112), Lugar(240, 112), Lugar(120, 22)], aP = [Lugar(30, 104), Lugar(146, 104), Lugar(74, 18)], aO = [Lugar(230, 104), Lugar(312, 104), Lugar(192, 18)]
 
-    // MARK: Medianas, mediatrices y bisectrices
+    // MARK: Medianas
 
-    static let medianasYOtras = Leccion(
-        titulo: "Medianas y otras rectas",
+    static let lasMedianas = Leccion(
+        titulo: "Las medianas",
         saludo: "¿Puedes parar un triángulo en la punta de tu dedo?",
-        promesa: "Vas a distinguir las cuatro rectas de un triángulo.",
+        promesa: "Vas a encontrar el punto exacto donde se equilibra.",
         idea: "La mediana llega a la mitad del lado.",
         pasos: [
             Paso(frases: [
@@ -91,59 +91,52 @@ extension Leccion {
                 Frase("Ya con la mitad, une: ~esa es la mediana~.", [.seg(mA, mM, .rosa, grosor: 7)], ve: "La mediana va de A a la mitad del lado."),
             ]),
             Paso(frases: [
+                Frase("¿Por qué ayuda? Imagina el triángulo *en tiras*.", juntar(Trazo.figura([mA, mB, mC]), tiras.enumerated().map { i, t in Trazo.seg(t.0, t.1, .tenue, grosor: 4, en: 0.5 + Double(i) * 0.15) }).fijos, ve: "El triángulo partido en tiras acostadas."),
+                Frase("La mediana parte *todas* a la mitad: ~en esa raya se equilibra~.", juntar([.seg(mA, mM, .amarillo, grosor: 7)], tiras.enumerated().map { i, t in Trazo.bola(t.0.hacia(t.1, 0.5), .rosa, en: 0.4 + Double(i) * 0.12) }), ve: "La mediana pasa por la mitad de cada tira."),
+            ]),
+            Paso(frases: [
                 Frase("Traza las tres medianas: *se cruzan en un punto*.", juntar(Trazo.figura([mA, mB, mC]), [.seg(mA, mM, .amarillo, en: 0.5), .seg(mB, mA.hacia(mC, 0.5), .amarillo, en: 0.9), .seg(mC, mA.hacia(mB, 0.5), .amarillo, en: 1.3)]).fijos, ve: "Las tres medianas se cruzan en un punto."),
                 Frase("Es el ~baricentro~: pon ahí tu dedo y no se cae.", [.bola(mG, .rosa, r: 13), .texto("baricentro", 171, 360, 42, .rosa, en: 0.3)], ve: "Ese punto es el baricentro. Ahí se equilibra."),
             ]),
-            Paso(frases: [
-                Frase("Las tres *mediatrices* también se cruzan.", juntar(Trazo.figura([cA, cB, cC]), [(cA, cB), (cB, cC), (cC, cA)].enumerated().map { i, l in Trazo.seg(l.0.hacia(l.1, 0.5).hacia(cO, -0.35), cO, .amarillo, en: 0.5 + Double(i) * 0.4) }).fijos, ve: "La mediatriz de cada lado. Las tres pasan por un mismo punto."),
-                Frase("Clava ahí el compás: ~el círculo toca los 3 vértices~.", [.arco(cO, cO.distancia(a: cA), 90, 450, .rosa, grosor: 5, dura: 1), .bola(cO, .rosa, r: 10)], ve: "Un círculo pasa por los tres vértices."),
-            ]),
-            Paso(frases: [
-                Frase("Y las tres *bisectrices*: parten cada ángulo a la mitad.", juntar(Trazo.figura([cA, cB, cC]), [.seg(cA, Lugar.cruce(cA, cI, cB, cC), .amarillo, en: 0.5), .seg(cB, Lugar.cruce(cB, cI, cA, cC), .amarillo, en: 0.9), .seg(cC, Lugar.cruce(cC, cI, cA, cB), .amarillo, en: 1.3)]).fijos, ve: "Las tres bisectrices se cruzan en un punto."),
-                Frase("Desde ahí cabe ~un círculo justo~: toca los 3 lados.", [.arco(cI, cB.y - cI.y, 90, 450, .rosa, grosor: 5, dura: 1), .bola(cI, .rosa, r: 10)], ve: "Un círculo adentro toca los tres lados."),
-            ]),
             Paso(voz: .estela, frases: [
-                Frase("¿Mediana y altura no son lo mismo?", juntar(Trazo.figura([nA, nB, nC]), [.letra("A", nA, 0, -14), .seg(nA, nB.hacia(nC, 0.5), .amarillo, en: 0.6), .seg(nA, nA.pie(nB, nC), .rosa, en: 1)]), ve: "Un triángulo con dos rayas que salen de A."),
+                Frase("¿Mediana y altura no son lo mismo?", juntar(Trazo.figura([nA, nB, nC]), [.letra("A", nA, 0, -14), .seg(nA, nM, .amarillo, en: 0.6), .seg(nA, nA.pie(nB, nC), .rosa, en: 1)]), ve: "Un triángulo con dos rayas que salen de A."),
             ], cara: .piensa, pose: .barbilla, boton: "Compáralas"),
             Paso(frases: [
                 Frase("*La mediana* llega a la mitad. ~La altura~ cae a 90°.", juntar(Trazo.figura([nA, nB, nC]), [.letra("A", nA, 0, -14), .seg(nA, nM, .amarillo, grosor: 7, en: 0.5)], Trazo.rayitas(nB, nM, 2, en: 0.8), Trazo.rayitas(nM, nC, 2, en: 0.8), Trazo.altura(nA, nB, nC, .rosa, en: 1.2)).fijos, ve: "La mediana llega a la mitad de la base. La altura cae en otro lugar, a 90 grados."),
-                Frase("Fíjate *a dónde llega* cada una.", [.texto("mitad", 226, 346, 32, .amarillo), .texto("90°", 76, 346, 32, .rosa, en: 0.2)], ve: "Una llega a la mitad y la otra a 90 grados."),
+                Frase("Fíjate *a dónde llega* cada una.", [.texto("mitad", 180, 346, 32, .amarillo), .texto("90°", 76, 346, 32, .rosa, en: 0.2)], ve: "Una llega a la mitad y la otra a 90 grados."),
+            ]),
+            Paso(frases: [
+                Frase("Hay un caso en que sí: *el isósceles*, desde su punta.", juntar(Trazo.figura(iso), Trazo.rayitas(iso[0], iso[2], 1, .gis, en: 0.6), Trazo.rayitas(iso[1], iso[2], 1, .gis, en: 0.6), [.seg(iso[2], iso[0].hacia(iso[1], 0.5), .amarillo, grosor: 7, en: 1)]).fijos, ve: "Un triángulo isósceles con una raya que baja desde la punta donde se juntan sus lados iguales."),
+                Frase("Llega a la mitad ~y también a 90°~.", juntar([.cuadrito(iso[0].hacia(iso[1], 0.5), 24, .rosa)], Trazo.rayitas(iso[0], iso[0].hacia(iso[1], 0.5), 2, .rosa, en: 0.3), Trazo.rayitas(iso[0].hacia(iso[1], 0.5), iso[1], 2, .rosa, en: 0.5)), ve: "La raya parte la base a la mitad y hace un ángulo recto."),
             ]),
             Paso(frases: [
                 Frase("¿Cuál es *la mediana* desde A? Mira las rayitas.", juntar(Trazo.figura([qA, qB, qC]), [.letra("A", qA, 0, -14)], Trazo.rayitas(Lugar(100, 300), Lugar(150, 300), 2, en: 0.6), Trazo.rayitas(Lugar(200, 300), Lugar(250, 300), 2, en: 0.6), Trazo.altura(qA, qB, qC, .gis, grosor: 5, en: 0.8), [.seg(qA, Lugar(175, 300), en: 1), .seg(qA, Lugar(275, 300), en: 1.2)]), ve: "De A salen tres rayas. Una cae a 90 grados, otra llega a la mitad del lado y otra llega cerca de la esquina."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(175, 300), (70, 300), (275, 300)], correcto: 0, marca: "sí", bien: "¡Eso! Llega justo a la mitad.", casi: "Casi. Busca la que deja dos pedazos iguales."), boton: "¡A practicar!"),
+                 toque: .init(lugares: [(70, 300), (175, 300), (275, 300)], correcto: 1, marca: "sí", bien: "¡Eso! Llega justo a la mitad.", casi: "Casi. Busca la que deja dos pedazos iguales."), boton: "¡A practicar!"),
         ],
         ejercicios: [
             Ejercicio(instruccion: "Traza la mediana desde A", tipo: .construir(.mediana(Lugar(235, 80), Lugar(80, 185), Lugar(270, 185), guias: ["Busca la mitad de BC: desde B, jala hasta pasar la mitad.", "Misma abertura: toca C.", "Con la regla, une los dos cruces.", "Ya salió la mitad. Únela con A."])),
                       guia: "Primero encuentra la mitad de BC.", casi: "Casi. La mediana va de A a la mitad de BC.", bien: "De un vértice a la mitad del lado de enfrente."),
             Ejercicio(instruccion: "AM es mediana y BC mide 10 cm", tipo: .mira(Lamina(juntar(Trazo.figura(lM), [.seg(lM[2], lM[0].hacia(lM[1], 0.5), .amarillo), .letra("A", lM[2], -20, 14, .gis, 24), .letra("B", lM[0], -18, 8, .gis, 24), .letra("C", lM[1], 18, 8, .gis, 24), .letra("M", lM[0].hacia(lM[1], 0.5), 0, 26, .amarillo, 24)]), ve: "El triángulo A B C con la mediana que va de A al punto M del lado B C."), .escribir([Cuenta("BM mide", 5, " cm")])),
                       guia: "M está a la mitad de BC.", casi: "Casi. Parte 10 en dos pedazos iguales.", bien: "La mediana parte el lado en dos de 5 cm."),
-            Ejercicio(instruccion: "¿Qué recta es la amarilla?", tipo: .mira(Lamina(juntar(Trazo.figura(lB), [.seg(lB[0], lP, .amarillo), .mideEntre("30°", lB[0], lB[1], lP, 74, .gis, 20), .mideEntre("30°", lB[0], lP, lB[2], 72, .gis, 20)]), ve: "Un triángulo. Una raya amarilla sale de un vértice y deja 30 grados de cada lado."), .elegir(["Altura", "Bisectriz", "Mediana"], correcta: 1)),
-                      guia: "Mira qué parte a la mitad.", casi: "Casi. Hay 30° de cada lado: ¿qué partió?", bien: "Parte el ángulo a la mitad: bisectriz."),
-            Ejercicio(instruccion: "¿Cuáles dan el círculo de los 3 vértices?", tipo: .elegir(["Las mediatrices", "Las bisectrices", "Las alturas"], correcta: 0),
-                      guia: "¿Cuál queda igual de lejos de dos puntos?", casi: "Casi. Busca la que está igual de lejos de los extremos.", bien: "Su cruce está igual de lejos de los 3 vértices."),
-            Ejercicio(instruccion: "¿En cuál punto se equilibra?", tipo: .elegir(["Ortocentro", "Un vértice", "Baricentro"], correcta: 2),
-                      guia: "Es donde se cruzan las medianas.", casi: "Casi. Ahí se cruzan otras rectas. Busca el de las medianas.", bien: "¡Listo! Pruébalo con un triángulo de cartón."),
+            Ejercicio(instruccion: "Es isósceles. ¿Qué es la raya amarilla?", tipo: .mira(Lamina(juntar(Trazo.figura(lI), Trazo.rayitas(lI[0], lI[2], 1, .gis), Trazo.rayitas(lI[1], lI[2], 1, .gis), [.seg(lI[2], lI[0].hacia(lI[1], 0.5), .amarillo), .cuadrito(lI[0].hacia(lI[1], 0.5), 14)]), ve: "Un triángulo isósceles. Una raya baja de la punta a la base y hace un ángulo recto."), .elegir(["Solo mediana", "Solo altura", "Mediana y altura"], correcta: 2)),
+                      guia: "¿A dónde llega, y con qué ángulo?", casi: "Casi. En el isósceles pasan las dos cosas.", bien: "A la mitad y a 90°: las dos."),
+            Ejercicio(instruccion: "¿Dónde se equilibra un triángulo?", tipo: .elegir(["En el cruce de sus medianas", "En uno de sus vértices", "En la mitad de un lado"], correcta: 0),
+                      guia: "Es el baricentro.", casi: "Casi. Se equilibra en las tres medianas a la vez.", bien: "El baricentro. ¡Pruébalo con cartón!"),
+            Ejercicio(instruccion: "Traza la mediana desde A, sin ayuda", tipo: .construir(.mediana(Lugar(115, 80), Lugar(80, 185), Lugar(270, 185), guias: [])),
+                      guia: "Primero la mitad de BC; luego, la raya desde A.", casi: "Casi. Une A con la mitad de BC.", bien: "¡Listo! Sobre esa raya se equilibra."),
         ],
         apunte: Apunte(
-            trazos: juntar(Trazo.figura(aQ), [.seg(aQ[2], aQ[0].hacia(aQ[1], 0.5), .amarillo, grosor: 5), .bola(Lugar((aQ[0].x + aQ[1].x + aQ[2].x) / 3, (aQ[0].y + aQ[1].y + aQ[2].y) / 3), .rosa)], Trazo.rayitas(aQ[0], aQ[0].hacia(aQ[1], 0.5), 2), Trazo.rayitas(aQ[0].hacia(aQ[1], 0.5), aQ[1], 2), [.texto("mediana:", 262, 40, 21, .amarillo), .texto("a la mitad", 262, 66, 21, .amarillo), .texto("altura: a 90°", 262, 98, 21)]),
-            descripcion: "Un triángulo con una mediana, que llega a la mitad de la base.",
-            ideas: [.init(titulo: "Mediana: del vértice a la mitad del lado.", detalle: "Las tres se cruzan donde se equilibra"), .init(titulo: "Bisectriz: parte un ángulo a la mitad.", detalle: "Mediatriz: parte un lado, y a 90°")],
-            errorComun: "Confundir la mediana con la altura."),
-        sigue: "Sigue: figuras de cuatro lados.")
+            trazos: juntar(Trazo.figura(aQ), [.seg(aQ[2], aQ[0].hacia(aQ[1], 0.5), .amarillo, grosor: 5), .seg(aQ[0], aQ[1].hacia(aQ[2], 0.5), .tenue, grosor: 4), .seg(aQ[1], aQ[0].hacia(aQ[2], 0.5), .tenue, grosor: 4), .bola(Lugar((aQ[0].x + aQ[1].x + aQ[2].x) / 3, (aQ[0].y + aQ[1].y + aQ[2].y) / 3), .rosa, r: 8)], Trazo.rayitas(aQ[0], aQ[0].hacia(aQ[1], 0.5), 2), Trazo.rayitas(aQ[0].hacia(aQ[1], 0.5), aQ[1], 2), [.texto("mediana", 262, 50, 24, .amarillo), .texto("baricentro", 262, 90, 24, .rosa)]),
+            descripcion: "Un triángulo con sus tres medianas, que se cruzan en el baricentro.",
+            ideas: [.init(titulo: "Mediana: del vértice a la mitad del lado.", detalle: "La mitad se halla con la mediatriz"), .init(titulo: "Las tres se cruzan en el baricentro.", detalle: "Ahí se equilibra el triángulo")],
+            errorComun: "Confundirla con la altura, que cae a 90°."),
+        sigue: "Sigue: dos círculos escondidos.")
 
     private static let mA = Lugar(120, 90), mB = Lugar(40, 300), mC = Lugar(300, 300), mM = Lugar(170, 300), mG = Lugar(460.0 / 3, 230)
-    private static let cA = Lugar(150, 80), cB = Lugar(60, 280), cC = Lugar(290, 280)
-    /// Donde se cruzan las mediatrices y donde se cruzan las bisectrices.
-    private static let cO: Lugar = {
-        let m = cB.hacia(cC, 0.5), n = cA.hacia(cB, 0.5)
-        return Lugar.cruce(m, m.a(50, 90), n, n.a(50, cA.rumbo(a: cB) + 90))
-    }()
-    private static let cI: Lugar = {
-        let a = cB.distancia(a: cC), b = cA.distancia(a: cC), c = cA.distancia(a: cB), s = a + b + c
-        return Lugar((a * cA.x + b * cB.x + c * cC.x) / s, (a * cA.y + b * cB.y + c * cC.y) / s)
-    }()
+    /// Los cortes de cada tira, de abajo hacia arriba.
+    private static let tiras: [(Lugar, Lugar)] = (1...6).map { (mB.hacia(mA, Double($0) / 7), mC.hacia(mA, Double($0) / 7)) }
     private static let nA = Lugar(80, 90), nB = Lugar(50, 300), nC = Lugar(310, 300), nM = Lugar(180, 300), qA = Lugar(70, 90), qB = Lugar(36, 300), qC = Lugar(314, 300)
-    private static let lM = [Lugar(70, 112), Lugar(250, 112), Lugar(120, 18)], lB = Trazo.conAngulos(Lugar(80, 128), base: 180, 60, 45), lP = Lugar.cruce(Lugar(80, 128), Lugar(80, 128).a(100, 30), lB[1], lB[2]), aQ = [Lugar(26, 112), Lugar(186, 112), Lugar(70, 20)]
+    private static let iso = [Lugar(81, 310), Lugar(261, 310), Lugar(171, 90)], lI = [Lugar(100, 128), Lugar(234, 128), Lugar(167, 20)]
+    private static let lM = [Lugar(70, 112), Lugar(250, 112), Lugar(120, 18)], aQ = [Lugar(26, 112), Lugar(186, 112), Lugar(70, 20)]
 }
