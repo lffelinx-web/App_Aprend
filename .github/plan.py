@@ -6,7 +6,7 @@ Compara la rama con lo último publicado (`main`) y escribe la matriz de trabajo
 - lo demás (Inicio, camino, documentos…) -> ninguna, porque lo cubre `recorrido`.
 
 `python3 .github/plan.py` muestra el plan; con `--todo` se recorre todo. Si el mensaje del cambio dice
-`[recorrido]`, solo se ven las pantallas generales; si dice `[ver Angulos]`, solo las clases de ese tema.
+`[recorrido]`, solo se ven las pantallas generales; si dice `[ver Angulos]` o `[ver Angulos Signos]`, solo las clases de esos temas.
 Las dos sirven para ir ajustando un diseño, no para publicar.
 """
 import json, math, os, re, subprocess, sys
@@ -14,7 +14,8 @@ import json, math, os, re, subprocess, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POR_MAC = 19  # clases que recorre una Mac en poco más de una hora
 MAS_DE_UN_ARCHIVO = {'ClasesConversiones': 'Fracciones', 'LeccionBajoCero': 'Signos', 'ClasesTrazos': 'Angulos', 'ClasesTrazosNuevas': 'Angulos',
-                      'DibujosAngulos': 'Angulos'}
+                      'DibujosAngulos': 'Angulos', 'ClasesTriangulosAngulos': 'Triangulos', 'ClasesTriangulosTrazos': 'Triangulos', 'ClasesTriangulosRectas': 'Triangulos',
+                      'ClasesTriangulosCirculos': 'Triangulos', 'ClasesCuadrilateros': 'Triangulos', 'ClasesCuadrilaterosNuevas': 'Triangulos', 'DibujosTriangulos': 'Triangulos'}
 # Pantallas propias, que ninguna clase usa. Lo que no esté aquí cuenta como compartido.
 AJENOS = re.compile(r'(docs/|Tests/|README|\.gitignore|Package\.swift|fastlane/|App/Resources/Assets'
                     r'|App/Core/(Cuaderno|Evaluacion|Practica|Progreso|Temario)\.swift'
@@ -79,10 +80,10 @@ def main():
         elegidos, motivo = set(), 'las clases ya pasaron en su rama'
     elif '--todo' in sys.argv or os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch':
         elegidos, motivo = set(listos), 'se pidió la vuelta completa'
-    elif ver := re.search(r'\[ver (\w+)\]', git('log', '-1', '--format=%s')):
-        if ver[1] not in listos:
-            sys.exit(f'No existe el tema {ver[1]}')
-        elegidos, solo_clases, motivo = {ver[1]}, True, f'el cambio pide ver solo {ver[1]}'
+    elif ver := re.search(r'\[ver ([\w ]+)\]', git('log', '-1', '--format=%s')):
+        elegidos, solo_clases, motivo = set(ver[1].split()), True, f'el cambio pide ver solo {ver[1]}'
+        if faltan := elegidos - set(listos):
+            sys.exit(f'No existe el tema {", ".join(sorted(faltan))}')
     elif '[recorrido]' in git('log', '-1', '--format=%s'):
         elegidos, motivo = set(), 'el cambio pide ver solo el recorrido (falta la vuelta de las clases)'
     else:

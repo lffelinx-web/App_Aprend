@@ -25,6 +25,7 @@ Está hecha en SwiftUI, sin dependencias externas. Funciona sin conexión, no pi
 | 1.º · 7. Proporciones y porcentajes | Una barra doble para precios y ofertas | Listo |
 | 1.º · 8. Gráficas y rectas | Una cubeta que se llena y dibuja su recta | Listo |
 | 1.º · 9. Ángulos y trazos | Un acordeón que se abre, y una hoja para trazar con compás y regla | Listo |
+| 1.º · 10. Triángulos y cuadriláteros | Palitos unidos por las puntas, y la hoja para trazar | Listo |
 | Los otros 27 | | En preparación |
 
 ## Estructura

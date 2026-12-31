@@ -25,8 +25,7 @@ struct TemaTriangulos: Tema {
     let clases: [Leccion] = [Leccion.tresLados, Leccion.siempreCierran, Leccion.porSusLados, Leccion.porSusAngulos, Leccion.losTresJuntan, Leccion.elAnguloQueFalta, Leccion.conSusTresLados,
                               Leccion.conOtrosDatos, Leccion.lasAlturas, Leccion.lasMedianas, Leccion.mediatricesYBisectrices,
                               Leccion.cuatroLados, Leccion.cuatroParalelogramos, Leccion.lasDiagonales, Leccion.losCuatroJuntan]
-    /// Falta: se escribe cuando estén todas las clases.
-    var evaluacion: Evaluacion { Evaluacion(logro: "clasificas y trazas triángulos y cuadriláteros.", lugares: []) }
+    var paginas: [Pagina] { Self.cuaderno }
     let misionesDeCadaClase: [Set<Int>] = []
     let claseDeCadaRepaso: [Int] = []
 }

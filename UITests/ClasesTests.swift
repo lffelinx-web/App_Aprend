@@ -3,6 +3,10 @@ import XCTest
 /// Recorre todas las clases, paso por paso. Es lo más tardado, así que no se repite al enviar a TestFlight:
 /// corre en la rama de trabajo, antes de pasar a `main`.
 final class ClasesTests: PruebaDePantalla {
+    /// Lo que puede decir el botón de cada paso.
+    private static let botones = ["Seguir", "Vamos a ver", "Explícame", "¡Buena idea!", "Buena pregunta", "¡A practicar!", "Compáralas", "Hay un truco", "Mira el centro",
+                                  "Revísalo", "Se mide", "Se puede, pero…", "Vamos a probar", "¡Bien visto!", "¡Buen ojo!", "¡Sí se puede!"]
+
     private func recorrer(_ tema: String, _ clases: ClosedRange<Int>, desde numero: Int) {
         for clase in clases {
             abrir("-signos-aprobado", "-ir", tema, "\(clase)")
@@ -11,7 +15,7 @@ final class ClasesTests: PruebaDePantalla {
             while !app.buttons["resolver"].exists, paso < 20 {
                 if app.buttons["correcta"].exists { tocar("correcta") }
                 captura("\(numero + clase)-\(tema)-\(clase + 1)-paso-\(paso < 10 ? "0" : "")\(paso)")
-                let boton = ["Seguir", "Vamos a ver", "Explícame", "¡Buena idea!", "Buena pregunta", "¡A practicar!"].first { app.buttons[$0].exists }
+                let boton = Self.botones.first { app.buttons[$0].exists }
                 XCTAssertNotNil(boton)
                 tocar(boton ?? "Seguir")
                 paso += 1
@@ -20,7 +24,7 @@ final class ClasesTests: PruebaDePantalla {
                 XCTAssertTrue(app.buttons["resolver"].waitForExistence(timeout: 20))
                 captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)")
                 if app.staticTexts["¿En qué se equivocó Estela?"].exists || app.otherElements["¿En qué se equivocó Estela?"].exists {
-                    XCTAssertTrue(["Contó mal los pisos", "Llenó partes de más", "Se le olvidó sumar", "Usó mesas largas", "Se le olvidó el 3", "Se le olvidó quitar el 3", "Sumó el descuento", "Se le olvidó el 1", "Se le olvidó el 4", "Se le olvidó quitar el 6", "Se le olvidó el punto", "Cambió la abertura"].contains { app.buttons[$0].isHittable })
+                    XCTAssertTrue(app.buttons["correcta"].isHittable)
                     XCTAssertFalse(app.buttons["Seguir"].exists)
                     tocar("correcta")
                     captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)-arreglo")
@@ -49,7 +53,7 @@ final class ClasesTests: PruebaDePantalla {
     }
 
     func testClasesDeTriangulos() {
-        recorrer("triangulos", 0...0, desde: 140)
+        recorrer("triangulos", 0...14, desde: 140)
         // Los palitos se jalan de la punta: el izquierdo a su lugar y luego el derecho hasta tocarlo.
         abrir("-practicar", "-ir", "triangulos", "0")
         let palitos = app.otherElements["palitos"].firstMatch

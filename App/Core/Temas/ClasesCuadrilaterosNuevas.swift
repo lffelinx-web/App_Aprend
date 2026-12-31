@@ -39,7 +39,7 @@ extension Leccion {
                 Frase("¿Y el papalote? Sus palitos también van a 90°.", juntar(Trazo.figura(kA, .rosa, grosor: 6), Trazo.diagonales(kA, .gis, .gis, en: 0.6), [.cuadrito(kO, giro: 0, 22, en: 1.1), .linea("M171 336Q150 352 171 368T171 400", .rosa, en: 1.2)]), ve: "Un papalote. Sus dos palitos se cruzan a 90 grados."),
             ], cara: .piensa, pose: .barbilla, boton: "¡Buen ojo!", estelaSonrie: true),
             Paso(frases: [
-                Frase("Sí, pero *solo un palito* queda partido a la mitad.", juntar(Trazo.figura(kA), Trazo.diagonales(kA, .rosa, .amarillo, en: 0.5), [.cuadrito(kO, giro: 0, 22, .gis, en: 1)], Trazo.rayitas(kA[1], kO, 1, en: 1.1), Trazo.rayitas(kO, kA[3], 1, en: 1.2), [.texto("corto", 252, 92, 28, .rosa, en: 1.4), .texto("largo", 268, 256, 28, .rosa, en: 1.5)]).fijos, ve: "El palito acostado queda a la mitad. El parado queda con un pedazo corto y uno largo."),
+                Frase("Sí, pero *solo un palito* queda partido a la mitad.", juntar(Trazo.figura(kA), Trazo.diagonales(kA, .rosa, .amarillo, en: 0.5), [.cuadrito(kO, giro: 0, 22, .gis, en: 1)], Trazo.rayitas(kA[1], kO, 1, en: 1.1), Trazo.rayitas(kO, kA[3], 1, en: 1.2), [.texto("corto", 268, 88, 28, .rosa, en: 1.4), .texto("largo", 268, 256, 28, .rosa, en: 1.5)]).fijos, ve: "El palito acostado queda a la mitad. El parado queda con un pedazo corto y uno largo."),
                 Frase("En el rombo, *los dos* se parten. ~El papalote no es rombo~.", juntar(Trazo.rayitas(kA[0], kA[1], 2), Trazo.rayitas(kA[0], kA[3], 2, en: 0.1), Trazo.rayitas(kA[1], kA[2], 3, en: 0.3), Trazo.rayitas(kA[3], kA[2], 3, en: 0.4), [.texto("sus 4 lados no son iguales", 171, 388, 27, .rosa, en: 0.6)]), ve: "Dos lados del papalote son cortos y dos son largos."),
             ]),
             Paso(frases: [
@@ -56,8 +56,8 @@ extension Leccion {
                       guia: "En un rectángulo, ¿cómo son las diagonales?", casi: "Casi. Si fuera rectángulo, medirían lo mismo.", bien: "No miden igual: la puerta se ladeó."),
             Ejercicio(instruccion: "Diagonales iguales, pero no a 90°. ¿Qué es?", tipo: .elegir(["Rectángulo", "Rombo", "Cuadrado"], correcta: 0),
                       guia: "¿Cuál las tiene iguales y nada más?", casi: "Casi. En ese sí se cruzan a 90°.", bien: "Iguales, sin cruzarse a 90°: rectángulo."),
-            Ejercicio(instruccion: "Estela mide un rombo. ¿Cuál es su error?", tipo: .corregir(Correccion(
-                dice: "Diagonales de 10 y 6: el cruce queda a 5 de cada punta.", dibujo: nil, error: "La de 6 se parte en 3 y 3", otras: ["Las dos deben medir 10", "No se cruzan a la mitad"],
+            Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
+                dice: "Rombo de diagonales 10 y 6: del centro a cada punta hay 5.", dibujo: nil, error: "La de 6 se parte en 3 y 3", otras: ["Las dos deben medir 10", "No se cruzan a la mitad"],
                 arregla: "¿A cuánto queda el cruce de cada punta?", .escribir([Cuenta("En la de 10:", 5, " cm"), Cuenta("En la de 6:", 3, " cm")]), guia: "Cada diagonal se parte a su propia mitad.")),
                       guia: "Parte cada diagonal a la mitad.", casi: "Casi. En el rombo pueden ser distintas.", bien: "¡Listo! 5 y 5 en una; 3 y 3 en la otra."),
         ],
