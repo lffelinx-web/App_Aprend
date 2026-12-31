@@ -160,7 +160,7 @@ extension Leccion {
             Ejercicio(instruccion: "Traduce la historia a símbolos", tipo: .traducir(Traduccion(["El doble de mi edad", "menos 4", "es 20"], [("2𝒙", 0), ("− 4", 1), ("= 20", 2)], otras: ["𝒙 + 2", "+ 4", "= 4"], prueba: "2 × 12 − 4 = 20")),
                       guia: "Mi edad es lo que no sabes.", casi: "Casi. Lee otra vez la parte marcada.", bien: "2𝒙 − 4 = 20. Tengo 12 años."),
             Ejercicio(instruccion: "Ahora resuélvelas", tipo: .escribir([Cuenta("4𝒙 = 80, 𝒙 =", 20), Cuenta("2𝒙 − 4 = 20, 𝒙 =", 12), Cuenta("𝒙 + 5 = 17, 𝒙 =", 12)]),
-                      guia: "Son las historias de antes.", casi: "Casi. Comprueba en la historia.", bien: "¡Listo! De la historia a la respuesta."),
+                      guia: "Primero lo suelto y luego reparte.", casi: "Casi. Comprueba: pon tu número en la 𝒙.", bien: "¡Listo! De la historia a la respuesta."),
         ],
         apunte: Apunte(
             trazos: [.texto("3 jugos y pan de 10: 40", 167, 40, 28), .texto("3𝒙 + 10 = 40", 167, 84, 38, .amarillo), .texto("𝒙 = 10", 167, 126, 34, .rosa)],
@@ -192,7 +192,13 @@ extension Leccion {
                 Frase("Compruebo: ~2 por 2.5 son 5~.", [.texto("2 × 2.5 = 5", 171, 340, 56, .rosa)], ve: "2 × 2.5 = 5."),
             ]),
             Paso(frases: [
-                Frase("Y si reparto *una deuda*, sigue siendo deuda.", [Trazo.texto("2𝒙 = -8", 171, 120, 72).comoFijo, .texto("𝒙 = -4", 171, 240, 80, .amarillo, en: 0.7)], ve: "2x = −8. Abajo, x = −4."),
+                Frase("Y si reparto *una deuda*, sigue siendo deuda.", [Trazo.texto("2𝒙 = -8", 171, 120, 72), .texto("𝒙 = -4", 171, 220, 76, .amarillo, en: 0.7)].fijos, ve: "2x = −8. Abajo, x = −4."),
+                Frase("Compruebo: ~2 por −4 son −8~.", [.texto("2 × (-4) = -8", 171, 330, 52, .rosa)], ve: "2 × (−4) = −8."),
+            ]),
+            Paso(frases: [
+                Frase("Con dos pasos es igual. *Quito 12*: 6 menos 12 es −6.", [Trazo.texto("3𝒙 + 12 = 6", 171, 90, 58), .texto("3𝒙 = -6", 171, 180, 62, .amarillo, en: 0.7)].fijos, ve: "3x + 12 = 6. Abajo, 3x = −6."),
+                Frase("Reparto −6 entre 3: ~𝒙 = −2~.", [Trazo.texto("𝒙 = -2", 171, 270, 66, .rosa)].fijos, ve: "x = −2."),
+                Frase("Compruebo: 3 por −2 son −6, *más 12, 6*. ¡Sí da!", [.texto("-6 + 12 = 6", 171, 360, 50, .amarillo)], ve: "−6 + 12 = 6."),
             ]),
             Paso(frases: [
                 Frase("En *𝒙 + 7 = 4*, ¿cuánto vale 𝒙? Tócalo.", juntar([.texto("𝒙 + 7 = 4", 171, 78, 56, .amarillo)], opciones(["11", "3", "-3"])), ve: "x + 7 = 4. Abajo, 11, 3 y −3."),
@@ -218,7 +224,7 @@ extension Leccion {
                       guia: "Solo hay un error. Comprueba con el 4.", casi: "Casi. Hizo 6 − 2, y era 2 − 6.", bien: "−4 + 6 = 2. Estela ya no se equivoca."),
             Ejercicio(instruccion: "Estas llevan punto", tipo: .escribir([Cuenta("2𝒙 = 3, 𝒙 =", decimal: 1.5), Cuenta("4𝒙 = 10, 𝒙 =", decimal: 2.5), Cuenta("2𝒙 + 1 = 10, 𝒙 =", decimal: 4.5)]),
                       guia: "Divide aunque no salga exacto.", casi: "Casi. Haz la división con punto.", bien: "1.5, 2.5 y 4.5."),
-            Ejercicio(instruccion: "Y estas, negativos", tipo: .escribir([Cuenta("2𝒙 = −8, 𝒙 =", -4), Cuenta("𝒙 − 3 = −5, 𝒙 =", -2), Cuenta("3𝒙 + 9 = 0, 𝒙 =", -3)]),
+            Ejercicio(instruccion: "Y estas, negativos", tipo: .escribir([Cuenta("2𝒙 = −8, 𝒙 =", -4), Cuenta("5𝒙 = −10, 𝒙 =", -2), Cuenta("3𝒙 + 9 = 0, 𝒙 =", -3)]),
                       guia: "Son los mismos pasos. Cuida los signos.", casi: "Casi. Comprueba: pon tu número en la 𝒙.", bien: "¡Listo! Ya puedes con el examen."),
         ],
         apunte: Apunte(

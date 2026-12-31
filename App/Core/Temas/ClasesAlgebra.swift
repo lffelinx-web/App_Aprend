@@ -144,6 +144,11 @@ extension Leccion {
                 Frase("La segunda da ~16~. ¡No son iguales!", [.texto("2(𝒙 + 3)", 171, 270, 54), .texto("2 × 8 = 16", 171, 336, 48, .rosa, en: 0.7)], ve: "2(x + 3): 2 × 8 = 16."),
             ]),
             Paso(frases: [
+                Frase("¿Y la mitad de *la suma de un número y 8*? También va junta.", [Trazo.texto("(𝒙 + 8)", 124, 120, 68, .amarillo)].fijos, ve: "x + 8 entre paréntesis."),
+                Frase("Primero la suma, y a todo eso ~entre 2~.", [Trazo.texto("÷ 2", 286, 120, 62, .rosa)].fijos, ve: "(x + 8) ÷ 2."),
+                Frase("Con un 4: 4 más 8 son 12, y *la mitad es 6*.", [.texto("(4 + 8) ÷ 2", 171, 240, 54), .texto("12 ÷ 2 = 6", 171, 330, 60, .amarillo, en: 0.6)], ve: "(4 + 8) ÷ 2 es 12 ÷ 2 = 6."),
+            ]),
+            Paso(frases: [
                 Frase("*El triple de la suma* de un número y 2, ¿cuál es? Tócalo.",
                       zip(["3𝒙 + 2", "3(𝒙 + 2)", "𝒙 + 6"], 0...).map { .texto($0, 124, 110 + Double($1) * 100, 52, en: Double($1) * 0.25) }, ve: "3x + 2, 3(x + 2) y x + 6."),
             ], cara: .anima, pose: .baja,
@@ -192,6 +197,10 @@ extension Leccion {
                 Frase("Y ~las fichas~ van aparte.", [.texto("+ 3", 236, 250, 84, .rosa)], ve: "3x + 3."),
             ]),
             Paso(frases: [
+                Frase("¿Para qué? Si 𝒙 = 20, en la larga haces *más cuentas*…", [Trazo.texto("2 × 20 + 3 + 20", 171, 90, 48), .texto("40 + 3 + 20 = 63", 171, 150, 44, .amarillo, en: 0.6)].fijos, ve: "2 × 20 + 3 + 20. Son 40 + 3 + 20 = 63."),
+                Frase("…y en la corta, ~menos~. ¡Y da lo mismo!", [.texto("3 × 20 + 3", 171, 260, 48), .texto("60 + 3 = 63", 171, 320, 48, .rosa, en: 0.6)], ve: "3 × 20 + 3. Son 60 + 3 = 63."),
+            ]),
+            Paso(frases: [
                 Frase("Los que se pueden juntar *tienen nombre*.", [.texto("2𝒙 y 𝒙", 171, 90, 64), .texto("términos", 171, 180, 50, .amarillo, en: 0.7), .texto("semejantes", 171, 230, 50, .amarillo, en: 0.9)], ve: "2x y x son términos semejantes."),
                 Frase("Ojo: una 𝒙 sola es ~una~, aunque el 1 no se escriba.", [.texto("𝒙 = 1𝒙", 171, 350, 72, .rosa)], ve: "x = 1x."),
             ]),
@@ -218,9 +227,9 @@ extension Leccion {
             Ejercicio(instruccion: "2 cajas, 3 fichas y 1 caja más. ¿Qué es?", tipo: .elegir(["6𝒙", "3𝒙 + 3", "2𝒙 + 4"], correcta: 1),
                       guia: "Cuenta las cajas por un lado y las fichas por otro.", casi: "Casi. Las fichas no se juntan con las cajas.", bien: "3 cajas y 3 fichas: 3𝒙 + 3."),
             Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
-                dice: "Con 𝒙 = 4, hice 2(𝒙 + 3) y me salió 11.", dibujo: ("algebra", TemaAlgebra.v(4, 2, 3)), error: "Solo duplicó la 𝒙", otras: ["Se le olvidó el 3", "Puso otro número en la 𝒙"],
-                arregla: "Ahora arréglalo: 2 × (4 + 3)", .reducir(Reduccion("2 × (4 + 3)")), guia: "¡Eso fue! Toca los signos en el orden correcto.")),
-                      guia: "Solo hay un error. ¿Cuántas fichas debía haber?", casi: "Casi. El 2 multiplica a todo el paréntesis.", bien: "2 × 7 = 14. Eran 2 grupos completos."),
+                dice: "3𝒙 + 2 + 𝒙 me quedó en 6𝒙.", dibujo: nil, error: "Juntó las fichas con las cajas", otras: ["Se le olvidó una 𝒙", "Restó en vez de sumar"],
+                arregla: "Ahora arréglalo: 3𝒙 + 2 + 𝒙", .escribir([Cuenta("Las cajas:", 4, "𝒙"), Cuenta("Las fichas: +", 2)]), guia: "¡Eso fue! Junta solo las que llevan 𝒙.")),
+                      guia: "Solo hay un error. ¿De dónde sacó el 6?", casi: "Casi. Hizo 3 + 2 + 1. ¿El 2 es de cajas?", bien: "4𝒙 + 2. Estela ya no los revuelve."),
             Ejercicio(instruccion: "Junta las cajas", tipo: .escribir([Cuenta("2𝒙 + 5𝒙 =", 7, "𝒙"), Cuenta("6𝒙 − 2𝒙 =", 4, "𝒙"), Cuenta("𝒙 + 3𝒙 =", 4, "𝒙")]),
                       guia: "¿Cuántas cajas hay en total?", casi: "Casi. Una 𝒙 sola cuenta como 1.", bien: "7𝒙, 4𝒙 y 4𝒙."),
             Ejercicio(instruccion: "¿Cómo queda más corta 5𝒙 + 1 + 2𝒙?", tipo: .elegir(["8𝒙", "7𝒙 + 3", "7𝒙 + 1"], correcta: 2),

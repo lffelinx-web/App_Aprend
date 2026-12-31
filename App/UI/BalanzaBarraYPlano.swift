@@ -221,12 +221,14 @@ struct PlanoTactil: View {
 
     var body: some View {
         VStack(spacing: 8) {
+            if plano.ejes.count == 2 { eje("↑ " + plano.ejes[1], .leading) }
             GeometryReader { g in
                 let cuantos = plano.rango.count, paso = min(g.size.width, g.size.height) / CGFloat(cuantos)
                 cuadricula(Cuadricula(anchos: plano.rango, altos: plano.rango, paso: CGSize(width: paso, height: paso)))
                     .frame(width: paso * CGFloat(cuantos), height: paso * CGFloat(cuantos))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+            if plano.ejes.count == 2 { eje(plano.ejes[0] + " →", .trailing) }
             if plano.tabla { tabla }
         }
         .padding(.horizontal, 10)
@@ -234,6 +236,11 @@ struct PlanoTactil: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel(plano.camino.isEmpty ? "Cuadrícula" : "Gráfica que pasa por \(plano.camino.map(\.texto).joined(separator: ", "))")
         .sensoryFeedback(.selection, trigger: partida.marcados.count)
+    }
+
+    /// Lo que cuenta un eje, junto a él.
+    private func eje(_ t: String, _ lado: Alignment) -> some View {
+        Text(t).font(.fuerte(15)).foregroundStyle(Color.tinta).frame(maxWidth: .infinity, alignment: lado).padding(.horizontal, 14)
     }
 
     private func cuadricula(_ c: Cuadricula) -> some View {

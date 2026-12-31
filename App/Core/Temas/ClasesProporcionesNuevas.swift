@@ -129,8 +129,9 @@ extension Leccion {
                 Frase("Hay tres que conviene *saberse de memoria*.", juntar(trio("50 %", 1, 2, "0.5", y: 90, en: 0), trio("25 %", 1, 4, "0.25", y: 210, en: 0.7), trio("75 %", 3, 4, "0.75", y: 330, en: 1.4)), ve: "50 por ciento, un medio, 0.5. 25 por ciento, un cuarto, 0.25. 75 por ciento, tres cuartos, 0.75."),
             ]),
             Paso(frases: [
-                Frase("Con el decimal, calculas *de un jalón*: el 30 % de 200…", [.texto("0.3 × 200", 171, 140, 66, .amarillo)], ve: "0.3 × 200."),
-                Frase("…son ~60~. Así lo hace la calculadora.", [.texto("= 60", 171, 270, 90, .rosa)], ve: "= 60."),
+                Frase("El decimal sirve para calcular. El 30 % de 200 es *0.3 × 200*.", [Trazo.texto("0.3 × 200", 171, 100, 62, .amarillo)].fijos, ve: "0.3 × 200."),
+                Frase("0.3 son 3 décimos. Un décimo de 200 es ~200 entre 10: 20~.", [Trazo.texto("200 ÷ 10 = 20", 171, 200, 52, .rosa)].fijos, ve: "200 ÷ 10 = 20."),
+                Frase("Y 3 veces 20 son *60*. En la calculadora sale igual.", [.texto("3 × 20 = 60", 171, 310, 62, .amarillo)], ve: "3 × 20 = 60."),
             ]),
             Paso(frases: [
                 Frase("¿Cómo se escribe *el 7 %* con punto? Tócalo.", juntar([.texto("7 %", 171, 78, 60, .amarillo)], opciones(["0.07", "0.7", "7.0"])), ve: "7 por ciento. Abajo, 0.07, 0.7 y 7.0."),

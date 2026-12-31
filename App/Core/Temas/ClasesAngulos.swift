@@ -234,6 +234,11 @@ extension Leccion {
                 Frase("Pero en ~∠BAC~ el vértice es la A: ese sí es otro.", [.seg(vA, vC), .abre(vA, 50, 63.5, giro: 233, .rosa, en: 0.4)], ve: "Una raya une A con C. El ángulo con vértice en A, pintado de rosa."),
             ]),
             Paso(frases: [
+                Frase("¿Te acuerdas de las tres rayas? Les ponemos letras: *O, el vértice*.", juntar([Trazo.seg(Lugar(60, 320), Lugar(290, 320)), .seg(Lugar(60, 320), Lugar(60, 320).a(230, 35)), .seg(Lugar(60, 320), Lugar(60, 320).a(230, 72))], [.letra("O", Lugar(60, 320), -22, 38, .amarillo, 38, en: 0.4), .letra("A", Lugar(290, 320), 14, 40, .gis, 36, en: 0.6), .letra("B", Lugar(60, 320).a(230, 35), 26, 8, .gis, 36, en: 0.8), .letra("C", Lugar(60, 320).a(230, 72), 26, 0, .gis, 36, en: 1)]).fijos, ve: "Tres rayas salen del punto O y llegan a A, B y C."),
+                Frase("El amarillo es *∠AOB* y el rosa, ~∠BOC~.", [Trazo.abre(Lugar(60, 320), 76, 35, .amarillo), .abre(Lugar(60, 320), 58, 37, giro: 35, .rosa, en: 0.4), .texto("∠AOB", 258, 70, 38, .amarillo, en: 0.6), .texto("∠BOC", 258, 116, 38, .rosa, en: 0.8)].fijos, ve: "Entre A y B, el ángulo A O B. Entre B y C, el ángulo B O C."),
+                Frase("Los dos juntos hacen el grande: *∠AOC*. ¡Ya sabes de cuál hablo!", [.arco(Lugar(60, 320), 104, 0, 72, .gis, grosor: 5), .texto("∠AOC", 258, 396, 38, en: 0.3)], ve: "Un arco va de A hasta C: es el ángulo A O C."),
+            ]),
+            Paso(frases: [
                 Frase("¿Cuál es el vértice de *∠PQR*? Tócalo.", [.seg(Lugar(76, 210), Lugar(250, 90)), .seg(Lugar(76, 210), Lugar(264, 320), en: 0.3), .letra("P", Lugar(250, 90), 46, 12), .letra("Q", Lugar(76, 210), 0, 62), .letra("R", Lugar(264, 320), 46, 16)], ve: "Un ángulo con las letras P, Q y R."),
             ], cara: .anima, pose: .baja,
                  toque: .init(lugares: [(250, 90), (76, 210), (264, 320)], correcto: 1, marca: "sí",

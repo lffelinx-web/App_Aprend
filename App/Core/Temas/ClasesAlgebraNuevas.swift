@@ -186,6 +186,11 @@ extension Leccion {
                 Frase("Ya abierto: ~también 16~.", [.texto("2 × 5 + 6", 171, 270, 54), .texto("= 10 + 6 = 16", 171, 336, 50, .rosa, en: 0.6)], ve: "2 × 5 + 6 = 10 + 6 = 16."),
             ]),
             Paso(frases: [
+                Frase("¿Para qué abrirlo? Aquí *no puedes juntar* el 6 con el 4…", [Trazo.texto("2(𝒙 + 3) + 4", 171, 100, 58)].fijos, ve: "2(x + 3) + 4."),
+                Frase("…pero abierto, ~sí~: 6 más 4 son 10.", [Trazo.texto("2𝒙 + 6 + 4", 171, 200, 56), .texto("2𝒙 + 10", 171, 290, 64, .rosa, en: 0.7)].fijos, ve: "2x + 6 + 4 es 2x + 10."),
+                Frase("Queda más corta, y así *resuelves ecuaciones*.", [.texto("más corta", 171, 370, 40, .amarillo)], ve: "Más corta."),
+            ]),
+            Paso(frases: [
                 Frase("Con una resta es igual: el 3 les toca *a los dos*.", [Trazo.texto("3(𝒙 - 2)", 171, 130, 80).comoFijo], ve: "3(x − 2)."),
                 Frase("Queda ~3𝒙 menos 6~.", [.texto("= 3𝒙 - 6", 171, 270, 76, .rosa)], ve: "= 3x − 6."),
             ]),

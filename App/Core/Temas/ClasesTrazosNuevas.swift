@@ -13,6 +13,7 @@ extension Leccion {
             Paso(frases: [
                 Frase("Quiero *este mismo ángulo*, pero acá abajo.", juntar(Trazo.angulo(kA, 170, 45), [.letra("A", kA, -20, 14), .seg(kB, Lugar(300, 350), .amarillo, en: 0.8), .letra("B", kB, -20, 14, .amarillo, en: 1)]).fijos, ve: "Un ángulo con vértice en A. Abajo, una raya que empieza en B."),
                 Frase("Sin transportador: ~solo compás y regla~.", [.texto("¿cuánto mide?", 230, 250, 30, .rosa), .tacha(140, 320, y: 240, en: 0.4)], ve: "¿Cuánto mide?, tachado. No hace falta saberlo."),
+                Frase("Sirve para que dos piezas *encajen igual*: un techo, un marco…", [.texto("techos · marcos · mosaicos", 186, 398, 25, .amarillo)], ve: "Techos, marcos y mosaicos."),
             ]),
             Paso(frases: [
                 Frase("Clava en A y traza un arco: corta en *P y Q*.", juntar(copia(q: false), [.arco(kA, 110, -8, 54, .amarillo, grosor: 5, en: 0.6), .bola(kP, .amarillo, r: 9, en: 1.1), .letra("P", kP, 16, 40, .amarillo, 34, en: 1.2), .bola(kQ, .amarillo, r: 9, en: 1.3), .letra("Q", kQ, 4, -18, .amarillo, 34, en: 1.4)]).fijos, ve: "Un arco con centro en A corta los lados en P y Q."),
@@ -51,7 +52,7 @@ extension Leccion {
             Ejercicio(instruccion: "Ahora uno obtuso", tipo: .construir(.copiarAngulo(Lugar(140, 95), grados: 115, en: Lugar(70, 280), r: 80, guias: ["Son los mismos pasos: empieza en A.", "Mismo arco en B.", "De un corte al otro.", "En B, donde el arco corta la raya.", "Falta la regla."])),
                       guia: "Son los mismos pasos: empieza en A.", casi: "Casi. Une B con el último cruce que hiciste.", bien: "También sale con los obtusos."),
             Ejercicio(instruccion: "¿Qué no debe cambiar entre A y B?", tipo: .elegir(["La abertura del primer arco", "El largo de los lados", "Hacia dónde mira"], correcta: 0),
-                      guia: "Acuérdate del arco grande de Estela.", casi: "Casi. Eso puede cambiar y el ángulo es el mismo.", bien: "El mismo arco en los dos."),
+                      guia: "Si el segundo arco sale más grande, ¿qué pasa?", casi: "Casi. Eso puede cambiar y el ángulo es el mismo.", bien: "El mismo arco en los dos."),
             Ejercicio(instruccion: "Copia A en B, sin ayuda", tipo: .construir(.copiarAngulo(Lugar(26, 95), grados: 35, en: Lugar(60, 280), r: 120, guias: [])),
                       guia: "Arco, mismo arco, distancia y regla.", casi: "Casi. Revisa desde dónde trazaste el último arco.", bien: "¡Listo! Ya copias cualquier ángulo."),
         ],
@@ -182,8 +183,10 @@ extension Leccion {
                       guia: "Las dos rayas caen derecho.", casi: "Casi. En las paralelas, la distancia no cambia.", bien: "4 cm aquí y en cualquier lugar."),
             Ejercicio(instruccion: "Ahora con la recta inclinada", tipo: .construir(.paralela(Lugar(45, 270), Lugar(145, 237), por: Lugar(125, 70), guias: ["Son los mismos pasos: de A a B.", "Toca P.", "De A a P.", "Toca B.", "Falta la regla."])),
                       guia: "Son los mismos pasos: de A a B.", casi: "Casi. Une P con el cruce que va igual que AB.", bien: "Inclinadas, pero nunca se tocan."),
-            Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(dice: "Para la mediatriz, abrí poquito en A y mucho en B.", error: "Cambió la abertura", otras: ["Usó el compás dos veces", "Empezó en A"], arregla: "Traza bien la mediatriz de AB", .construir(.mediatriz(Lugar(100, 130), Lugar(250, 160), guias: ["Desde A, jala hasta pasar la mitad.", "Misma abertura: toca B.", "Une los dos cruces con la regla."])), guia: "La misma abertura en A y en B.")),
-                      guia: "¿Qué tiene que quedar igual en A y en B?", casi: "Casi. Eso sí se hace. Busca lo que cambió.", bien: "¡Listo! Ya puedes con el examen."),
+            Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
+                dice: "Entre mis rectas hay 6 cm aquí y 5 allá. Son paralelas.", dibujo: nil, error: "La distancia cambió", otras: ["Midió en dos lugares", "Midió en centímetros"],
+                arregla: "Traza una paralela a AB por P", .construir(.paralela(Lugar(75, 250), Lugar(205, 250), por: Lugar(125, 70), guias: ["Guarda la medida: jala de A a B.", "Misma abertura: toca P.", "Guarda otra: jala de A a P.", "Misma abertura: toca B.", "Con la regla, une P con el cruce de la derecha."])), guia: "Que siempre queden igual de separadas.")),
+                      guia: "En las paralelas, ¿qué no debe cambiar?", casi: "Casi. Eso está bien hecho. Mira los dos números.", bien: "¡Listo! Ya puedes con el examen."),
         ],
         apunte: Apunte(
             trazos: [.seg(Lugar(20, 36), Lugar(216, 36), .amarillo), .seg(Lugar(20, 104), Lugar(216, 104), .amarillo), .seg(Lugar(60, 36), Lugar(60, 104), .rosa, grosor: 4), .seg(Lugar(118, 36), Lugar(118, 104), .rosa, grosor: 4), .seg(Lugar(176, 36), Lugar(176, 104), .rosa, grosor: 4), .cuadrito(Lugar(60, 104), 12, .rosa), .cuadrito(Lugar(118, 104), 12, .rosa), .cuadrito(Lugar(176, 104), 12, .rosa), .texto("paralelas", 274, 60, 26, .amarillo), .texto("misma distancia", 274, 94, 17, .rosa)],
