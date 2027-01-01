@@ -15,7 +15,7 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("Ese dato se llama *la moda*: el que más se repite.", [Trazo.texto("la moda es 25", 171, 130, 52, .amarillo)].fijos, ve: "La moda es 25."),
-                Frase("No es 4: el ~4~ solo dice *cuántas veces* salió.", [.texto("el 25 salió 4 veces", 171, 250, 36, .rosa), .texto("moda: el dato", 171, 330, 42, en: 0.7)], ve: "El 25 salió 4 veces. La moda es el dato."),
+                Frase("No es 4: el ~4~ solo dice *cuántas veces* salió.", [.texto("el 25 salió 4 veces", 171, 250, 36, .rosa), .texto("moda: 25, no 4", 171, 330, 42, en: 0.7)], ve: "El 25 salió 4 veces. La moda es 25, no 4."),
             ]),
             Paso(frases: [
                 Frase("En una gráfica, la moda es *la barra más alta*.", Trazo.grafica([("23", 2, .gis), ("24", 3, .gis), ("25", 4, .amarillo), ("26", 1, .gis)], x: 62, y: 290, ancho: 260, alto: 220, tope: 4, cada: 1, tam: 28).fijos, ve: "Cuatro barras. La más alta es la del 25."),
@@ -49,7 +49,7 @@ extension Leccion {
                       guia: "Busca la barra más alta y lee su nombre.", casi: "Casi. La moda es el dato, no su altura.", bien: "Gato tiene la barra más alta."),
             Ejercicio(instruccion: "¿Cuál es la moda?", tipo: .mira(Lamina(Trazo.fila([4, 6, 6, 9, 4, 2], x: 167, y: 90, paso: 48, tam: 46), ve: "4, 6, 6, 9, 4 y 2."), .elegir(["Hay dos: 4 y 6", "Solo el 6", "No hay moda"], correcta: 0)),
                       guia: "¿Hay empate?", casi: "Casi. Cuenta otra vez los que se repiten.", bien: "El 4 y el 6 salen dos veces cada uno."),
-            Ejercicio(instruccion: "¿Qué dato agregas para que la moda sea 8?", tipo: .mira(Lamina(Trazo.fila([5, 8, 3, 8, 5], x: 140, y: 90, paso: 48, tam: 46) + [.texto("¿?", 282, 90, 44, .amarillo)], ve: "5, 8, 3, 8, 5 y uno más que falta."), .escribir([Cuenta("Agrego un", 8)])),
+            Ejercicio(instruccion: "¿Qué dato agregas para que la moda sea 8?", tipo: .mira(Lamina(Trazo.fila([5, 8, 3, 8, 5], x: 140, y: 90, paso: 48, tam: 46) + [.texto("¿?", 292, 90, 44, .amarillo)], ve: "5, 8, 3, 8, 5 y uno más que falta."), .escribir([Cuenta("Agrego un", 8)])),
                       guia: "Ahora el 5 y el 8 están empatados.", casi: "Casi. ¿Cuál tiene que salir una vez más?", bien: "Así el 8 sale 3 veces y el 5, solo 2."),
             Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "En 2, 5, 5, 5, 9 la moda es 3.", dibujo: nil, error: "Dijo cuántas veces, no el dato", otras: ["Debía decir el más grande", "Debía sumar todos"],
@@ -364,9 +364,9 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "3, 4, 4, 5 y 64. ¿Qué describe al grupo?", tipo: .elegir(["La mediana: 4", "La media: 16", "El mayor: 64"], correcta: 0),
                       guia: "Hay un dato muy lejano.", casi: "Casi. ¿A cuál no le afecta el 64?", bien: "Casi todos andan por el 4. El 64 jala la media."),
-            Ejercicio(instruccion: "¿Qué talla debe pedir más una tienda?", tipo: .elegir(["La moda", "La media", "El rango"], correcta: 0),
+            Ejercicio(instruccion: "Para saber qué talla pedir más, ¿cuál usas?", tipo: .elegir(["La moda", "La media", "El rango"], correcta: 0),
                       guia: "Quieres la que más se vende.", casi: "Casi. ¿Cuál dice el dato más común?", bien: "La talla que más se vende es la moda."),
-            Ejercicio(instruccion: "Sácalas y compáralas", tipo: .mira(Lamina(Trazo.fila([2, 3, 4, 5, 86], x: 167, y: 90, paso: 60, tam: 44), ve: "2, 3, 4, 5 y 86."), .escribir([Cuenta("Media:", 20), Cuenta("Mediana:", 4)])),
+            Ejercicio(instruccion: "Saca la media y la mediana", tipo: .mira(Lamina(Trazo.fila([2, 3, 4, 5, 86], x: 167, y: 90, paso: 60, tam: 44), ve: "2, 3, 4, 5 y 86."), .escribir([Cuenta("Media:", 20), Cuenta("Mediana:", 4)])),
                       guia: "Juntos suman 100. Ya están en orden.", casi: "Casi. Media: suma y divide. Mediana: el de en medio.", bien: "20 contra 4. ¡Mira cuánto jaló el 86!"),
             Ejercicio(instruccion: "En 5, 7 y 9 cambias el 9 por 90. ¿Qué pasa?", tipo: .elegir(["La mediana no cambia", "La media no cambia", "No cambia ninguna"], correcta: 0),
                       guia: "¿Quién queda en medio? ¿Y cuánto suman?", casi: "Casi. El total crece mucho. ¿Y el de en medio?", bien: "El 7 sigue en medio, pero la media se va a 34."),

@@ -510,6 +510,17 @@ final class RecorridoTests: PruebaDePantalla {
         app.tabBars.buttons["Camino"].tap()
         aparece("¡Terminaste 1.º!")
         captura("04-terminado-3-camino")
+        // Al aprobar el último examen se festeja el grado, no solo el tema.
+        abrir("-dominados", "12", "-examen", "datos")
+        tocar("Empezar")
+        for i in 1...10 {
+            pregunta(i)
+            acertar()
+            tocar(i < 10 ? "Siguiente pregunta" : "¡Despegar!")
+        }
+        aparece("10 de 10 a la primera")
+        aparece("¡Terminaste 1.º!")
+        captura("04-terminado-4-despegue")
     }
 
     /// Inicio, Materias y el camino de quien ya lleva tres temas dominados.

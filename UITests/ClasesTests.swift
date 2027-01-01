@@ -111,6 +111,9 @@ final class ClasesTests: PruebaDePantalla {
         captura("195-datos-16-dedo-1")
         tocar("Sacar 1")
         captura("195-datos-16-dedo-2")
+        resolver()
+        tocar("Sacar otras 50")
+        captura("195-datos-16-dedo-3")
         // Un cubo pasa de una torre a otra con dos toques.
         abrir("-practicar", "-ir", "datos", "6")
         tocar("Torre 2")
