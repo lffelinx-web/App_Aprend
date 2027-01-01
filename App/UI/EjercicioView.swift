@@ -127,9 +127,9 @@ struct ContenidoEjercicio: View {
         VStack(spacing: 0) {
             if let l = partida.lamina {
                 PizarronView(trazos: l.trazos, descripcion: l.ve, ancho: Lamina.ancho, alto: Lamina.alto, animado: false)
-                    .frame(minHeight: 90, idealHeight: Pantalla.chica ? 90 : nil, maxHeight: 178)
+                    .frame(minHeight: Pantalla.chica ? 84 : 90, idealHeight: Pantalla.chica ? 84 : nil, maxHeight: 178)
                     .padding(.horizontal, 16)
-                    .padding(.top, 10)
+                    .padding(.top, Pantalla.chica ? 6 : 10)
             }
             // Con dibujo, los botones miden lo que necesitan y el dibujo se queda con el resto: así cabe en pantallas chicas.
             pregunta
@@ -840,7 +840,7 @@ private struct EscribirTactil: View {
             if teclado, let cuenta = partida.cuentaActual { teclas(cuenta) }
         }
         .padding(.horizontal, 16)
-        .padding(.vertical, Pantalla.chica ? 4 : 10)
+        .padding(.vertical, justo ? 2 : Pantalla.chica ? 4 : 10)
         .frame(maxHeight: .infinity)
     }
 
@@ -854,7 +854,7 @@ private struct EscribirTactil: View {
         case .enteros: "−"
         case .decimales: "."
         }
-        return Teclado(filas: [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], [extra, "0", Partida.borrar]], alto: justo ? 36 : compacto ? 42 : 48, entre: justo ? 6 : 8, partida: $partida)
+        return Teclado(filas: [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], [extra, "0", Partida.borrar]], alto: justo ? 34 : compacto ? 42 : 48, entre: justo ? 5 : 8, partida: $partida)
     }
 }
 
@@ -866,7 +866,9 @@ private struct CuentaView: View {
     let casi: Bool
     var tamano: CGFloat?
 
-    private var tam: CGFloat { tamano ?? (resuelta ? 25 : 34) }
+    /// En un teléfono chico, una cuenta con muchas palabras se escribe menos grande: así el hueco no se va solo al otro renglón.
+    private var larga: Bool { Pantalla.chica && cuenta.antes.count + cuenta.despues.count > 16 && !cuenta.antes.contains("/") }
+    private var tam: CGFloat { tamano ?? (resuelta ? 25 : larga ? 28 : 34) }
 
     var body: some View {
         RenglonesLayout(espacio: 9) {
