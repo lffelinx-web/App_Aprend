@@ -127,6 +127,11 @@ final class RecorridoTests: PruebaDePantalla {
         let apunte = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '¿Qué hay abajo del cero?'")).firstMatch
         XCTAssertTrue(apunte.waitForExistence(timeout: 20))
         captura("08-cuaderno")
+        // La portada con más texto: el saludo no debe cortarse en la pantalla chica.
+        abrir("-ir", "datos", "14")
+        aparece("Cuenta sin hacer la lista")
+        captura("06-portada-larga")
+        caben("Ir a inicio", "portada larga")
     }
 
     /// Lo primero que ve quien acaba de instalar la app.

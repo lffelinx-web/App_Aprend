@@ -70,7 +70,8 @@ struct LeccionView: View {
                 .accessibilityHidden(true)
                 VStack(spacing: 0) {
                     Text(leccion.saludo)
-                        .font(.titulo(23))
+                        .font(.titulo(Pantalla.chica ? 20 : 23))
+                        .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(16)
                         .background(.white, in: .rect(cornerRadius: 22))
@@ -84,7 +85,7 @@ struct LeccionView: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text(leccion.titulo).font(.titulo(31, .largeTitle)).accessibilityAddTraits(.isHeader)
                 Text(leccion.promesa).font(.texto(17))
-                Text("Primero la clase en el pizarrón. Después, \(leccion.ejercicios.count) ejercicios.").font(.texto(15, .subheadline))
+                Text("Primero el pizarrón; después, \(leccion.ejercicios.count) ejercicios.").font(.texto(15, .subheadline))
                 Button("Empezar la clase") { fase = .paso(0) }.buttonStyle(BotonGrande()).padding(.top, 6)
                 if !enExamen { BotonInicio() }
             }
