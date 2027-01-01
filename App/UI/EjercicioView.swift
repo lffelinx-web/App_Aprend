@@ -47,7 +47,7 @@ struct EjercicioView: View {
                 .padding(.vertical, 10)
                 .background(Color(hex: 0x7FD0F5))
             Group {
-                ContenidoEjercicio(partida: $partida, apunte: leccion.apunte)
+                contenido
                 pie
             }
             .opacity(leida ? 1 : 0)
@@ -58,6 +58,19 @@ struct EjercicioView: View {
         }
         .sensoryFeedback(trigger: partida.estado) { _, nuevo in nuevo == .listo ? .success : nuevo == .casi ? .warning : nil }
         .sensoryFeedback(.success, trigger: partida.hechos)
+    }
+
+    /// En un teléfono chico el botón siempre se ve: si lo de en medio no cabe, se desliza.
+    @ViewBuilder
+    private var contenido: some View {
+        let todo = ContenidoEjercicio(partida: $partida, apunte: leccion.apunte)
+        if Pantalla.chica {
+            ViewThatFits(in: .vertical) {
+                todo
+                ScrollView { todo }.scrollBounceBehavior(.basedOnSize)
+            }
+            .frame(maxHeight: .infinity)
+        } else { todo }
     }
 
     private var pie: some View {
@@ -127,7 +140,7 @@ struct ContenidoEjercicio: View {
         VStack(spacing: 0) {
             if let l = partida.lamina {
                 PizarronView(trazos: l.trazos, descripcion: l.ve, ancho: Lamina.ancho, alto: Lamina.alto, animado: false)
-                    .frame(minHeight: 90, maxHeight: 178)
+                    .frame(minHeight: 90, idealHeight: Pantalla.chica ? 90 : nil, maxHeight: 178)
                     .padding(.horizontal, 16)
                     .padding(.top, 10)
             }
@@ -813,11 +826,11 @@ private struct EscribirTactil: View {
 
     var body: some View {
         let hechos = partida.hechos
-        VStack(spacing: justo ? 4 : compacto ? 8 : 12) {
+        VStack(spacing: Pantalla.chica ? 4 : compacto ? 8 : 12) {
             Spacer(minLength: 0)
             if compacto, hechos > 0, hechos < cuentas.count {
                 HStack(spacing: 18) {
-                    ForEach(0..<hechos, id: \.self) { i in Text("\(cuentas[i].antes) \(cuentas[i].texto)\(cuentas[i].unidad)").font(.titulo(justo ? 18 : 21)).foregroundStyle(Color.azul) }
+                    ForEach(0..<hechos, id: \.self) { i in Text("\(cuentas[i].antes) \(cuentas[i].texto)\(cuentas[i].unidad)").font(.titulo(Pantalla.chica ? 18 : 21)).foregroundStyle(Color.azul) }
                 }
             }
             // Tres cuentas con fracciones no caben una debajo de otra con el teclado: las resueltas van juntas arriba.
@@ -836,7 +849,7 @@ private struct EscribirTactil: View {
             if teclado, let cuenta = partida.cuentaActual { teclas(cuenta) }
         }
         .padding(.horizontal, 16)
-        .padding(.vertical, justo ? 4 : 10)
+        .padding(.vertical, Pantalla.chica ? 4 : 10)
         .frame(maxHeight: .infinity)
     }
 
