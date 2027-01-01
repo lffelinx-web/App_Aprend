@@ -52,7 +52,10 @@ class PruebaDePantalla: XCTestCase {
     }
 
     func aparece(_ texto: String) {
-        XCTAssertTrue(app.staticTexts[texto].firstMatch.waitForExistence(timeout: 20), "No aparece «\(texto)»")
+        let esta = app.staticTexts[texto].firstMatch.waitForExistence(timeout: 20)
+        // Así se ve en la rama `capturas` qué había en la pantalla.
+        if !esta { captura("00-falla") }
+        XCTAssertTrue(esta, "No aparece «\(texto)»")
     }
 }
 
