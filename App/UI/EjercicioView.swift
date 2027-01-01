@@ -127,7 +127,7 @@ struct ContenidoEjercicio: View {
         VStack(spacing: 0) {
             if let l = partida.lamina {
                 PizarronView(trazos: l.trazos, descripcion: l.ve, ancho: Lamina.ancho, alto: Lamina.alto, animado: false)
-                    .frame(minHeight: Pantalla.chica ? 84 : 90, idealHeight: Pantalla.chica ? 84 : nil, maxHeight: 178)
+                    .frame(minHeight: Pantalla.chica ? 80 : 90, idealHeight: Pantalla.chica ? 80 : nil, maxHeight: 178)
                     .padding(.horizontal, 16)
                     .padding(.top, Pantalla.chica ? 6 : 10)
             }
