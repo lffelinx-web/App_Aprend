@@ -226,7 +226,7 @@ extension Leccion {
                       guia: "Primero mira cuánto baja cada vez.", casi: "Casi. Resta lo mismo que en los anteriores.", bien: "Bajan 4, 5 y 3."),
             Ejercicio(instruccion: "¿De cuánto en cuánto baja 40, 33, 26?", tipo: .elegir(["De 6 en 6", "De 3 en 3", "De 7 en 7"], correcta: 2),
                       guia: "¿Cuánto le quitas al 40 para llegar al 33?", casi: "Casi. Compruébalo del 33 al 26.", bien: "40 − 7 = 33, y 33 − 7 = 26."),
-            Ejercicio(instruccion: "Los mismos pasos con 18, 16, 14, 12", tipo: .escribir([Cuenta("Cada vez baja:", 2), Cuenta("Antes del 18 iría:", 20), Cuenta("Lugar 5:", 10)]),
+            Ejercicio(instruccion: "Sigue los mismos pasos con 18, 16, 14, 12", tipo: .escribir([Cuenta("Cada vez baja:", 2), Cuenta("Antes del 18 iría:", 20), Cuenta("Lugar 5:", 10)]),
                       guia: "Para ir hacia atrás, súmale lo que baja.", casi: "Casi. Antes del 18 iría uno más grande.", bien: "20 − 2 × lugar."),
             Ejercicio(instruccion: "¿Cuál es la regla de 25, 20, 15, 10?", tipo: .elegir(["25 − 5 × lugar", "30 − 5 × lugar", "30 + 5 × lugar"], correcta: 1),
                       guia: "¿Qué iría antes del 25?", casi: "Casi. Pruébala con el lugar 1: debe dar 25.", bien: "30 − 5 = 25, 30 − 10 = 20…"),
@@ -285,7 +285,7 @@ extension Leccion {
                       guia: "Solo hay un error. Mira cómo puso las mesas.", casi: "Casi. Compara su dibujo con una fila de mesas juntas.", bien: "Juntas, 3 mesas tienen 8 sillas."),
             Ejercicio(instruccion: "¿Está el 30 en 5, 9, 13, 17…?", tipo: .elegir(["Sí, en el lugar 7", "No, es muy grande", "No, sobra 1"], correcta: 2),
                       guia: "La regla es n × 4 + 1. Regresa.", casi: "Casi. 30 − 1 = 29. ¿Se reparte de 4 en 4?", bien: "29 ÷ 4 no es exacto: no está."),
-            Ejercicio(instruccion: "Ahora una que resta: n × 6 − 1", tipo: .escribir([Cuenta("El 17: n =", 3), Cuenta("El 59: n =", 10), Cuenta("El 119: n =", 20)]),
+            Ejercicio(instruccion: "¿En qué lugar están? La regla: n × 6 − 1", tipo: .escribir([Cuenta("El 17: n =", 3), Cuenta("El 59: n =", 10), Cuenta("El 119: n =", 20)]),
                       guia: "Lo contrario de restar 1 es sumar 1.", casi: "Casi. Suma 1 y después divide entre 6.", bien: "¡Listo! Ya puedes con el examen."),
         ],
         apunte: Apunte(

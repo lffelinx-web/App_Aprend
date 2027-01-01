@@ -40,7 +40,7 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "Toca el punto (−3, 2)", tipo: .plano(Plano(rango: Plano.completo, puntos: [Punto(-3, 2)])),
                       guia: "El −3 va hacia la izquierda.", casi: "Casi. Desde el cero: 3 a la izquierda y 2 arriba.", bien: "3 a la izquierda y 2 arriba."),
-            Ejercicio(instruccion: "Estoy 4 a la izquierda y 1 abajo", tipo: .elegir(["(4, −1)", "(−1, −4)", "(−4, −1)"], correcta: 2),
+            Ejercicio(instruccion: "Estoy 4 a la izquierda y 1 abajo. ¿Dónde?", tipo: .elegir(["(4, −1)", "(−1, −4)", "(−4, −1)"], correcta: 2),
                       guia: "Izquierda y abajo llevan signo menos.", casi: "Casi. Primero se escribe el de los lados.", bien: "Izquierda −4, abajo −1."),
             Ejercicio(instruccion: "Toca el (2, −4) y el (−4, 2)", tipo: .plano(Plano(rango: Plano.completo, puntos: [Punto(2, -4), Punto(-4, 2)])),
                       guia: "El primero es de lado; el segundo, arriba o abajo.", casi: "Casi. Fíjate cuál de los dos lleva el menos.", bien: "Uno abajo a la derecha y otro arriba a la izquierda."),
@@ -204,7 +204,7 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "¿Cuál es proporcional?", tipo: .elegir(["y = 3𝒙 + 1", "y = 3𝒙", "y = 𝒙 + 3"], correcta: 1),
                       guia: "Busca la que no tiene número suelto.", casi: "Casi. Esa no empieza en el cero.", bien: "Si 𝒙 = 0, y = 0."),
-            Ejercicio(instruccion: "Un taxi cobra $10 fijos y $5 por km", tipo: .escribir([Cuenta("2 km: $", 20), Cuenta("4 km: $", 30), Cuenta("0 km: $", 10)]),
+            Ejercicio(instruccion: "Taxi: $10 fijos y $5 por km. ¿Cuánto cobra?", tipo: .escribir([Cuenta("2 km: $", 20), Cuenta("4 km: $", 30), Cuenta("0 km: $", 10)]),
                       guia: "5 por los km, más 10.", casi: "Casi. No olvides los 10 fijos.", bien: "Con 0 km ya pagas $10: no es proporcional."),
             Ejercicio(instruccion: "Con 𝒙 = 1, 2 y 3, ¿cuál y es proporcional?", tipo: .elegir(["4, 5, 6", "3, 5, 7", "3, 6, 9"], correcta: 2),
                       guia: "De 1 a 2 la 𝒙 se duplica. ¿La y también?", casi: "Casi. ¿El segundo es el doble del primero?", bien: "3, 6, 9: siempre por 3."),
@@ -263,7 +263,7 @@ extension Leccion {
                       guia: "El número suelto dice dónde empieza.", casi: "Casi. Primero 3 por 𝒙, después la resta.", bien: "10, 3 y 4."),
             Ejercicio(instruccion: "Toca los puntos de y = 6 − 𝒙", tipo: .plano(Plano(puntos: [Punto(0, 6), Punto(2, 4), Punto(4, 2), Punto(6, 0)], tabla: true)),
                       guia: "Usa la tabla: primero 𝒙, luego y.", casi: "Casi. 𝒙 va a la derecha; y, hacia arriba.", bien: "Van bajando: su pendiente es −1."),
-            Ejercicio(instruccion: "Una vela de 12 cm baja 2 cm por hora", tipo: .elegir(["y = 2𝒙 + 12", "y = 2 − 12𝒙", "y = 12 − 2𝒙"], correcta: 2),
+            Ejercicio(instruccion: "Vela de 12 cm, baja 2 cm por hora. ¿Su regla?", tipo: .elegir(["y = 2𝒙 + 12", "y = 2 − 12𝒙", "y = 12 − 2𝒙"], correcta: 2),
                       guia: "¿Cuánto mide antes de prenderla?", casi: "Casi. Empieza en 12 y se le quita.", bien: "En 6 horas se acaba."),
             Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "En y = 9 − 2𝒙, con 𝒙 = 3, me salió y = 15.", dibujo: nil, error: "Sumó en vez de restar", otras: ["Se le olvidó el 3", "Cambió los dos números"],

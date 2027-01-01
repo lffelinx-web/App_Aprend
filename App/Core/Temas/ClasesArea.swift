@@ -57,7 +57,7 @@ extension Leccion {
                       guia: "Solo se ven una fila y una columna. Con eso alcanza.", casi: "Casi. Cuenta otra vez, con la loseta de la esquina.", bien: "4 filas de 7: 28 losetas, sin dibujarlas todas."),
             Ejercicio(instruccion: "¿Cuál es el área de esta pared?", tipo: .mira(Lamina(juntar(Trazo.patio(x: 87, y: 14, 8, 5, lado: 20, losetas: 0), [.texto("8 m", 167, 140, 26, .amarillo), .texto("5 m", 54, 74, 26, .amarillo)]), ve: "Una pared de 8 metros de base y 5 metros de altura."), .escribir([Cuenta("Área:", 40, " m²")])),
                       guia: "Imagina las losetas: ¿cuántas por fila y cuántas filas?", casi: "Casi. Para cubrir se multiplica: base × altura.", bien: "8 × 5 = 40 metros cuadrados de pintura."),
-            Ejercicio(instruccion: "Ahora 12 losetas y 16 m de listón", tipo: .patio(Patio(losetas: 12, liston: 16)),
+            Ejercicio(instruccion: "Haz un patio de 12 losetas y 16 m de listón", tipo: .patio(Patio(losetas: 12, liston: 16)),
                       guia: "Prueba los patios de 12 y suma su orilla.", casi: "Casi. Busca otro patio que también lleve 12.", bien: "6 × 2 = 12 losetas, y 6 + 2 + 6 + 2 = 16 m."),
             Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "Mi cuarto mide 4 m por 3 m. Su área es 14 m².", dibujo: nil, error: "Midió la orilla, no lo de adentro", otras: ["Contó una fila de más", "Midió un solo lado"],
