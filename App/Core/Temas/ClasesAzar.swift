@@ -53,7 +53,7 @@ extension Leccion {
                       guia: "Busca lo que no puedes saber antes.", casi: "Casi. Eso siempre da lo mismo.", bien: "Águila o sol: nadie lo sabe hasta que cae."),
             Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "Con 4 rosas y 2 amarillas, sacar rosa es seguro.", dibujo: nil, error: "También puede salir amarilla", otras: ["No puede salir ninguna rosa", "En una bolsa no hay azar"],
-                arregla: "¿Cuántas quitas para que rosa sea seguro?", .escribir([Cuenta("Amarillas que quitas:", 2)]), guia: "Solo deben quedar rosas.")),
+                arregla: "¿Cuántas quitas para que rosa sea seguro?", .escribir([Cuenta("Quito", 2, " amarillas")]), guia: "Solo deben quedar rosas.")),
                       guia: "Seguro quiere decir que no puede pasar otra cosa.", casi: "Casi. ¿Qué más hay en la bolsa?", bien: "¡Listo! Sin las 2 amarillas, rosa ya es seguro."),
         ],
         apunte: Apunte(
@@ -179,9 +179,9 @@ extension Leccion {
             Ejercicio(instruccion: "Echas dos volados. ¿En cuáles caen iguales?", tipo: .elegir(["AA y SS", "Solo AA", "AS y SA"], correcta: 0),
                       guia: "Haz la lista de los 4 y marca los que sirven.", casi: "Casi. Iguales pueden ser dos águilas o…", bien: "Son 2 de 4."),
             Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
-                dice: "De dos cifras con 4, 5 y 6: 45, 46, 54, 56 y 64.", dibujo: nil, error: "Le faltó el 65", otras: ["Repitió el 45", "45 y 54 son el mismo"],
+                dice: "Con 4, 5 y 6 salen 45, 46, 54, 56 y 64. Son todos.", dibujo: nil, error: "Le faltó el 65", otras: ["Repitió el 45", "45 y 54 son el mismo"],
                 arregla: "Entonces, ¿cuántos son?", .escribir([Cuenta("Son", 6, " números")]), guia: "Dos por cada primera cifra.")),
-                      guia: "Son cifras distintas. Acomódalos por la primera.", casi: "Casi. Con el 4 hay dos. ¿Y con el 6?", bien: "¡Listo! 45, 46, 54, 56, 64 y 65."),
+                      guia: "Son de dos cifras, sin repetir. Acomódalos por la primera.", casi: "Casi. Con el 4 hay dos. ¿Y con el 6?", bien: "¡Listo! 45, 46, 54, 56, 64 y 65."),
         ],
         apunte: Apunte(
             trazos: [.texto("AA", 60, 54, 42, .amarillo), .texto("AS", 130, 54, 42, .amarillo), .texto("SA", 60, 114, 42, .rosa), .texto("SS", 130, 114, 42, .rosa), .texto("fija A", 232, 50, 28, .amarillo), .texto("fija S", 232, 110, 28, .rosa)],
@@ -232,7 +232,7 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "¿Cuántas combinaciones hay?", tipo: .mira(Lamina(vasos, ve: "Vaso chico y vaso grande. De cada uno salen tres ramas: fresa, uva y limón."), .escribir([Cuenta("Hay", 6)])),
                       guia: "Cuenta los caminos, o multiplica.", casi: "Casi. Cada vaso tiene 3 sabores.", bien: "2 vasos × 3 sabores = 6."),
-            Ejercicio(instruccion: "¿Cuántas combinaciones hay?", tipo: .escribir([Cuenta("5 playeras y 3 shorts:", 15), Cuenta("2 panes y 4 rellenos:", 8)]),
+            Ejercicio(instruccion: "¿Cuántas combinaciones hay?", tipo: .escribir([Cuenta("5 panes, 3 quesos:", 15), Cuenta("2 sopas, 4 aguas:", 8)]),
                       guia: "Las opciones de uno por las del otro.", casi: "Casi. Multiplica, no sumes.", bien: "5 × 3 = 15 y 2 × 4 = 8."),
             Ejercicio(instruccion: "Menús con 3 sopas, 2 guisados y 2 postres", tipo: .escribir([Cuenta("Menús:", 12)]),
                       guia: "Con cada cosa nueva, se multiplica otra vez.", casi: "Casi. Primero 3 × 2. ¿Y luego?", bien: "3 × 2 = 6, y 6 × 2 = 12."),
@@ -293,7 +293,7 @@ extension Leccion {
         ],
         ejercicios: [
             Ejercicio(instruccion: "Saca 50 y compara con lo esperado", tipo: .sacar(Sorteo(5, 3, 2, veces: 50, conEsperado: true)),
-                      guia: "La raya azul marca lo que esperas.", casi: "Casi. Sigue sacando.", bien: "¿Quedaste cerca de las rayas? Repítelo: cambia cada vez."),
+                      guia: "La raya azul marca lo que esperas.", casi: "Casi. Sigue sacando.", bien: "¿Quedaste cerca de la raya? Saca otras 50: cambia cada vez."),
             Ejercicio(instruccion: "6 rosas y 4 blancas. Si sacas 50, esperas…", tipo: .escribir([Cuenta("Rosas:", 30), Cuenta("Blancas:", 20)]),
                       guia: "Son 10 canicas. En 50 hay 5 grupos de 10.", casi: "Casi. Multiplica cada color por 5.", bien: "6 × 5 = 30 y 4 × 5 = 20. Juntas, 50."),
             Ejercicio(instruccion: "Tiras un dado 60 veces. ¿Cuántos 4 esperas?", tipo: .escribir([Cuenta("Espero unos", 10)]),

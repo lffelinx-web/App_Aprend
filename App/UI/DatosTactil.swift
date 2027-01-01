@@ -38,20 +38,20 @@ struct SacarTactil: View {
             .accessibilityIdentifier("sorteo")
             .accessibilityLabel("Van \(partida.sacadas) de \(sorteo.veces). " + Canica.allCases.map { "\($0.nombre): \(partida.salidas[$0.rawValue])" }.joined(separator: ", "))
             HStack(spacing: 10) {
-                Button("Sacar 1") { sacar(1) }
-                Button("Sacar \(muchas)") { sacar(muchas) }
+                if listo {
+                    Button("Sacar otras \(sorteo.veces)") { partida.sacarOtraVez() }
+                } else {
+                    Button("Sacar 1") { partida.sacar(1) }
+                    Button("Sacar \(muchas)") { partida.sacar(muchas) }
+                }
             }
             .buttonStyle(BotonAzul())
-            .disabled(listo)
-            .opacity(listo ? 0 : 1)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
         .frame(maxHeight: .infinity)
-        .sensoryFeedback(.selection, trigger: partida.sacadas)
+        .sensoryFeedback(.selection, trigger: partida.salidas)
     }
-
-    private func sacar(_ n: Int) { partida.sacar(n) }
 
     private func dibujar(_ l: Lienzo) {
         EscenaDatos.bolsa(l, sorteo.bolsa, x: 78, y: 288, ancho: 136, alto: 170, r: 12.5, columnas: 4)
@@ -96,7 +96,7 @@ struct MezclarTactil: View {
                 var c = gc
                 c.translateBy(x: (tam.width - 300 * k) / 2, y: (tam.height - 210 * k) / 2)
                 c.scaleBy(x: k, y: k)
-                EscenaDatos.bolsa(Lienzo(gc: c), partida.bolsa, x: 150, y: 204, ancho: 236, alto: 196, r: 15, columnas: 6)
+                EscenaDatos.bolsa(Lienzo(gc: c), partida.bolsa, x: 150, y: 204, ancho: 226, alto: 196, r: 16, columnas: 5)
             }
             .frame(minHeight: 130, maxHeight: 280)
             .accessibilityElement()

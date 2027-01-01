@@ -55,7 +55,7 @@ extension Leccion {
                       guia: "Son partes de 360°: la mitad, la cuarta y la décima.", casi: "Casi. Divide 360 entre las partes que caben.", bien: "Con esas tres puedes armar casi todas."),
             Ejercicio(instruccion: "El 10 % abre 36°. ¿Cuánto abren estas?", tipo: .escribir([Cuenta("El 20 %:", 72, "°"), Cuenta("El 30 %:", 108, "°"), Cuenta("El 40 %:", 144, "°")]),
                       guia: "¿Cuántas veces cabe el 10 % en cada una?", casi: "Casi. Multiplica 36 por 2, por 3 y por 4.", bien: "2, 3 y 4 veces 36."),
-            Ejercicio(instruccion: "Una abre 180° y otra, 126°. ¿Y la tercera?", tipo: .escribir([Cuenta("Abre", 54, "°")]),
+            Ejercicio(instruccion: "Tres rebanadas: 180°, 126° y… ¿cuánto?", tipo: .escribir([Cuenta("La tercera:", 54, "°")]),
                       guia: "Las tres juntas dan la vuelta completa.", casi: "Casi. Suma las dos y réstalas a 360.", bien: "180 + 126 = 306, y 360 − 306 = 54."),
             Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "De 120 alumnos, 30 van en bici. Abro 30°.", dibujo: nil, error: "Usó cuántos son, no qué parte", otras: ["Debía abrir 120°", "Debía restar 120 − 30"],

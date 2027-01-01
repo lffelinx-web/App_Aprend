@@ -382,6 +382,13 @@ struct Partida {
         if sacadas == s.veces { calificar(true) }
     }
 
+    /// Ya terminado, se puede volver a empezar para ver que cada vez sale distinto.
+    mutating func sacarOtraVez() {
+        guard case let .sacar(s) = tipo, estado == .listo else { return }
+        (salidas, estado) = ([0, 0, 0], .jugando)
+        sacar(s.veces)
+    }
+
     func caben(_ cuantas: Int, _ c: Canica) -> Bool { (0...Mezcla.maximo).contains(bolsa[c.rawValue] + cuantas) }
 
     mutating func meter(_ cuantas: Int, _ c: Canica) {

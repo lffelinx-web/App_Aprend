@@ -128,7 +128,7 @@ extension Leccion {
         apunte: Apunte(
             trazos: juntar(Trazo.fraccion(6, 20, x: 60, y: 66, 44), [.texto("=", 110, 80, 38), .texto("30", 168, 57, 44), .linea("M132 66H204"), .texto("100", 168, 102, 44), .texto("= 30 %", 272, 79, 34, .amarillo)]),
             descripcion: "6 de 20 es igual a 30 de 100, que es 30 por ciento.",
-            ideas: [.init(titulo: "Frecuencia relativa: qué parte del total es.", detalle: "6 de 20 es 6/20, o sea 30 %"), .init(titulo: "Lleva el total a 100 y haz lo mismo arriba.", detalle: "20 × 5 = 100 y 6 × 5 = 30")],
+            ideas: [.init(titulo: "Frecuencia relativa: parte del total.", detalle: "6 de 20 es 6/20, o sea 30 %"), .init(titulo: "Lleva el total a 100, y arriba igual.", detalle: "20 × 5 = 100 y 6 × 5 = 30")],
             errorComun: "Comparar cuántos son sin fijarse en el total."),
         sigue: "Sigue: gráficas que se entienden de un vistazo.")
 

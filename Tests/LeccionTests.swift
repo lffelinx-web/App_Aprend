@@ -192,6 +192,9 @@ final class LeccionTests: XCTestCase {
         XCTAssertFalse(p.fallo)
         p.sacar(1)
         XCTAssertEqual(p.sacadas, 50)
+        p.sacarOtraVez()
+        XCTAssertEqual(p.sacadas, 50)
+        XCTAssertEqual(p.estado, .listo, "se puede seguir sin volver a hacerlo")
         // Con muchas sacadas se acerca a lo esperado, y nunca sale lo que no hay.
         var mil = ejercicio(.sacar(Sorteo(5, 5, 0, veces: 20000)))
         mil.sacar(20000)
