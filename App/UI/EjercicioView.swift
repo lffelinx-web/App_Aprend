@@ -550,7 +550,7 @@ private struct JarraTactil: View {
                         if jarra.libre { cortes }
                         Spacer(minLength: 0)
                         if partida.llenas == 0 {
-                            Text("Toca las partes de la jarra")
+                            Text(jarra.libre && Pantalla.chica ? "Toca la jarra" : "Toca las partes de la jarra")
                                 .font(.fuerte(15, .subheadline))
                                 .multilineTextAlignment(.center)
                                 .padding(10)
