@@ -22,7 +22,7 @@ MAS_DE_UN_ARCHIVO = {'ClasesArea': 'Circulo', 'ClasesAreaFiguras': 'Circulo', 'C
                       'DibujosAngulos': 'Angulos', 'ClasesTriangulosAngulos': 'Triangulos', 'ClasesTriangulosTrazos': 'Triangulos', 'ClasesTriangulosRectas': 'Triangulos',
                       'ClasesTriangulosCirculos': 'Triangulos', 'ClasesCuadrilateros': 'Triangulos', 'ClasesCuadrilaterosNuevas': 'Triangulos', 'DibujosTriangulos': 'Triangulos'}
 # Pantallas propias, que ninguna clase usa. Lo que no esté aquí cuenta como compartido.
-AJENOS = re.compile(r'(docs/|\.github/plan\.py|Tests/|README|\.gitignore|Package\.swift|fastlane/|App/Resources/Assets'
+AJENOS = re.compile(r'(docs/|\.github/plan\.py|Tests/|README|CLAUDE\.md|\.gitignore|Package\.swift|fastlane/|App/Resources/Assets'
                     r'|App/Core/(Cuaderno|Evaluacion|Practica|Progreso|Temario)\.swift'
                     r'|App/UI/(AprendApp|CaminoView|CuadernoView|DespegueView|InicioView|MateriasView|PracticaView|TemaView|Tienda|Controles)\.swift'
                     r'|App/Core/Temas/(Cuaderno|Examen)\w+\.swift|App/UI/Escenas/Ilustraciones\.swift|UITests/RecorridoTests\.swift)')
