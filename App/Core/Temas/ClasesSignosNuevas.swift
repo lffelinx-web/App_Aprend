@@ -288,8 +288,8 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "Completa la lista", tipo: .escribir([Cuenta("1 × (−3) =", -3), Cuenta("0 × (−3) =", 0), Cuenta("−1 × (−3) =", 3)]),
                       guia: "Cada resultado sube 3.", casi: "Casi. Mira cuánto subió del anterior.", bien: "−3, 0 y 3: la lista no se rompe."),
-            Ejercicio(instruccion: "¿Qué signo tiene −5 × (−2)?", tipo: .elegir(["Positivo", "Negativo", "Ninguno"], correcta: 0),
-                      guia: "¿Los signos son iguales o distintos?", casi: "Casi. Quitar 5 deudas te deja ganando.", bien: "Son iguales: 10, positivo."),
+            Ejercicio(instruccion: "¿Qué signo tiene el resultado de −5 × (−2)?", tipo: .elegir(["Positivo", "Negativo", "Ninguno"], correcta: 0),
+                      guia: "¿Los signos son iguales o distintos?", casi: "Casi. Quitar 5 deudas te deja ganando.", bien: "Signos iguales: da 10, positivo."),
             Ejercicio(instruccion: "Escribe el resultado", tipo: .escribir([Cuenta("−2 × (−3) =", 6), Cuenta("−5 × (−4) =", 20), Cuenta("−1 × (−9) =", 9)]),
                       guia: "Multiplica sin signos y luego decide el signo.", casi: "Casi. Signos iguales: positivo.", bien: "6, 20 y 9."),
             Ejercicio(instruccion: "¿Cuál da un número negativo?", tipo: .elegir(["−6 × (−2)", "−6 × 2", "6 × 2"], correcta: 1),
