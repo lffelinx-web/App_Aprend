@@ -55,7 +55,7 @@ extension Leccion {
                       guia: "En cada una, suma los dos números chicos.", casi: "Casi. Los dos cortos juntos deben ganarle al largo.", bien: "6 + 7 = 13, y 13 le gana a 10."),
             Ejercicio(instruccion: "Dos lados miden 3 y 5. ¿Y el otro?", tipo: .elegir(["8", "6", "9"], correcta: 1),
                       guia: "¿Cuánto miden juntos el 3 y el 5?", casi: "Casi. 3 y 5 juntos miden 8: tienen que ganarle.", bien: "Juntos miden 8, y 8 le gana a 6."),
-            Ejercicio(instruccion: "Piénsalo antes de moverlos", tipo: .cerrar(Palitos(6, 3, 3)),
+            Ejercicio(instruccion: "¿Cierran? Piénsalo antes de moverlos", tipo: .cerrar(Palitos(6, 3, 3)),
                       guia: "3 y 3 juntos, ¿le ganan a 6?", casi: "3 más 3 son 6. ¿Eso es más que 6?", bien: "¡Listo! Miden lo mismo: queda una raya."),
         ],
         apunte: Apunte(
