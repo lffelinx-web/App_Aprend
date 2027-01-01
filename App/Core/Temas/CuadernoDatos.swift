@@ -4,7 +4,7 @@ extension TemaDatos {
 
     private static let contar = Pagina(
         clase: "Cuenta y anota",
-        ejemplo: .init(titulo: "¿Cuántas canicas salieron de cada color?", pasos: [
+        ejemplo: .init(titulo: "Canicas de cada color", pasos: [
             .init("Haz una tabla con un renglón para cada color."),
             .init("Por cada canica, pon una rayita y táchala. La quinta va atravesada."),
             .init("Cuenta las rayitas: esa es la frecuencia.", "rosa: 6"),
@@ -59,7 +59,7 @@ extension TemaDatos {
             .init("El 30 % son tres de esas.", "3 × 36 = 108"),
         ]),
         porque: "La mitad de los datos ocupa la mitad del círculo, y la cuarta parte, un cuarto. Los grados reparten la vuelta igual que los porcentajes reparten el total.",
-        otro: .init(titulo: "20 alumnos: a pie 10, camión 6, bici 4", pasos: [
+        otro: .init(titulo: "10 a pie, 6 en camión y 4 en bici", pasos: [
             .init("Primero, el porcentaje de cada uno.", "50 + 30 + 20 = 100"),
             .init("La mitad abre media vuelta.", "360 ÷ 2 = 180"),
             .init("El 20 % son dos de 10 %.", "2 × 36 = 72"),
