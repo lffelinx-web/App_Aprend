@@ -103,11 +103,12 @@ enum Levantado {
     private static func proporciones(_ l: Lienzo) {
         sombra(l, 0, 76)
         l.rect(-82, -46, 164, 46, .white, radio: 11)
+        l.rect(-82, -82, 78, 60, .white, radio: 11)
         l.rect(-76, -40, 152, 34, .lila, radio: 6)
         l.rect(-76, -40, 38, 34, .rosa, radio: 6)
         l.linea("M-38 -40V-6M0 -40V-6M38 -40V-6", .tinta, 3)
         l.marco(-76, -40, 152, 34, .tinta, 3.5, radio: 6)
-        l.texto("25 %", -44, -66, 26, .white)
+        l.texto("25 %", -43, -61, 24, .tinta)
     }
 
     private static func graficas(_ l: Lienzo) {
