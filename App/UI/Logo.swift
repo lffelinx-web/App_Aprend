@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// El nombre de la app, con una órbita que cruza la A. Las letras salen de Figtree (licencia OFL), convertidas en trazos.
+/// El nombre de la app, con una órbita que cruza la A y la cabeza de Gis como planeta: con una bolita se parecía a otras marcas. Las letras salen de Figtree (licencia OFL), convertidas en trazos.
 struct LogoAxonauta: View {
     /// Lo que gira en la órbita.
     enum Planeta { case bola, gis }
@@ -8,7 +8,7 @@ struct LogoAxonauta: View {
     var letra = Color.tinta
     /// De la punta de abajo a la de arriba.
     var anillo = [Color(hex: 0xF78FA3), Color(hex: 0xF0566F)]
-    var planeta = Planeta.bola
+    var planeta = Planeta.gis
 
     /// Sobre el cielo del camino.
     static let deNoche = LogoAxonauta(letra: .white, anillo: [Color(hex: 0xFFA9B8), Color(hex: 0xFF6F88)])
