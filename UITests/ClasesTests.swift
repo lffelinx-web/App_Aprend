@@ -34,6 +34,12 @@ final class ClasesTests: PruebaDePantalla {
                 captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)-listo")
                 caben("Seguir", "\(tema) \(clase + 1), ejercicio \(ejercicio) resuelto")
                 tocar("Seguir")
+                // Si la Mac va muy lenta, a veces el toque se pierde: se guarda la pantalla y se toca otra vez.
+                let sigue = app.staticTexts[ejercicio < 5 ? "Ejercicio \(ejercicio + 1) de 5" : "Tu apunte de hoy"].firstMatch
+                if !sigue.waitForExistence(timeout: 10) {
+                    captura("00-toque-perdido-\(tema)-\(clase + 1)-\(ejercicio)")
+                    tocar("Seguir")
+                }
             }
             aparece("Tu apunte de hoy")
             captura("\(numero + clase)-\(tema)-\(clase + 1)-z-apunte")
