@@ -321,11 +321,13 @@ struct TraducirTactil: View {
                     .background(Color.tinta, in: .rect(cornerRadius: 16))
                     .accessibilityElement(children: .combine)
                 } else {
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: traduccion.fichas.count > 5 ? 3 : 2), spacing: 10) {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: traduccion.fichas.count > (Pantalla.chica ? 4 : 5) ? 3 : 2), spacing: 10) {
                         ForEach(traduccion.fichas, id: \.self) { ficha in
                             Button { partida.ficha(ficha) } label: {
                                 Text(ficha)
                                     .font(.titulo(25))
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.7)
                                     .frame(maxWidth: .infinity, minHeight: 56)
                                     .background(Color.crema, in: .rect(cornerRadius: 14))
                             }
