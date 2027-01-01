@@ -62,7 +62,7 @@ extension TemaCirculo {
             .init("Un lado mide 6 y el otro 2. Resta.", "6 − 2 = 4"),
             .init("Suma los seis. Primero tres…", "8 + 2 + 5 = 15"),
             .init("…y luego los otros.", "15 + 4 + 3 + 6 = 28"),
-            .init("El rectángulo completo mide igual.", "8 + 6 + 8 + 6 = 28"),
+            .init("El rectángulo entero mide igual.", "8 + 6 + 8 + 6 = 28"),
         ]),
         palabras: ["perímetro", "regular", "orilla"], tambien: ["contorno", "cerca", "marco", "sumar lados", "rodear"])
 
@@ -185,7 +185,7 @@ extension TemaCirculo {
         ]),
         porque: "Cualquier figura de lados rectos se puede partir en rectángulos y triángulos. No importa por dónde la cortes: los pedazos siempre suman lo mismo.",
         otro: .init(titulo: "Hexágono: lado 4, apotema 3.5", pasos: [
-            .init("Apotema: del centro a medio lado.", "3.5"),
+            .init("Va del centro a medio lado.", "3.5"),
             .init("Uno de sus 6 triángulos.", "4 × 3.5 ÷ 2 = 7"),
             .init("Los seis juntos.", "6 × 7 = 42"),
             .init("De un jalón: perímetro por apotema, entre 2.", "24 × 3.5 ÷ 2 = 42"),

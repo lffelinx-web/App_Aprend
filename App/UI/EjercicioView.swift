@@ -782,7 +782,7 @@ private struct ElegirTactil: View {
                         .foregroundStyle(elegida ? .white : Color.tinta)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 12)
-                        .frame(maxWidth: .infinity, minHeight: compacto ? 58 : 88)
+                        .frame(maxWidth: .infinity, minHeight: compacto ? (Pantalla.chica ? 50 : 58) : 88)
                         .background(elegida ? (i == correcta ? Color.azul : .rosa) : .crema, in: .rect(cornerRadius: 18))
                 }
                 .buttonStyle(.plain)
@@ -807,6 +807,8 @@ private struct EscribirTactil: View {
     var compacto = false
     @Binding var partida: Partida
 
+    /// Con dibujo y teclado en un teléfono chico, hasta las teclas se aprietan.
+    private var justo: Bool { Pantalla.chica && partida.lamina != nil }
     private var juntas: Bool { !compacto && cuentas.count > 2 && partida.hechos > 0 && partida.hechos < cuentas.count && cuentas.contains { ($0.antes + $0.despues).contains("/") } }
 
     var body: some View {
@@ -848,7 +850,7 @@ private struct EscribirTactil: View {
         case .enteros: "−"
         case .decimales: "."
         }
-        return Teclado(filas: [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], [extra, "0", Partida.borrar]], alto: compacto ? 42 : 48, partida: $partida)
+        return Teclado(filas: [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], [extra, "0", Partida.borrar]], alto: justo ? 36 : compacto ? 42 : 48, entre: justo ? 6 : 8, partida: $partida)
     }
 }
 
