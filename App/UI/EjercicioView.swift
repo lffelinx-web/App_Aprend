@@ -47,7 +47,7 @@ struct EjercicioView: View {
                 .padding(.vertical, 10)
                 .background(Color(hex: 0x7FD0F5))
             Group {
-                contenido
+                ContenidoEjercicio(partida: $partida, apunte: leccion.apunte).deslizaSiNoCabe()
                 pie
             }
             .opacity(leida ? 1 : 0)
@@ -58,19 +58,6 @@ struct EjercicioView: View {
         }
         .sensoryFeedback(trigger: partida.estado) { _, nuevo in nuevo == .listo ? .success : nuevo == .casi ? .warning : nil }
         .sensoryFeedback(.success, trigger: partida.hechos)
-    }
-
-    /// En un teléfono chico el botón siempre se ve: si lo de en medio no cabe, se desliza.
-    @ViewBuilder
-    private var contenido: some View {
-        let todo = ContenidoEjercicio(partida: $partida, apunte: leccion.apunte)
-        if Pantalla.chica {
-            ViewThatFits(in: .vertical) {
-                todo
-                ScrollView { todo }.scrollBounceBehavior(.basedOnSize)
-            }
-            .frame(maxHeight: .infinity)
-        } else { todo }
     }
 
     private var pie: some View {

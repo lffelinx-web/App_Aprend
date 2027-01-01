@@ -177,7 +177,7 @@ final class RecorridoTests: PruebaDePantalla {
         app.tabBars.buttons["Cuaderno"].tap()
         aparece("Índice")
         captura("80-cuaderno-indice")
-        app.buttons["Fracciones y decimales, 13 clases"].tap()
+        app.buttons["Fracciones y decimales, 17 clases"].tap()
         captura("81-cuaderno-fracciones")
         let clase = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'De mixto a impropia, página'")).firstMatch
         XCTAssertTrue(clase.waitForExistence(timeout: 20))
@@ -464,6 +464,7 @@ final class RecorridoTests: PruebaDePantalla {
             for i in 1...10 {
                 pregunta(i)
                 captura("\(60 + n)-examen-\(tema)-\(i < 10 ? "0" : "")\(i)")
+                caben("Comprobar", "examen \(tema), pregunta \(i)")
                 acertar()
                 aparece("¡Luz encendida!")
                 captura("\(60 + n)-examen-\(tema)-\(i < 10 ? "0" : "")\(i)-luz")
@@ -477,7 +478,7 @@ final class RecorridoTests: PruebaDePantalla {
     /// Inicio, Materias y el camino de quien ya lleva tres temas dominados.
     func testInicioYSecciones() {
         abrir("-avanzado")
-        aparece("3 de 12 temas dominados · 44 clases")
+        aparece("3 de 12 temas dominados · 49 clases")
         captura("02-inicio-avanzado")
 
         app.tabBars.buttons["Materias"].tap()
@@ -620,7 +621,7 @@ final class RecorridoTests: PruebaDePantalla {
         aparece("El mismo pedazo, escrito de dos formas.")
         captura("29-fracciones")
         app.navigationBars.buttons.firstMatch.tap()
-        aparece("1 de 12 temas dominados · 10 clases")
+        aparece("1 de 12 temas dominados · 11 clases")
     }
 
     /// El dibujo de las clases no sale al contestar, pero sí en el porqué.

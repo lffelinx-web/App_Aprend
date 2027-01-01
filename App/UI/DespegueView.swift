@@ -136,7 +136,7 @@ struct DespegueView: View {
             VStack(spacing: 0) {
                 encabezado.overlay(alignment: .bottomTrailing) { BotonResolver(partida: atada) }
                 enunciado(planteo, partida)
-                ContenidoEjercicio(partida: atada, examen: true)
+                ContenidoEjercicio(partida: atada, examen: true).deslizaSiNoCabe()
                 VStack(spacing: 10) {
                     if !partida.mensaje.isEmpty { Text(partida.mensaje).font(.fuerte(16)).fixedSize(horizontal: false, vertical: true) }
                     if partida.necesitaComprobar { BotonComprobar(partida: atada) }
