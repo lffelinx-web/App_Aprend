@@ -908,17 +908,17 @@ private struct CorregirTactil: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 10) {
+            VStack(spacing: Pantalla.chica ? 7 : 10) {
                 HStack(alignment: .bottom, spacing: 10) {
-                    Estela().frame(width: 70)
+                    Estela().frame(width: Pantalla.chica ? 54 : 70)
                     FraseView(texto: correccion.dice, tam: 20)
                         .foregroundStyle(Color.tinta)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(14)
+                        .padding(Pantalla.chica ? 10 : 14)
                         .background(Color.amarillo, in: UnevenRoundedRectangle(topLeadingRadius: 18, bottomLeadingRadius: 4, bottomTrailingRadius: 18, topTrailingRadius: 18))
                 }
                 if let d = correccion.dibujo, let tema = Temario.tema(d.tema) {
-                    Escena(tema: tema, valores: d.valores).frame(maxWidth: 258).clipShape(.rect(cornerRadius: 16))
+                    Escena(tema: tema, valores: d.valores).frame(maxWidth: Pantalla.chica ? 176 : 258).clipShape(.rect(cornerRadius: 16))
                 }
                 ForEach(correccion.opciones.indices, id: \.self) { i in
                     let elegida = partida.elegida == i
@@ -927,7 +927,7 @@ private struct CorregirTactil: View {
                             .font(.fuerte(17))
                             .multilineTextAlignment(.leading)
                             .foregroundStyle(elegida ? .white : Color.tinta)
-                            .frame(maxWidth: .infinity, minHeight: correccion.dibujo == nil && partida.lamina == nil ? 68 : 52, alignment: .leading)
+                            .frame(maxWidth: .infinity, minHeight: Pantalla.chica ? 46 : correccion.dibujo == nil && partida.lamina == nil ? 68 : 52, alignment: .leading)
                             .padding(.horizontal, 16)
                             .background(elegida ? Color.rosa : .crema, in: .rect(cornerRadius: 14))
                     }

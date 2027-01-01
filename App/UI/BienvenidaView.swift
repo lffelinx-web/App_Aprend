@@ -75,17 +75,18 @@ struct BienvenidaView: View {
 
     private var promesas: some View {
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: 14) { listaDePromesas }
-            VStack(alignment: .leading, spacing: 4) { listaDePromesas }
+            HStack(spacing: 14) { listaDePromesas(14) }
+            HStack(spacing: 9) { listaDePromesas(13) }
+            VStack(alignment: .leading, spacing: 4) { listaDePromesas(14) }
         }
         .foregroundStyle(.white)
     }
 
-    private var listaDePromesas: some View {
+    private func listaDePromesas(_ tam: CGFloat) -> some View {
         ForEach(["Sin cuenta", "Sin anuncios", "Sin internet"], id: \.self) { t in
             HStack(spacing: 5) {
                 Image(systemName: "checkmark.circle.fill").font(.system(size: 15, weight: .bold)).foregroundStyle(Color(hex: 0xFF8FA6)).accessibilityHidden(true)
-                Text(t).font(.fuerte(14, .footnote)).fixedSize()
+                Text(t).font(.fuerte(tam, .footnote)).fixedSize()
             }
         }
     }
@@ -231,7 +232,7 @@ struct BienvenidaView: View {
             .frame(maxWidth: .infinity)
             .background { UnevenRoundedRectangle(topLeadingRadius: 26, topTrailingRadius: 26).fill(.white).ignoresSafeArea(edges: .bottom) }
         }
-        .background { Cielo().ignoresSafeArea() }
+        .background { Cielo(despejado: 0.05...0.24).ignoresSafeArea() }
     }
 }
 
