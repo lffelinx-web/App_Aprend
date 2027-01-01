@@ -36,7 +36,7 @@ struct CaminoView: View {
         .alert(cerrada?.nombre ?? "", isPresented: .init(get: { cerrada != nil }, set: { if !$0 { cerrada = nil } }), presenting: cerrada) { _ in
             Button("Entendido", role: .cancel) {}
         } message: { parada in
-            Text(aviso(parada))
+            Text(progreso.aviso(parada))
         }
     }
 
@@ -79,8 +79,9 @@ struct CaminoView: View {
                 }
             } else {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Más temas en preparación").font(.titulo(21))
-                    Text(progreso.dominados(grado: progreso.grado) > 0 ? "Vas al corriente. Mientras tanto, repasa en tu cuaderno." : "Este grado todavía no tiene temas listos.")
+                    let dominados = progreso.dominados(grado: progreso.grado)
+                    Text(dominados == 12 ? "¡Terminaste \(progreso.grado).º!" : "Más temas en preparación").font(.titulo(21))
+                    Text(dominados == 12 ? "Dominas los 12 temas. Repásalos cuando quieras en tu cuaderno." : dominados > 0 ? "Vas al corriente. Mientras tanto, repasa en tu cuaderno." : "Este grado todavía no tiene temas listos.")
                         .font(.texto(15, .subheadline))
                 }
             }
@@ -110,11 +111,6 @@ struct CaminoView: View {
         case .abierto, .dominado: if let tema = parada.tema { tienda.ruta = [.tema(tema.id)] }
         case .cerrado, .enPreparacion: cerrada = parada
         }
-    }
-
-    private func aviso(_ parada: Parada) -> String {
-        if progreso.estado(parada) == .enPreparacion { return "Este tema está en preparación." }
-        return "Se abre cuando apruebes el examen de «\(Temario.anterior(a: parada)?.nombre ?? "")»."
     }
 }
 

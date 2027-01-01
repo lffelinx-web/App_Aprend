@@ -17,6 +17,7 @@ struct AprendApp: App {
 
 struct Raiz: View {
     @Environment(Tienda.self) private var tienda
+    @Namespace private var libros
 
     var body: some View {
         Group {
@@ -39,6 +40,7 @@ struct Raiz: View {
         NavigationStack(path: Binding(get: { tienda.rutas[pestana] ?? [] }, set: { tienda.rutas[pestana] = $0 })) {
             contenido().navigationDestination(for: Ruta.self) { destino($0).id($0) }
         }
+        .environment(\.espacioDeLibros, libros)
         .tabItem { Label(nombre, systemImage: icono) }
         .tag(pestana)
     }
@@ -52,6 +54,7 @@ struct Raiz: View {
         case .examen(let id): if let tema = Temario.tema(id) { DespegueView(tema: tema, evaluacion: tema.evaluacion) }
         case .practica: PracticaView()
         case .experimentos: ExperimentosView()
+        case .libro: LibroView()
         }
     }
 }

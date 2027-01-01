@@ -48,6 +48,13 @@ struct Partida {
     private(set) var vuelta = 0.0
     /// Grados que lleva abierto el acordeón.
     private(set) var abierto = 0
+    /// Las canicas que hay en la bolsa, las que han salido de cada color y la última.
+    private(set) var bolsa = [0, 0, 0]
+    private(set) var salidas = [0, 0, 0]
+    private(set) var ultima: Int?
+    /// Cómo van las torres o las barras, y la torre de la que se va a pasar un cubo.
+    private(set) var torres: [Int] = []
+    private(set) var tomada: Int?
     private var movio = false
 
     init(_ ejercicio: Ejercicio) {
@@ -74,6 +81,10 @@ struct Partida {
         case .regla: perillas = [1, 0]
         case .recta: perillas = [0, 0]
         case let .abrir(a): abierto = a.inicio
+        case let .sacar(s): bolsa = s.bolsa
+        case let .mezclar(m): bolsa = m.inicio
+        case let .emparejar(t): torres = t.alturas
+        case let .levantar(c): torres = c.valores.map { _ in 0 }
         default: break
         }
     }
@@ -99,8 +110,8 @@ struct Partida {
     var necesitaComprobar: Bool {
         switch tipo {
         case let .elevador(e): !e.marca
-        case .jarra, .barra, .barras, .casita, .escribir, .mesas, .regla, .recta, .caja, .razon, .abrir, .patio: true
-        case .ordenar, .comparar, .elegir, .corregir, .reducir, .traducir, .balanza, .plano, .angulos, .construir, .cerrar, .rodar, .mira: false
+        case .jarra, .barra, .barras, .casita, .escribir, .mesas, .regla, .recta, .caja, .razon, .abrir, .patio, .mezclar, .levantar: true
+        case .ordenar, .comparar, .elegir, .corregir, .reducir, .traducir, .balanza, .plano, .angulos, .construir, .cerrar, .rodar, .sacar, .emparejar, .mira: false
         }
     }
 
@@ -110,7 +121,8 @@ struct Partida {
         case .elevador: return piezas > 0
         case .jarra, .barra, .barras: return llenas > 0
         case .escribir, .casita: return escrito.contains { $0.isNumber }
-        case .mesas, .regla, .recta, .caja, .abrir, .patio: return movio
+        case .mesas, .regla, .recta, .caja, .abrir, .patio, .mezclar: return movio
+        case .levantar: return !torres.contains(0)
         case .razon: return dijoSi != nil && elegida != nil
         default: return false
         }
@@ -133,6 +145,8 @@ struct Partida {
     /// Cuando el acordeón casi queda, Gis dice hacia dónde moverlo; en el patio, cuenta lo que lleva.
     private var pista: String? {
         if case let .patio(p) = tipo { return p.pista(patio.base, patio.altura) }
+        if case let .mezclar(m) = tipo { return m.pista(bolsa) }
+        if case let .levantar(c) = tipo, let i = torres.indices.first(where: { torres[$0] != c.valores[$0] }) { return "Casi. La barra de \(c.nombres[i]) llega a \(torres[i])." }
         guard case let .abrir(a) = tipo, a.cerca(abierto) else { return nil }
         return abierto > a.meta ? "Casi. Ciérralo un poquito." : "Casi. Ábrelo un poquito más."
     }
@@ -353,6 +367,61 @@ struct Partida {
         }
     }
 
+    // MARK: Bolsa de canicas
+
+    var sacadas: Int { salidas.reduce(0, +) }
+
+    /// Saca una por una, regresándolas: la bolsa siempre trae lo mismo.
+    mutating func sacar(_ cuantas: Int) {
+        guard case let .sacar(s) = tipo, estado != .listo else { return }
+        for _ in 0..<min(cuantas, s.veces - sacadas) {
+            let color = s.color(Int.random(in: 0..<s.total))
+            salidas[color] += 1
+            ultima = color
+        }
+        if sacadas == s.veces { calificar(true) }
+    }
+
+    /// Ya terminado, se puede volver a empezar para ver que cada vez sale distinto.
+    mutating func sacarOtraVez() {
+        guard case let .sacar(s) = tipo, estado == .listo else { return }
+        (salidas, estado) = ([0, 0, 0], .jugando)
+        sacar(s.veces)
+    }
+
+    func caben(_ cuantas: Int, _ c: Canica) -> Bool { (0...Mezcla.maximo).contains(bolsa[c.rawValue] + cuantas) }
+
+    mutating func meter(_ cuantas: Int, _ c: Canica) {
+        guard case .mezclar = tipo, estado != .listo, caben(cuantas, c) else { return }
+        bolsa[c.rawValue] += cuantas
+        movio = true
+        estado = .jugando
+    }
+
+    // MARK: Torres y barras
+
+    /// El primer toque levanta un cubo de una torre; el segundo dice en cuál ponerlo.
+    mutating func tocarTorre(_ i: Int) {
+        guard case let .emparejar(t) = tipo, estado != .listo, torres.indices.contains(i) else { return }
+        guard let de = tomada else {
+            if torres[i] > 0 { tomada = i }
+            return
+        }
+        tomada = nil
+        guard de != i else { return }
+        torres[de] -= 1
+        torres[i] += 1
+        if torres.allSatisfy({ $0 == t.media }) { calificar(true) }
+    }
+
+    mutating func levantar(_ i: Int, a altura: Int) {
+        guard case let .levantar(c) = tipo, estado != .listo, torres.indices.contains(i) else { return }
+        let nueva = min(max(altura, 0), c.tope)
+        guard nueva != torres[i] else { return }
+        torres[i] = nueva
+        estado = .jugando
+    }
+
     // MARK: Regla y compás
 
     var mesa: Mesa? {
@@ -459,6 +528,8 @@ struct Partida {
             // Al lograrlo, se acomoda en su lugar exacto.
             if estado == .listo { abierto = a.meta }
         case let .patio(p): calificar(p.sirve(patio.base, patio.altura))
+        case let .mezclar(m): calificar(m.sirve(bolsa))
+        case let .levantar(c): calificar(torres == c.valores)
         case let .razon(r): calificar(dijoSi == r.cierto && elegida == r.correcto)
         case let .escribir(cuentas):
             guard let cuenta = cuentaActual, let valor = Double(escrito.replacingOccurrences(of: "−", with: "-")) else { return }
@@ -517,6 +588,18 @@ struct Partida {
         case let .angulos(a): a.toques.forEach { tocarAngulo($0) }
         case let .construir(c): c.solucion.forEach { trazar($0) }
         case .rodar: rodar(a: 1)
+        case let .sacar(s): sacar(s.veces)
+        case let .mezclar(m):
+            for c in Canica.allCases { meter(m.solucion[c.rawValue] - bolsa[c.rawValue], c) }
+            comprobar()
+        case let .emparejar(t):
+            while let de = torres.firstIndex(where: { $0 > t.media }), let a = torres.firstIndex(where: { $0 < t.media }) {
+                tocarTorre(de)
+                tocarTorre(a)
+            }
+        case let .levantar(c):
+            for (i, v) in c.valores.enumerated() { levantar(i, a: v) }
+            comprobar()
         case .mira: break
         case let .cerrar(p):
             if let c = p.cerrados {

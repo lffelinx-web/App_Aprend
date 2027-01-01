@@ -7,6 +7,8 @@ enum Ruta: Hashable {
     case examen(String)
     case practica
     case experimentos
+    /// El índice de Matemáticas.
+    case libro
 }
 
 /// Las pruebas de interfaz corren sin movimiento continuo, para que terminen pronto.
@@ -118,6 +120,13 @@ final class Tienda {
             }
             inicial.empezarExamen(de: "fracciones", cola: [0])
             inicial.contestar(bien: false, clase: 1, de: "fracciones")
+        }
+        // «-dominados 3» deja dominados los primeros tres temas.
+        if let i = argumentos.firstIndex(of: "-dominados"), argumentos.count > i + 1, let cuantos = Int(argumentos[i + 1]) {
+            for tema in Temario.construidos.prefix(cuantos) {
+                tema.clases.indices.forEach { inicial.terminar($0, de: tema.id) }
+                aprobar(tema.id)
+            }
         }
         // «-examen jerarquia» abre el examen de ese tema con sus clases terminadas.
         if let i = argumentos.firstIndex(of: "-examen"), argumentos.count > i + 1 {

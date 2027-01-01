@@ -221,6 +221,14 @@ struct Ejercicio {
         case patio(Patio)
         /// Rodar una rueda una vuelta completa para ver cuántos diámetros avanza.
         case rodar
+        /// Sacar canicas de una bolsa y ver cómo crecen sus columnas.
+        case sacar(Sorteo)
+        /// Meter y quitar canicas hasta que la bolsa cumpla lo que se pide.
+        case mezclar(Mezcla)
+        /// Pasar cubos de una torre a otra hasta que midan igual.
+        case emparejar(Torres)
+        /// Subir cada barra de una gráfica hasta su frecuencia.
+        case levantar(Columnas)
         /// Una pregunta sobre un dibujo.
         indirect case mira(Lamina, Ejercicio.Tipo)
         /// Decir si Estela tiene razón y elegir el motivo.

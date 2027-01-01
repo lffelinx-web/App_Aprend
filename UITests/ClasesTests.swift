@@ -103,6 +103,36 @@ final class ClasesTests: PruebaDePantalla {
         captura("140-triangulos-1-dedo-2")
     }
 
+    func testClasesDeDatos() {
+        recorrer("datos", 0...15, desde: 180)
+        // Las canicas se sacan con su botón, y se ve la gráfica a medias.
+        abrir("-practicar", "-ir", "datos", "15")
+        tocar("Sacar 10")
+        captura("195-datos-16-dedo-1")
+        tocar("Sacar 1")
+        captura("195-datos-16-dedo-2")
+        resolver()
+        tocar("Sacar otras 50")
+        captura("195-datos-16-dedo-3")
+        // Un cubo pasa de una torre a otra con dos toques.
+        abrir("-practicar", "-ir", "datos", "6")
+        tocar("Torre 2")
+        captura("186-datos-7-dedo-1")
+        tocar("Torre 1")
+        captura("186-datos-7-dedo-2")
+        // La bolsa se arma con los botones de cada color.
+        abrir("-practicar", "-ir", "datos", "11")
+        tocar("Quitar una amarilla")
+        tocar("Comprobar")
+        captura("191-datos-12-dedo-1")
+        // Las barras se jalan con el dedo.
+        abrir("-practicar", "-ir", "datos", "2")
+        let grafica = app.otherElements["columnas"].firstMatch
+        XCTAssertTrue(grafica.waitForExistence(timeout: 20))
+        grafica.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.8)).press(forDuration: 0.1, thenDragTo: grafica.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.3)))
+        captura("182-datos-3-dedo-1")
+    }
+
     /// El acordeón y el compás también se mueven con el dedo, no solo con el botón de las pruebas.
     private func conElDedo() {
         // La mediatriz: abrir desde A, clavar en B y unir los cruces.

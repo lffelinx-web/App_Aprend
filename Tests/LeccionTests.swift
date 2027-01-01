@@ -176,6 +176,85 @@ final class LeccionTests: XCTestCase {
         XCTAssertTrue(Patio(losetas: 12, liston: 16).soluciones.allSatisfy { $0.base * $0.altura == 12 && $0.base + $0.altura == 8 })
     }
 
+    func testLaBolsaSiempreTraeLoMismo() {
+        let s = Sorteo(5, 3, 2, veces: 50)
+        XCTAssertEqual(s.esperadas, [25, 15, 10])
+        XCTAssertEqual((0..<10).map(s.color), [0, 0, 0, 0, 0, 1, 1, 1, 2, 2])
+        var p = ejercicio(.sacar(s))
+        p.sacar(1)
+        XCTAssertEqual(p.sacadas, 1)
+        XCTAssertNotNil(p.ultima)
+        for _ in 0..<4 { p.sacar(10) }
+        XCTAssertEqual(p.estado, .jugando)
+        p.sacar(10)
+        XCTAssertEqual(p.sacadas, 50, "no se pasa")
+        XCTAssertEqual(p.estado, .listo)
+        XCTAssertFalse(p.fallo)
+        p.sacar(1)
+        XCTAssertEqual(p.sacadas, 50)
+        p.sacarOtraVez()
+        XCTAssertEqual(p.sacadas, 50)
+        XCTAssertEqual(p.estado, .listo, "se puede seguir sin volver a hacerlo")
+        // Con muchas sacadas se acerca a lo esperado, y nunca sale lo que no hay.
+        var mil = ejercicio(.sacar(Sorteo(5, 5, 0, veces: 20000)))
+        mil.sacar(20000)
+        XCTAssertEqual(Double(mil.salidas[0]) / 20000, 0.5, accuracy: 0.03)
+        XCTAssertEqual(mil.salidas[2], 0)
+        // Lo esperado se dice con números enteros.
+        for case let .sacar(s) in TemaDatos().clases.flatMap(\.ejercicios).map(\.tipo) where s.conEsperado { XCTAssertTrue(s.bolsa.allSatisfy { ($0 * s.veces).isMultiple(of: s.total) }) }
+    }
+
+    func testLaBolsaCumpleLoQueSePide() {
+        for (m, si, no) in [(Mezcla.Meta.segura(.rosa), [3, 0, 0], [3, 1, 0]), (.segura(.rosa), [1, 0, 0], [0, 2, 0]), (.imposible(.blanca), [1, 2, 0], [1, 2, 1]), (.masProbable(.amarilla), [1, 3, 2], [3, 3, 0]),
+                            (.iguales(.rosa, .amarilla), [2, 2, 5], [2, 1, 0]), (.iguales(.rosa, .amarilla), [1, 1, 0], [0, 0, 3]), (.imposible(.blanca), [0, 1, 0], [0, 0, 0])] {
+            let mezcla = Mezcla(1, 1, 1, m)
+            XCTAssertTrue(mezcla.sirve(si), "\(m) \(si)")
+            XCTAssertFalse(mezcla.sirve(no), "\(m) \(no)")
+            XCTAssertTrue(mezcla.pista(no).hasPrefix("Casi. "))
+            cabe(mezcla.pista(no), 75, "pista")
+        }
+        for case let .mezclar(m) in TemaDatos().clases.flatMap(\.ejercicios).map(\.tipo) { XCTAssertFalse(m.sirve(m.inicio), "ya viene resuelta") }
+        var p = ejercicio(.mezclar(Mezcla(2, 1, 0, .segura(.rosa))))
+        XCTAssertFalse(p.puedeComprobar)
+        p.meter(-1, .blanca)
+        XCTAssertEqual(p.bolsa, [2, 1, 0], "no se quitan las que no hay")
+        p.meter(1, .rosa)
+        p.comprobar()
+        XCTAssertEqual(p.mensaje, "Casi. Todavía puede salir una amarilla.")
+        p.meter(-1, .amarilla)
+        p.comprobar()
+        XCTAssertEqual(p.estado, .listo)
+    }
+
+    func testLasTorresSeEmparejan() {
+        var p = ejercicio(.emparejar(Torres([2, 4, 0])))
+        p.tocarTorre(2)
+        XCTAssertNil(p.tomada, "de una torre vacía no se quita nada")
+        p.tocarTorre(1)
+        p.tocarTorre(1)
+        XCTAssertEqual(p.torres, [2, 4, 0], "se arrepintió")
+        for _ in 0..<2 { p.tocarTorre(1); p.tocarTorre(2) }
+        XCTAssertEqual(p.torres, [2, 2, 2])
+        XCTAssertEqual(p.estado, .listo)
+        XCTAssertFalse(p.fallo)
+        for case let .emparejar(t) in TemaDatos().clases.flatMap(\.ejercicios).map(\.tipo) { XCTAssertTrue(t.seEmparejan) }
+    }
+
+    func testLasBarrasSubenHastaSuFrecuencia() {
+        var p = ejercicio(.levantar(Columnas([("perro", 6), ("gato", 3)])))
+        p.levantar(0, a: 99)
+        XCTAssertEqual(p.torres, [8, 0], "no se sale de la gráfica")
+        XCTAssertFalse(p.puedeComprobar)
+        p.levantar(5, a: 2)
+        p.levantar(1, a: 3)
+        p.comprobar()
+        XCTAssertEqual(p.mensaje, "Casi. La barra de perro llega a 8.")
+        p.levantar(0, a: 6)
+        p.comprobar()
+        XCTAssertEqual(p.estado, .listo)
+        for case let .levantar(c) in TemaDatos().clases.flatMap(\.ejercicios).map(\.tipo) { XCTAssertTrue(c.valores.allSatisfy { (1...c.tope).contains($0) }) }
+    }
+
     func testLaRuedaTerminaAlDarUnaVuelta() {
         var p = ejercicio(.rodar)
         p.rodar(a: -0.4)
