@@ -19,7 +19,7 @@ Cada versión tiene su rama: `version-0.11`, `version-0.12`… Trabaja en la que
 |---|---|
 | 0.10 | En TestFlight |
 | 0.11 | En TestFlight (compilación 1041): Círculo, Fracciones y Signos mejor explicados, bienvenida y logo con Gis, iPhone SE |
-| 0.12 | Materias como biblioteca, con un libro que se levanta (hecho). Falta el tema 12, *Datos y azar*: la lista aprobada está en `docs/datos-y-azar.md`. También le falta su dibujo en `DibujosLibro.swift` |
+| 0.12 | Materias como biblioteca, con un libro que se levanta, y el tema 12, *Datos y azar*, con sus 16 clases (`docs/datos-y-azar.md`): con él se completa 1.º. Falta revisarlo en pantalla y la vuelta completa. Todavía no hay permiso para subirla |
 
 Actualiza esta tabla cuando algo cambie.
 

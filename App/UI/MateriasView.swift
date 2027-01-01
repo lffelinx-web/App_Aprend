@@ -308,8 +308,9 @@ struct LibroView: View {
                 }
             } else {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(progreso.dominados(grado: grado) > 0 ? "Más temas en preparación" : "Este grado viene en camino").font(.titulo(20))
-                    Text(progreso.dominados(grado: grado) > 0 ? "Vas al corriente con este libro." : "Aquí abajo puedes ver lo que trae.").font(.texto(15, .subheadline))
+                    let dominados = progreso.dominados(grado: grado)
+                    Text(dominados == 12 ? "¡Terminaste \(grado).º!" : dominados > 0 ? "Más temas en preparación" : "Este grado viene en camino").font(.titulo(20))
+                    Text(dominados == 12 ? "Dominas sus 12 temas. Repásalos cuando quieras." : dominados > 0 ? "Vas al corriente con este libro." : "Aquí abajo puedes ver lo que trae.").font(.texto(15, .subheadline))
                 }
             }
         }

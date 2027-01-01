@@ -158,7 +158,7 @@ final class RecorridoTests: PruebaDePantalla {
 
     /// Todas las páginas de los temas que se escribieron en esta versión, una por una.
     func testCuadernoDelTemaNuevo() {
-        for (numero, tema, clase, hojas) in [(87, "circulo", "La orilla y lo de adentro", 28), (88, "fracciones", "¿Qué es una fracción?", 34)] {
+        for (numero, tema, clase, hojas) in [(89, "datos", "Cuenta y anota", 32)] {
             abrir("-cuaderno", tema)
             let primera = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "\(clase), página")).firstMatch
             XCTAssertTrue(primera.waitForExistence(timeout: 20))
@@ -461,7 +461,7 @@ final class RecorridoTests: PruebaDePantalla {
     /// El examen de los demás temas, de principio a fin. `plan.py` manda solo los que cambiaron; vacío son todos.
     func testExamenDeCadaTema() {
         let pedidos = (ProcessInfo.processInfo.environment["EXAMENES"] ?? "").split(separator: ",").map(String.init)
-        for (n, tema) in ["fracciones", "jerarquia", "sucesiones", "algebra", "ecuaciones", "proporciones", "graficas", "angulos", "triangulos", "circulo"].enumerated() where pedidos.isEmpty || pedidos.contains(tema) {
+        for (n, tema) in ["fracciones", "jerarquia", "sucesiones", "algebra", "ecuaciones", "proporciones", "graficas", "angulos", "triangulos", "circulo", "datos"].enumerated() where pedidos.isEmpty || pedidos.contains(tema) {
             abrir("-examen", tema)
             tocar("Empezar")
             for i in 1...10 {
@@ -486,7 +486,7 @@ final class RecorridoTests: PruebaDePantalla {
 
     /// De la repisa al libro de cada tema: lo que se levanta de la página.
     func testLibroDeCadaTema() {
-        let temas = ["signos", "fracciones", "jerarquia", "sucesiones", "algebra", "ecuaciones", "proporciones", "graficas", "angulos", "triangulos", "circulo"]
+        let temas = ["signos", "fracciones", "jerarquia", "sucesiones", "algebra", "ecuaciones", "proporciones", "graficas", "angulos", "triangulos", "circulo", "datos"]
         for (n, tema) in temas.enumerated() {
             abrir("-dominados", "\(n)")
             app.tabBars.buttons["Materias"].tap()
@@ -495,6 +495,21 @@ final class RecorridoTests: PruebaDePantalla {
             XCTAssertTrue(app.buttons["tema-\(n + 1)"].waitForExistence(timeout: 20))
             captura("03-libro-\(n < 9 ? "0" : "")\(n + 1)-\(tema)")
         }
+    }
+
+    /// Con los 12 temas aprobados, todo dice que 1.º ya se terminó.
+    func testGradoTerminado() {
+        abrir("-dominados", "12")
+        aparece("¡Terminaste 1.º!")
+        captura("04-terminado-1-inicio")
+        app.tabBars.buttons["Materias"].tap()
+        tocar("libro")
+        aparece("¡Terminaste 1.º!")
+        captura("04-terminado-2-libro")
+        app.navigationBars.buttons.firstMatch.tap()
+        app.tabBars.buttons["Camino"].tap()
+        aparece("¡Terminaste 1.º!")
+        captura("04-terminado-3-camino")
     }
 
     /// Inicio, Materias y el camino de quien ya lleva tres temas dominados.

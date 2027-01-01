@@ -98,6 +98,13 @@ struct Ilustracion: View {
         case "circulo":
             EscenaPatio.patio(l, base: 4, altura: 2, x: -112, y: 32, lado: 32)
             l.aro(74, 0, 36, .rosa, 7)
+        case "datos":
+            for (i, h) in [34.0, 58, 22].enumerated() {
+                l.rect(-112 + Double(i) * 32, 32 - h, 25, h, [Color.rosa, .amarillo, .white][i], radio: 4)
+                l.marco(-112 + Double(i) * 32, 32 - h, 25, h, .tinta, 3, radio: 4)
+            }
+            l.linea("M-122 34H-16", .tinta, 4, redonda: true)
+            for (i, c) in [0, 1, 0, 2, 0].enumerated() { EscenaDatos.canica(l, c, 34 + Double(i % 3) * 34 + (i > 2 ? 17 : 0), i > 2 ? -13 : 17, 16) }
         default: break
         }
     }
@@ -120,7 +127,7 @@ extension Tema {
     /// Símbolo del tema en las listas.
     var icono: String {
         ["signos": "plusminus", "fracciones": "chart.pie.fill", "jerarquia": "plus.forwardslash.minus", "sucesiones": "number",
-         "algebra": "shippingbox.fill", "ecuaciones": "equal", "proporciones": "percent", "graficas": "chart.xyaxis.line", "angulos": "angle", "triangulos": "triangle", "circulo": "square.grid.3x2"][id] ?? "book.fill"
+         "algebra": "shippingbox.fill", "ecuaciones": "equal", "proporciones": "percent", "graficas": "chart.xyaxis.line", "angulos": "angle", "triangulos": "triangle", "circulo": "square.grid.3x2", "datos": "chart.bar.fill"][id] ?? "book.fill"
     }
 }
 

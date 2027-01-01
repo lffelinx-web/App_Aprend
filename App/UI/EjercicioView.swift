@@ -168,6 +168,10 @@ struct ContenidoEjercicio: View {
             case .cerrar(let p): PalitosTactil(palitos: p, partida: $partida)
             case .patio: PatioTactil(partida: $partida)
             case .rodar: RuedaTactil(partida: $partida)
+            case .sacar(let s): SacarTactil(sorteo: s, partida: $partida)
+            case .mezclar: MezclarTactil(partida: $partida)
+            case .emparejar: TorresTactil(partida: $partida)
+            case .levantar(let c): ColumnasTactil(columnas: c, partida: $partida)
             case .mira: EmptyView()
             }
         }

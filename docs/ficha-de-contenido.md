@@ -66,13 +66,17 @@ Gis habla corto, no dice «mal» sino «casi», y siempre señala qué paso revi
 | `abrir` | Abrir el acordeón con el dedo, igual que un modelo o a ciertos grados |
 | `construir` | Trazar en una hoja con compás y regla |
 | `cerrar` | Jalar dos palitos hasta que cierren un triángulo, o decir que no alcanza |
+| `sacar` | Sacar canicas de una bolsa y ver crecer sus columnas |
+| `mezclar` | Armar una bolsa para que algo sea seguro, imposible o más probable |
+| `emparejar` | Pasar cubos de una torre a otra hasta que midan igual |
+| `levantar` | Jalar cada barra de una gráfica hasta su frecuencia |
 | `mira` | Contestar (elegir o escribir) sobre un dibujo del pizarrón |
 | `corregir` | Encontrar el error de Estela y arreglarlo |
 
 ## El examen
 
 - Son 10 preguntas con números al azar (`ExamenX.swift`). Entre todas cubren cada clase del tema, menos la de bienvenida, y ninguna clase sale más de dos veces.
-- Las preguntas no nombran el material de las clases: globos, pesas, jarra, charolas, mesas, cajas, fichas ni balanza. En Gráficas sí se usan el plano y la recta, porque son el tema.
+- Las preguntas no nombran el material de las clases: globos, pesas, jarra, charolas, mesas, cajas, fichas, balanza ni canicas. En Gráficas sí se usan el plano y la recta, porque son el tema.
 - Las dos preguntas de Estela tratan ideas distintas, para que una no conteste la otra.
 - Al inventar un error de Estela, revisa que con ningún número haya dos explicaciones ciertas (`testElErrorDeEstelaTieneUnaSolaExplicacion`).
 - Lo que se falla vuelve al final con otros números. Al segundo fallo se propone repasar la clase, sin perder las luces.

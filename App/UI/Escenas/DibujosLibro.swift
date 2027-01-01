@@ -16,6 +16,7 @@ enum Levantado {
             case "angulos": angulos(l)
             case "triangulos": triangulos(l)
             case "circulo": circulo(l)
+            case "datos": datos(l)
             default: figuras(l)
             }
         }
@@ -157,6 +158,19 @@ enum Levantado {
         l.marco(29, -47, 42, 42, .tinta, 3)
     }
 
+    private static func datos(_ l: Lienzo) {
+        sombra(l, -38, 36)
+        l.rect(-82, -88, 88, 88, .white, radio: 11)
+        l.rect(-66, -46, 17, 36, .rosa, radio: 3)
+        l.rect(-44, -74, 17, 64, .amarillo, radio: 3)
+        l.rect(-22, -32, 17, 22, .verde, radio: 3)
+        l.linea("M-74 -80V-9H0", .tinta, 4, redonda: true)
+        sombra(l, 48, 25)
+        l.rect(21, -56, 56, 56, .white, radio: 13)
+        l.marco(25, -52, 48, 48, .tinta, 3.5, radio: 10)
+        for (x, y) in [(38.0, -39.0), (60, -39), (49, -28), (38, -17), (60, -17)] { l.elipse(x, y, 4.3, 4.3, .rosa) }
+    }
+
     /// Para los grados que todavía no tienen temas.
     private static func figuras(_ l: Lienzo) {
         sombra(l, -44, 30)
@@ -226,6 +240,9 @@ struct Dibujito: View {
             l.aro(20, 20, 15, .tinta, 3.2)
             l.linea("M20 20H34", .rosa, 3.2)
             l.elipse(20, 20, 2.8, 2.8, .tinta)
+        case "datos":
+            l.marco(6, 6, 28, 28, .tinta, 3.2, radio: 7)
+            for (x, y) in [(13.5, 13.5), (26.5, 13.5), (20, 20), (13.5, 26.5), (26.5, 26.5)] { l.elipse(x, y, 2.7, 2.7, .rosa) }
         default: break
         }
     }

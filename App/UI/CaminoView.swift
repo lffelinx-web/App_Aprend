@@ -79,8 +79,9 @@ struct CaminoView: View {
                 }
             } else {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Más temas en preparación").font(.titulo(21))
-                    Text(progreso.dominados(grado: progreso.grado) > 0 ? "Vas al corriente. Mientras tanto, repasa en tu cuaderno." : "Este grado todavía no tiene temas listos.")
+                    let dominados = progreso.dominados(grado: progreso.grado)
+                    Text(dominados == 12 ? "¡Terminaste \(progreso.grado).º!" : "Más temas en preparación").font(.titulo(21))
+                    Text(dominados == 12 ? "Dominas los 12 temas. Repásalos cuando quieras en tu cuaderno." : dominados > 0 ? "Vas al corriente. Mientras tanto, repasa en tu cuaderno." : "Este grado todavía no tiene temas listos.")
                         .font(.texto(15, .subheadline))
                 }
             }
