@@ -166,10 +166,11 @@ struct CasitaTactil: View {
 struct Teclado: View {
     let filas: [[String]]
     var alto: CGFloat = 48
+    var entre: CGFloat = 8
     @Binding var partida: Partida
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: entre) {
             ForEach(filas, id: \.self) { fila in
                 HStack(spacing: 8) {
                     ForEach(fila, id: \.self) { t in

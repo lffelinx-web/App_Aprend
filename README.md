@@ -9,7 +9,7 @@ Está hecha en SwiftUI, sin dependencias externas. Funciona sin conexión, no pi
 - **Inicio:** seguir donde se quedó, practicar ejercicios mezclados, jugar con los experimentos y repasar lo que costó trabajo.
 - **Materias:** Matemáticas de los tres grados. Física y Química vienen después.
 - **Camino:** 12 temas por grado (1.º, 2.º y 3.º), basados en el Programa Sintético de la Fase 6 de la SEP (Plan 2022).
-- **Tema:** un solo experimento y de 8 a 15 clases con Gis, un ajolote que enseña en un pizarrón animado. Primero se dibuja cada idea y, cuando termina, Gis la explica.
+- **Tema:** un solo experimento y de 8 a 17 clases con Gis, un ajolote que enseña en un pizarrón animado. Primero se dibuja cada idea y, cuando termina, Gis la explica.
 - **Clase:** primero enseña, después vienen 5 ejercicios que se resuelven tocando el dibujo, con cada vez menos ayuda, y al final queda un apunte.
 - **Examen obligatorio:** abre el siguiente tema. No tiene reloj ni calificación: son 10 preguntas y cada acierto enciende una luz; lo que se falla vuelve al final con otros números. *Resuelve* (cuentas sin dibujo), *Úsalo* (situaciones reales) y *Ayuda a Estela* (encontrar su error o decir si tiene razón).
 - **Cuaderno:** una libreta que se escribe sola con cada clase terminada: índice, páginas que se pasan con el dedo y buscador. También señala qué clases conviene repasar.
@@ -26,7 +26,8 @@ Está hecha en SwiftUI, sin dependencias externas. Funciona sin conexión, no pi
 | 1.º · 8. Gráficas y rectas | Una cubeta que se llena y dibuja su recta | Listo |
 | 1.º · 9. Ángulos y trazos | Un acordeón que se abre, y una hoja para trazar con compás y regla | Listo |
 | 1.º · 10. Triángulos y cuadriláteros | Palitos unidos por las puntas, y la hoja para trazar | Listo |
-| Los otros 27 | | En preparación |
+| 1.º · 11. Círculo, perímetro y área | Un patio con losetas y listón, y una rueda que se jala | Listo |
+| Los otros 25 | | En preparación |
 
 ## Estructura
 
@@ -62,5 +63,7 @@ Al subir a `main`, la app se firma y se envía a TestFlight si existen estos sec
 Antes de la primera subida, la app debe existir en App Store Connect con el identificador `com.lfaz.aprend.ios`. El certificado se guarda cifrado en la rama `certificados`.
 
 ## Créditos
+
+El nombre de la app usa letras de Figtree convertidas en trazos (licencia SIL Open Font License).
 
 Tipografías Fredoka, Lexend y Playpen Sans (recortada, con un 5 y un 6 más claros), las tres con los signos ∠ y △ agregados y los puntos del ÷ más separados, con licencia SIL Open Font License (`App/Resources/Fuentes`).

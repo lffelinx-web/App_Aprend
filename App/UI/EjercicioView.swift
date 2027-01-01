@@ -47,7 +47,7 @@ struct EjercicioView: View {
                 .padding(.vertical, 10)
                 .background(Color(hex: 0x7FD0F5))
             Group {
-                ContenidoEjercicio(partida: $partida, apunte: leccion.apunte)
+                ContenidoEjercicio(partida: $partida, apunte: leccion.apunte).deslizaSiNoCabe()
                 pie
             }
             .opacity(leida ? 1 : 0)
@@ -64,14 +64,14 @@ struct EjercicioView: View {
         let listo = partida.estado == .listo
         return VStack(spacing: 10) {
             HStack(spacing: 10) {
-                GisView(cara: listo ? .risa : .anima, pose: listo ? .arriba : .baja).frame(width: 84)
+                GisView(cara: listo ? .risa : .anima, pose: listo ? .arriba : .baja).frame(width: Pantalla.chica ? 58 : 84)
                 Text(partida.mensaje.pegado)
                     .accessibilityLabel(partida.mensaje)
                     .font(.fuerte(17))
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(minHeight: 84)
+            .frame(minHeight: Pantalla.chica ? 58 : 84)
             if partida.necesitaComprobar, !listo {
                 BotonComprobar(partida: $partida)
             } else if !partida.buscandoError {
@@ -104,7 +104,8 @@ struct BotonResolver: View {
     var body: some View {
         #if DEBUG
         if Pruebas.activas {
-            Button { partida.resolver() } label: { Color.white.opacity(0.01).frame(width: 24, height: 24) }
+            // Las cuentas van de una en una, para revisar también las pantallas de en medio.
+            Button { if partida.cuentaActual != nil { partida.resolverCuenta() } else { partida.resolver() } } label: { Color.white.opacity(0.01).frame(width: 24, height: 24) }
                 .accessibilityIdentifier("resolver")
         }
         #endif
@@ -126,7 +127,7 @@ struct ContenidoEjercicio: View {
         VStack(spacing: 0) {
             if let l = partida.lamina {
                 PizarronView(trazos: l.trazos, descripcion: l.ve, ancho: Lamina.ancho, alto: Lamina.alto, animado: false)
-                    .frame(minHeight: 90, maxHeight: 178)
+                    .frame(minHeight: 90, idealHeight: Pantalla.chica ? 90 : nil, maxHeight: 178)
                     .padding(.horizontal, 16)
                     .padding(.top, 10)
             }
@@ -147,7 +148,7 @@ struct ContenidoEjercicio: View {
             case .ordenar(let numeros): OrdenarTactil(numeros: numeros, ayuda: ayuda, partida: $partida)
             case .comparar(let pares): CompararTactil(pares: pares, ayuda: ayuda, partida: $partida)
             case .elegir(let opciones, let correcta): ElegirTactil(opciones: opciones, correcta: correcta, ayuda: ayuda, compacto: conLamina, partida: $partida)
-            case .escribir(let cuentas): EscribirTactil(cuentas: cuentas, teclado: !bloqueado, compacto: conLamina, partida: $partida)
+            case .escribir(let cuentas): EscribirTactil(cuentas: cuentas, teclado: !bloqueado, compacto: conLamina || Pantalla.chica, partida: $partida)
             case .reducir(let r): ReducirTactil(reduccion: r, partida: $partida)
             case .mesas(let m): MesasTactil(mesas: m, partida: $partida)
             case .regla(let r): ReglaTactil(regla: r, examen: examen, partida: $partida)
@@ -165,6 +166,8 @@ struct ContenidoEjercicio: View {
             case .corregir(let c): CorregirTactil(correccion: c, partida: $partida)
             case .construir(let c): ConstruirTactil(construccion: c, partida: $partida)
             case .cerrar(let p): PalitosTactil(palitos: p, partida: $partida)
+            case .patio: PatioTactil(partida: $partida)
+            case .rodar: RuedaTactil(partida: $partida)
             case .mira: EmptyView()
             }
         }
@@ -779,7 +782,7 @@ private struct ElegirTactil: View {
                         .foregroundStyle(elegida ? .white : Color.tinta)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 12)
-                        .frame(maxWidth: .infinity, minHeight: compacto ? 58 : 88)
+                        .frame(maxWidth: .infinity, minHeight: compacto ? (Pantalla.chica ? 50 : 58) : 88)
                         .background(elegida ? (i == correcta ? Color.azul : .rosa) : .crema, in: .rect(cornerRadius: 18))
                 }
                 .buttonStyle(.plain)
@@ -800,24 +803,31 @@ private struct ElegirTactil: View {
 private struct EscribirTactil: View {
     let cuentas: [Cuenta]
     let teclado: Bool
-    /// Con un dibujo arriba queda menos lugar: lo resuelto va en un solo renglón.
+    /// Con un dibujo arriba o en un teléfono chico queda menos lugar: lo resuelto va en un solo renglón.
     var compacto = false
     @Binding var partida: Partida
 
+    /// Con dibujo y teclado en un teléfono chico, hasta las teclas se aprietan.
+    private var justo: Bool { Pantalla.chica && partida.lamina != nil }
     private var juntas: Bool { !compacto && cuentas.count > 2 && partida.hechos > 0 && partida.hechos < cuentas.count && cuentas.contains { ($0.antes + $0.despues).contains("/") } }
 
     var body: some View {
         let hechos = partida.hechos
-        VStack(spacing: compacto ? 8 : 12) {
+        VStack(spacing: Pantalla.chica ? 4 : compacto ? 8 : 12) {
             Spacer(minLength: 0)
             if compacto, hechos > 0, hechos < cuentas.count {
                 HStack(spacing: 18) {
-                    ForEach(0..<hechos, id: \.self) { i in Text("\(cuentas[i].antes) \(cuentas[i].texto)\(cuentas[i].unidad)").font(.titulo(21)).foregroundStyle(Color.azul) }
+                    ForEach(0..<hechos, id: \.self) { i in Text("\(cuentas[i].antes) \(cuentas[i].texto)\(cuentas[i].unidad)").font(.titulo(Pantalla.chica ? 18 : 21)).foregroundStyle(Color.azul) }
                 }
             }
             // Tres cuentas con fracciones no caben una debajo de otra con el teclado: las resueltas van juntas arriba.
             if juntas {
-                HStack(spacing: 28) { ForEach(0..<hechos, id: \.self) { i in CuentaView(cuenta: cuentas[i], escrito: cuentas[i].texto, resuelta: true, casi: false).fixedSize() } }
+                // Lado a lado si caben; si no, una debajo de otra y más chicas. Nunca más anchas que la pantalla.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 28) { resueltas(hechos, tam: 25) }
+                    HStack(spacing: 20) { resueltas(hechos, tam: 21) }
+                    VStack(spacing: 6) { resueltas(hechos, tam: 19) }
+                }
             }
             ForEach(cuentas.indices.filter { (compacto || juntas) && hechos < cuentas.count ? $0 == hechos : $0 <= hechos }, id: \.self) { i in
                 CuentaView(cuenta: cuentas[i], escrito: i < hechos ? cuentas[i].texto : partida.escrito, resuelta: i < hechos, casi: i == hechos && partida.estado == .casi)
@@ -826,8 +836,12 @@ private struct EscribirTactil: View {
             if teclado, let cuenta = partida.cuentaActual { teclas(cuenta) }
         }
         .padding(.horizontal, 16)
-        .padding(.vertical, 10)
+        .padding(.vertical, Pantalla.chica ? 4 : 10)
         .frame(maxHeight: .infinity)
+    }
+
+    private func resueltas(_ hechos: Int, tam: CGFloat) -> some View {
+        ForEach(0..<hechos, id: \.self) { i in CuentaView(cuenta: cuentas[i], escrito: cuentas[i].texto, resuelta: true, casi: false, tamano: tam).fixedSize() }
     }
 
     private func teclas(_ cuenta: Cuenta) -> some View {
@@ -836,7 +850,7 @@ private struct EscribirTactil: View {
         case .enteros: "−"
         case .decimales: "."
         }
-        return Teclado(filas: [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], [extra, "0", Partida.borrar]], alto: compacto ? 42 : 48, partida: $partida)
+        return Teclado(filas: [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], [extra, "0", Partida.borrar]], alto: justo ? 36 : compacto ? 42 : 48, entre: justo ? 6 : 8, partida: $partida)
     }
 }
 
@@ -846,8 +860,9 @@ private struct CuentaView: View {
     let escrito: String
     let resuelta: Bool
     let casi: Bool
+    var tamano: CGFloat?
 
-    private var tam: CGFloat { resuelta ? 25 : 34 }
+    private var tam: CGFloat { tamano ?? (resuelta ? 25 : 34) }
 
     var body: some View {
         RenglonesLayout(espacio: 9) {
@@ -893,17 +908,17 @@ private struct CorregirTactil: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 10) {
+            VStack(spacing: Pantalla.chica ? 7 : 10) {
                 HStack(alignment: .bottom, spacing: 10) {
-                    Estela().frame(width: 70)
+                    Estela().frame(width: Pantalla.chica ? 54 : 70)
                     FraseView(texto: correccion.dice, tam: 20)
                         .foregroundStyle(Color.tinta)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(14)
+                        .padding(Pantalla.chica ? 10 : 14)
                         .background(Color.amarillo, in: UnevenRoundedRectangle(topLeadingRadius: 18, bottomLeadingRadius: 4, bottomTrailingRadius: 18, topTrailingRadius: 18))
                 }
                 if let d = correccion.dibujo, let tema = Temario.tema(d.tema) {
-                    Escena(tema: tema, valores: d.valores).frame(maxWidth: 258).clipShape(.rect(cornerRadius: 16))
+                    Escena(tema: tema, valores: d.valores).frame(maxWidth: Pantalla.chica ? 176 : 258).clipShape(.rect(cornerRadius: 16))
                 }
                 ForEach(correccion.opciones.indices, id: \.self) { i in
                     let elegida = partida.elegida == i
@@ -912,7 +927,7 @@ private struct CorregirTactil: View {
                             .font(.fuerte(17))
                             .multilineTextAlignment(.leading)
                             .foregroundStyle(elegida ? .white : Color.tinta)
-                            .frame(maxWidth: .infinity, minHeight: correccion.dibujo == nil && partida.lamina == nil ? 68 : 52, alignment: .leading)
+                            .frame(maxWidth: .infinity, minHeight: Pantalla.chica ? 46 : correccion.dibujo == nil && partida.lamina == nil ? 68 : 52, alignment: .leading)
                             .padding(.horizontal, 16)
                             .background(elegida ? Color.rosa : .crema, in: .rect(cornerRadius: 14))
                     }

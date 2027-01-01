@@ -22,7 +22,8 @@ extension TemaAlgebra {
     // MARK: Resuelve
 
     private static func cambiarLaEquis() -> Planteo {
-        let x = Int.random(in: 4...12), k = Int.random(in: 3...8), b = Int.random(in: 2...9)
+        // Si 𝒙 valiera lo mismo que el número de junto, «8(8)» no dejaría ver cuál es la 𝒙.
+        let k = Int.random(in: 3...8), x = (4...12).filter { $0 != k }.randomElement()!, b = Int.random(in: 2...9)
         return .escribe("valor", "𝒙 = \(x)", "¿Cuánto es \(k)𝒙 + \(b)?", Cuenta("", k * x + b), porque: "\(k)𝒙 quiere decir \(k) por 𝒙: \(k)(\(x)) + \(b) = \(k * x + b).", clase: 1, muestra: x <= 9 && k == 3 && b <= 5 ? v(x, k, b) : nil)
     }
 
@@ -120,13 +121,13 @@ extension TemaAlgebra {
     // MARK: Ayuda a Estela
 
     private static func pegoLosNumeros() -> Planteo {
-        let x = Int.random(in: 3...9), k = Int.random(in: 2...6)
+        let k = Int.random(in: 2...6), x = (3...9).filter { $0 != k }.randomElement()!
         return .corrige("pegar", "Con 𝒙 = \(x), calculé \(k)𝒙 y me salió \(k)\(x).", error: "Pegó los números", otras: ["Sumó en vez de multiplicar", "Puso otro número en la 𝒙"],
                         arregla: "si 𝒙 = \(x)", Cuenta("\(k)𝒙 =", k * x), porque: "\(k)𝒙 quiere decir \(k) veces 𝒙: \(k)(\(x)) = \(k * x).", clase: 1, muestra: k <= 3 ? v(x, k, 0) : nil)
     }
 
     private static func juntoTodo() -> Planteo {
-        let a = Int.random(in: 2...5), b = Int.random(in: 2...6), x = Int.random(in: 3...6)
+        let a = Int.random(in: 2...5), b = Int.random(in: 2...6), x = (3...6).filter { $0 != a }.randomElement()!
         return .corrige("juntar", "Hice más corta \(a)𝒙 + \(b) y me quedó \(a + b)𝒙.", error: "Juntó la 𝒙 con el número solo", otras: ["Pegó los números", "Se le olvidó el \(b)"],
                         arregla: "si 𝒙 = \(x)", Cuenta("\(a)𝒙 + \(b) =", a * x + b), porque: "\(a)(\(x)) + \(b) = \(a * x + b), pero \(a + b)𝒙 daría \((a + b) * x). El \(b) no lleva 𝒙, así que va aparte.", clase: 7, muestra: a <= 3 && b <= 5 ? v(x, a, b) : nil)
     }

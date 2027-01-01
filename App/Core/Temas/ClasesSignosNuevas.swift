@@ -299,7 +299,7 @@ extension Leccion {
     static let repartirDeudas = Leccion(
         titulo: "Repartir una deuda",
         saludo: "Entre 3 amigos deben 12 pesos. ¿Cuánto debe cada uno?",
-        promesa: "Vas a dividir números con signo y a comprobar tu respuesta.",
+        promesa: "Vas a dividir números con signo y a saber por qué.",
         idea: "Al dividir, los signos funcionan igual.",
         pasos: [
             Paso(frases: [
@@ -307,15 +307,20 @@ extension Leccion {
                 Frase("A cada uno le tocan 4 de deuda: *menos 4*.", [.texto("= -4", 171, 290, 96, .amarillo)], ve: "= −4."),
             ]),
             Paso(frases: [
-                Frase("Dividir es la pregunta al revés: *¿3 por cuánto da −12?*", [.texto("3 × ¿? = -12", 171, 130, 58, .amarillo)], ve: "3 × ¿? = −12."),
-                Frase("Por ~menos 4~. Así también se comprueba.", [.texto("3 × (-4) = -12", 171, 250, 54, .rosa), .palomita(171, 320, en: 0.6)], ve: "3 × (−4) = −12, con una palomita."),
+                Frase("¿Es cierto? Junta otra vez las *3 deudas de 4*.", [.texto("-4", 71, 120, 64, .amarillo), .texto("-4", 171, 120, 64, .amarillo, en: 0.4), .texto("-4", 271, 120, 64, .amarillo, en: 0.8)], ve: "−4, −4 y −4."),
+                Frase("3 veces −4 es −12: ~volvió la deuda completa~.", [.texto("3 × (-4) = -12", 171, 260, 54, .rosa)], ve: "3 × (−4) = −12."),
             ]),
             Paso(frases: [
-                Frase("¿Y si los dos son negativos? *¿−3 por cuánto da −12?*", [Trazo.texto("-12 ÷ (-3)", 171, 110, 60).comoFijo, .texto("-3 × ¿? = -12", 171, 210, 54, .amarillo, en: 0.6)], ve: "−12 ÷ (−3). −3 × ¿? = −12."),
-                Frase("Por ~4, positivo~: signos distintos dan negativo.", [.texto("= 4", 171, 330, 96, .rosa)], ve: "= 4."),
+                Frase("Repartir y juntar son *contrarias*: una deshace a la otra.", juntar([.texto("-12", 52, 150, 50, .rosa), .texto("-4", 296, 150, 50, .amarillo)], [.texto("repartir ÷ 3", 172, 90, 30, .amarillo, en: 0.3), .linea("M98 116H248M232 104L250 116L232 128", .amarillo, en: 0.5), .texto("juntar × 3", 172, 200, 30, .rosa, en: 1.1), .linea("M248 150H98M114 138L96 150L114 162", .rosa, en: 1.3)]).fijos, ve: "Del −12 al −4, repartir entre 3. Del −4 al −12, juntar por 3."),
+                Frase("Por eso dividir es preguntar: *¿3 por cuánto da −12?*", [.texto("3 × ¿? = -12", 171, 310, 56)], ve: "3 × ¿? = −12."),
             ]),
             Paso(frases: [
-                Frase("Al dividir es la misma regla. *Iguales: positivo*…", [.texto("-12 ÷ (-3) = 4", 171, 120, 52, .amarillo), .texto("12 ÷ 3 = 4", 171, 190, 52, .amarillo, en: 0.5)], ve: "−12 ÷ (−3) = 4 y 12 ÷ 3 = 4."),
+                Frase("Ahora *−12 ÷ (−3)*. Pregunto: ¿−3 por cuánto da −12?", [Trazo.texto("-12 ÷ (-3)", 171, 90, 60).comoFijo], ve: "−12 ÷ (−3)."),
+                Frase("¿Por −4? No: signos iguales dan ~12, positivo~.", [.texto("-3 × (-4) = 12", 171, 190, 50, .rosa), .tacha(64, 278, y: 174, .gis, en: 0.8)], ve: "−3 × (−4) = 12, tachado."),
+                Frase("¿Por 4? *Sí da −12*. Entonces la respuesta es 4.", [.texto("-3 × 4 = -12", 171, 280, 50, .amarillo), .texto("= 4", 171, 370, 70, .amarillo, en: 0.7)], ve: "−3 × 4 = −12. La respuesta es 4."),
+            ]),
+            Paso(frases: [
+                Frase("Mira los signos: es la misma regla. *Iguales: positivo*…", [.texto("-12 ÷ (-3) = 4", 171, 120, 52, .amarillo), .texto("12 ÷ 3 = 4", 171, 190, 52, .amarillo, en: 0.5)], ve: "−12 ÷ (−3) = 4 y 12 ÷ 3 = 4."),
                 Frase("…y ~distintos: negativo~.", [.texto("-12 ÷ 3 = -4", 171, 290, 52, .rosa), .texto("12 ÷ (-3) = -4", 171, 360, 52, .rosa, en: 0.5)], ve: "−12 ÷ 3 = −4 y 12 ÷ (−3) = −4."),
             ]),
             Paso(frases: [
@@ -324,31 +329,100 @@ extension Leccion {
                  toque: .init(lugares: [(236, 162), (236, 246), (236, 330)], correcto: 2, marca: "sí",
                               bien: "¡Eso! −5 por −3 sí da 15.", casi: "Casi. ¿−5 por cuánto da 15?")),
             Paso(voz: .estela, frases: [
-                Frase("Siempre dudo del signo. ¿Cómo sé si me equivoqué?", [.texto("-20 ÷ (-4)", 171, 160, 64), .texto("¿5 o -5?", 171, 280, 64, .rosa, en: 0.6)], ve: "−20 ÷ (−4). ¿5 o −5?"),
+                Frase("¿Y cómo reparto −12 entre *−3 amigos*? ¡No hay menos 3!", [.texto("-12 ÷ (-3)", 171, 160, 64), .texto("¿-3 amigos?", 171, 290, 54, .rosa, en: 0.6)], ve: "−12 ÷ (−3). ¿−3 amigos?"),
             ], cara: .sorpresa, pose: .baja, boton: "Buena pregunta"),
             Paso(frases: [
-                Frase("Multiplica de regreso con *el 5*: sí da −20.", [.texto("-4 × 5 = -20", 171, 120, 56, .amarillo), .palomita(171, 180, .amarillo, en: 0.6)], ve: "−4 × 5 = −20, con una palomita."),
-                Frase("Con ~el −5~ daría 20. ¡Ese no es!", [.texto("-4 × (-5) = 20", 171, 300, 54, .rosa), .tacha(60, 282, y: 282, .gis, en: 0.7)], ve: "−4 × (−5) = 20, tachado."),
+                Frase("Ahí no repartes. Preguntas *cuántas deudas de 3* hay en una de 12.", [.texto("-3", 51, 130, 56, .amarillo), .texto("-3", 131, 130, 56, .amarillo, en: 0.4), .texto("-3", 211, 130, 56, .amarillo, en: 0.8), .texto("-3", 291, 130, 56, .amarillo, en: 1.2), .texto("juntas: -12", 171, 210, 42, en: 1.6)], ve: "−3, −3, −3 y −3. Juntas son −12."),
+                Frase("Hay 4. Por eso −12 ÷ (−3) es ~4, positivo~.", [.texto("= 4", 171, 330, 90, .rosa)], ve: "= 4."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [
             Ejercicio(instruccion: "Reparte la deuda", tipo: .escribir([Cuenta("−10 ÷ 2 =", -5), Cuenta("−18 ÷ 3 =", -6), Cuenta("−20 ÷ 4 =", -5)]),
                       guia: "Repartir una deuda da deudas más chicas.", casi: "Casi. Siguen siendo deudas: van con menos.", bien: "−5, −6 y −5."),
-            Ejercicio(instruccion: "¿Con cuál compruebas −8 ÷ 2 = −4?", tipo: .elegir(["2 × (−4) = −8", "2 × 4 = 8", "−8 × 2 = −16"], correcta: 0),
-                      guia: "Multiplica lo que te salió por el que divide.", casi: "Casi. Debe volver a dar −8.", bien: "2 veces −4 regresa a −8."),
+            Ejercicio(instruccion: "¿Cuántas deudas de 5 hay en una de 30?", tipo: .elegir(["6", "−6", "−25"], correcta: 0),
+                      guia: "Es −30 ÷ (−5). ¿−5 por cuánto da −30?", casi: "Casi. Cuenta cuántas veces cabe una deuda en la otra.", bien: "−5 × 6 = −30. Hay 6 deudas."),
             Ejercicio(instruccion: "Escribe el resultado", tipo: .escribir([Cuenta("−12 ÷ (−4) =", 3), Cuenta("20 ÷ (−5) =", -4), Cuenta("−9 ÷ (−1) =", 9)]),
                       guia: "Divide sin signos y luego decide el signo.", casi: "Casi. Iguales, positivo; distintos, negativo.", bien: "3, −4 y 9."),
             Ejercicio(instruccion: "Bajó 12 grados en 4 horas. ¿Y cada hora?", tipo: .elegir(["3", "−8", "−3"], correcta: 2),
                       guia: "Bajar 12 es −12. Repártelo en 4 horas.", casi: "Casi. −12 entre 4.", bien: "Bajó 3 grados cada hora: −3."),
             Ejercicio(instruccion: "Todo junto", tipo: .escribir([Cuenta("−6 × 3 =", -18), Cuenta("−24 ÷ (−6) =", 4), Cuenta("30 ÷ (−10) =", -3)]),
-                      guia: "La regla de los signos es la misma.", casi: "Casi. Mira si los signos son iguales o distintos.", bien: "¡Listo! Ya haces las cuatro operaciones."),
+                      guia: "La regla de los signos es la misma.", casi: "Casi. Mira si los signos son iguales o distintos.", bien: "¡Muy bien! La regla es una sola."),
         ],
         apunte: Apunte(
-            trazos: [.texto("-12 ÷ 3 = -4", 167, 48, 40, .rosa), .texto("compruebo:", 74, 112, 25), .texto("3 × (-4) = -12", 240, 112, 29, .amarillo)],
-            descripcion: "−12 ÷ 3 = −4. Compruebo: 3 × (−4) = −12.",
-            ideas: [.init(titulo: "Los signos funcionan igual.", detalle: "−12 ÷ (−3) = 4"), .init(titulo: "Comprueba multiplicando.", detalle: "3 × (−4) = −12")],
+            trazos: [.texto("iguales", 60, 52, 26, .amarillo), .texto("-12 ÷ (-3) = 4", 216, 54, 32, .amarillo), .texto("distintos", 60, 108, 26, .rosa), .texto("-12 ÷ 3 = -4", 216, 110, 32, .rosa)],
+            descripcion: "Signos iguales: −12 ÷ (−3) = 4. Signos distintos: −12 ÷ 3 = −4.",
+            ideas: [.init(titulo: "Los signos funcionan igual que al multiplicar.", detalle: "Iguales, positivo; distintos, negativo"), .init(titulo: "Dividir es preguntar «por cuánto».", detalle: "¿3 por cuánto da −12? Por −4")],
             errorComun: "Olvidar el signo: −12 ÷ 3 no es 4."),
+        sigue: "Sigue: cómo saber si tu división está bien.")
+
+    static let compruebaLaDivision = Leccion(
+        titulo: "Comprueba tu división",
+        saludo: "¿Te salió bien? Hoy aprendes a saberlo sin preguntar.",
+        promesa: "Vas a revisar por tu cuenta cualquier división.",
+        idea: "Multiplica de regreso: debe dar el primero.",
+        pasos: [
+            Paso(frases: [
+                Frase("Hice −20 ÷ (−4) y me salió *5*. ¿Estará bien?", [Trazo.texto("-20 ÷ (-4) = 5", 171, 140, 54).comoFijo, .texto("¿5 o -5?", 171, 280, 62, .rosa, en: 0.7)], ve: "−20 ÷ (−4) = 5. ¿5 o −5?"),
+                Frase("No hace falta adivinar: *se puede comprobar*."  , [.texto("compruébalo", 171, 372, 44, .amarillo)], ve: "Compruébalo."),
+            ]),
+            Paso(frases: [
+                Frase("Al dividir, saliste del −20 y *llegaste al 5*.", viaje("÷ (-4)", ida: true, .amarillo).fijos, ve: "Una flecha va del −20 al 5: entre −4."),
+                Frase("¿Cómo regresas? Con la contraria: *multiplica por −4*.", viaje("× (-4)", ida: false, .rosa).fijos, ve: "Otra flecha regresa del 5: por −4."),
+                Frase("Si vuelves justo al −20, ~está bien~.", [.texto("¿llego al -20?", 171, 340, 48)], ve: "¿Llego al −20?"),
+            ]),
+            Paso(frases: [
+                Frase("Paso a paso. Uno: toma *lo que te salió*, el 5.", [Trazo.texto("5", 60, 130, 72, .amarillo).comoFijo], ve: "5."),
+                Frase("Dos: multiplícalo ~por el número entre el que dividiste~.", [Trazo.texto("× (-4)", 176, 130, 62, .rosa).comoFijo], ve: "5 × (−4)."),
+                Frase("Tres: ¿da el primero? 5 por −4 es −20. *¡Sí!*", [.texto("= -20", 171, 230, 72), .palomita(171, 310, .amarillo, en: 0.7)], ve: "= −20, con una palomita."),
+            ]),
+            Paso(frases: [
+                Frase("¿Y si me hubiera salido *−5*? Hago lo mismo.", [Trazo.texto("-5 × (-4)", 171, 120, 62).comoFijo], ve: "−5 × (−4)."),
+                Frase("Da 20, y yo empecé con −20. ~No regresé~: ese no es.", [.texto("= 20", 171, 220, 72, .rosa), .tacha(108, 234, y: 198, .gis, en: 0.8)], ve: "= 20, tachado."),
+                Frase("Así cachas hasta *un signo mal puesto*.", [.texto("20 no es -20", 171, 340, 50, .amarillo)], ve: "20 no es −20."),
+            ]),
+            Paso(frases: [
+                Frase("Sirve con todas. ¿56 ÷ 8 es 7? *7 × 8 son 56*: sí.", [.texto("56 ÷ 8 = 7", 171, 110, 52), .texto("7 × 8 = 56", 171, 180, 52, .amarillo, en: 0.6)], ve: "56 ÷ 8 = 7. 7 × 8 = 56."),
+                Frase("¿Y 54 ÷ 9 es 7? 7 × 9 son 63: ~no regresa~. Era 6.", [.texto("54 ÷ 9 = 7", 171, 290, 52), .texto("7 × 9 = 63", 171, 360, 52, .rosa, en: 0.6)], ve: "54 ÷ 9 = 7, pero 7 × 9 = 63."),
+            ]),
+            Paso(frases: [
+                Frase("¿Con cuál compruebas *−18 ÷ 3 = −6*? Tócala.", juntar([.texto("-18 ÷ 3 = -6", 171, 78, 50, .amarillo)], zip(["-18 × 3", "-6 × 3", "-6 + 3"], 0...).map { .texto($0, 116, 178 + Double($1) * 84, 46, en: 0.5 + Double($1) * 0.2) }), ve: "−18 ÷ 3 = −6. Abajo, −18 × 3, −6 × 3 y −6 + 3."),
+            ], cara: .anima, pose: .baja,
+                 toque: .init(lugares: [(262, 162), (262, 246), (262, 330)], correcto: 1, marca: "sí",
+                              bien: "¡Eso! −6 por 3 regresa al −18.", casi: "Casi. Toma lo que salió, el −6, y multiplícalo por 3.")),
+            Paso(voz: .estela, frases: [
+                Frase("Entonces, ¿una multiplicación se comprueba dividiendo?", [.texto("4 × (-6) = -24", 171, 160, 54), .texto("¿÷?", 171, 290, 80, .rosa, en: 0.6)], ve: "4 × (−6) = −24. ¿Dividiendo?"),
+            ], cara: .sorpresa, pose: .baja, boton: "¡Buena idea!", estelaSonrie: true),
+            Paso(frases: [
+                Frase("¡Sí! Son contrarias: *sirve de ida y de vuelta*.", [.texto("4 × (-6) = -24", 171, 120, 52)], ve: "4 × (−6) = −24."),
+                Frase("−24 entre −6 regresa al 4: ~estaba bien~.", [.texto("-24 ÷ (-6) = 4", 171, 230, 52, .amarillo), .palomita(171, 310, .amarillo, en: 0.6)], ve: "−24 ÷ (−6) = 4, con una palomita."),
+            ], cara: .risa, pose: .arriba, boton: "¡A practicar!"),
+        ],
+        ejercicios: [
+            Ejercicio(instruccion: "¿Con cuál compruebas −8 ÷ 2 = −4?", tipo: .elegir(["−4 × 2 = −8", "4 × 2 = 8", "−8 × 2 = −16"], correcta: 0),
+                      guia: "Multiplica lo que salió por el número que divide.", casi: "Casi. Debe volver a dar −8.", bien: "−4 por 2 regresa al −8."),
+            Ejercicio(instruccion: "¿−28 ÷ 7 = −4? Multiplica de regreso", tipo: .escribir([Cuenta("−4 × 7 =", -28)]),
+                      guia: "Si llegas al −28, la división está bien.", casi: "Casi. Signos distintos: negativo.", bien: "Regresaste al −28: está bien."),
+            Ejercicio(instruccion: "¿Cuál división está mal?", tipo: .elegir(["−30 ÷ 6 = −5", "21 ÷ (−3) = −7", "−16 ÷ (−2) = −8"], correcta: 2),
+                      guia: "Compruébalas: multiplica de regreso.", casi: "Casi. Esa sí regresa a su primer número.", bien: "−8 × (−2) da 16, no −16. Era 8."),
+            Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
+                dice: "−36 ÷ 9 = 4, porque 4 × 9 = 36.", error: "36 no es −36: no regresó", otras: ["4 × 9 no da 36", "Debía sumar 4 y 9"],
+                arregla: "Ahora arréglalo", .escribir([Cuenta("−36 ÷ 9 =", -4)]), guia: "¡Eso fue! ¿Qué número por 9 da −36?")),
+                      guia: "Solo hay un error. ¿Regresó al primer número?", casi: "Casi. Signos distintos: negativo.", bien: "−4 × 9 = −36. Ahora sí regresa."),
+            Ejercicio(instruccion: "Divide, y compruébalo en tu mente", tipo: .escribir([Cuenta("−42 ÷ 7 =", -6), Cuenta("−27 ÷ (−9) =", 3), Cuenta("40 ÷ (−8) =", -5)]),
+                      guia: "Multiplica de regreso antes de comprobar.", casi: "Casi. Al multiplicar de regreso, no da el primero.", bien: "−6 × 7 = −42, 3 × (−9) = −27 y −5 × (−8) = 40."),
+        ],
+        apunte: Apunte(
+            trazos: [.texto("-20", 52, 82, 40), .texto("5", 288, 82, 44, .amarillo), .linea("M92 56H252M236 44L254 56L236 68", .amarillo), .texto("÷ (-4)", 172, 42, 26, .amarillo), .linea("M252 88H92M108 76L90 88L108 100", .rosa), .texto("× (-4)", 172, 122, 26, .rosa)],
+            descripcion: "Del −20 al 5 vas dividiendo entre −4. Del 5 al −20 regresas multiplicando por −4.",
+            ideas: [.init(titulo: "Lo que salió, por el número que divide.", detalle: "−20 ÷ (−4) = 5: 5 × (−4) = −20"), .init(titulo: "Si no da el primero, hay un error.", detalle: "−5 × (−4) = 20: no era −5")],
+            errorComun: "Comprobar sin ver el signo: 20 no es lo mismo que −20."),
         sigue: "Sigue: todo esto en problemas de verdad.")
+
+    /// El camino entre el −20 y el 5: de ida se divide y de vuelta se multiplica.
+    private static func viaje(_ cuenta: String, ida: Bool, _ tinta: Trazo.Tinta) -> [Trazo] {
+        ida ? [.texto("-20", 56, 180, 56), .linea("M104 146H252M234 132L254 146L234 160", tinta, en: 0.4), .texto(cuenta, 178, 122, 36, tinta, en: 0.8), .texto("5", 292, 180, 60, .amarillo, en: 1.1)]
+            : [.linea("M252 180H104M122 166L102 180L122 194", tinta), .texto(cuenta, 178, 232, 36, tinta, en: 0.4)]
+    }
 
     // MARK: Dibujos
 

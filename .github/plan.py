@@ -17,11 +17,12 @@ import json, math, os, re, subprocess, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POR_MAC = 19  # clases que recorre una Mac en poco más de una hora
-MAS_DE_UN_ARCHIVO = {'ClasesSucesionesRegla': 'Sucesiones', 'ClasesConversiones': 'Fracciones', 'LeccionBajoCero': 'Signos', 'ClasesTrazos': 'Angulos', 'ClasesTrazosNuevas': 'Angulos',
+MAS_DE_UN_ARCHIVO = {'ClasesArea': 'Circulo', 'ClasesAreaFiguras': 'Circulo', 'ClasesAreaCirculo': 'Circulo', 'ClasesPerimetro': 'Circulo', 'DibujosCirculo': 'Circulo',
+                      'ClasesSucesionesRegla': 'Sucesiones', 'ClasesConversiones': 'Fracciones', 'LeccionBajoCero': 'Signos', 'ClasesTrazos': 'Angulos', 'ClasesTrazosNuevas': 'Angulos',
                       'DibujosAngulos': 'Angulos', 'ClasesTriangulosAngulos': 'Triangulos', 'ClasesTriangulosTrazos': 'Triangulos', 'ClasesTriangulosRectas': 'Triangulos',
                       'ClasesTriangulosCirculos': 'Triangulos', 'ClasesCuadrilateros': 'Triangulos', 'ClasesCuadrilaterosNuevas': 'Triangulos', 'DibujosTriangulos': 'Triangulos'}
 # Pantallas propias, que ninguna clase usa. Lo que no esté aquí cuenta como compartido.
-AJENOS = re.compile(r'(docs/|\.github/plan\.py|Tests/|README|\.gitignore|Package\.swift|fastlane/|App/Resources/Assets'
+AJENOS = re.compile(r'(docs/|\.github/plan\.py|Tests/|README|CLAUDE\.md|\.gitignore|Package\.swift|fastlane/|App/Resources/Assets'
                     r'|App/Core/(Cuaderno|Evaluacion|Practica|Progreso|Temario)\.swift'
                     r'|App/UI/(AprendApp|CaminoView|CuadernoView|DespegueView|InicioView|MateriasView|PracticaView|TemaView|Tienda|Controles)\.swift'
                     r'|App/Core/Temas/(Cuaderno|Examen)\w+\.swift|App/UI/Escenas/Ilustraciones\.swift|UITests/RecorridoTests\.swift)')

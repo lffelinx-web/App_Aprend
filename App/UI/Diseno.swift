@@ -100,6 +100,25 @@ struct Operacion: View {
     }
 }
 
+/// El iPhone SE y otros de menos de 700 puntos de alto: ahí Gis y el teclado se aprietan un poco.
+@MainActor enum Pantalla {
+    static let chica = UIScreen.main.bounds.height < 700
+}
+
+extension View {
+    /// En un teléfono chico el botón de abajo siempre se ve: si lo de en medio no cabe, se desliza.
+    @ViewBuilder
+    func deslizaSiNoCabe() -> some View {
+        if Pantalla.chica {
+            ViewThatFits(in: .vertical) {
+                self
+                ScrollView { self }.scrollBounceBehavior(.basedOnSize)
+            }
+            .frame(maxHeight: .infinity)
+        } else { self }
+    }
+}
+
 extension String {
     /// Une cada signo con sus números para que una cuenta no se parta entre dos renglones.
     /// Las fracciones se dejan igual, porque se dibujan con su raya.

@@ -73,11 +73,11 @@ final class ProgresoTests: XCTestCase {
     func testConservaElAvanceDeLasVersionesAnteriores() throws {
         let anterior = #"{"grado":1,"temas":{"signos":{"hechas":[0,1,2,3,4,5,6],"aciertos":[2,2,2],"aprobado":true,"repasar":[]},"fracciones":{"hechas":[0,1,2],"aciertos":[1,0,0],"aprobado":false,"repasar":[0,1]}}}"#
         let p = try JSONDecoder().decode(Progreso.self, from: Data(anterior.utf8))
-        XCTAssertEqual(p["signos"].hechas, [0, 3, 5, 9])
+        XCTAssertEqual(p["signos"].hechas, [0, 3, 5, 10])
         XCTAssertEqual(p.estado(signos), .dominado)
         XCTAssertEqual(p.estado(fracciones), .abierto)
         XCTAssertEqual(p["fracciones"].hechas, [0])
-        XCTAssertEqual(p["fracciones"].repasar, [1, 9])
+        XCTAssertEqual(p["fracciones"].repasar, [1, 13])
         XCTAssertEqual(try JSONDecoder().decode(Progreso.self, from: JSONEncoder().encode(p)), p, "no se convierte dos veces")
     }
 
@@ -86,8 +86,8 @@ final class ProgresoTests: XCTestCase {
         let anterior = #"{"grado":1,"temas":{"fracciones":{"hechas":[0,1,2,3],"aciertos":[2,2,2],"aprobado":true,"repasar":[3],"formato":2},"algebra":{"hechas":[0,1],"aciertos":[0,0,0],"aprobado":false,"repasar":[1],"formato":2}}}"#
         let p = try JSONDecoder().decode(Progreso.self, from: Data(anterior.utf8))
         XCTAssertTrue(p["fracciones"].aprobado, "no hay que repetir el examen")
-        XCTAssertEqual(p["fracciones"].hechas, [0, 1, 9, 11])
-        XCTAssertEqual(p["fracciones"].repasar, [11])
+        XCTAssertEqual(p["fracciones"].hechas, [0, 1, 13, 15])
+        XCTAssertEqual(p["fracciones"].repasar, [15])
         XCTAssertTrue((0..<13).allSatisfy { p.puedeAbrir($0, de: TemaFracciones()) }, "las clases nuevas quedan abiertas")
         XCTAssertEqual(p["algebra"].hechas, [0, 2])
         XCTAssertEqual(p["algebra"].repasar, [2])
@@ -97,17 +97,17 @@ final class ProgresoTests: XCTestCase {
     func testLosDemasTemasTambienCrecen() throws {
         let anterior = #"{"grado":1,"temas":{"signos":{"hechas":[0,1,2,3],"aciertos":[2,2,2],"aprobado":true,"repasar":[2],"formato":3},"fracciones":{"hechas":[0,1,2,8],"aciertos":[0,0,0],"aprobado":false,"repasar":[8],"formato":3},"jerarquia":{"hechas":[0,1,2,3],"aciertos":[2,2,2],"aprobado":true,"repasar":[2],"formato":4},"sucesiones":{"hechas":[0,1,2],"aciertos":[0,0,0],"aprobado":false,"repasar":[3],"formato":5}}}"#
         let p = try JSONDecoder().decode(Progreso.self, from: Data(anterior.utf8))
-        XCTAssertEqual(p["signos"].hechas, [0, 3, 5, 9])
+        XCTAssertEqual(p["signos"].hechas, [0, 3, 5, 10])
         XCTAssertEqual(p["signos"].repasar, [5])
         XCTAssertTrue((0..<10).allSatisfy { p.puedeAbrir($0, de: TemaSignos()) }, "las clases nuevas quedan abiertas")
-        XCTAssertEqual(p["fracciones"].hechas, [0, 1, 3, 11])
+        XCTAssertEqual(p["fracciones"].hechas, [0, 1, 5, 15])
         XCTAssertEqual(p["jerarquia"].hechas, [0, 2, 4, 7])
         XCTAssertEqual(p["jerarquia"].repasar, [4])
         XCTAssertTrue(p["jerarquia"].aprobado)
         XCTAssertEqual(p["sucesiones"].hechas, [0, 1, 4])
         XCTAssertEqual(p["sucesiones"].repasar, [8])
         XCTAssertEqual(p.siguienteClase(TemaSucesiones()), 2, "sigue la clase nueva")
-        XCTAssertEqual(p["fracciones"].repasar, [11])
+        XCTAssertEqual(p["fracciones"].repasar, [15])
         XCTAssertEqual(try JSONDecoder().decode(Progreso.self, from: JSONEncoder().encode(p)), p)
     }
 
@@ -117,11 +117,19 @@ final class ProgresoTests: XCTestCase {
             try JSONDecoder().decode(Progreso.self, from: Data("{\"grado\":1,\"temas\":{\"fracciones\":{\"hechas\":[\(hechas)],\"aprobado\":false,\"repasar\":[\(repasar)],\"formato\":11}}}".utf8))
         }
         let aMedias = try leer("0,1,2,3")
-        XCTAssertEqual(aMedias["fracciones"].hechas, [0, 1, 2, 3])
-        XCTAssertEqual(aMedias.siguienteClase(TemaFracciones()), 4, "sigue la clase nueva")
+        XCTAssertEqual(aMedias["fracciones"].hechas, [0, 1, 4, 5])
+        XCTAssertEqual(aMedias.siguienteClase(TemaFracciones()), 2, "sigue la clase nueva")
         let todas = try leer("0,1,2,3,4,5,6,7,8,9,10", repasar: "4")
-        XCTAssertEqual(todas["fracciones"].hechas, Set(0...12).subtracting([4, 5]))
-        XCTAssertEqual(todas["fracciones"].repasar, [6], "«Hazla más simple» cambió de lugar")
+        XCTAssertEqual(todas["fracciones"].hechas, Set(0...16).subtracting([2, 3, 6, 7, 9, 12]))
+        XCTAssertEqual(todas["fracciones"].repasar, [8], "«Hazla más simple» cambió de lugar")
+    }
+
+    /// Cuatro clases de Fracciones se partieron en la 0.11: quien ya pasó el examen no lo repite, y las clases nuevas quedan por tomar.
+    func testFraccionesMasCortasConservanElAvance() throws {
+        let p = try JSONDecoder().decode(Progreso.self, from: Data(#"{"grado":1,"temas":{"fracciones":{"hechas":[0,1,2,3,4,5,6,7,8,9,10,11,12],"aprobado":true,"repasar":[2,8],"formato":13}}}"#.utf8))
+        XCTAssertTrue(p["fracciones"].aprobado)
+        XCTAssertEqual(Set(TemaFracciones().clases.indices).subtracting(p["fracciones"].hechas).map { TemaFracciones().clases[$0].titulo }.sorted(), ["Iguala los pedazos", "Recorre el punto", "Valen lo mismo", "¿Entre qué divido?"])
+        XCTAssertEqual(Set(p["fracciones"].repasar.map { TemaFracciones().clases[$0].titulo }), ["Compara cualquier par", "A decimal, con 10 o 100"])
     }
 
     /// «Repartir el ×» se partió en dos en la 0.10: la primera mitad queda por tomar y nadie repite la segunda.
@@ -130,7 +138,7 @@ final class ProgresoTests: XCTestCase {
         XCTAssertEqual(p["jerarquia"].hechas, Set(0...10).subtracting([9]))
         XCTAssertEqual(p["jerarquia"].repasar, [10])
         XCTAssertTrue(p["jerarquia"].aprobado)
-        XCTAssertEqual(p["fracciones"].hechas, [4, 12], "los demás temas no se mueven")
+        XCTAssertEqual(p["fracciones"].hechas, [6, 16], "los demás temas siguen su propio camino")
     }
 
     /// Quien tenía todo dominado en la 0.5 no pierde nada: ni exámenes ni clases.

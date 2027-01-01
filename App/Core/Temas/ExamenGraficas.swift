@@ -32,7 +32,7 @@ extension TemaGraficas {
     }
 
     private static func sacarLaY() -> Planteo {
-        let k = Int.random(in: 2...9), b = Int.random(in: 1...12), x = Int.random(in: 3...10)
+        let k = Int.random(in: 2...9), b = Int.random(in: 1...12), x = (3...10).filter { $0 != k }.randomElement()!
         return .escribe("sacar", "\(Recta(sube: k, empieza: b).texto)", "Si 𝒙 = \(x), ¿cuánto vale y?", Cuenta("y =", k * x + b), porque: "Pon \(x) en lugar de la 𝒙: \(k)(\(x)) + \(b) = \(k * x + b).", clase: 3)
     }
 
@@ -43,7 +43,7 @@ extension TemaGraficas {
     }
 
     private static func rectaQueBaja() -> Planteo {
-        let k = Int.random(in: 2...6), x = Int.random(in: 3...8), b = k * x + Int.random(in: -6...12)
+        let k = Int.random(in: 2...6), x = (3...8).filter { $0 != k }.randomElement()!, b = k * x + Int.random(in: -6...12)
         return .escribe("baja", "y = \(b) − \(k)𝒙", "Si 𝒙 = \(x), ¿cuánto vale y?", Cuenta("y =", b - k * x), porque: "Primero \(k)(\(x)) = \(k * x), y eso se quita: \(b) − \(k * x) = \(num(b - k * x)).", clase: 8)
     }
 
@@ -55,7 +55,7 @@ extension TemaGraficas {
     }
 
     private static func llave() -> Planteo {
-        let k = Int.random(in: 4...9), x = Int.random(in: 3...6)
+        let k = Int.random(in: 4...9), x = (3...6).filter { $0 != k }.randomElement()!
         return pareja("llave", de: "agua", x, k, "Una llave echa \(k) litros por minuto. En 𝒙 van los minutos y en y, los litros.", "¿Qué punto va para \(x) minutos?", porque: "En \(x) minutos salen")
     }
 
@@ -120,7 +120,7 @@ extension TemaGraficas {
     // MARK: Ayuda a Estela
 
     private static func olvidoElSolo() -> Planteo {
-        let k = Int.random(in: 2...6), x = Int.random(in: 2...8), b = (1...9).filter { $0 != k && $0 * x + k != k * x }.randomElement()!, r = Recta(sube: k, empieza: b)
+        let k = Int.random(in: 2...6), x = (2...8).filter { $0 != k }.randomElement()!, b = (1...9).filter { $0 != k && $0 * x + k != k * x }.randomElement()!, r = Recta(sube: k, empieza: b)
         return .corrige("solo", "En \(r.texto), con 𝒙 = \(x), me salió y = \(k * x).", error: "Se le olvidó sumar el \(b)", otras: ["Cambió los dos números", "Sumó dos veces el \(b)"],
                         arregla: r.texto, Cuenta("Si 𝒙 = \(x), y =", r.y(x)), porque: "Falta el número que va solo: \(k)(\(x)) + \(b) = \(r.y(x)).", clase: 3)
     }
@@ -138,7 +138,7 @@ extension TemaGraficas {
     }
 
     private static func sumoAlBajar() -> Planteo {
-        let k = Int.random(in: 2...5), x = Int.random(in: 2...6), b = k * x + Int.random(in: 1...9)
+        let k = Int.random(in: 2...5), x = (2...6).filter { $0 != k }.randomElement()!, b = k * x + Int.random(in: 1...9)
         return .corrige("bajar", "En y = \(b) − \(k)𝒙, con 𝒙 = \(x), me salió y = \(b + k * x).", error: "Sumó en vez de restar", otras: ["Cambió los dos números", "Se le olvidó el \(b)"],
                         arregla: "y = \(b) − \(k)𝒙", Cuenta("Si 𝒙 = \(x), y =", b - k * x), porque: "Primero \(k)(\(x)) = \(k * x), y eso se quita: \(b) − \(k * x) = \(b - k * x).", clase: 8)
     }

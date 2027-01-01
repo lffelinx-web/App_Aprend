@@ -28,12 +28,27 @@ class PruebaDePantalla: XCTestCase {
         for _ in 0..<veces { boton.tap() }
     }
 
-    /// Resuelve el ejercicio. Si la Mac va muy lenta y el toque se pierde, lo intenta otra vez.
-    func resolver() {
-        for _ in 0..<3 {
+    /// Resuelve el ejercicio; si trae varias cuentas, cada toque resuelve una. Si la Mac va muy lenta y el toque se pierde, lo intenta otra vez.
+    /// Con `nombre`, guarda también las pantallas de en medio.
+    func resolver(_ nombre: String? = nil) {
+        for vez in 1...8 {
             tocar("resolver")
             for siguiente in ["Seguir", "Siguiente pregunta", "¡Despegar!"] where app.buttons[siguiente].firstMatch.exists && app.buttons[siguiente].firstMatch.isEnabled { return }
+            guard let nombre else { continue }
+            captura("\(nombre)-va-\(vez)")
+            caben("Comprobar", nombre)
         }
+    }
+
+    /// Si algo es más ancho o más alto que la pantalla, empuja también a los botones.
+    func caben(_ boton: String, _ pantalla: String) {
+        let b = app.buttons[boton].firstMatch
+        guard b.exists else { return }
+        let marco = b.frame, todo = app.windows.firstMatch.frame
+        // Se sigue adelante para encontrar todas de una vez.
+        continueAfterFailure = true
+        defer { continueAfterFailure = false }
+        XCTAssertTrue(marco.minX >= 0 && marco.maxX <= todo.maxX && marco.maxY <= todo.maxY, "\(pantalla): se sale de la pantalla, \(marco) en \(todo)")
     }
 
     func aparece(_ texto: String) {
@@ -103,13 +118,66 @@ final class RecorridoTests: PruebaDePantalla {
         captura("08-cuaderno")
     }
 
+    /// Lo primero que ve quien acaba de instalar la app.
+    func testBienvenida() {
+        abrir("-bienvenida")
+        aparece("¡Hola! Soy Gis.")
+        captura("04-bienvenida-1")
+        caben("¡Hola, Gis!", "bienvenida 1")
+        tocar("¡Hola, Gis!")
+        captura("04-bienvenida-2")
+        caben("Seguir", "bienvenida 2")
+        tocar("Seguir")
+        captura("04-bienvenida-3")
+        caben("Primero quiero ver la app", "bienvenida 3")
+        tocar("Empezar mi primera clase")
+        XCTAssertTrue(app.buttons["Empezar la clase"].firstMatch.waitForExistence(timeout: 20))
+        // Con el dedo, y sin entrar a la clase.
+        abrir("-bienvenida")
+        aparece("¡Hola! Soy Gis.")
+        app.swipeLeft()
+        XCTAssertTrue(app.buttons["Seguir"].firstMatch.waitForExistence(timeout: 20))
+        app.swipeLeft()
+        tocar("Primero quiero ver la app")
+        aparece("¡Hola!")
+        captura("04-bienvenida-5-inicio")
+        // Se puede volver a ver desde Ajustes, y con avance no ofrece la primera clase.
+        abrir("-signos-aprobado")
+        tocar("Ajustes")
+        tocar("Ver la bienvenida")
+        tocar("¡Hola, Gis!")
+        tocar("Seguir")
+        XCTAssertFalse(app.buttons["Empezar mi primera clase"].exists)
+        captura("04-bienvenida-4-ajustes")
+        tocar("Volver a la app")
+        aparece("¡Hola!")
+    }
+
+    /// Todas las páginas de los temas que se escribieron en esta versión, una por una.
+    func testCuadernoDelTemaNuevo() {
+        for (numero, tema, clase, hojas) in [(87, "circulo", "La orilla y lo de adentro", 28), (88, "fracciones", "¿Qué es una fracción?", 34)] {
+            abrir("-cuaderno", tema)
+            let primera = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "\(clase), página")).firstMatch
+            XCTAssertTrue(primera.waitForExistence(timeout: 20))
+            primera.tap()
+            for hoja in 1...hojas {
+                sleep(1)
+                captura("\(numero)-cuaderno-\(tema)-\(hoja < 10 ? "0" : "")\(hoja)")
+                guard hoja < hojas else { break }
+                let pasar = app.buttons.matching(identifier: "Pasar la página").allElementsBoundByIndex.last { $0.isHittable }
+                XCTAssertNotNil(pasar, "la hoja \(hoja) no se puede pasar")
+                pasar?.tap()
+            }
+        }
+    }
+
     /// La libreta: abrir un capítulo, pasar hojas con el dedo y con la esquina, y buscar.
     func testCuaderno() {
         abrir("-avanzado")
         app.tabBars.buttons["Cuaderno"].tap()
         aparece("Índice")
         captura("80-cuaderno-indice")
-        app.buttons["Fracciones y decimales, 13 clases"].tap()
+        app.buttons["Fracciones y decimales, 17 clases"].tap()
         captura("81-cuaderno-fracciones")
         let clase = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'De mixto a impropia, página'")).firstMatch
         XCTAssertTrue(clase.waitForExistence(timeout: 20))
@@ -279,7 +347,7 @@ final class RecorridoTests: PruebaDePantalla {
 
     /// La división paso a paso y las barras de más de un entero.
     func testCasitaYBarrasAMano() {
-        abrir("-practicar", "-ir", "fracciones", "3")
+        abrir("-practicar", "-ir", "fracciones", "5")
         tocar("Pedazo 4 de la barra 1")
         tocar("Comprobar")
         aparece("Casi. Cuenta los pedazos: deben ser 7.")
@@ -288,7 +356,7 @@ final class RecorridoTests: PruebaDePantalla {
         tocar("Comprobar")
         aparece("Una barra completa y 3 pedazos más.")
 
-        abrir("-practicar", "-ir", "fracciones", "9")
+        abrir("-practicar", "-ir", "fracciones", "13")
         tocar("5 ÷ 8")
         tocar("Seguir")
         aparece("¿Cuántas veces cabe el 4 en 30?")
@@ -390,26 +458,27 @@ final class RecorridoTests: PruebaDePantalla {
     /// El examen de los demás temas, de principio a fin. `plan.py` manda solo los que cambiaron; vacío son todos.
     func testExamenDeCadaTema() {
         let pedidos = (ProcessInfo.processInfo.environment["EXAMENES"] ?? "").split(separator: ",").map(String.init)
-        for (n, tema) in ["fracciones", "jerarquia", "sucesiones", "algebra", "ecuaciones", "proporciones", "graficas", "angulos", "triangulos"].enumerated() where pedidos.isEmpty || pedidos.contains(tema) {
+        for (n, tema) in ["fracciones", "jerarquia", "sucesiones", "algebra", "ecuaciones", "proporciones", "graficas", "angulos", "triangulos", "circulo"].enumerated() where pedidos.isEmpty || pedidos.contains(tema) {
             abrir("-examen", tema)
             tocar("Empezar")
             for i in 1...10 {
                 pregunta(i)
-                captura("6\(n)-examen-\(tema)-\(i < 10 ? "0" : "")\(i)")
+                captura("\(60 + n)-examen-\(tema)-\(i < 10 ? "0" : "")\(i)")
+                caben("Comprobar", "examen \(tema), pregunta \(i)")
                 acertar()
                 aparece("¡Luz encendida!")
-                captura("6\(n)-examen-\(tema)-\(i < 10 ? "0" : "")\(i)-luz")
+                captura("\(60 + n)-examen-\(tema)-\(i < 10 ? "0" : "")\(i)-luz")
                 tocar(i < 10 ? "Siguiente pregunta" : "¡Despegar!")
             }
             aparece("10 de 10 a la primera")
-            captura("6\(n)-examen-\(tema)-final")
+            captura("\(60 + n)-examen-\(tema)-final")
         }
     }
 
     /// Inicio, Materias y el camino de quien ya lleva tres temas dominados.
     func testInicioYSecciones() {
         abrir("-avanzado")
-        aparece("3 de 12 temas dominados · 44 clases")
+        aparece("3 de 12 temas dominados · 49 clases")
         captura("02-inicio-avanzado")
 
         app.tabBars.buttons["Materias"].tap()
@@ -552,7 +621,7 @@ final class RecorridoTests: PruebaDePantalla {
         aparece("El mismo pedazo, escrito de dos formas.")
         captura("29-fracciones")
         app.navigationBars.buttons.firstMatch.tap()
-        aparece("1 de 12 temas dominados · 10 clases")
+        aparece("1 de 12 temas dominados · 11 clases")
     }
 
     /// El dibujo de las clases no sale al contestar, pero sí en el porqué.

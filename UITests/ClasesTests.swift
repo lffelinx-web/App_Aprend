@@ -5,7 +5,7 @@ import XCTest
 final class ClasesTests: PruebaDePantalla {
     /// Lo que puede decir el botón de cada paso.
     private static let botones = ["Seguir", "Vamos a ver", "Explícame", "¡Buena idea!", "Buena pregunta", "¡A practicar!", "Compáralas", "Hay un truco", "Mira el centro",
-                                  "Revísalo", "Se mide", "Se puede, pero…", "Vamos a probar", "¡Bien visto!", "¡Buen ojo!", "¡Sí se puede!"]
+                                  "Revísalo", "Se mide", "Se puede, pero…", "Vamos a probar", "¡Bien visto!", "¡Buen ojo!", "¡Sí se puede!", "¡Qué buena!"]
 
     private func recorrer(_ tema: String, _ clases: ClosedRange<Int>, desde numero: Int) {
         for clase in clases where Self.pedida(tema, clase) {
@@ -29,8 +29,10 @@ final class ClasesTests: PruebaDePantalla {
                     tocar("correcta")
                     captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)-arreglo")
                 }
-                resolver()
+                caben("Comprobar", "\(tema) \(clase + 1), ejercicio \(ejercicio)")
+                resolver("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)")
                 captura("\(numero + clase)-\(tema)-\(clase + 1)-ejercicio-\(ejercicio)-listo")
+                caben("Seguir", "\(tema) \(clase + 1), ejercicio \(ejercicio) resuelto")
                 tocar("Seguir")
             }
             aparece("Tu apunte de hoy")
@@ -45,8 +47,8 @@ final class ClasesTests: PruebaDePantalla {
         return suyas[1].split(separator: ",").contains { Int($0) == clase }
     }
 
-    func testClasesDeSignos() { recorrer("signos", 1...9, desde: 30) }
-    func testClasesDeFracciones() { recorrer("fracciones", 0...12, desde: 40) }
+    func testClasesDeSignos() { recorrer("signos", 1...10, desde: 30) }
+    func testClasesDeFracciones() { recorrer("fracciones", 0...16, desde: 40) }
     func testClasesDeJerarquia() { recorrer("jerarquia", 0...10, desde: 50) }
     func testClasesDeSucesiones() { recorrer("sucesiones", 0...9, desde: 70) }
     func testClasesDeAlgebra() { recorrer("algebra", 0...8, desde: 80) }
@@ -57,6 +59,28 @@ final class ClasesTests: PruebaDePantalla {
     func testClasesDeAngulos() {
         recorrer("angulos", 0...11, desde: 120)
         conElDedo()
+    }
+
+    func testClasesDeCirculo() {
+        recorrer("circulo", 0...13, desde: 160)
+        // La rueda se jala hasta que da una vuelta.
+        abrir("-practicar", "-ir", "circulo", "4")
+        let rueda = app.otherElements["Rueda"].firstMatch
+        XCTAssertTrue(rueda.waitForExistence(timeout: 20))
+        let sale = rueda.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        sale.press(forDuration: 0.1, thenDragTo: sale.withOffset(CGVector(dx: 130, dy: 0)))
+        captura("164-circulo-5-dedo-1")
+        let sigue = rueda.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        sigue.press(forDuration: 0.1, thenDragTo: sigue.withOffset(CGVector(dx: 300, dy: 0)))
+        aparece("3 diámetros y un pedacito. ¡Eso es π!")
+        captura("164-circulo-5-dedo-2")
+        // La esquina del patio se jala con el dedo.
+        abrir("-practicar", "-ir", "circulo", "6")
+        let patio = app.otherElements["patio"].firstMatch
+        XCTAssertTrue(patio.waitForExistence(timeout: 20))
+        captura("166-circulo-7-dedo-1")
+        app.otherElements["Esquina: largo"].firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 0.1, thenDragTo: patio.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.45)))
+        captura("166-circulo-7-dedo-2")
     }
 
     func testClasesDeTriangulos() {

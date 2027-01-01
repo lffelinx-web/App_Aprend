@@ -136,7 +136,7 @@ struct DespegueView: View {
             VStack(spacing: 0) {
                 encabezado.overlay(alignment: .bottomTrailing) { BotonResolver(partida: atada) }
                 enunciado(planteo, partida)
-                ContenidoEjercicio(partida: atada, examen: true)
+                ContenidoEjercicio(partida: atada, examen: true).deslizaSiNoCabe()
                 VStack(spacing: 10) {
                     if !partida.mensaje.isEmpty { Text(partida.mensaje).font(.fuerte(16)).fixedSize(horizontal: false, vertical: true) }
                     if partida.necesitaComprobar { BotonComprobar(partida: atada) }
@@ -159,7 +159,7 @@ struct DespegueView: View {
         if !p.situacion.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
                 Escrito(texto: p.situacion, tam: 21, letra: .titulo(21))
-                Text(partida.instruccion).foregroundStyle(Color.rosa).accessibilityAddTraits(.isHeader)
+                Text(partida.instruccion.pegado).foregroundStyle(Color.rosa).accessibilityLabel(partida.instruccion).accessibilityAddTraits(.isHeader)
             }
             .font(.titulo(21))
             .fixedSize(horizontal: false, vertical: true)
@@ -356,7 +356,10 @@ struct Luces: View {
 }
 
 /// El cielo del camino, con sus estrellas siempre en el mismo sitio.
-private struct Cielo: View {
+struct Cielo: View {
+    /// Franja sin estrellas, de 0 a 1: entre las letras parecen puntos.
+    var despejado: ClosedRange<Double>?
+
     var body: some View {
         Canvas { gc, tam in
             let l = Lienzo(gc: gc)
@@ -368,7 +371,9 @@ private struct Cielo: View {
             }
             for _ in 0..<70 {
                 let x = siguiente(tam.width), y = siguiente(tam.height), r = 1 + siguiente(0.7)
-                l.elipse(x, y, r, r, .white.opacity(0.3 + siguiente(0.4)))
+                let brillo = 0.3 + siguiente(0.4)
+                if despejado?.contains(y / tam.height) == true { continue }
+                l.elipse(x, y, r, r, .white.opacity(brillo))
             }
         }
         .accessibilityHidden(true)

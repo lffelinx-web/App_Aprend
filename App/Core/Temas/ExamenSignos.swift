@@ -10,14 +10,15 @@ extension TemaSignos {
             .init(.resuelve, [restaQueCruza]),
             .init(.resuelve, [restarUnNegativo]),
             .init(.resuelve, [negativoPorNegativo]),
-            .init(.resuelve, [dividirConSigno]),
+            .init(.resuelve, [dividirConSigno, comprobarLaDivision]),
             .init(.usalo, [masFrio, masArriba, vaGanando]),
             .init(.usalo, [subeLaTemperatura, depositaEnSuCuenta, subeElBuzo]),
             .init(.usalo, [puntosPorErrores, congelador, bajaElSubmarino]),
             .init(.usalo, [submarino, diaFrio, puntosEnElJuego]),
             .init(.ayuda, [sumaMalSinDibujo, restaAlRevesSinDibujo, subeMalSinDibujo, signoMalSinDibujo]),
             .init(.ayuda, [mayorCierto, mayorFalso, restarNegativoCierto, restarBajaFalso, menosMasMenosFalso, porCierto]),
-        ])
+        ],
+        seTurnan: [8, 9])
 
     /// El dibujo de `a + b`, si cabe en el edificio.
     private static func dibujo(_ a: Int, mas b: Int) -> Valores? {
@@ -47,6 +48,12 @@ extension TemaSignos {
         let (cuenta, sale) = [("−\(total) ÷ \(b)", -a), ("\(total) ÷ (−\(b))", -a), ("−\(total) ÷ (−\(b))", a)].randomElement()!
         return .calcula("entre", Cuenta("\(cuenta) =", sale),
                         porque: "Al dividir, los signos \(sale > 0 ? "iguales dan positivo" : "distintos dan negativo"): \(cuenta) = \(num(sale)).", clase: 8)
+    }
+
+    private static func comprobarLaDivision() -> Planteo {
+        let a = Int.random(in: 2...9), b = (3...9).filter { $0 != a }.randomElement()!, total = a * b
+        return .elige("comprobar", "", "¿Con cuál compruebas −\(total) ÷ \(b) = −\(a)?", ["−\(a) × \(b) = −\(total)", "\(a) × \(b) = \(total)", "−\(total) − \(b) = −\(total + b)"],
+                      porque: "Multiplica lo que salió por el número que divide: −\(a) × \(b) = −\(total). Regresa al primero: está bien.", clase: 9)
     }
 
     // MARK: Úsalo
@@ -118,7 +125,7 @@ extension TemaSignos {
 
     /// Dos cambios seguidos.
     private static func dosPasos(_ tipo: String, de contexto: String, _ a: Int, _ sube: Int, _ baja: Int, _ situacion: String, _ pregunta: String, _ unidad: String) -> Planteo {
-        .escribe(tipo, de: contexto, situacion, pregunta, Cuenta("", sube - a - baja, " \(unidad)"), porque: "Un paso a la vez: −\(a) + \(sube) = \(num(sube - a)), y \(num(sube - a)) − \(baja) = \(num(sube - a - baja)).", clase: 9)
+        .escribe(tipo, de: contexto, situacion, pregunta, Cuenta("", sube - a - baja, " \(unidad)"), porque: "Un paso a la vez: −\(a) + \(sube) = \(num(sube - a)), y \(num(sube - a)) − \(baja) = \(num(sube - a - baja)).", clase: 10)
     }
 
     private static func submarino() -> Planteo {

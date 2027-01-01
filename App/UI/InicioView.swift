@@ -41,7 +41,7 @@ struct InicioView: View {
     private var cabecera: some View {
         HStack(alignment: .top, spacing: 0) {
             VStack(alignment: .leading, spacing: 0) {
-                Text("Axonauta").font(.titulo(18, .headline))
+                LogoAxonauta.enAmarillo.frame(height: 21)
                 Text("¡Hola!").font(.titulo(38, .largeTitle)).accessibilityAddTraits(.isHeader)
             }
             .padding(.top, 8)
@@ -216,6 +216,11 @@ private struct AjustesView: View {
                 if tienda.progreso != Progreso() {
                     Button("Borrar mi avance") { preguntarBorrar = true }.buttonStyle(BotonGrande(fondo: .crema, letra: .rosa))
                 }
+                Button("Ver la bienvenida") {
+                    cerrar()
+                    tienda.bienvenida = true
+                }
+                .buttonStyle(BotonGrande(fondo: .crema, letra: .tinta))
                 Text("Axonauta \(version)").font(.texto(14, .footnote))
             }
             .padding(20)

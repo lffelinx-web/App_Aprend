@@ -42,6 +42,10 @@ struct Partida {
     private(set) var chueco = false
     /// Cuánto se abre cada palito desde la base.
     private(set) var palitos = (izquierdo: 30.0, derecho: 30.0)
+    /// Lo que mide el patio, en losetas.
+    private(set) var patio = (base: 2, altura: 1)
+    /// Cuánto lleva la rueda: 0 es la salida y 1, una vuelta completa.
+    private(set) var vuelta = 0.0
     /// Grados que lleva abierto el acordeón.
     private(set) var abierto = 0
     private var movio = false
@@ -95,8 +99,8 @@ struct Partida {
     var necesitaComprobar: Bool {
         switch tipo {
         case let .elevador(e): !e.marca
-        case .jarra, .barra, .barras, .casita, .escribir, .mesas, .regla, .recta, .caja, .razon, .abrir: true
-        case .ordenar, .comparar, .elegir, .corregir, .reducir, .traducir, .balanza, .plano, .angulos, .construir, .cerrar, .mira: false
+        case .jarra, .barra, .barras, .casita, .escribir, .mesas, .regla, .recta, .caja, .razon, .abrir, .patio: true
+        case .ordenar, .comparar, .elegir, .corregir, .reducir, .traducir, .balanza, .plano, .angulos, .construir, .cerrar, .rodar, .mira: false
         }
     }
 
@@ -106,7 +110,7 @@ struct Partida {
         case .elevador: return piezas > 0
         case .jarra, .barra, .barras: return llenas > 0
         case .escribir, .casita: return escrito.contains { $0.isNumber }
-        case .mesas, .regla, .recta, .caja, .abrir: return movio
+        case .mesas, .regla, .recta, .caja, .abrir, .patio: return movio
         case .razon: return dijoSi != nil && elegida != nil
         default: return false
         }
@@ -126,8 +130,9 @@ struct Partida {
         return c.guias[min(trazos.count, c.guias.count - 1)]
     }
 
-    /// Cuando el acordeón casi queda, Gis dice hacia dónde moverlo.
+    /// Cuando el acordeón casi queda, Gis dice hacia dónde moverlo; en el patio, cuenta lo que lleva.
     private var pista: String? {
+        if case let .patio(p) = tipo { return p.pista(patio.base, patio.altura) }
         guard case let .abrir(a) = tipo, a.cerca(abierto) else { return nil }
         return abierto > a.meta ? "Casi. Ciérralo un poquito." : "Casi. Ábrelo un poquito más."
     }
@@ -325,6 +330,29 @@ struct Partida {
         calificar(!p.cierra)
     }
 
+    // MARK: Patio
+
+    mutating func extender(_ base: Int, _ altura: Int) {
+        guard case .patio = tipo, estado != .listo else { return }
+        let nuevo = (base: min(max(base, Patio.bases.lowerBound), Patio.bases.upperBound), altura: min(max(altura, Patio.alturas.lowerBound), Patio.alturas.upperBound))
+        guard nuevo != patio else { return }
+        patio = nuevo
+        movio = true
+        estado = .jugando
+    }
+
+    // MARK: Rueda
+
+    mutating func rodar(a parte: Double) {
+        guard case .rodar = tipo, estado != .listo else { return }
+        vuelta = min(max(parte, 0), 1)
+        // Al final se acomoda sola, para que la marca quede justo abajo.
+        if vuelta > 0.985 {
+            vuelta = 1
+            calificar(true)
+        }
+    }
+
     // MARK: Regla y compás
 
     var mesa: Mesa? {
@@ -430,6 +458,7 @@ struct Partida {
             calificar(a.acepta(abierto))
             // Al lograrlo, se acomoda en su lugar exacto.
             if estado == .listo { abierto = a.meta }
+        case let .patio(p): calificar(p.sirve(patio.base, patio.altura))
         case let .razon(r): calificar(dijoSi == r.cierto && elegida == r.correcto)
         case let .escribir(cuentas):
             guard let cuenta = cuentaActual, let valor = Double(escrito.replacingOccurrences(of: "−", with: "-")) else { return }
@@ -487,22 +516,31 @@ struct Partida {
             comprobar()
         case let .angulos(a): a.toques.forEach { tocarAngulo($0) }
         case let .construir(c): c.solucion.forEach { trazar($0) }
+        case .rodar: rodar(a: 1)
         case .mira: break
         case let .cerrar(p):
             if let c = p.cerrados {
                 girar(.izquierdo, a: c.izquierdo)
                 girar(.derecho, a: c.derecho)
             } else { noCierra() }
+        case let .patio(p):
+            let s = p.soluciones[0]
+            extender(s.base, s.altura)
+            comprobar()
         case let .traducir(f): f.simbolos.forEach { ficha($0.texto) }
         case let .corregir(c):
             elegir(c.correcta)
             resolver()
-        case let .escribir(cuentas):
-            for c in cuentas {
-                (c.teclas == .decimales ? decimal(c.respuesta) : num(Int(c.respuesta))).forEach { tecla(String($0)) }
-                comprobar()
-            }
+        case .escribir: while cuentaActual != nil { resolverCuenta() }
         }
+    }
+
+    /// Solo la cuenta que sigue.
+    mutating func resolverCuenta() {
+        guard let c = cuentaActual else { return }
+        escrito = ""
+        (c.teclas == .decimales ? decimal(c.respuesta) : num(Int(c.respuesta))).forEach { tecla(String($0)) }
+        comprobar()
     }
 
     private mutating func llevar(a metas: [Int]) {

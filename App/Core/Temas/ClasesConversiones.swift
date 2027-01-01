@@ -185,7 +185,7 @@ extension Leccion {
 
     static let hazlaMasSimple = Leccion(
         titulo: "Hazla más simple",
-        saludo: "¿6/8 o 3/4? Hoy vas a ver que son lo mismo.",
+        saludo: "50/100 y 1/2 son lo mismo. ¿Cuál se entiende más rápido?",
         promesa: "Vas a escribir una fracción con los números más chicos posibles.",
         idea: "Divide arriba y abajo entre el mismo número.",
         pasos: [
@@ -202,19 +202,14 @@ extension Leccion {
                 Frase("Si solo divides arriba, ~ya es otra cantidad~.", juntar(Trazo.fraccion(6, 8, x: 76, y: 280, 56), [.texto("=", 156, 292, 44)], Trazo.fraccion(3, 8, x: 236, y: 280, 56, .rosa, en: 0.5), [.tacha(196, 280, y: 280, .gis, en: 1.4)]), ve: "6/8 = 3/8, tachado."),
             ]),
             Paso(frases: [
-                Frase("¿Entre cuáles se reparte el 6 *sin que sobre*? 1, 2, 3 y 6.", [.texto("6:  1, 2, 3, 6", 171, 90, 50, .amarillo)].fijos, ve: "El 6 se divide entre 1, 2, 3 y 6."),
-                Frase("Entre 4 no se puede: ~sobran 2~.", [.texto("6 ÷ 4: sobran 2", 171, 160, 36, .rosa)], ve: "6 entre 4: sobran 2."),
-                Frase("El 8, entre 1, 2, 4 y 8. *El 2 sirve para los dos*.", [.texto("8:  1, 2, 4, 8", 171, 250, 50, .amarillo), .texto("entre 2", 171, 350, 60, en: 0.8)], ve: "El 8 se divide entre 1, 2, 4 y 8. El 2 está en las dos listas."),
+                Frase("¿Y puedo dividir entre 4? En el 8 *sí cabe justo*…", [.texto("8 ÷ 4 = 2", 171, 130, 58, .amarillo)], ve: "8 ÷ 4 = 2."),
+                Frase("…pero en el 6 ~no: sobran 2~. Entre 4 no se puede.", [.texto("6 ÷ 4: sobran 2", 171, 230, 42, .rosa)], ve: "6 entre 4: sobran 2."),
+                Frase("Tiene que ser un número que *quepa justo en los dos*.", [.texto("entre 2, sí", 171, 340, 54, en: 0.3)], ve: "Entre 2, sí."),
             ]),
             Paso(frases: [
-                Frase("Más rápido: prueba en orden. ¿Los dos son pares? *Entre 2*.", [.texto("÷ 2", 66, 100, 54, .amarillo), .texto("6 y 8: pares", 226, 98, 34, en: 0.5)].fijos, ve: "Entre 2, si los dos son pares, como 6 y 8."),
-                Frase("¿Sus cifras suman un número de la tabla del 3? ~Entre 3~.", [.texto("÷ 3", 66, 210, 54, .rosa), .texto("12: 1 + 2 = 3", 226, 190, 32, en: 0.5), .texto("18: 1 + 8 = 9", 226, 232, 32, en: 1)].fijos, ve: "Entre 3: en el 12, 1 más 2 son 3. En el 18, 1 más 8 son 9."),
-                Frase("¿Los dos terminan en 0 o en 5? *Entre 5*.", [.texto("÷ 5", 66, 330, 54, .amarillo), .texto("10 y 15", 226, 328, 34, en: 0.5)], ve: "Entre 5, si terminan en 0 o en 5, como 10 y 15."),
-            ]),
-            Paso(frases: [
-                Frase("En 12/18 los dos son pares. *Entre 2* queda 6/9.", juntar(Trazo.fraccion(12, 18, x: 60, y: 140, 54).fijos, [Trazo.flecha(110, 140, 140, 140, .gis, en: 0.5).comoFijo], Trazo.fraccion(6, 9, x: 180, y: 140, 54, .amarillo, en: 0.8).fijos, [.texto("÷ 2", 122, 72, 32, .amarillo, en: 1.4)]), ve: "12/18, entre 2, 6/9."),
-                Frase("Prueba otra vez: ~entre 3~ es 2/3. Ya no se puede más.", juntar([.flecha(212, 140, 242, 140, .gis)], Trazo.fraccion(2, 3, x: 284, y: 140, 54, .rosa, en: 0.4), [.texto("÷ 3", 230, 72, 32, .rosa, en: 1)]).fijos, ve: "Entre 3, 2/3."),
-                Frase("2, 3, 5, 7, 11… son *primos*. En 2.º verás por qué bastan.", [.texto("primos", 171, 290, 50, .amarillo), .texto("2, 3, 5, 7, 11…", 171, 354, 42, en: 0.5)], ve: "Primos: 2, 3, 5, 7, 11 y siguen."),
+                Frase("A veces hay que repetir. En 12/18, *entre 2* queda 6/9.", juntar(Trazo.fraccion(12, 18, x: 60, y: 140, 54).fijos, [Trazo.flecha(110, 140, 140, 140, .gis, en: 0.5).comoFijo], Trazo.fraccion(6, 9, x: 180, y: 140, 54, .amarillo, en: 0.8).fijos, [.texto("÷ 2", 122, 72, 32, .amarillo, en: 1.4)]), ve: "12/18, entre 2, 6/9."),
+                Frase("En el 6 y el 9 todavía cabe el 3. ~Entre 3~ queda 2/3.", juntar([.flecha(212, 140, 242, 140, .gis)], Trazo.fraccion(2, 3, x: 284, y: 140, 54, .rosa, en: 0.4), [.texto("÷ 3", 230, 72, 32, .rosa, en: 1)]).fijos, ve: "Entre 3, 2/3."),
+                Frase("En el 2 y el 3 ya nada cabe: *es la más simple*.", [.texto("12/18 = 2/3", 171, 320, 58, .amarillo)], ve: "12/18 = 2/3."),
             ]),
             Paso(frases: [
                 Frase("¿Cuál es *4/10* con números más chicos? Tócalo.", juntar(
@@ -227,28 +222,28 @@ extension Leccion {
                 Frase("¿Y 3/5? Busco y busco, y nada cabe en los dos.", juntar(Trazo.fraccion(3, 5, x: 171, y: 170, 90), [.texto("¿?", 171, 344, 72, .rosa, en: 0.7)]), ve: "3/5 y un signo de interrogación."),
             ], cara: .sorpresa, pose: .baja, boton: "Vamos a ver", estelaSonrie: true),
             Paso(frases: [
-                Frase("¡Porque ya no se puede! *Solo el 1* está en las dos listas.", [.texto("3:  1, 3", 171, 120, 50), .texto("5:  1, 5", 171, 200, 50, en: 0.5)], ve: "El 3 se divide entre 1 y 3. El 5, entre 1 y 5."),
-                Frase("Ya está en su forma ~más simple~.", Trazo.fraccion(3, 5, x: 171, y: 310, 76, .rosa), ve: "3/5."),
+                Frase("¡Porque ya no se puede! En el 3 caben el 1 y el 3, *y nada más*.", [.texto("5 ÷ 3: sobran 2", 171, 150, 44, .rosa, en: 0.8)], ve: "5 entre 3: sobran 2."),
+                Frase("El 3 no cabe justo en el 5. 3/5 ~ya es la más simple~.", Trazo.fraccion(3, 5, x: 171, y: 290, 76, .amarillo), ve: "3/5."),
             ], cara: .risa, pose: .arriba, boton: "¡A practicar!"),
         ],
         ejercicios: [
             Ejercicio(instruccion: "Llena lo mismo que 4/8, sin usar 8", tipo: .jarra(Jarra(libreDesde: 1, meta: 1, de: 2, exacta: false, evita: 8)),
                       guia: "4 de 8 es la mitad. ¿Con menos partes?", casi: "Casi. Debe quedar a la mitad, con otro número de partes.", bien: "¡El mismo nivel! La más simple es 1/2."),
-            Ejercicio(instruccion: "¿Entre cuál divides 9/12?", tipo: .elegir(["Entre 2", "Entre 3", "Entre 4"], correcta: 1),
-                      guia: "¿Los dos son pares? Si no, prueba con el que sigue.", casi: "Casi. Tiene que servir para los dos, no solo para uno.", bien: "9 entre 3 son 3, y 12 entre 3 son 4: 3/4."),
+            Ejercicio(instruccion: "¿Cuál es 6/10 con números más chicos?", tipo: .elegir(["3/10", "3/5", "6/5"], correcta: 1),
+                      guia: "Divide los dos entre el mismo número.", casi: "Casi. Los dos se dividen, no solo uno.", bien: "6 ÷ 2 = 3 y 10 ÷ 2 = 5: 3/5."),
             Ejercicio(instruccion: "Hazla más simple", tipo: .escribir([Cuenta("2/4 =", 1, "/2"), Cuenta("6/9 =", 2, "/3"), Cuenta("5/10 =", 1, "/2")]),
                       guia: "¿Entre cuánto se dividió el de abajo? Haz lo mismo arriba.", casi: "Casi. Mira cómo cambió el número de abajo.", bien: "1/2, 2/3 y 1/2."),
             Ejercicio(instruccion: "¿Qué signo va en medio?", tipo: .comparar([Par(.init(6, entre: 8), .init(3, entre: 4)), Par(.init(1, entre: 2), .init(4, entre: 6)), Par(.init(2, entre: 10), .init(1, entre: 5))]),
                       guia: "Haz más simple la que se pueda y compara.", casi: "Casi. 4/6 es 2/3, y 2/10 es 1/5.", bien: "¡Muy bien! Dos parejas valían lo mismo."),
-            Ejercicio(instruccion: "Hasta la más simple", tipo: .escribir([Cuenta("8/12 =", 2, "/3"), Cuenta("10/15 =", 2, "/3"), Cuenta("75/100 =", 3, "/4")]),
-                      guia: "Prueba en orden: entre 2, entre 3, entre 5. Y vuelve a probar.", casi: "Casi. ¿Entre cuánto se dividió el de abajo? Lo mismo arriba.", bien: "¡Listo! Eso te va a servir con los decimales."),
+            Ejercicio(instruccion: "¿Cuál ya no se puede hacer más simple?", tipo: .elegir(["4/6", "5/10", "4/7"], correcta: 2),
+                      guia: "Busca la que no tiene un número que quepa en los dos.", casi: "Casi. Esa todavía se puede dividir arriba y abajo.", bien: "En el 4 y el 7 solo cabe el 1: 4/7 ya es la más simple."),
         ],
         apunte: Apunte(
             trazos: juntar(Trazo.fraccion(6, 8, x: 70, y: 66, 50), Trazo.fraccion(3, 4, x: 232, y: 66, 50, .amarillo), [.linea("M100 36Q150 12 200 34M200 34l-16-8M200 34l-14 10", .rosa), .texto("÷ 2", 150, 50, 28, .rosa), .linea("M100 104Q150 130 200 106M200 106l-14-10M200 106l-16 8", .rosa), .texto("÷ 2", 150, 106, 28, .rosa)]),
             descripcion: "6/8: arriba entre 2 y abajo entre 2 queda 3/4.",
-            ideas: [.init(titulo: "Divide los dos entre el mismo número.", detalle: "Prueba en orden: entre 2, entre 3, entre 5…"), .init(titulo: "Si nada cabe en los dos, terminaste.", detalle: "3/5 ya es la más simple")],
+            ideas: [.init(titulo: "Divide los dos entre el mismo número.", detalle: "6/8, los dos entre 2: 3/4"), .init(titulo: "Si nada cabe en los dos, terminaste.", detalle: "3/5 ya es la más simple")],
             errorComun: "Dividir solo el número de arriba."),
-        sigue: "Sigue: ¿qué quiere decir el punto?")
+        sigue: "Sigue: cómo saber entre qué número dividir.")
 
     static let loQueDiceElPunto = Leccion(
         titulo: "Lo que dice el punto",
@@ -333,18 +328,14 @@ extension Leccion {
                     Trazo.barra(x: 26, y: 210, ancho: 230, alto: 56, partes: 10, llenas: 6, .rosa, en: 1.2), Trazo.fraccion(6, 10, x: 298, y: 242, 42, en: 2)), ve: "Una barra de 5 partes con 3 pintadas y otra de 10 con 6. Llegan al mismo lugar."),
             ]),
             Paso(frases: [
-                Frase("Con 3/4 no llego a 10, pero sí *a 100*: por 25.", juntar(Trazo.fraccion(3, 4, x: 60, y: 190, 70).fijos, [Trazo.linea("M196 190H306", en: 0.4, dura: 0.2).comoFijo, .linea("M90 266Q164 320 226 268M226 268l-20 2M226 268l-4 20", .amarillo, en: 0.7), .texto("× 25", 158, 344, 38, .amarillo, en: 1), .texto("100", 251, 248, 66, .amarillo, en: 1.4)]), ve: "3/4. Abajo, 4 × 25 = 100."),
+                Frase("¿Y 3/4? Ningún número por 4 da 10. Busco *el 100*.", juntar(Trazo.fraccion(3, 4, x: 96, y: 100, 60), [.texto("= ¿?/100", 236, 116, 44, .rosa, en: 0.6)]), ve: "3/4 = ¿?/100."),
+                Frase("¿Por cuánto? *100 entre 4* son 25: cabe 25 veces.", [.texto("100 ÷ 4 = 25", 171, 240, 52, .amarillo)], ve: "100 ÷ 4 = 25."),
+                Frase("Siempre sirve: ~el 10 o el 100~ entre el de abajo.", [.texto("10 ÷ 5 = 2", 171, 330, 46, .rosa)], ve: "10 ÷ 5 = 2."),
+            ]),
+            Paso(frases: [
+                Frase("Entonces el 4 va *por 25*: llega a 100.", juntar(Trazo.fraccion(3, 4, x: 60, y: 190, 70).fijos, [Trazo.linea("M196 190H306", en: 0.4, dura: 0.2).comoFijo, .linea("M90 266Q164 320 226 268M226 268l-20 2M226 268l-4 20", .amarillo, en: 0.7), .texto("× 25", 158, 344, 38, .amarillo, en: 1), .texto("100", 251, 248, 66, .amarillo, en: 1.4)]), ve: "3/4. Abajo, 4 × 25 = 100."),
                 Frase("Arriba también: ~3 por 25 son 75~.", [.linea("M90 132Q164 78 226 128M226 128l-4-20M226 128l-20-2", .rosa), .texto("× 25", 158, 76, 38, .rosa, en: 0.4), .texto("75", 251, 176, 66, .rosa, en: 0.8)], ve: "Arriba, 3 × 25 = 75. Queda 75/100."),
                 Frase("75 centésimos: *0.75*.", [.texto("0.75", 146, 204, 42, .amarillo)], ve: "0.75."),
-            ]),
-            Paso(frases: [
-                Frase("¿Cómo supe que era 25? Porque *100 entre 4* son 25.", [.texto("100 ÷ 4 = 25", 171, 150, 56, .amarillo)], ve: "100 ÷ 4 = 25."),
-                Frase("Siempre sirve: el ~10 o el 100~ entre el de abajo.", [.texto("10 ÷ 5 = 2", 171, 260, 50, .rosa), .texto("100 ÷ 20 = 5", 171, 334, 50, .rosa, en: 0.5)], ve: "10 ÷ 5 = 2. 100 ÷ 20 = 5."),
-            ]),
-            Paso(frases: [
-                Frase("Un atajo: 100 tiene 2 ceros. El punto *se recorre 2* a la izquierda.", juntar(Trazo.fraccion(75, 100, x: 66, y: 86, 46), recorre("0.75", x: 160, y: 104, izquierda: true, .amarillo, en: 0.5)).fijos, ve: "75/100. El punto da dos saltos a la izquierda: 0.75."),
-                Frase("Si quedan huecos, se llenan con 0: 7/100 es ~0.07~.", juntar(Trazo.fraccion(7, 100, x: 66, y: 226, 46), recorre("0.07", x: 160, y: 244, izquierda: true, .rosa, en: 0.5)).fijos, ve: "7/100. El punto da dos saltos y queda un hueco, que se llena con cero: 0.07."),
-                Frase("Cada salto divide entre 10. *Dos saltos, entre 100*.", [.texto("entre 10, entre 10", 171, 372, 38, .amarillo)], ve: "Entre 10 y otra vez entre 10."),
             ]),
             Paso(frases: [
                 Frase("Para que *2/5* tenga un 10 abajo, ¿por cuánto va? Tócalo.", juntar(
@@ -358,7 +349,7 @@ extension Leccion {
             ], cara: .sorpresa, pose: .baja, boton: "Vamos a ver", estelaSonrie: true),
             Paso(frases: [
                 Frase("¡Muy bien visto! Con 1/3 *no se puede llegar*.", [.texto("3 × 33 = 99", 171, 130, 54, .amarillo), .texto("3 × 34 = 102", 171, 206, 54, .amarillo, en: 0.5)], ve: "3 × 33 = 99. 3 × 34 = 102."),
-                Frase("Para esas hay otro camino: ~dividir~. Es la próxima clase.", [.texto("1 ÷ 3", 171, 330, 76, .rosa)], ve: "1 ÷ 3."),
+                Frase("Para esas hay otro camino: ~dividir~. Lo vemos en 2 clases.", [.texto("1 ÷ 3", 171, 330, 76, .rosa)], ve: "1 ÷ 3."),
             ], cara: .risa, pose: .arriba, boton: "¡A practicar!"),
         ],
         ejercicios: [
@@ -366,19 +357,19 @@ extension Leccion {
                       guia: "Llena la jarra y fíjate qué decimal marca.", casi: "Casi. Son 3 partes de las 5.", bien: "3/5 = 6/10 = 0.6. Es el mismo nivel."),
             Ejercicio(instruccion: "Haz que abajo quede 10", tipo: .escribir([Cuenta("1/2 =", 5, "/10"), Cuenta("4/5 =", 8, "/10"), Cuenta("2/5 =", 4, "/10")]),
                       guia: "¿Por cuánto se multiplicó el de abajo? Lo mismo arriba.", casi: "Casi. Divide 10 entre el de abajo y multiplica arriba.", bien: "0.5, 0.8 y 0.4."),
+            Ejercicio(instruccion: "3/20 = ¿?/100. ¿Por cuánto va?", tipo: .elegir(["Por 5", "Por 20", "Por 80"], correcta: 0),
+                      guia: "Divide 100 entre el número de abajo.", casi: "Casi. ¿Cuántas veces cabe el 20 en 100?", bien: "100 ÷ 20 = 5. Queda 15/100."),
             Ejercicio(instruccion: "Haz que abajo quede 100", tipo: .escribir([Cuenta("1/4 =", 25, "/100"), Cuenta("3/20 =", 15, "/100"), Cuenta("7/50 =", 14, "/100")]),
                       guia: "Divide 100 entre el número de abajo.", casi: "Casi. 100 entre 20 son 5, y 100 entre 50 son 2.", bien: "0.25, 0.15 y 0.14."),
-            Ejercicio(instruccion: "Recorre el punto", tipo: .escribir([Cuenta("45/100 =", decimal: 0.45), Cuenta("6/10 =", decimal: 0.6), Cuenta("3/100 =", decimal: 0.03)]),
-                      guia: "¿Cuántos ceros hay abajo? Esos lugares se recorre.", casi: "Casi. Cuenta los ceros y llena los huecos con 0.", bien: "Dos ceros, dos lugares. Un cero, uno."),
             Ejercicio(instruccion: "Escribe el decimal", tipo: .escribir([Cuenta("1/4 =", decimal: 0.25), Cuenta("2/5 =", decimal: 0.4), Cuenta("11/20 =", decimal: 0.55)]),
-                      guia: "Haz que abajo quede 10 o 100, y recorre el punto.", casi: "Casi. Escribe en papel la fracción con 10 o 100.", bien: "¡Listo! Y sin hacer una división larga."),
+                      guia: "Haz que abajo quede 10 o 100. ¿Cómo se lee?", casi: "Casi. Escribe en papel la fracción con 10 o 100.", bien: "¡Listo! Y sin hacer una división larga."),
         ],
         apunte: Apunte(
             trazos: juntar(Trazo.fraccion(3, 4, x: 48, y: 66, 46), Trazo.fraccion(75, 100, x: 186, y: 66, 46, .amarillo), [.linea("M74 38Q110 16 144 36M144 36l-16-6M144 36l-12 10", .rosa), .texto("× 25", 108, 54, 24, .rosa), .linea("M74 104Q110 128 144 106M144 106l-12-10M144 106l-16 6", .rosa), .texto("× 25", 108, 106, 24, .rosa), .texto("= 0.75", 276, 78, 38, .amarillo)]),
             descripcion: "3/4: arriba y abajo por 25 queda 75/100, que es 0.75.",
-            ideas: [.init(titulo: "Busca cómo llegar a 10 o a 100.", detalle: "100 ÷ 4 = 25: multiplica por 25"), .init(titulo: "Arriba por lo mismo, y recorre el punto.", detalle: "3 × 25 = 75: 75/100 = 0.75")],
+            ideas: [.init(titulo: "Busca cómo llegar a 10 o a 100.", detalle: "100 ÷ 4 = 25: multiplica por 25"), .init(titulo: "Arriba va por lo mismo.", detalle: "3 × 25 = 75: 75/100 = 0.75")],
             errorComun: "Cambiar solo el número de abajo."),
-        sigue: "Sigue: un camino que sirve con todas.")
+        sigue: "Sigue: escribir el decimal contando ceros.")
 
     static let aDecimalDividiendo = Leccion(
         titulo: "A decimal, dividiendo",
@@ -527,7 +518,6 @@ extension Leccion {
             Paso(frases: [
                 Frase("Un atajo: 0.07 tiene *2 decimales*. Abajo van 2 ceros.", juntar(recorre("0.07", x: 24, y: 104, izquierda: nil, .amarillo), [.texto("=", 196, 100, 44, en: 0.6), .linea("M236 86H330", en: 0.7, dura: 0.2), .texto("100", 283, 128, 46, .amarillo, en: 0.9)]).fijos, ve: "0.07. Del otro lado, una fracción con 100 abajo."),
                 Frase("El punto ~se recorre 2~ a la derecha. Arriba queda 7.", juntar(saltitos("0.07", x: 24, y: 104, izquierda: false, .rosa), [.texto("7", 283, 76, 46, .rosa, en: 0.8)]).fijos, ve: "El punto da dos saltos a la derecha. Arriba, 7: 7/100."),
-                Frase("Con 0.125 son 3 lugares: *125 entre 1000*.", juntar(recorre("0.125", x: 14, y: 270, izquierda: false, .amarillo), [.texto("=", 214, 266, 44, en: 1), .linea("M240 252H336", en: 1.1, dura: 0.2), .texto("125", 288, 242, 40, .amarillo, en: 1.2), .texto("1000", 288, 290, 40, .amarillo, en: 1.3)]), ve: "0.125, con tres saltos, es 125 entre 1000."),
             ]),
             Paso(frases: [
                 Frase("Si hay enteros, *se quedan aparte*: 1.5 es 1 y 5/10.", juntar([.texto("1.5 =", 92, 126, 62)], mixto(1, 5, 10, x: 232, y: 106, 62, .amarillo, en: 0.6)).fijos, ve: "1.5 = 1 entero y 5/10."),
@@ -576,7 +566,7 @@ extension Leccion {
     }
 
     /// Dónde va cada cifra de un decimal. El punto ocupa menos.
-    private static func lugares(_ cifras: String, x: Double) -> [(cifra: String, x: Double)] {
+    static func lugares(_ cifras: String, x: Double) -> [(cifra: String, x: Double)] {
         var actual = x, lista: [(cifra: String, x: Double)] = []
         for c in cifras {
             let ancho = c == "." ? 20.0 : 42.0
@@ -587,7 +577,7 @@ extension Leccion {
     }
 
     /// Los saltos del punto, uno por cada decimal, abajo de las cifras.
-    private static func saltitos(_ cifras: String, x: Double, y: Double, izquierda: Bool, _ tinta: Trazo.Tinta, en inicio: Double = 0) -> [Trazo] {
+    static func saltitos(_ cifras: String, x: Double, y: Double, izquierda: Bool, _ tinta: Trazo.Tinta, en inicio: Double = 0) -> [Trazo] {
         let todas = lugares(cifras, x: x)
         guard let punto = todas.first(where: { $0.cifra == "." }) else { return [] }
         let decimales = todas.filter { $0.x > punto.x }.count
@@ -603,7 +593,7 @@ extension Leccion {
     }
 
     /// Un decimal con los saltos de su punto. Sin dirección, solo las cifras.
-    private static func recorre(_ cifras: String, x: Double, y: Double, izquierda: Bool?, _ tinta: Trazo.Tinta, en inicio: Double = 0) -> [Trazo] {
+    static func recorre(_ cifras: String, x: Double, y: Double, izquierda: Bool?, _ tinta: Trazo.Tinta, en inicio: Double = 0) -> [Trazo] {
         let numero = lugares(cifras, x: x).map { Trazo.texto($0.cifra, $0.x, y, 62, $0.cifra == "." ? tinta : .gis, en: inicio) }
         guard let izquierda else { return numero }
         return numero + saltitos(cifras, x: x, y: y, izquierda: izquierda, tinta, en: inicio + 0.4)

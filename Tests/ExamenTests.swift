@@ -49,7 +49,7 @@ final class ExamenTests: XCTestCase {
         var tipo = p.ejercicio.tipo
         if case let .mira(l, t) = tipo {
             // Solo donde el dibujo es lo que se pregunta.
-            XCTAssertTrue(["angulos", "triangulos"].contains(tema.id))
+            XCTAssertTrue(["angulos", "triangulos", "circulo"].contains(tema.id))
             XCTAssertFalse(l.ve.isEmpty)
             tipo = t
         }

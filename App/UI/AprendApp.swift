@@ -19,8 +19,15 @@ struct Raiz: View {
     @Environment(Tienda.self) private var tienda
 
     var body: some View {
+        Group {
+            if tienda.bienvenida { BienvenidaView().transition(.opacity) } else { secciones }
+        }
+        .animation(.easeInOut(duration: 0.35), value: tienda.bienvenida)
+    }
+
+    private var secciones: some View {
         @Bindable var tienda = tienda
-        TabView(selection: $tienda.pestana) {
+        return TabView(selection: $tienda.pestana) {
             seccion(.inicio, "Inicio", "house.fill") { InicioView() }
             seccion(.materias, "Materias", "book.fill") { MateriasView() }
             seccion(.camino, "Camino", "point.topleft.down.to.point.bottomright.curvepath.fill") { CaminoView() }

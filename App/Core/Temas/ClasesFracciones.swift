@@ -1,6 +1,6 @@
 import Foundation
 
-// Fracciones y decimales, clases 1 y 2. Las conversiones están en ClasesConversiones.
+// Fracciones y decimales, clases 1 y 2. Sigue en ClasesFraccionesIguales y ClasesConversiones.
 extension Leccion {
     static let queEsUnaFraccion = Leccion(
         titulo: "¿Qué es una fracción?",
@@ -75,7 +75,7 @@ extension Leccion {
     static let cualEsMasGrande = Leccion(
         titulo: "¿Cuál es más grande?",
         saludo: "Hoy vas a descubrir por qué el 4 puede perder contra el 3.",
-        promesa: "Vas a comparar fracciones y a encontrar las que valen lo mismo.",
+        promesa: "Vas a comparar fracciones por el tamaño de sus pedazos.",
         idea: "Más partes, pedazos más chicos.",
         pasos: [
             Paso(frases: [
@@ -83,34 +83,25 @@ extension Leccion {
                     Trazo.fraccion(1, 3, x: 86, y: 200, 100, .amarillo), [.texto("o", 171, 212, 44, en: 0.6)], Trazo.fraccion(1, 4, x: 256, y: 200, 100, .rosa, en: 0.8)), ve: "1/3 o 1/4."),
             ]),
             Paso(frases: [
-                Frase("Con *3 partes*, cada pedazo es más grande que con ~4~.", juntar(
-                    Trazo.barra(x: 24, y: 50, ancho: 240, alto: 66, partes: 3, llenas: 1), [.texto("1/3", 304, 94, 36, .amarillo, en: 0.9)],
-                    Trazo.barra(x: 24, y: 160, ancho: 240, alto: 66, partes: 4, llenas: 1, .rosa, en: 1.3), [.texto("1/4", 304, 204, 36, .rosa, en: 2.2)]).fijos, ve: "Dos barras iguales. El pedazo de 1/3 es más largo que el de 1/4."),
+                Frase("Si lo reparto entre *3*, a cada quien le toca esto.", juntar(
+                    Trazo.barra(x: 24, y: 50, ancho: 240, alto: 66, partes: 3, llenas: 1), [.texto("1/3", 304, 94, 36, .amarillo, en: 0.9)]).fijos, ve: "Una barra en 3 partes, con una pintada."),
+                Frase("Si es entre ~4~, alcanza para más, pero *toca menos*.", juntar(
+                    Trazo.barra(x: 24, y: 160, ancho: 240, alto: 66, partes: 4, llenas: 1, .rosa), [.texto("1/4", 304, 204, 36, .rosa, en: 0.9)]).fijos, ve: "La misma barra en 4 partes, con una pintada. El pedazo es más corto."),
                 Frase("Más partes, pedazos más chicos. Por eso gana *un tercio*.", [.texto("1/3 > 1/4", 171, 334, 66)], ve: "1/3 es mayor que 1/4."),
             ]),
             Paso(frases: [
-                Frase("Mitades, cuartos y octavos. Fíjate *hasta dónde llegan*.", juntar(
-                    Trazo.barra(x: 24, y: 60, ancho: 240, alto: 66, partes: 2, llenas: 1), [.texto("1/2", 304, 104, 34, en: 0.7)],
-                    Trazo.barra(x: 24, y: 170, ancho: 240, alto: 66, partes: 4, llenas: 2, en: 0.9), [.texto("2/4", 304, 214, 34, en: 1.6)],
-                    Trazo.barra(x: 24, y: 280, ancho: 240, alto: 66, partes: 8, llenas: 4, en: 1.8), [.texto("4/8", 304, 324, 34, en: 2.5)]).fijos, ve: "Tres barras pintadas a la mitad: 1/2, 2/4 y 4/8."),
-                Frase("¡Las tres llegan ~al mismo lugar~! Valen lo mismo.", [.linea("M144 36V372", .rosa, grosor: 6)], ve: "Una línea une el final de las tres."),
+                Frase("Pasa con todas: *1/2*, *1/5*, *1/10*…", juntar(
+                    Trazo.barra(x: 24, y: 50, ancho: 240, alto: 60, partes: 2, llenas: 1), [.texto("1/2", 304, 92, 34, en: 0.6)],
+                    Trazo.barra(x: 24, y: 140, ancho: 240, alto: 60, partes: 5, llenas: 1, en: 0.8), [.texto("1/5", 304, 182, 34, en: 1.4)],
+                    Trazo.barra(x: 24, y: 230, ancho: 240, alto: 60, partes: 10, llenas: 1, en: 1.6), [.texto("1/10", 304, 272, 30, en: 2.2)]).fijos, ve: "Tres barras iguales con un pedazo pintado: 1/2, 1/5 y 1/10."),
+                Frase("El número de abajo crece, y el pedazo ~se hace chiquito~.", [.texto("cada vez menos", 171, 356, 42, .rosa)], ve: "Cada vez menos."),
             ]),
             Paso(frases: [
-                Frase("Si multiplicas ~abajo~ por 4, hay más partes, pero más chicas.", juntar(
-                    juntar(Trazo.fraccion(1, 2, x: 76, y: 190, 90), [.texto("=", 171, 204, 50, en: 0.6), .linea("M226 190H302", en: 0.7, dura: 0.2)]).fijos,
-                    [.linea("M108 276Q171 326 232 276M236 294l-4-18-14 12", .rosa, en: 1), .texto("× 4", 171, 346, 36, .rosa, en: 1.4), .texto("8", 264, 263.8, 90, .rosa, en: 1.9)]), ve: "1/2 es igual a una fracción con 8 abajo: 2 por 4."),
-                Frase("Entonces multiplica *igual arriba* y sigue valiendo lo mismo.",
-                      [.linea("M108 116Q171 66 232 116M218 104l14 12 4-18", .amarillo), .texto("× 4", 171, 74, 36, .amarillo, en: 0.4), .texto("4", 264, 172, 90, .amarillo, en: 0.9)], ve: "Arriba, 1 por 4 es 4. 1/2 es igual a 4/8."),
-            ]),
-            Paso(frases: [
-                Frase("¿Cuál barra vale lo mismo que ~1/2~? Tócala.", juntar(
-                    Trazo.barra(x: 24, y: 24, ancho: 220, alto: 54, partes: 2, llenas: 1, .rosa), [.texto("1/2", 296, 62, 34, .rosa, en: 0.6)],
-                    Trazo.barra(x: 24, y: 122, ancho: 220, alto: 54, partes: 6, llenas: 2, en: 0.4),
-                    Trazo.barra(x: 24, y: 214, ancho: 220, alto: 54, partes: 6, llenas: 3, en: 0.6),
-                    Trazo.barra(x: 24, y: 306, ancho: 220, alto: 54, partes: 6, llenas: 4, en: 0.8)), ve: "Arriba, 1/2. Abajo, tres barras: 2/6, 3/6 y 4/6."),
+                Frase("De un pastel, ¿cuál es el pedazo *más grande*? Tócalo.", juntar(
+                    Trazo.fraccion(1, 6, x: 110, y: 90, 56), Trazo.fraccion(1, 4, x: 110, y: 206, 56, en: 0.3), Trazo.fraccion(1, 9, x: 110, y: 322, 56, en: 0.6)), ve: "1/6, 1/4 y 1/9, con un lugar para tocar en cada una."),
             ], cara: .anima, pose: .baja,
-                 toque: .init(lugares: [(296, 149), (296, 241), (296, 333)], correcto: 1, marca: "3/6",
-                              bien: "¡Eso! Tres sextos llegan justo a la mitad.", casi: "Casi. Busca la que termina donde termina 1/2.")),
+                 toque: .init(lugares: [(246, 94), (246, 210), (246, 326)], correcto: 1, marca: "sí",
+                              bien: "¡Eso! Es el que se partió en menos pedazos.", casi: "Casi. ¿En cuál partieron el pastel en menos pedazos?")),
             Paso(voz: .estela, frases: [
                 Frase("1/8 es mayor que 1/4, ¿no? Porque 8 es más que 4.", juntar(
                     Trazo.fraccion(1, 8, x: 86, y: 200, 100), [.texto("o", 171, 212, 44, en: 0.6)], Trazo.fraccion(1, 4, x: 256, y: 200, 100, en: 0.8)), ve: "1/8 o 1/4."),
@@ -123,27 +114,25 @@ extension Leccion {
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [
-            Ejercicio(instruccion: "Llena 1/2 de la jarra", tipo: .jarra(Jarra(partes: 6, meta: 3)),
-                      guia: "Está partida en 6. ¿Cuántas partes son la mitad?", casi: "Casi. La mitad de 6 partes son 3.", bien: "3/6 = 1/2. El mismo nivel con otro nombre."),
-            Ejercicio(instruccion: "Llena la mitad sin usar 2 partes", tipo: .jarra(Jarra(libreDesde: 3, meta: 1, de: 2, exacta: false, evita: 2)),
-                      guia: "Cambia el número de partes hasta que se pueda.", casi: "Casi. ¿Con cuántas partes puedes llenar justo la mitad?", bien: "¡Eso! Es otra fracción que vale 1/2."),
-            Ejercicio(instruccion: "¿Qué signo va en medio?", tipo: .comparar([Par(.init(1, entre: 5), .init(1, entre: 2)), Par(.init(1, entre: 3), .init(1, entre: 6)), Par(.init(2, entre: 4), .init(1, entre: 2))]),
-                      guia: "Imagina las barras: ¿cuál llega más lejos?", casi: "Casi. Fíjate en el tamaño de cada pedazo.", bien: "¡Muy bien! La última era un empate."),
+            Ejercicio(instruccion: "Llena 1/3 de la jarra", tipo: .jarra(Jarra(partes: 3, meta: 1)),
+                      guia: "Está partida en 3. Toca una sola parte.", casi: "Casi. Un tercio es una sola parte de las 3.", bien: "Fíjate hasta dónde llegó 1/3."),
+            Ejercicio(instruccion: "Ahora llena 1/6 de la misma jarra", tipo: .jarra(Jarra(partes: 6, meta: 1)),
+                      guia: "Ahora está partida en 6. Toca una sola parte.", casi: "Casi. Un sexto es una sola parte de las 6.", bien: "Llegó más abajo: 1/6 es menos que 1/3."),
+            Ejercicio(instruccion: "Mismo pastel. ¿Qué pedazo es más grande?", tipo: .elegir(["1/12", "1/8", "1/5"], correcta: 2),
+                      guia: "¿En cuál partieron el pastel en menos pedazos?", casi: "Casi. Más partes, pedazos más chicos.", bien: "Con 5 partes, cada pedazo sale más grande."),
+            Ejercicio(instruccion: "¿Qué signo va en medio?", tipo: .comparar([Par(.init(1, entre: 5), .init(1, entre: 2)), Par(.init(1, entre: 3), .init(1, entre: 6)), Par(.init(1, entre: 10), .init(1, entre: 4))]),
+                      guia: "Imagina las barras: ¿cuál llega más lejos?", casi: "Casi. Fíjate en el tamaño de cada pedazo.", bien: "¡Muy bien! Menos partes, pedazo más grande."),
             Ejercicio(instruccion: "Ordénalas de menor a mayor", tipo: .ordenar([.init(1, entre: 3), .init(1, entre: 10), .init(1, entre: 2), .init(1, entre: 6)]),
                       guia: "Todas toman 1 pedazo. ¿Cuál es el más chico?", casi: "Casi. El pedazo más chico es el que tiene más partes.", bien: "1/10, 1/6, 1/3 y 1/2: menos partes, más grande."),
-            Ejercicio(instruccion: "Escribe el número que falta", tipo: .escribir([Cuenta("1/2 =", 4, "/8"), Cuenta("1/3 =", 2, "/6"), Cuenta("3/4 =", 6, "/8")]),
-                      guia: "¿Por cuánto se multiplicó abajo? Haz lo mismo arriba.", casi: "Casi. Multiplica arriba por lo mismo que abajo.", bien: "¡Listo! Ya encuentras fracciones iguales."),
         ],
         apunte: Apunte(
             trazos: juntar(
-                    Trazo.barra(x: 14, y: 14, ancho: 230, alto: 30, partes: 2, llenas: 1),
-                    Trazo.barra(x: 14, y: 54, ancho: 230, alto: 30, partes: 4, llenas: 2),
-                    Trazo.barra(x: 14, y: 94, ancho: 230, alto: 30, partes: 8, llenas: 4),
-                    [.texto("1/2", 288, 40, 28), .texto("= 2/4", 284, 80, 28), .texto("= 4/8", 284, 120, 28)]),
-            descripcion: "Un medio, dos cuartos y cuatro octavos valen lo mismo.",
-            ideas: [.init(titulo: "Más partes, pedazos más chicos.", detalle: "1/3 > 1/4"), .init(titulo: "Multiplica igual arriba y abajo.", detalle: "1/2 = 4/8")],
+                    Trazo.barra(x: 14, y: 20, ancho: 220, alto: 40, partes: 3, llenas: 1), [.texto("1/3", 284, 50, 30, .amarillo)],
+                    Trazo.barra(x: 14, y: 80, ancho: 220, alto: 40, partes: 4, llenas: 1, .rosa), [.texto("1/4", 284, 110, 30, .rosa)]),
+            descripcion: "Dos barras iguales: el pedazo de 1/3 es más largo que el de 1/4.",
+            ideas: [.init(titulo: "Más partes, pedazos más chicos.", detalle: "1/3 > 1/4"), .init(titulo: "Menos partes, pedazos más grandes.", detalle: "1/2 le gana a 1/3, a 1/4 y a 1/5")],
             errorComun: "Pensar que 1/8 es mayor que 1/4 porque 8 es mayor que 4."),
-        sigue: "Sigue: ¿y si cambian los dos números?")
+        sigue: "Sigue: fracciones distintas que valen lo mismo.")
 
     // MARK: Dibujos
 
