@@ -813,11 +813,11 @@ private struct EscribirTactil: View {
 
     var body: some View {
         let hechos = partida.hechos
-        VStack(spacing: compacto ? 8 : 12) {
+        VStack(spacing: justo ? 4 : compacto ? 8 : 12) {
             Spacer(minLength: 0)
             if compacto, hechos > 0, hechos < cuentas.count {
                 HStack(spacing: 18) {
-                    ForEach(0..<hechos, id: \.self) { i in Text("\(cuentas[i].antes) \(cuentas[i].texto)\(cuentas[i].unidad)").font(.titulo(21)).foregroundStyle(Color.azul) }
+                    ForEach(0..<hechos, id: \.self) { i in Text("\(cuentas[i].antes) \(cuentas[i].texto)\(cuentas[i].unidad)").font(.titulo(justo ? 18 : 21)).foregroundStyle(Color.azul) }
                 }
             }
             // Tres cuentas con fracciones no caben una debajo de otra con el teclado: las resueltas van juntas arriba.
@@ -836,7 +836,7 @@ private struct EscribirTactil: View {
             if teclado, let cuenta = partida.cuentaActual { teclas(cuenta) }
         }
         .padding(.horizontal, 16)
-        .padding(.vertical, 10)
+        .padding(.vertical, justo ? 4 : 10)
         .frame(maxHeight: .infinity)
     }
 
