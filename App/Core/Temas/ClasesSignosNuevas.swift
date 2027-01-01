@@ -30,6 +30,10 @@ extension Leccion {
                 Frase("…y ~abajo, la izquierda~.", [.flecha(152, 270, 42, 270, .rosa), .texto("menores", 96, 250, 34, .rosa, en: 0.3)], ve: "Una flecha hacia la izquierda: menores."),
             ]),
             Paso(frases: [
+                Frase("El 3 y el −3 están *igual de lejos del cero*…", juntar(acostada(y: 130), [.linea(Trazo.circulo(58.5, 162, 17), .amarillo, en: 0.9), .linea(Trazo.circulo(283.5, 162, 17), .amarillo, en: 1.3)]).fijos, ve: "En la recta acostada, el −3 y el 3 encerrados."),
+                Frase("…pero en lados contrarios. Se llaman ~opuestos~.", [.texto("opuestos", 171, 260, 60, .rosa)], ve: "Opuestos."),
+            ]),
+            Paso(frases: [
                 Frase("¿Qué signo va entre *−4 y 1*? Tócalo.", juntar(
                     [.texto("-4", 96, 84, 62, .amarillo), .linea("M146 40h50v52h-50z", .amarillo, en: 0.3), .texto("1", 246, 84, 62, .amarillo, en: 0.4)],
                     signos), ve: "−4, un hueco y 1. Abajo, mayor que, menor que e igual."),
@@ -41,9 +45,13 @@ extension Leccion {
                       [.texto("¿cuál es mayor?", 171, 110, 38, .amarillo), .texto("-5", 88, 250, 96, en: 0.5), .texto("o", 171, 240, 40, en: 0.7), .texto("-2", 254, 250, 96, en: 0.9)], ve: "¿Cuál es mayor, −5 o −2?"),
             ], cara: .piensa, pose: .barbilla, boton: "Vamos a ver"),
             Paso(frases: [
-                Frase("El 5 y el −5 están *igual de lejos del cero*…", juntar(acostada(y: 130, de: -5, a: 5), [.linea(Trazo.circulo(21, 162, 18), .amarillo, en: 0.9), .linea(Trazo.circulo(321, 162, 18), .amarillo, en: 1.3)]).fijos, ve: "En la recta acostada, el −5 y el 5 encerrados."),
-                Frase("…pero en lados contrarios. Se llaman ~opuestos~.", [.texto("opuestos", 171, 240, 60, .rosa)], ve: "Opuestos."),
-                Frase("Abajo del cero, *más lejos es más chico*.", [.texto("-5 < -2", 171, 350, 70, .amarillo)], ve: "−5 es menor que −2."),
+                Frase("Es al revés: ~el −5~ queda más abajo que *el −2*.", juntar(
+                    Trazo.recta(x: 84, cero: 40, paso: 44, -5...0).fijos,
+                    [Trazo.encerrar(x: 54, y: 128, .amarillo, en: 0.9), .encerrar(x: 54, y: 260, .rosa, en: 1.4)].fijos), ve: "Una recta del 0 al −5, con el −2 y el −5 encerrados."),
+                Frase("Está ~más lejos del cero~. Allá abajo, más lejos es más chico.", [
+                    .flecha(128, 40, 128, 128), .texto("2 pasos", 142, 94, 28, .amarillo, ancla: .inicio, en: 0.3),
+                    .flecha(256, 40, 256, 260, .rosa, en: 0.9), .texto("5 pasos", 256, 294, 28, .rosa, en: 1.2)], ve: "Del cero al −2 hay 2 pasos. Del cero al −5 hay 5 pasos."),
+                Frase("Por eso *−5 es menor que −2*, aunque 5 sea mayor que 2.", [.texto("-5 < -2", 171, 376, 64, .amarillo)], ve: "−5 es menor que −2."),
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [
