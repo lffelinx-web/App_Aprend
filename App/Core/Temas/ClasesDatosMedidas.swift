@@ -15,7 +15,7 @@ extension Leccion {
             ]),
             Paso(frases: [
                 Frase("Ese dato se llama *la moda*: el que más se repite.", [Trazo.texto("la moda es 25", 171, 130, 52, .amarillo)].fijos, ve: "La moda es 25."),
-                Frase("No es 4: el ~4~ solo dice *cuántas veces* salió.", [.texto("el 25 salió 4 veces", 171, 250, 36, .rosa), .texto("moda: el dato", 171, 330, 42, en: 0.7)], ve: "El 25 salió 4 veces. La moda es el dato."),
+                Frase("No es 4: el ~4~ solo dice *cuántas veces* salió.", [.texto("el 25 salió 4 veces", 171, 250, 36, .rosa), .texto("moda: 25, no 4", 171, 330, 42, en: 0.7)], ve: "El 25 salió 4 veces. La moda es 25, no 4."),
             ]),
             Paso(frases: [
                 Frase("En una gráfica, la moda es *la barra más alta*.", Trazo.grafica([("23", 2, .gis), ("24", 3, .gis), ("25", 4, .amarillo), ("26", 1, .gis)], x: 62, y: 290, ancho: 260, alto: 220, tope: 4, cada: 1, tam: 28).fijos, ve: "Cuatro barras. La más alta es la del 25."),
