@@ -813,6 +813,8 @@ private struct EscribirTactil: View {
 
     /// Con dibujo y teclado en un teléfono chico, hasta las teclas se aprietan.
     private var justo: Bool { Pantalla.chica && partida.lamina != nil }
+    /// Una fracción ocupa dos pisos: en un teléfono chico también se aprietan un poco las teclas.
+    private var alta: Bool { Pantalla.chica && cuentas.contains { ($0.antes + $0.despues).contains("/") } }
     private var juntas: Bool { !compacto && cuentas.count > 2 && partida.hechos > 0 && partida.hechos < cuentas.count && cuentas.contains { ($0.antes + $0.despues).contains("/") } }
 
     var body: some View {
@@ -840,7 +842,7 @@ private struct EscribirTactil: View {
             if teclado, let cuenta = partida.cuentaActual { teclas(cuenta) }
         }
         .padding(.horizontal, 16)
-        .padding(.vertical, justo ? 2 : Pantalla.chica ? 4 : 10)
+        .padding(.vertical, justo || alta ? 2 : Pantalla.chica ? 4 : 10)
         .frame(maxHeight: .infinity)
     }
 
@@ -854,7 +856,7 @@ private struct EscribirTactil: View {
         case .enteros: "−"
         case .decimales: "."
         }
-        return Teclado(filas: [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], [extra, "0", Partida.borrar]], alto: justo ? 34 : compacto ? 42 : 48, entre: justo ? 5 : 8, partida: $partida)
+        return Teclado(filas: [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], [extra, "0", Partida.borrar]], alto: justo ? 34 : alta ? 38 : compacto ? 42 : 48, entre: justo ? 5 : alta ? 7 : 8, partida: $partida)
     }
 }
 
