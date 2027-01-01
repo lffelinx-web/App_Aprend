@@ -484,6 +484,9 @@ final class RecorridoTests: PruebaDePantalla {
         app.tabBars.buttons["Materias"].tap()
         aparece("Matemáticas")
         captura("02-materias")
+        tocar("libro")
+        aparece("Te quedaste en")
+        captura("02-materias-libro")
         tocar("grado-1")
         XCTAssertTrue(app.buttons["parada-4"].waitForExistence(timeout: 20))
         captura("02-camino-1-actual")
@@ -493,6 +496,7 @@ final class RecorridoTests: PruebaDePantalla {
         captura("02-camino-3-final")
         for grado in 2...3 {
             app.tabBars.buttons["Materias"].tap()
+            tocar("libro")
             tocar("grado-\(grado)")
             aparece("Más temas en preparación")
             captura("02-camino-grado-\(grado)-a")
@@ -504,6 +508,7 @@ final class RecorridoTests: PruebaDePantalla {
         app.tabBars.buttons["Inicio"].tap()
         captura("02-inicio-sin-temas")
         app.tabBars.buttons["Materias"].tap()
+        tocar("libro")
         tocar("grado-1")
 
         // El repaso se abre desde Inicio y al salir se vuelve ahí.

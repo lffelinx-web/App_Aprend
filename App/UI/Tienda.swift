@@ -7,6 +7,8 @@ enum Ruta: Hashable {
     case examen(String)
     case practica
     case experimentos
+    /// El índice de Matemáticas.
+    case libro
 }
 
 /// Las pruebas de interfaz corren sin movimiento continuo, para que terminen pronto.
