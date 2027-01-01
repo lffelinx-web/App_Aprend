@@ -70,7 +70,7 @@ struct BienvenidaView: View {
             Button("¡Hola, Gis!") { ir(1) }.buttonStyle(BotonGrande())
             puntos(.amarillo)
         }
-        .background { Cielo().ignoresSafeArea() }
+        .background { Cielo(despejado: 0.06...0.3).ignoresSafeArea() }
     }
 
     private var promesas: some View {
@@ -102,7 +102,7 @@ struct BienvenidaView: View {
                 }
                 .padding(.horizontal, 24)
                 .padding(.top, Pantalla.chica ? 8 : 24)
-                .background { UnevenRoundedRectangle(bottomLeadingRadius: 30, bottomTrailingRadius: 30).fill(Color.amarillo).ignoresSafeArea(edges: .top) }
+                .background { UnevenRoundedRectangle(bottomLeadingRadius: 30, bottomTrailingRadius: 30).fill(Color.amarillo) }
                 VStack(alignment: .leading, spacing: 0) {
                     renglon(1, "Mira la clase", "La explico en el pizarrón, sin saltarme pasos.") { pizarron }
                     union
@@ -122,6 +122,7 @@ struct BienvenidaView: View {
                 .padding(.top, Pantalla.chica ? 24 : 38)
                 .padding(.bottom, 16)
             }
+            .background(alignment: .top) { Color.white.padding(.top, 60) }
         }
         .scrollBounceBehavior(.basedOnSize)
         .foregroundStyle(Color.tinta)
@@ -130,7 +131,14 @@ struct BienvenidaView: View {
             Button("Seguir") { ir(1) }.buttonStyle(BotonGrande())
             puntos(.rosa)
         }
-        .background { Color.white.ignoresSafeArea() }
+        .background {
+            // Amarillo arriba, para la barra de estado y al jalar hacia abajo.
+            VStack(spacing: 0) {
+                Color.amarillo
+                Color.white
+            }
+            .ignoresSafeArea()
+        }
     }
 
     private func renglon(_ n: Int, _ titulo: String, _ detalle: String, @ViewBuilder dibujo: () -> some View) -> some View {
@@ -243,7 +251,7 @@ private struct Pico: Shape {
 private struct GisEnOrbita: View {
     var body: some View {
         GeometryReader { g in
-            let k = min(g.size.width / 380, g.size.height / 330)
+            let k = min(g.size.width / 350, g.size.height / 320)
             ZStack {
                 Canvas { gc, tam in
                     var c = gc
@@ -269,7 +277,7 @@ private struct GisEnOrbita: View {
 /// Las cuatro primeras rocas del camino, con Gis en la de salida.
 private struct PrimerasRocas: View {
     let nombres: [String]
-    private static let lugares: [(x: Double, y: Double, ancho: Double)] = [(140, 352, 226), (284, 216, 168), (112, 118, 156), (276, 34, 148)]
+    private static let lugares: [(x: Double, y: Double, ancho: Double)] = [(140, 352, 226), (284, 216, 168), (112, 126, 156), (276, 48, 148)]
 
     var body: some View {
         GeometryReader { g in
@@ -279,7 +287,7 @@ private struct PrimerasRocas: View {
                     var c = gc
                     c.scaleBy(x: k, y: k)
                     let l = Lienzo(gc: c)
-                    for f in ["M214 298Q262 292 276 262", "M212 200Q150 196 126 158", "M104 78Q116 40 194 36"] { l.linea(f, .amarillo, 4, guiones: [6, 8], redonda: true) }
+                    for f in ["M214 298Q262 292 276 262", "M212 200Q150 200 126 166", "M104 86Q116 54 194 50"] { l.linea(f, .amarillo, 4, guiones: [6, 8], redonda: true) }
                     for (i, r) in Self.lugares.enumerated() {
                         if i == 0 { Roca.dibujar(l, 4, x: r.x, y: r.y, ancho: r.ancho, alto: 98, grueso: 22, marco: 0.93, espejo: false, .rosa) } else {
                             Roca.dibujar(l, i, x: r.x, y: r.y, ancho: r.ancho, alto: r.ancho * 0.43, grueso: 15, espejo: !i.isMultiple(of: 2), .gris)
@@ -293,7 +301,7 @@ private struct PrimerasRocas: View {
                         .multilineTextAlignment(.center)
                         .lineLimit(2)
                         .minimumScaleFactor(0.7)
-                        .frame(width: (r.0.ancho - 44) * k)
+                        .frame(width: (i == 0 ? 130 : r.0.ancho - 44) * k)
                         .position(x: r.0.x * k, y: r.0.y * k)
                 }
                 GisView(cara: .risa, figura: .traje).frame(width: 104 * k).position(x: 304 * k, y: 330 * k)

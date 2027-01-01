@@ -140,6 +140,7 @@ final class RecorridoTests: PruebaDePantalla {
         app.swipeLeft()
         tocar("Primero quiero ver la app")
         aparece("¡Hola!")
+        captura("04-bienvenida-5-inicio")
         // Se puede volver a ver desde Ajustes, y con avance no ofrece la primera clase.
         abrir("-signos-aprobado")
         tocar("Ajustes")

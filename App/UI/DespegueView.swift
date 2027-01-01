@@ -357,6 +357,9 @@ struct Luces: View {
 
 /// El cielo del camino, con sus estrellas siempre en el mismo sitio.
 struct Cielo: View {
+    /// Franja sin estrellas, de 0 a 1: entre las letras parecen puntos.
+    var despejado: ClosedRange<Double>?
+
     var body: some View {
         Canvas { gc, tam in
             let l = Lienzo(gc: gc)
@@ -368,7 +371,9 @@ struct Cielo: View {
             }
             for _ in 0..<70 {
                 let x = siguiente(tam.width), y = siguiente(tam.height), r = 1 + siguiente(0.7)
-                l.elipse(x, y, r, r, .white.opacity(0.3 + siguiente(0.4)))
+                let brillo = 0.3 + siguiente(0.4)
+                if despejado?.contains(y / tam.height) == true { continue }
+                l.elipse(x, y, r, r, .white.opacity(brillo))
             }
         }
         .accessibilityHidden(true)

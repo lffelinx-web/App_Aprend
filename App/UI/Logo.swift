@@ -30,7 +30,7 @@ struct LogoAxonauta: View {
             c.scaleBy(x: tam.width / Self.caja.width, y: tam.width / Self.caja.width)
             c.translateBy(x: 70, y: 14)
             let color = GraphicsContext.Shading.linearGradient(Gradient(colors: anillo), startPoint: CGPoint(x: -60, y: 559), endPoint: Self.sol)
-            let halo = Path(ellipseIn: CGRect(x: Self.sol.x, y: Self.sol.y, width: 0, height: 0).insetBy(dx: planeta == .gis ? -96 : -84, dy: planeta == .gis ? -88 : -84))
+            let halo = Path(ellipseIn: CGRect(x: Self.sol.x, y: Self.sol.y, width: 0, height: 0).insetBy(dx: planeta == .gis ? -118 : -84, dy: planeta == .gis ? -104 : -84))
             // Cada corte deja un hilo de fondo entre la A y la órbita.
             c.drawLayer { g in
                 g.clip(to: Self.atras)
@@ -67,7 +67,7 @@ struct LogoAxonauta: View {
 
     /// La cabeza de Gis con lo que se alcanza a ver en chiquito.
     private func cabecita(_ l: Lienzo) {
-        l.en(Self.sol.x, Self.sol.y - 18) { g in
+        l.en(Self.sol.x + 14, Self.sol.y - 16, escala: 1.38) { g in
             for (x, y, giro) in [(58.0, -22.0, -28.0), (66, 4, 4), (56, 28, 34)] {
                 for espejo in [false, true] {
                     g.en(espejo ? -x : x, y, giro: espejo ? -giro : giro, espejo: espejo) { $0.linea("M0 0L36 0M18 0L26 -14M20 0L28 13", Color(hex: 0xF5647F), 13, redonda: true) }
