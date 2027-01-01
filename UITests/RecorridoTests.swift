@@ -475,6 +475,25 @@ final class RecorridoTests: PruebaDePantalla {
         }
     }
 
+    /// El grado que se recorre se cambia en el menú del Camino.
+    private func elegirGrado(_ grado: Int) {
+        tocar("grado")
+        app.buttons["\(grado).º de secundaria"].firstMatch.tap()
+    }
+
+    /// De la repisa al libro de cada tema: lo que se levanta de la página.
+    func testLibroDeCadaTema() {
+        let temas = ["signos", "fracciones", "jerarquia", "sucesiones", "algebra", "ecuaciones", "proporciones", "graficas", "angulos", "triangulos", "circulo"]
+        for (n, tema) in temas.enumerated() {
+            abrir("-dominados", "\(n)")
+            app.tabBars.buttons["Materias"].tap()
+            if n < 2 { captura("03-repisa-\(n)") }
+            tocar("libro")
+            XCTAssertTrue(app.buttons["tema-\(n + 1)"].waitForExistence(timeout: 20))
+            captura("03-libro-\(n < 9 ? "0" : "")\(n + 1)-\(tema)")
+        }
+    }
+
     /// Inicio, Materias y el camino de quien ya lleva tres temas dominados.
     func testInicioYSecciones() {
         abrir("-avanzado")
@@ -485,9 +504,28 @@ final class RecorridoTests: PruebaDePantalla {
         aparece("Matemáticas")
         captura("02-materias")
         tocar("libro")
-        aparece("Te quedaste en")
-        captura("02-materias-libro")
+        XCTAssertTrue(app.buttons["tema-4"].waitForExistence(timeout: 20))
+        captura("02-libro-1-abierto")
+        app.swipeUp()
+        captura("02-libro-2-indice")
+        app.buttons["tema-6"].tap()
+        aparece("Se abre cuando apruebes el examen de «Del español al álgebra».")
+        captura("02-libro-3-cerrado")
+        tocar("Entendido")
+        app.swipeDown()
+        for grado in 2...3 {
+            tocar("grado-\(grado)")
+            aparece("Más temas en preparación")
+            captura("02-libro-grado-\(grado)")
+        }
         tocar("grado-1")
+        // Del libro se entra a un tema y se regresa al libro.
+        tocar("tema-2")
+        XCTAssertTrue(app.buttons["Volver al camino"].waitForExistence(timeout: 20))
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.buttons["grado-3"].waitForExistence(timeout: 20))
+
+        app.tabBars.buttons["Camino"].tap()
         XCTAssertTrue(app.buttons["parada-4"].waitForExistence(timeout: 20))
         captura("02-camino-1-actual")
         app.swipeDown()
@@ -495,9 +533,7 @@ final class RecorridoTests: PruebaDePantalla {
         app.swipeDown()
         captura("02-camino-3-final")
         for grado in 2...3 {
-            app.tabBars.buttons["Materias"].tap()
-            tocar("libro")
-            tocar("grado-\(grado)")
+            elegirGrado(grado)
             aparece("Más temas en preparación")
             captura("02-camino-grado-\(grado)-a")
             app.swipeDown()
@@ -507,9 +543,8 @@ final class RecorridoTests: PruebaDePantalla {
         }
         app.tabBars.buttons["Inicio"].tap()
         captura("02-inicio-sin-temas")
-        app.tabBars.buttons["Materias"].tap()
-        tocar("libro")
-        tocar("grado-1")
+        app.tabBars.buttons["Camino"].tap()
+        elegirGrado(1)
 
         // El repaso se abre desde Inicio y al salir se vuelve ahí.
         app.tabBars.buttons["Inicio"].tap()

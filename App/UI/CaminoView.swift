@@ -36,7 +36,7 @@ struct CaminoView: View {
         .alert(cerrada?.nombre ?? "", isPresented: .init(get: { cerrada != nil }, set: { if !$0 { cerrada = nil } }), presenting: cerrada) { _ in
             Button("Entendido", role: .cancel) {}
         } message: { parada in
-            Text(aviso(parada))
+            Text(progreso.aviso(parada))
         }
     }
 
@@ -110,11 +110,6 @@ struct CaminoView: View {
         case .abierto, .dominado: if let tema = parada.tema { tienda.ruta = [.tema(tema.id)] }
         case .cerrado, .enPreparacion: cerrada = parada
         }
-    }
-
-    private func aviso(_ parada: Parada) -> String {
-        if progreso.estado(parada) == .enPreparacion { return "Este tema está en preparación." }
-        return "Se abre cuando apruebes el examen de «\(Temario.anterior(a: parada)?.nombre ?? "")»."
     }
 }
 

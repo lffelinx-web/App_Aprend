@@ -195,110 +195,251 @@ private struct Apachurra: ButtonStyle {
 
 // MARK: El libro abierto
 
-/// El índice de Matemáticas: un capítulo por grado y dónde se quedó.
+/// Matemáticas: de la página se levanta el tema en el que se va, y abajo está el índice de cada grado.
 struct LibroView: View {
     @Environment(Tienda.self) private var tienda
     @Environment(\.espacioDeLibros) private var espacio
+    @Environment(\.accessibilityReduceMotion) private var sinMovimiento
+    /// Hojear otro grado no cambia en cuál se va; eso pasa al abrir un tema.
+    @State private var grado = 1
+    @State private var levantado = false
+    @State private var cerrada: Parada?
+
+    private static let papel = Color(hex: 0xFFFDF5), mueble = Color(hex: 0xEFE3D2)
 
     private var progreso: Progreso { tienda.progreso }
-    private let materia = Materia.matematicas
+    private var actual: Parada? { progreso.actual(grado: grado) }
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .top) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(materia.nombre).font(.titulo(31, .largeTitle)).accessibilityAddTraits(.isHeader)
-                        Text("Índice").font(.texto(17))
-                    }
-                    Spacer(minLength: 8)
-                    Ilustracion { materia.dibujar($0) }.frame(width: 62, height: 62).padding(5).background(materia.tapa, in: .rect(cornerRadius: 14))
+            VStack(spacing: 0) {
+                portada
+                VStack(spacing: 20) {
+                    sigue
+                    indice
                 }
-                .padding(.bottom, 10)
-                ForEach(1...3, id: \.self) { grado in
-                    capitulo(grado)
-                    Color(hex: 0xE9E0CB).frame(height: 1.5)
-                }
-                if let (tema, detalle) = donde {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(nuevo ? "Empiezas en" : "Te quedaste en").font(.titulo(18, .headline))
-                        Text("\(tema.nombre) · \(detalle)").fixedSize(horizontal: false, vertical: true)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(14)
-                    .background(Color.crema, in: .rect(cornerRadius: 14))
-                    .padding(.top, 20)
-                    Button(nuevo ? "Empezar" : "Continuar") {
-                        tienda.continuar(tema)
-                        tienda.ruta.insert(.libro, at: 0)
-                    }
-                    .buttonStyle(BotonGrande())
-                    .padding(.top, 14)
-                }
+                .padding(.horizontal, 12)
+                .padding(.bottom, 24)
+                .background { Self.mueble.padding(.top, 34) }
             }
-            .padding(EdgeInsets(top: 22, leading: 24, bottom: 24, trailing: 18))
         }
-        .scrollBounceBehavior(.basedOnSize)
         .foregroundStyle(Color.tinta)
         .font(.texto(16))
-        .background(alignment: .leading) {
-            // La sombra del doblez.
-            LinearGradient(colors: [.black.opacity(0.13), .clear], startPoint: .leading, endPoint: .trailing).frame(width: 14)
+        // Al estirar la lista se ve azul arriba y el librero abajo.
+        .background {
+            VStack(spacing: 0) {
+                Color.azul
+                Self.mueble
+            }
+            .ignoresSafeArea()
         }
-        .background(Color(hex: 0xFFFDF5))
-        .clipShape(.rect(topLeadingRadius: 4, bottomLeadingRadius: 4, bottomTrailingRadius: 14, topTrailingRadius: 14))
-        .padding(EdgeInsets(top: 10, leading: 20, bottom: 10, trailing: 10))
-        .background(materia.tapa, in: .rect(cornerRadius: 18))
-        .padding(.horizontal, 10)
-        .padding(.vertical, 8)
-        .background { Color(hex: 0xEFE3D2).ignoresSafeArea() }
-        .toolbarBackground(Color(hex: 0xEFE3D2), for: .navigationBar)
+        .toolbarBackground(Color.azul, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
+        .toolbarColorScheme(.dark, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
         .barraDeSecciones()
         .llegaDe(espacio)
+        .onAppear { grado = progreso.grado }
+        .task(id: grado) { await levantar() }
+        .alert(cerrada?.nombre ?? "", isPresented: .init(get: { cerrada != nil }, set: { if !$0 { cerrada = nil } }), presenting: cerrada) { _ in
+            Button("Entendido", role: .cancel) {}
+        } message: { parada in
+            Text(progreso.aviso(parada))
+        }
     }
 
-    private var nuevo: Bool { progreso.clasesHechas(grado: progreso.grado) == 0 }
-
-    /// El tema y la clase que siguen en el grado elegido.
-    private var donde: (any Tema, String)? {
-        guard let tema = progreso.actual(grado: progreso.grado)?.tema else { return nil }
-        return (tema, progreso.siguienteClase(tema).map { "Clase \($0 + 1) de \(tema.clases.count)" } ?? "Falta el examen")
+    /// Las figuras se paran al abrir y al cambiar de grado.
+    private func levantar() async {
+        guard !sinMovimiento, !Pruebas.activas else { return levantado = true }
+        levantado = false
+        try? await Task.sleep(for: .seconds(0.3))
+        guard !Task.isCancelled else { return }
+        withAnimation(.spring(duration: 0.55, bounce: 0.35)) { levantado = true }
     }
 
-    private func capitulo(_ grado: Int) -> some View {
-        let dominados = progreso.dominados(grado: grado), listo = Temario.grados[grado - 1].contains { $0.tema != nil }
-        return Button {
-            tienda.progreso.grado = grado
-            tienda.irAlCamino()
-        } label: {
-            HStack(spacing: 12) {
-                Text("\(grado).º")
-                    .font(.titulo(20))
-                    .foregroundStyle(.white)
-                    .frame(width: 50, height: 50)
-                    .background(listo ? materia.tapa : Color(hex: 0x8D849F), in: .rect(cornerRadius: 13))
-                VStack(alignment: .leading, spacing: 5) {
-                    Text("\(grado).º de secundaria").font(.titulo(19, .headline))
-                    Text(listo ? "\(dominados) de 12 temas dominados" : "En preparación").font(.texto(14, .footnote))
-                    if listo {
-                        GeometryReader { g in
-                            Capsule().fill(Color.linea)
-                            Capsule().fill(Color.rosa).frame(width: g.size.width * Double(dominados) / 12)
-                        }
-                        .frame(height: 8)
-                        .accessibilityHidden(true)
+    // MARK: El libro que se levanta
+
+    private var portada: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text("Matemáticas").font(.titulo(32, .largeTitle)).accessibilityAddTraits(.isHeader)
+            Text("\(grado).º de secundaria · \(progreso.dominados(grado: grado)) de 12 dominados").font(.texto(15, .subheadline))
+            GeometryReader { g in
+                let k = g.size.width / 353
+                ZStack(alignment: .topLeading) {
+                    PaginasAbiertas()
+                    Canvas { gc, tam in
+                        var c = gc
+                        c.scaleBy(x: tam.width / 180, y: tam.width / 180)
+                        Levantado.dibujar(actual?.tema?.id, c)
+                    }
+                    .frame(width: 158 * k, height: 158 * 130 / 180 * k)
+                    .parado(levantado)
+                    .offset(x: 17 * k, y: 31 * k)
+                    GisView(cara: .risa, pose: .saluda).frame(width: 138 * k)
+                        .parado(levantado)
+                        .offset(x: 200 * k, y: 2 * k)
+                }
+            }
+            .aspectRatio(353 / 172, contentMode: .fit)
+            .accessibilityHidden(true)
+        }
+        .foregroundStyle(.white)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 20)
+        .padding(.bottom, 8)
+        .background(Color.azul)
+    }
+
+    // MARK: Lo que sigue
+
+    private var sigue: some View {
+        Group {
+            if let tema = actual?.tema {
+                // Con letra muy grande, el botón pasa abajo del nombre.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) {
+                        donde(tema)
+                        continuar(tema).fixedSize()
+                    }
+                    VStack(alignment: .leading, spacing: 10) {
+                        donde(tema)
+                        continuar(tema)
                     }
                 }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.system(size: 16, weight: .bold)).foregroundStyle(listo ? Color.rosa : Color(hex: 0x8D849F))
+            } else {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Más temas en preparación").font(.titulo(20))
+                    Text(progreso.dominados(grado: grado) > 0 ? "Vas al corriente con este libro." : "Aquí abajo puedes ver lo que trae.").font(.texto(15, .subheadline))
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.leading, 18)
+        .padding(.trailing, 14)
+        .padding(.vertical, 13)
+        .background(.white, in: .rect(cornerRadius: 20))
+        .shadow(color: Color(hex: 0x3C1E0A).opacity(0.16), radius: 6, y: 4)
+        .padding(.horizontal, 4)
+    }
+
+    private func donde(_ tema: any Tema) -> some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(tema.nombre).font(.titulo(20)).frame(minWidth: 130, idealWidth: 130, maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+            Text(avance(tema)).font(.texto(15, .subheadline))
+        }
+    }
+
+    private func avance(_ tema: any Tema) -> String {
+        progreso.siguienteClase(tema).map { "Clase \($0 + 1) de \(tema.clases.count)" } ?? "Falta el examen"
+    }
+
+    private func continuar(_ tema: any Tema) -> some View {
+        Button(progreso.clasesHechas(grado: grado) == 0 ? "Empezar" : "Continuar") {
+            tienda.progreso.grado = grado
+            tienda.continuar(tema)
+            tienda.ruta.insert(.libro, at: 0)
+        }
+        .buttonStyle(BotonGrande())
+    }
+
+    // MARK: El índice
+
+    private var indice: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: 6) {
+                ForEach(1...3, id: \.self) { g in
+                    Button { grado = g } label: {
+                        Text("\(g).º")
+                            .font(.titulo(19, .headline))
+                            .frame(width: 78)
+                            .frame(minHeight: 46)
+                            .background(g == grado ? Self.papel : Color(hex: 0xDCCBB0), in: UnevenRoundedRectangle(topLeadingRadius: 13, topTrailingRadius: 13))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("\(g).º de secundaria")
+                    .accessibilityAddTraits(g == grado ? .isSelected : [])
+                    .accessibilityIdentifier("grado-\(g)")
+                }
+            }
+            .padding(.leading, 14)
+            VStack(spacing: 0) {
+                ForEach(Temario.grados[grado - 1], id: \.numero) { parada in
+                    renglon(parada)
+                    if parada.numero < 12 { Color(hex: 0xE9E0CB).frame(height: 1.5).padding(.horizontal, 16) }
+                }
+            }
+            .padding(.vertical, 6)
+            .background(Self.papel, in: .rect(cornerRadius: 14))
+        }
+    }
+
+    private func renglon(_ parada: Parada) -> some View {
+        let estado = progreso.estado(parada), lista = estado == .dominado || estado == .abierto
+        return Button { tocar(parada) } label: {
+            HStack(spacing: 12) {
+                Group {
+                    if let id = parada.tema?.id { Dibujito(id: id).opacity(lista ? 1 : 0.45) } else { Image(systemName: "hourglass").font(.system(size: 18, weight: .semibold)).foregroundStyle(Color(hex: 0x8D849F)) }
+                }
+                .frame(width: 36, height: 36)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("\(parada.numero). \(parada.nombre)").font(.titulo(17, .headline))
+                    if estado == .abierto, let tema = parada.tema { Text(avance(tema)).font(.texto(14, .footnote)) }
+                    if parada.tema == nil { Text("En preparación").font(.texto(14, .footnote)) }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 4)
+                switch estado {
+                case .dominado: Canvas { gc, _ in Lienzo(gc: gc).estrella(13, 14, 11) }.frame(width: 26, height: 26)
+                case .abierto: Image(systemName: "play.fill").font(.system(size: 18, weight: .bold)).foregroundStyle(Color.rosa).frame(width: 26)
+                case .cerrado, .enPreparacion:
+                    if parada.tema != nil { Image(systemName: "lock.fill").font(.system(size: 16, weight: .bold)).foregroundStyle(Color(hex: 0x8D849F)).frame(width: 26) }
+                }
             }
             .multilineTextAlignment(.leading)
-            .padding(.vertical, 13)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .frame(minHeight: 58)
+            .background(estado == .abierto ? Color.crema : .clear)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityIdentifier("grado-\(grado)")
+        .accessibilityElement(children: .ignore)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityLabel("\(parada.numero). \(parada.nombre)")
+        .accessibilityValue(parada.tema == nil ? "en preparación" : estado == .dominado ? "dominado" : estado == .abierto ? "abierto" : "cerrado")
+        .accessibilityIdentifier("tema-\(parada.numero)")
+    }
+
+    private func tocar(_ parada: Parada) {
+        guard let tema = parada.tema, progreso.estado(parada) != .cerrado else { return cerrada = parada }
+        tienda.progreso.grado = grado
+        tienda.ruta.append(.tema(tema.id))
+    }
+}
+
+/// Las dos hojas acostadas, vistas de frente. Se dibujan en 353 × 172.
+private struct PaginasAbiertas: View {
+    var body: some View {
+        Canvas { gc, tam in
+            var c = gc
+            c.scaleBy(x: tam.width / 353, y: tam.width / 353)
+            let l = Lienzo(gc: c)
+            l.elipse(176, 66, 64, 64, .white.opacity(0.08))
+            l.elipse(176, 66, 110, 110, .white.opacity(0.07))
+            l.forma("M0 168L30 78Q104 62 176 86Q250 62 323 78L353 168Q260 152 176 172Q92 152 0 168Z", .azulOscuro)
+            l.forma("M9 159L36 76Q106 60 176 83V164Q94 144 9 159Z", Color(hex: 0xFFFDF5))
+            l.forma("M344 159L317 76Q248 60 176 83V164Q258 144 344 159Z", Color(hex: 0xF6EFDD))
+            l.forma("M176 83Q166 78 156 76L150 151Q164 155 176 164Z", .black.opacity(0.06))
+            l.linea("M176 83V164", Color(hex: 0xD9CFB8), 2.5)
+            l.elipse(270, 133, 46, 7, .black.opacity(0.14))
+        }
+    }
+}
+
+private extension View {
+    /// De acostado a parado, con las bisagras abajo.
+    func parado(_ arriba: Bool) -> some View {
+        rotation3DEffect(.degrees(arriba ? 0 : 88), axis: (x: 1, y: 0, z: 0), anchor: .bottom, perspective: 0.4).opacity(arriba ? 1 : 0)
     }
 }
 

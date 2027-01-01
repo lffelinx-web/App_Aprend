@@ -69,6 +69,12 @@ struct Progreso: Codable, Equatable {
         return parada.tema == nil ? .enPreparacion : .abierto
     }
 
+    /// Por qué no se puede abrir todavía.
+    func aviso(_ parada: Parada) -> String {
+        if parada.tema == nil { return "Este tema está en preparación." }
+        return "Se abre cuando apruebes el examen de «\(Temario.anterior(a: parada)?.nombre ?? "")»."
+    }
+
     func dominados(grado: Int) -> Int {
         Temario.grados[grado - 1].filter { estado($0) == .dominado }.count
     }
