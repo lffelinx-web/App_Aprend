@@ -515,7 +515,7 @@ final class RecorridoTests: PruebaDePantalla {
         app.swipeDown()
         for grado in 2...3 {
             tocar("grado-\(grado)")
-            aparece("Más temas en preparación")
+            aparece("Este grado viene en camino")
             captura("02-libro-grado-\(grado)")
         }
         tocar("grado-1")

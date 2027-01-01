@@ -126,7 +126,7 @@ private struct LibroCerrado: View {
                 .overlay {
                     VStack(spacing: alto * 0.04) {
                         Ilustracion { materia.dibujar($0) }.frame(width: ancho * 0.48, height: ancho * 0.48)
-                        Text(materia.nombre).font(.custom("Fredoka-SemiBold", fixedSize: ancho / 8.2)).foregroundStyle(materia.letra)
+                        Text(materia.nombre).font(.custom("Fredoka-SemiBold", fixedSize: ancho / 9.4)).foregroundStyle(materia.letra)
                     }
                     .padding(.leading, lomo)
                     .padding(.bottom, pronto ? alto * 0.1 : 0)
@@ -308,7 +308,7 @@ struct LibroView: View {
                 }
             } else {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Más temas en preparación").font(.titulo(20))
+                    Text(progreso.dominados(grado: grado) > 0 ? "Más temas en preparación" : "Este grado viene en camino").font(.titulo(20))
                     Text(progreso.dominados(grado: grado) > 0 ? "Vas al corriente con este libro." : "Aquí abajo puedes ver lo que trae.").font(.texto(15, .subheadline))
                 }
             }
