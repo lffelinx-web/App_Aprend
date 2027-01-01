@@ -161,11 +161,11 @@ extension Leccion {
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [
-            Ejercicio(instruccion: "La regla es n × 3 + 4", tipo: .escribir([Cuenta("Si n = 5:", 19), Cuenta("Si n = 9:", 31), Cuenta("Si n = 30:", 94)]),
+            Ejercicio(instruccion: "La regla es n × 3 + 4. ¿Cuánto sale?", tipo: .escribir([Cuenta("Si n = 5:", 19), Cuenta("Si n = 9:", 31), Cuenta("Si n = 30:", 94)]),
                       guia: "Cambia la n por el número que te dan.", casi: "Casi. Primero por 3 y después más 4.", bien: "19, 31 y 94."),
             Ejercicio(instruccion: "¿Cómo escribes «lugar por 6, menos 1»?", tipo: .elegir(["6 − n × 1", "n × 6 − 1", "n − 1 × 6"], correcta: 1),
                       guia: "Cambia la palabra lugar por la n.", casi: "Casi. Sigue el mismo orden de la frase.", bien: "n × 6 − 1."),
-            Ejercicio(instruccion: "Una que baja: 40 − 3 × n", tipo: .escribir([Cuenta("Si n = 5:", 25), Cuenta("Si n = 10:", 10), Cuenta("Si n = 13:", 1)]),
+            Ejercicio(instruccion: "Esta regla baja: 40 − 3 × n. ¿Cuánto sale?", tipo: .escribir([Cuenta("Si n = 5:", 25), Cuenta("Si n = 10:", 10), Cuenta("Si n = 13:", 1)]),
                       guia: "Primero 3 por n, después la resta.", casi: "Casi. Multiplica y luego quítaselo a 40.", bien: "25, 10 y 1."),
             Ejercicio(instruccion: "Cuadrados de palitos: 4, 7, 10. ¿Cuál es?", tipo: .elegir(["n × 4", "n + 3", "n × 3 + 1"], correcta: 2),
                       guia: "3 por cuadrado, y el de la orilla.", casi: "Casi. Pruébala con n = 2: debe dar 7.", bien: "Si n = 2: 2 × 3 + 1 = 7."),

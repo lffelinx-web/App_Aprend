@@ -43,9 +43,9 @@ extension Leccion {
                               bien: "¡Eso! 90 − 70 = 20.", casi: "Casi. C de cuadrito: juntos hacen 90°."), boton: "¡A practicar!"),
         ],
         ejercicios: [
-            Ejercicio(instruccion: "Juntos hacen una esquina", tipo: .mira(.partida(35, de: 90), .escribir([Cuenta("El otro mide", 55, "°")])),
+            Ejercicio(instruccion: "Los dos hacen una esquina. ¿Y el otro?", tipo: .mira(.partida(35, de: 90), .escribir([Cuenta("El otro mide", 55, "°")])),
                       guia: "La esquina completa mide 90°.", casi: "Casi. Al 90 quítale lo que ya sabes.", bien: "90 − 35 = 55."),
-            Ejercicio(instruccion: "Juntos hacen una línea", tipo: .mira(.partida(110, de: 180), .escribir([Cuenta("El otro mide", 70, "°")])),
+            Ejercicio(instruccion: "Los dos hacen una línea. ¿Y el otro?", tipo: .mira(.partida(110, de: 180), .escribir([Cuenta("El otro mide", 70, "°")])),
                       guia: "La línea completa mide 180°.", casi: "Casi. Al 180 quítale lo que ya sabes.", bien: "180 − 110 = 70."),
             Ejercicio(instruccion: "55° y 35° son…", tipo: .elegir(["Complementarios", "Suplementarios", "Ninguno de los dos"], correcta: 0),
                       guia: "Súmalos y mira cuánto juntan.", casi: "Casi. Suma 55 + 35.", bien: "55 + 35 = 90: C de cuadrito."),

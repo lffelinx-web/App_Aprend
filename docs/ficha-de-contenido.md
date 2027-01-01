@@ -39,6 +39,8 @@ Todos los temas llenan estos mismos espacios. Si algo no cabe, se simplifica el 
 
 Lo que hace falta para contestar va arriba, en la instrucción o en un dibujo. Gis, abajo, solo da la pista: quien no lea su mensaje también tiene que poder resolverlo.
 
+La instrucción dice qué hacer o qué se pregunta, sin depender del ejercicio anterior: en la práctica sale suelta. «Fíjate bien en el signo» o «Todo junto» son consejos, no instrucciones. Si se pregunta por un resultado, lo dice: «¿Qué signo tiene el resultado de…?».
+
 Gis habla corto, no dice «mal» sino «casi», y siempre señala qué paso revisar.
 
 ## Tipos de ejercicio

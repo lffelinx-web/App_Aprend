@@ -98,7 +98,7 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "Deja sola una 𝒙", tipo: .balanza(Balanza(cajas: 2, fichas: 3, igualA: 11)),
                       guia: "Primero las fichas sueltas. Luego reparte.", casi: "Casi. ¿Todavía hay fichas sueltas con las cajas?", bien: "2𝒙 = 8, y 𝒙 = 4."),
-            Ejercicio(instruccion: "Ahora con 3 cajas", tipo: .balanza(Balanza(cajas: 3, fichas: 2, igualA: 11)),
+            Ejercicio(instruccion: "Deja sola una 𝒙: ahora son 3 cajas", tipo: .balanza(Balanza(cajas: 3, fichas: 2, igualA: 11)),
                       guia: "Quita lo suelto y luego reparte entre 3.", casi: "Casi. ¿Todavía hay fichas sueltas con las cajas?", bien: "3𝒙 = 9, y 𝒙 = 3."),
             Ejercicio(instruccion: "5𝒙 = 20. ¿Qué haces?", tipo: .elegir(["Restar 5", "Dividir entre 5", "Multiplicar por 5"], correcta: 1),
                       guia: "5𝒙 son 5 cajas iguales.", casi: "Casi. No hay un 5 suelto: son 5 veces 𝒙.", bien: "20 entre 5 son 4: 𝒙 = 4."),
@@ -160,7 +160,7 @@ extension Leccion {
                       guia: "El dinero que tenía no lo sabes: es 𝒙.", casi: "Casi. Lee otra vez la parte marcada.", bien: "𝒙 − 7 = 5. Tenía 12 pesos."),
             Ejercicio(instruccion: "Gastaste 9 y te quedó 1. ¿Cuánto tenías?", tipo: .elegir(["8", "10", "9"], correcta: 1),
                       guia: "𝒙 − 9 = 1. Regresa lo que gastaste.", casi: "Casi. Si tenías 8, no alcanza para gastar 9.", bien: "10 − 9 = 1."),
-            Ejercicio(instruccion: "Fíjate bien en el signo", tipo: .escribir([Cuenta("𝒙 − 7 = 7, 𝒙 =", 14), Cuenta("𝒙 + 7 = 15, 𝒙 =", 8), Cuenta("𝒙 − 10 = 0, 𝒙 =", 10)]),
+            Ejercicio(instruccion: "¿Cuánto vale cada 𝒙? Mira bien el signo", tipo: .escribir([Cuenta("𝒙 − 7 = 7, 𝒙 =", 14), Cuenta("𝒙 + 7 = 15, 𝒙 =", 8), Cuenta("𝒙 − 10 = 0, 𝒙 =", 10)]),
                       guia: "Si resta, suma. Si suma, resta.", casi: "Casi. Usa la contraria de lo que ves.", bien: "¡Listo! Ya deshaces sumas y restas."),
         ],
         apunte: Apunte(

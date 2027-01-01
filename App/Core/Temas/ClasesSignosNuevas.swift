@@ -63,7 +63,7 @@ extension Leccion {
                       guia: "La parte abierta del signo siempre mira al mayor.", casi: "Casi. Busca los dos en la recta: el de la derecha es el mayor.", bien: "¡Eso! La punta siempre señala al menor."),
             Ejercicio(instruccion: "¿Cuál es el opuesto de −4?", tipo: .elegir(["0", "−4", "4"], correcta: 2),
                       guia: "Está igual de lejos del cero, del otro lado.", casi: "Casi. Cambia de lado, pero no de distancia.", bien: "4 y −4 están a 4 pasos del cero."),
-            Ejercicio(instruccion: "Ahora del menor al mayor", tipo: .ordenar([-1, 5, -9, -4]),
+            Ejercicio(instruccion: "Ordena estos del menor al mayor", tipo: .ordenar([-1, 5, -9, -4]),
                       guia: "Abajo del cero, más lejos es más chico.", casi: "Casi. −9 está más abajo que −4.", bien: "¡Listo! Ya comparas cualquier número con signo."),
         ],
         apunte: Apunte(
@@ -239,7 +239,7 @@ extension Leccion {
                       guia: "Multiplica y después pon el signo.", casi: "Casi. ¿Pusiste el signo menos?", bien: "−15, −12 y −8."),
             Ejercicio(instruccion: "4 veces pierdes 5 puntos. ¿Qué cuenta es?", tipo: .elegir(["4 + (−5)", "4 × (−5)", "5 × 4"], correcta: 1),
                       guia: "Perder 5 es −5. ¿Cuántas veces pasa?", casi: "Casi. Perder es negativo, y se repite 4 veces.", bien: "4 × (−5) = −20 puntos."),
-            Ejercicio(instruccion: "Ahora con números más grandes", tipo: .escribir([Cuenta("7 × (−3) =", -21), Cuenta("−8 × 5 =", -40), Cuenta("10 × (−6) =", -60)]),
+            Ejercicio(instruccion: "Multiplica estos números más grandes", tipo: .escribir([Cuenta("7 × (−3) =", -21), Cuenta("−8 × 5 =", -40), Cuenta("10 × (−6) =", -60)]),
                       guia: "Primero sin signos.", casi: "Casi. Uno es negativo: el resultado también.", bien: "¡Listo! Ya multiplicas deudas."),
         ],
         apunte: Apunte(
@@ -294,8 +294,8 @@ extension Leccion {
                       guia: "Multiplica sin signos y luego decide el signo.", casi: "Casi. Signos iguales: positivo.", bien: "6, 20 y 9."),
             Ejercicio(instruccion: "¿Cuál da un número negativo?", tipo: .elegir(["−6 × (−2)", "−6 × 2", "6 × 2"], correcta: 1),
                       guia: "Busca la que tiene signos distintos.", casi: "Casi. Con signos iguales sale positivo.", bien: "−6 × 2 = −12."),
-            Ejercicio(instruccion: "Fíjate bien en el signo de en medio", tipo: .escribir([Cuenta("−7 × 2 =", -14), Cuenta("−3 × (−8) =", 24), Cuenta("−3 + (−8) =", -11)]),
-                      guia: "¿Multiplicas o sumas?", casi: "Casi. La regla de los signos no sirve para sumar.", bien: "¡Listo! Ya sabes cuándo sí y cuándo no."),
+            Ejercicio(instruccion: "Escribe cada resultado. ¡Hay × y también +!", tipo: .escribir([Cuenta("−7 × 2 =", -14), Cuenta("−3 × (−8) =", 24), Cuenta("−3 + (−8) =", -11)]),
+                      guia: "Mira el signo de en medio: ¿multiplicas o sumas?", casi: "Casi. La regla de los signos no sirve para sumar.", bien: "¡Listo! Ya sabes cuándo sí y cuándo no."),
         ],
         apunte: Apunte(
             trazos: juntar([.texto("iguales", 58, 46, 26)], signo(true, 132, 37, 16), [.texto("-3 × (-2) = 6", 242, 46, 25), .linea("M20 72H314", .tenue), .texto("distintos", 58, 112, 26)], signo(false, 132, 103, 16), [.texto("3 × (-2) = -6", 242, 112, 25)]),
@@ -353,7 +353,7 @@ extension Leccion {
                       guia: "Divide sin signos y luego decide el signo.", casi: "Casi. Iguales, positivo; distintos, negativo.", bien: "3, −4 y 9."),
             Ejercicio(instruccion: "Bajó 12 grados en 4 horas. ¿Y cada hora?", tipo: .elegir(["3", "−8", "−3"], correcta: 2),
                       guia: "Bajar 12 es −12. Repártelo en 4 horas.", casi: "Casi. −12 entre 4.", bien: "Bajó 3 grados cada hora: −3."),
-            Ejercicio(instruccion: "Todo junto", tipo: .escribir([Cuenta("−6 × 3 =", -18), Cuenta("−24 ÷ (−6) =", 4), Cuenta("30 ÷ (−10) =", -3)]),
+            Ejercicio(instruccion: "Multiplica o divide: escribe cada resultado", tipo: .escribir([Cuenta("−6 × 3 =", -18), Cuenta("−24 ÷ (−6) =", 4), Cuenta("30 ÷ (−10) =", -3)]),
                       guia: "La regla de los signos es la misma.", casi: "Casi. Mira si los signos son iguales o distintos.", bien: "¡Muy bien! La regla es una sola."),
         ],
         apunte: Apunte(

@@ -46,9 +46,9 @@ extension Leccion {
                       guia: "Pon un 5 donde veas la 𝒙.", casi: "Casi. Cambia la 𝒙 por 5 y haz la cuenta.", bien: "7, 4 y 15."),
             Ejercicio(instruccion: "Una caja y 4 fichas. ¿Cómo se escribe?", tipo: .elegir(["𝒙 + 4", "4 + 4", "𝒙 − 4"], correcta: 0),
                       guia: "Lo que hay en la caja se llama 𝒙.", casi: "Casi. Las fichas se suman a la caja.", bien: "𝒙 es la caja, y + 4, las fichas."),
-            Ejercicio(instruccion: "Ahora que dé 12", tipo: .caja(Caja(veces: 1, mas: 5, meta: 12)),
+            Ejercicio(instruccion: "Guarda otro número para que dé 12", tipo: .caja(Caja(veces: 1, mas: 5, meta: 12)),
                       guia: "Hay 5 fichas afuera. ¿Cuánto falta?", casi: "Casi. Prueba con otro número.", bien: "7 + 5 = 12: 𝒙 vale 7."),
-            Ejercicio(instruccion: "Otro problema: ahora 𝒙 = 9", tipo: .escribir([Cuenta("𝒙 + 1 =", 10), Cuenta("𝒙 − 4 =", 5), Cuenta("𝒙 − 9 =", 0)]),
+            Ejercicio(instruccion: "Otro problema: si 𝒙 = 9, ¿cuánto es?", tipo: .escribir([Cuenta("𝒙 + 1 =", 10), Cuenta("𝒙 − 4 =", 5), Cuenta("𝒙 − 9 =", 0)]),
                       guia: "La caja ya guarda otro número: un 9.", casi: "Casi. Cambia la 𝒙 por 9.", bien: "¡Listo! Ya sabes usar la 𝒙."),
         ],
         apunte: Apunte(
