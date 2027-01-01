@@ -100,11 +100,25 @@ jobs:
           fi
           # «[solo testBienvenida]» corre nada más esa prueba del recorrido.
           if [[ '${{ matrix.parte }}' == recorrido && "$MENSAJE" =~ \[solo\ ([A-Za-z]+)\] ]]; then PRUEBAS=("-only-testing:AprendUITests/RecorridoTests/${BASH_REMATCH[1]}"); fi
-          correr() { xcodebuild -project Aprend.xcodeproj -scheme Aprend -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath build-tests -resultBundlePath TestResults.xcresult CODE_SIGN_IDENTITY=- "${PRUEBAS[@]}" test 2>&1 | tee pruebas.log; }
-          # A veces el simulador arranca a medias y no llega a probar nada: solo en ese caso se intenta otra vez.
+          # También puede congelarse ya empezada la prueba: tras 15 minutos sin escribir nada, se corta para intentar otra vez.
+          vigilar() {
+            while sleep 60; do
+              grep -q 'Test Case .* started' pruebas.log 2>/dev/null || continue
+              if [ $(( $(date +%s) - $(stat -f %m pruebas.log) )) -gt 900 ]; then touch atorada; pkill -x xcodebuild; sleep 30; pkill -9 -x xcodebuild; return 0; fi
+            done
+          }
+          correr() {
+            local sale=0
+            rm -f atorada pruebas.log
+            vigilar >/dev/null 2>&1 & local vigia=$!
+            xcodebuild -project Aprend.xcodeproj -scheme Aprend -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath build-tests -resultBundlePath TestResults.xcresult CODE_SIGN_IDENTITY=- "${PRUEBAS[@]}" test 2>&1 | tee pruebas.log || sale=$?
+            kill "$vigia" 2>/dev/null || true
+            return "$sale"
+          }
+          # A veces el simulador arranca a medias y no llega a probar nada: solo en ese caso, o si se congeló, se intenta otra vez.
           if ! correr; then
-            grep -q 'failed to initialize for UI testing' pruebas.log || exit 1
-            echo "::notice::El simulador no terminó de arrancar; se intenta otra vez."
+            [ -f atorada ] || grep -q 'failed to initialize for UI testing' pruebas.log || exit 1
+            echo "::notice::El simulador no terminó de arrancar o se congeló; se intenta otra vez."
             rm -rf TestResults.xcresult
             xcrun simctl shutdown "$DEVICE" || true
             encender

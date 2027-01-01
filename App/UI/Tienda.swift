@@ -76,6 +76,12 @@ final class Tienda {
         bienvenida = false
     }
 
+    func irAInicio() {
+        ruta = []
+        pestana = .inicio
+        ruta = []
+    }
+
     func irAlCamino() {
         ruta = []
         pestana = .camino
