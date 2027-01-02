@@ -19,7 +19,8 @@ Cada versión tiene su rama: `version-0.11`, `version-0.12`… Trabaja en la que
 |---|---|
 | 0.10 | En TestFlight |
 | 0.11 | En TestFlight (compilación 1041): Círculo, Fracciones y Signos mejor explicados, bienvenida y logo con Gis, iPhone SE |
-| 0.12 | Materias como biblioteca, con un libro que se levanta, y el tema 12, *Datos y azar*, con sus 16 clases (`docs/datos-y-azar.md`): con él se completa 1.º. Falta revisarlo en pantalla y la vuelta completa. Todavía no hay permiso para subirla |
+| 0.12 | En TestFlight (compilación 1281): materias como biblioteca, con un libro que se levanta; el tema 12, *Datos y azar*, con sus 16 clases (`docs/datos-y-azar.md`), que completa 1.º; «Ir a inicio» al terminar una clase |
+| Siguiente | Instrucciones que aún no dicen qué se pide: «Una puerta: sus diagonales dan 210 y 214 cm», «Una glorieta mide 100 m de lado a lado», «Helado en cono o vaso…», «Menús con 3 sopas…», «3 bolsas: cada una con 𝒙 dulces…», «Ahora resuélvelas…», «Esta sube más rápido…», «Copia A en B. Ahora es…» y las dos que dicen «Mira bien». Cada versión pide su propio permiso para subirla |
 
 Actualiza esta tabla cuando algo cambie.
 
