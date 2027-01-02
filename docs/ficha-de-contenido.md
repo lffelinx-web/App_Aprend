@@ -30,7 +30,7 @@ Todos los temas llenan estos mismos espacios. Si algo no cabe, se simplifica el 
 |---|---|---|
 | Título e idea central | | 25 y 50 |
 | Portada | Saludo de Gis y qué se va a aprender | 70 y 80 |
-| Pizarrón (de 6 a 9 pasos) | Un problema real, resolverlo juntos, el nombre y la regla, un «te toca», la duda de Estela y su respuesta | De 1 a 3 frases por paso, 70 letras cada una; dibujo de 3.6 segundos como máximo por frase |
+| Pizarrón (de 6 a 9 pasos) | Un problema real, resolverlo juntos, el nombre y la regla, un «te toca», la duda de Estela y su respuesta (con los mismos números de la duda desde la primera frase; si hace falta una idea nueva, va en un paso anterior) | De 1 a 3 frases por paso, 70 letras cada una; dibujo de 3.6 segundos como máximo por frase |
 | Ejercicios (5) | Instrucción y tres mensajes de Gis: guía, casi y bien | 45 y 75 |
 | Apunte | Un dibujo, 2 ideas y el error común | 50 por idea, 60 el error |
 | Cuaderno, primera hoja | La idea, el dibujo del apunte y un ejemplo resuelto de 2 a 5 pasos | 45 el título, 85 por paso, 24 la cuenta |
@@ -38,6 +38,8 @@ Todos los temas llenan estos mismos espacios. Si algo no cabe, se simplifica el 
 | Cuaderno, palabras | Solo las que se enseñan en esa clase; aparte, otras formas de buscarla | |
 
 Lo que hace falta para contestar va arriba, en la instrucción o en un dibujo. Gis, abajo, solo da la pista: quien no lea su mensaje también tiene que poder resolverlo.
+
+La instrucción dice qué hacer o qué se pregunta, sin depender del ejercicio anterior: en la práctica sale suelta. «Fíjate bien en el signo» o «Todo junto» son consejos, no instrucciones. Si se pregunta por un resultado, lo dice: «¿Qué signo tiene el resultado de…?».
 
 Gis habla corto, no dice «mal» sino «casi», y siempre señala qué paso revisar.
 
@@ -66,13 +68,17 @@ Gis habla corto, no dice «mal» sino «casi», y siempre señala qué paso revi
 | `abrir` | Abrir el acordeón con el dedo, igual que un modelo o a ciertos grados |
 | `construir` | Trazar en una hoja con compás y regla |
 | `cerrar` | Jalar dos palitos hasta que cierren un triángulo, o decir que no alcanza |
+| `sacar` | Sacar canicas de una bolsa y ver crecer sus columnas |
+| `mezclar` | Armar una bolsa para que algo sea seguro, imposible o más probable |
+| `emparejar` | Pasar cubos de una torre a otra hasta que midan igual |
+| `levantar` | Jalar cada barra de una gráfica hasta su frecuencia |
 | `mira` | Contestar (elegir o escribir) sobre un dibujo del pizarrón |
 | `corregir` | Encontrar el error de Estela y arreglarlo |
 
 ## El examen
 
 - Son 10 preguntas con números al azar (`ExamenX.swift`). Entre todas cubren cada clase del tema, menos la de bienvenida, y ninguna clase sale más de dos veces.
-- Las preguntas no nombran el material de las clases: globos, pesas, jarra, charolas, mesas, cajas, fichas ni balanza. En Gráficas sí se usan el plano y la recta, porque son el tema.
+- Las preguntas no nombran el material de las clases: globos, pesas, jarra, charolas, mesas, cajas, fichas, balanza ni canicas. En Gráficas sí se usan el plano y la recta, porque son el tema.
 - Las dos preguntas de Estela tratan ideas distintas, para que una no conteste la otra.
 - Al inventar un error de Estela, revisa que con ningún número haya dos explicaciones ciertas (`testElErrorDeEstelaTieneUnaSolaExplicacion`).
 - Lo que se falla vuelve al final con otros números. Al segundo fallo se propone repasar la clase, sin perder las luces.

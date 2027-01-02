@@ -199,8 +199,8 @@ struct ReglaTactil: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 18) {
-                VStack(spacing: 8) {
+            VStack(spacing: Pantalla.chica ? 10 : 18) {
+                VStack(spacing: Pantalla.chica ? 6 : 8) {
                     fila("Lugar", [1, 2, 3, 4], .crema)
                     fila("Buscas", regla.lista, .amarillo)
                     if !examen { fila("Tu regla", mia.lista, Color(hex: 0xB9DCFF), compara: true) }
@@ -213,7 +213,8 @@ struct ReglaTactil: View {
                 }
             }
             .foregroundStyle(Color.tinta)
-            .padding(16)
+            .padding(.horizontal, 16)
+            .padding(.vertical, Pantalla.chica ? 8 : 16)
         }
         .scrollBounceBehavior(.basedOnSize)
     }
@@ -226,7 +227,7 @@ struct ReglaTactil: View {
                 Text("\(numeros[i])")
                     .font(.titulo(23))
                     .foregroundStyle(igual ? .white : Color.tinta)
-                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .frame(maxWidth: .infinity, minHeight: Pantalla.chica ? 38 : 44)
                     .background(igual ? Color(hex: 0x2B7A4B) : fondo, in: .rect(cornerRadius: 11))
             }
         }
@@ -321,11 +322,13 @@ struct TraducirTactil: View {
                     .background(Color.tinta, in: .rect(cornerRadius: 16))
                     .accessibilityElement(children: .combine)
                 } else {
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: traduccion.fichas.count > 5 ? 3 : 2), spacing: 10) {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: traduccion.fichas.count > (Pantalla.chica ? 4 : 5) ? 3 : 2), spacing: 10) {
                         ForEach(traduccion.fichas, id: \.self) { ficha in
                             Button { partida.ficha(ficha) } label: {
                                 Text(ficha)
                                     .font(.titulo(25))
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.7)
                                     .frame(maxWidth: .infinity, minHeight: 56)
                                     .background(Color.crema, in: .rect(cornerRadius: 14))
                             }

@@ -47,11 +47,11 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "¿Cuántos metros cuadrados cubre?", tipo: .mira(romboideChico, .escribir([Cuenta("Área:", 21, " m²")])),
                       guia: "Busca la base y la altura que cae derechita.", casi: "Casi. El lado inclinado no se usa.", bien: "7 × 3 = 21 metros cuadrados."),
-            Ejercicio(instruccion: "Cortas un romboide y mueves el pedazo", tipo: .elegir(["Su área crece", "Su área no cambia", "Su área se hace menor"], correcta: 1),
+            Ejercicio(instruccion: "Cortas y mueves un pedazo. ¿Cambia el área?", tipo: .elegir(["Su área crece", "Su área no cambia", "Su área se hace menor"], correcta: 1),
                       guia: "¿Quitaste o pusiste algo?", casi: "Casi. Solo cambió de lugar un pedazo.", bien: "Los mismos pedazos cubren lo mismo."),
             Ejercicio(instruccion: "Saca el área de estos romboides", tipo: .escribir([Cuenta("Base 10, altura 6:", 60), Cuenta("Base 9, altura 4:", 36), Cuenta("Base 12, altura 5:", 60)]),
                       guia: "Son como rectángulos: base × altura.", casi: "Casi. Multiplica las dos medidas.", bien: "¡Y dos distintos cubren lo mismo: 60!"),
-            Ejercicio(instruccion: "Base 9, altura 4 y lado inclinado 5", tipo: .elegir(["Su área es 9 × 5", "Su área es 9 + 4 + 5", "Su área es 9 × 4"], correcta: 2),
+            Ejercicio(instruccion: "Romboide: base 9, altura 4, lado 5. ¿Su área?", tipo: .elegir(["Su área es 9 × 5", "Su área es 9 + 4 + 5", "Su área es 9 × 4"], correcta: 2),
                       guia: "Hay una medida de más.", casi: "Casi. ¿Cuál de las tres no sirve para el área?", bien: "9 × 4 = 36. El 5 solo sirve para la orilla."),
             Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "Romboide de base 8, lado 6 y altura 5. Su área es 48.", dibujo: nil, error: "Usó el lado inclinado", otras: ["Sumó los lados", "Le faltó dividir entre 2"],
@@ -233,7 +233,7 @@ extension Leccion {
                       guia: "Piensa en el rectángulo que lo encierra.", casi: "Casi. ¿Cuánto del rectángulo ocupa?", bien: "4 triángulos adentro y 4 afuera: la mitad."),
             Ejercicio(instruccion: "Saca el área de estos rombos", tipo: .escribir([Cuenta("Diagonales 12 y 5:", 30), Cuenta("Diagonales 8 y 8:", 32), Cuenta("Diagonales 20 y 7:", 70)]),
                       guia: "Diagonal × diagonal ÷ 2.", casi: "Casi. ¿Ya sacaste la mitad?", bien: "¡Y el de 8 y 8 es un cuadrado!"),
-            Ejercicio(instruccion: "Los palitos del papalote miden 4 y 9 dm", tipo: .escribir([Cuenta("Papel:", 18, " dm²")]),
+            Ejercicio(instruccion: "Papalote de palitos 4 y 9 dm. ¿Cuánto papel?", tipo: .escribir([Cuenta("Papel:", 18, " dm²")]),
                       guia: "Se cruzan a 90°: funciona igual que el rombo.", casi: "Casi. 4 × 9, y luego la mitad.", bien: "36 ÷ 2 = 18 decímetros cuadrados."),
             Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "Un rombo con diagonales de 10 y 8 cubre 18.", dibujo: nil, error: "Sumó las diagonales", otras: ["Le faltó dividir entre 2", "Usó los lados"],
@@ -290,13 +290,13 @@ extension Leccion {
             ], boton: "¡A practicar!"),
         ],
         ejercicios: [
-            Ejercicio(instruccion: "Pártela en dos y suma", tipo: .mira(eleChica, .escribir([Cuenta("Amarillo:", 20), Cuenta("Rosa:", 6), Cuenta("Toda:", 26)])),
+            Ejercicio(instruccion: "Pártela en dos, saca cada área y suma", tipo: .mira(eleChica, .escribir([Cuenta("Amarillo:", 20), Cuenta("Rosa:", 6), Cuenta("Toda:", 26)])),
                       guia: "Son dos rectángulos: base × altura cada uno.", casi: "Casi. Saca cada área por separado.", bien: "20 + 6 = 26. ¡Bien cortada!"),
             Ejercicio(instruccion: "¿Cuánta pintura lleva esta fachada?", tipo: .mira(fachada, .escribir([Cuenta("Pared:", 40, " m²"), Cuenta("Techo:", 12, " m²"), Cuenta("Toda:", 52, " m²")])),
                       guia: "La pared es un rectángulo; el techo, un triángulo.", casi: "Casi. En el triángulo no olvides el «entre 2».", bien: "40 + 12 = 52 metros cuadrados."),
             Ejercicio(instruccion: "¿Qué es el apotema?", tipo: .elegir(["Del centro a un vértice", "De un vértice a otro", "Del centro a medio lado"], correcta: 2),
                       guia: "Es la altura de los triángulos de adentro.", casi: "Casi. Cae a 90° sobre un lado.", bien: "Del centro a la mitad de un lado."),
-            Ejercicio(instruccion: "Hexágono: lado 10 cm y apotema 8.7 cm", tipo: .escribir([Cuenta("Perímetro:", 60, " cm"), Cuenta("60 × 8.7 =", 522), Cuenta("Entre 2:", 261, " cm²")]),
+            Ejercicio(instruccion: "Hexágono de lado 10 y apotema 8.7. ¿Su área?", tipo: .escribir([Cuenta("Perímetro:", 60, " cm"), Cuenta("60 × 8.7 =", 522), Cuenta("Entre 2:", 261, " cm²")]),
                       guia: "Un hexágono tiene 6 lados.", casi: "Casi. Perímetro × apotema ÷ 2, un paso a la vez.", bien: "261 centímetros cuadrados."),
             Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "Pentágono de lado 6 y apotema 4. Su área: 6 × 4 ÷ 2 = 12.", dibujo: nil, error: "Midió un solo triángulo", otras: ["Le faltó dividir entre 2", "Confundió el apotema"],

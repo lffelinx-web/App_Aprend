@@ -6,7 +6,7 @@ final class ExamenTests: XCTestCase {
     private var examenes: [(tema: any Tema, evaluacion: Evaluacion)] { (Temario.construidos + Temario.enObra).map { ($0, $0.evaluacion) }.filter { !$0.1.lugares.isEmpty } }
 
     /// Palabras de los dibujos con los que se enseña. En el examen ya no ayudan a contestar.
-    private let material = ["globo", "pesa ", "pesas", "elevador", "piso", "jarra", "charola", "concha", "mesa", "ficha", "caja", "balanza", "acordeón", "abanico", "Gis"]
+    private let material = ["globo", "pesa ", "pesas", "elevador", "piso", "jarra", "charola", "concha", "mesa", "ficha", "caja", "balanza", "acordeón", "abanico", "canica", "Gis"]
 
     private func cabe(_ t: String, _ maximo: Int, _ que: String, linea: UInt = #line) {
         XCTAssertTrue((1...maximo).contains(t.count), "\(que): \(t.count) de \(maximo) letras → «\(t)»", line: linea)
@@ -49,7 +49,7 @@ final class ExamenTests: XCTestCase {
         var tipo = p.ejercicio.tipo
         if case let .mira(l, t) = tipo {
             // Solo donde el dibujo es lo que se pregunta.
-            XCTAssertTrue(["angulos", "triangulos", "circulo"].contains(tema.id))
+            XCTAssertTrue(["angulos", "triangulos", "circulo", "datos"].contains(tema.id))
             XCTAssertFalse(l.ve.isEmpty)
             tipo = t
         }

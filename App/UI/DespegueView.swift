@@ -401,15 +401,18 @@ private struct DespegadoView: View {
     @Environment(\.accessibilityReduceMotion) private var sinMovimiento
     @State private var vuelo = 0.0
 
-    private var siguiente: Parada? { Temario.siguiente(a: Temario.parada(tema.id)!) }
+    private var parada: Parada { Temario.parada(tema.id)! }
+    private var siguiente: Parada? { Temario.siguiente(a: parada) }
+    /// Con este tema quedaron dominados los 12 del grado.
+    private var terminoElGrado: Bool { tienda.progreso.dominados(grado: parada.grado) == 12 }
     private var intento: Intento? { tienda.progreso[tema.id].intento }
     private var repaso: Int? { tienda.progreso[tema.id].repasar.min() }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Vuelo(avance: vuelo, destino: siguiente?.nombre).aspectRatio(353.0 / 322, contentMode: .fit)
-                Text("¡Despegue!").font(.titulo(34, .largeTitle)).accessibilityAddTraits(.isHeader)
+                Vuelo(avance: vuelo, destino: siguiente?.nombre ?? "¡Meta!").aspectRatio(353.0 / 322, contentMode: .fit)
+                Text(terminoElGrado ? "¡Terminaste \(parada.grado).º!" : "¡Despegue!").font(.titulo(34, .largeTitle)).accessibilityAddTraits(.isHeader)
                 Text("Ya dominas \(tema.nombre): \(logro)").fixedSize(horizontal: false, vertical: true)
                 Luces(encendidas: Evaluacion.cuantas).padding(.vertical, 4)
                 if let intento {

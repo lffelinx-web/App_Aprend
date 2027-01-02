@@ -91,7 +91,7 @@ struct InicioView: View {
                     .padding(.top, 12)
             } else {
                 Text("Matemáticas · \(grado).º").font(.texto(15, .subheadline))
-                Text("Más temas en preparación").font(.titulo(28, .title)).accessibilityAddTraits(.isHeader)
+                Text(progreso.dominados(grado: grado) == 12 ? "¡Terminaste \(grado).º!" : "Más temas en preparación").font(.titulo(28, .title)).accessibilityAddTraits(.isHeader)
                 Button("Ver mi camino") { tienda.irAlCamino() }.buttonStyle(BotonGrande()).padding(.top, 12)
             }
         }

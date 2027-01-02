@@ -126,7 +126,7 @@ extension Leccion {
                       guia: "¿De qué tamaño lo trazas?", casi: "Casi. Hay equiláteros chicos y grandes.", bien: "Con un lado ya sabes de qué tamaño es."),
             Ejercicio(instruccion: "7 cm, 5 cm y 40° entre ellos: ¿cuántos salen?", tipo: .elegir(["Ninguno", "Muchos", "Uno solo"], correcta: 2),
                       guia: "Es como el primero que trazaste.", casi: "Casi. Trázalo en tu mente: ¿algo se puede mover?", bien: "Uno solo: el tercer lado ya quedó decidido."),
-            Ejercicio(instruccion: "Ahora con un ángulo obtuso, sin ayuda", tipo: .construir(.ladoAnguloLado(Lugar(150, 275), grados: 120, Lugar(25, 30), Lugar(165, 30), Lugar(220, 30), Lugar(320, 30), guias: [])),
+            Ejercicio(instruccion: "Traza el triángulo sin ayuda: es obtuso", tipo: .construir(.ladoAnguloLado(Lugar(150, 275), grados: 120, Lugar(25, 30), Lugar(165, 30), Lugar(220, 30), Lugar(320, 30), guias: [])),
                       guia: "Marca DE y FG desde B, uno en cada lado.", casi: "Casi. Une el corte de DE con el de FG, uno de cada lado.", bien: "¡Listo! El tercer lado salió solo."),
         ],
         apunte: Apunte(

@@ -31,11 +31,13 @@ final class ProgresoTests: XCTestCase {
         XCTAssertEqual(p.estado(signos), .dominado)
         XCTAssertEqual(p.estado(fracciones), .abierto)
         XCTAssertEqual(p.actual(grado: 1)?.nombre, "Fracciones y decimales")
-        // Al aprobar todos los temas listos, el que sigue avisa que está en preparación.
-        let listos = Temario.grados[0].prefix { $0.tema != nil }
-        listos.dropFirst().forEach { aprobar($0.tema!.id, en: &p) }
-        XCTAssertEqual(p.estado(Temario.grados[0][listos.count]), .enPreparacion)
-        XCTAssertEqual(p.dominados(grado: 1), listos.count)
+        // 1.º ya está completo: al aprobar sus 12 temas no queda ninguno. En 2.º todavía se están preparando.
+        let listos = Temario.grados[0].compactMap(\.tema)
+        XCTAssertEqual(listos.count, 12)
+        listos.dropFirst().forEach { aprobar($0.id, en: &p) }
+        XCTAssertEqual(p.dominados(grado: 1), 12)
+        XCTAssertNil(p.actual(grado: 1))
+        XCTAssertEqual(p.estado(Temario.grados[1][0]), .enPreparacion)
     }
 
     private func fallar(_ clase: Int, de id: String, en p: inout Progreso) {

@@ -55,7 +55,7 @@ extension Leccion {
                       guia: "Solo hay un error. Revisa los dos números.", casi: "Casi. Los dos se dividen entre 2.", bien: "10 ÷ 2 = 5 y 14 ÷ 2 = 7: 5/7."),
             Ejercicio(instruccion: "¿Cómo queda 18/24, lo más simple?", tipo: .elegir(["9/12", "6/8", "3/4"], correcta: 2),
                       guia: "Entre 2. Y luego prueba otra vez.", casi: "Casi. Esa todavía se puede hacer más simple.", bien: "18/24, entre 2, es 9/12. Y entre 3, 3/4."),
-            Ejercicio(instruccion: "Hasta la más simple", tipo: .escribir([Cuenta("8/12 =", 2, "/3"), Cuenta("10/15 =", 2, "/3"), Cuenta("75/100 =", 3, "/4")]),
+            Ejercicio(instruccion: "Escribe cada fracción lo más simple", tipo: .escribir([Cuenta("8/12 =", 2, "/3"), Cuenta("10/15 =", 2, "/3"), Cuenta("75/100 =", 3, "/4")]),
                       guia: "Prueba en orden: entre 2, entre 3, entre 5. Y repite.", casi: "Casi. ¿Entre cuánto se dividió el de abajo? Lo mismo arriba.", bien: "¡Listo! Eso te va a servir con los decimales."),
         ],
         apunte: Apunte(
@@ -110,7 +110,7 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "En 8/100, ¿cuántos lugares se recorre?", tipo: .elegir(["1 lugar", "2 lugares", "8 lugares"], correcta: 1),
                       guia: "Cuenta los ceros de abajo.", casi: "Casi. El 8 no dice cuántos lugares: lo dicen los ceros.", bien: "Dos ceros, dos lugares: 0.08."),
-            Ejercicio(instruccion: "Recorre el punto", tipo: .escribir([Cuenta("45/100 =", decimal: 0.45), Cuenta("6/10 =", decimal: 0.6), Cuenta("3/100 =", decimal: 0.03)]),
+            Ejercicio(instruccion: "Recorre el punto y escribe el decimal", tipo: .escribir([Cuenta("45/100 =", decimal: 0.45), Cuenta("6/10 =", decimal: 0.6), Cuenta("3/100 =", decimal: 0.03)]),
                       guia: "¿Cuántos ceros hay abajo? Esos lugares se recorre.", casi: "Casi. Cuenta los ceros y llena los huecos con 0.", bien: "Dos ceros, dos lugares. Un cero, uno."),
             Ejercicio(instruccion: "¿Cuál es 5/100?", tipo: .elegir(["0.05", "0.5", "5.00"], correcta: 0),
                       guia: "Son 2 lugares. Si queda un hueco, va un 0.", casi: "Casi. Cuenta otra vez los ceros de abajo.", bien: "5 centésimos: 0.05."),
@@ -118,7 +118,7 @@ extension Leccion {
                 dice: "Pasé 9/10 a decimal y me salió 0.09.", error: "Recorrió un lugar de más", otras: ["Le faltó un cero", "Contó los ceros de arriba"],
                 arregla: "Ahora arréglalo", .escribir([Cuenta("9/10 =", decimal: 0.9)]), guia: "¡Eso fue! El 10 tiene un solo cero.")),
                       guia: "Solo hay un error. ¿Cuántos ceros tiene el 10?", casi: "Casi. Un cero, un lugar.", bien: "9 décimos: 0.9."),
-            Ejercicio(instruccion: "De la fracción al decimal", tipo: .escribir([Cuenta("12/100 =", decimal: 0.12), Cuenta("3/10 =", decimal: 0.3), Cuenta("1/20 = 5/100 =", decimal: 0.05)]),
+            Ejercicio(instruccion: "Pasa cada fracción a decimal", tipo: .escribir([Cuenta("12/100 =", decimal: 0.12), Cuenta("3/10 =", decimal: 0.3), Cuenta("1/20 = 5/100 =", decimal: 0.05)]),
                       guia: "Cuenta los ceros de abajo.", casi: "Casi. Revisa si te quedó un hueco.", bien: "¡Listo! Ya no se te pierde ningún cero."),
         ],
         apunte: Apunte(

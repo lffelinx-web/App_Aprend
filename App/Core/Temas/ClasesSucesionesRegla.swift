@@ -124,7 +124,7 @@ extension Leccion {
                               bien: "¡Eso! Aumenta 5, y 6 menos 5 es 1.", casi: "Casi. ¿Cuánto aumenta? ¿Y qué iría en el lugar 0?"), boton: "¡A practicar!"),
         ],
         ejercicios: [
-            Ejercicio(instruccion: "La regla de 7, 10, 13, 16, paso por paso", tipo: .escribir([Cuenta("Aumenta de", 3), Cuenta("Lugar 0: 7 − 3 =", 4), Cuenta("Lugar 1: 1 × 3 + 4 =", 7)]),
+            Ejercicio(instruccion: "Saca la regla de 7, 10, 13, 16 paso a paso", tipo: .escribir([Cuenta("Aumenta de", 3), Cuenta("Lugar 0: 7 − 3 =", 4), Cuenta("Lugar 1: 1 × 3 + 4 =", 7)]),
                       guia: "Paso 1: ¿cuánto aumenta de un número a otro?", casi: "Casi. Hazlo con calma: primero el × y después el +.", bien: "Lugar × 3 + 4. En el lugar 1 da 7: ¡sí es!"),
             Ejercicio(instruccion: "Ahora arma esa regla: 7, 10, 13, 16", tipo: .regla(Regla(por: 3, mas: 4)),
                       guia: "¿Cuánto aumenta? ¿Qué iría en el lugar 0?", casi: "Casi. Compara tu lista con la que buscas.", bien: "Va de 3 en 3, y en el lugar 0 iría un 4."),

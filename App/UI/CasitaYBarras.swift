@@ -81,6 +81,8 @@ struct CasitaTactil: View {
                     Color.clear.frame(height: 1).id("final")
                 }
                 .scrollBounceBehavior(.basedOnSize)
+                // En un teléfono chico la que se desliza es la cuenta, no el teclado.
+                .frame(idealHeight: Pantalla.chica ? 90 : nil)
                 .onChange(of: hechas) { withAnimation(sinMovimiento ? nil : .default) { lector.scrollTo("final", anchor: .bottom) } }
             }
             if teclado, hechas < casita.preguntas.count {

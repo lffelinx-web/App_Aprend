@@ -41,7 +41,7 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "3 cajas iguales y 4 fichas. ¿Cómo se escribe?", tipo: .elegir(["3𝒙 + 4", "𝒙 + 3 + 4", "4𝒙 + 3"], correcta: 0),
                       guia: "3 cajas iguales son 3 veces 𝒙.", casi: "Casi. El número pegado a la 𝒙 dice cuántas cajas hay.", bien: "3𝒙 son las cajas, y + 4, las fichas."),
-            Ejercicio(instruccion: "Ahora con 2 cajas: que dé 9", tipo: .caja(Caja(veces: 2, mas: 1, meta: 9)),
+            Ejercicio(instruccion: "Guarda un número en las 2 cajas: que dé 9", tipo: .caja(Caja(veces: 2, mas: 1, meta: 9)),
                       guia: "Las dos cajas guardan el mismo número.", casi: "Casi. Prueba con otro número.", bien: "2(4) + 1 = 9. En cada caja va un 4."),
             Ejercicio(instruccion: "¿Cómo se escribe más corto n × 6?", tipo: .elegir(["n + 6", "n6", "6n"], correcta: 2),
                       guia: "El número va adelante de la letra.", casi: "Casi. Es 6 veces n.", bien: "6n: 6 veces n."),
@@ -97,7 +97,7 @@ extension Leccion {
                       guia: "Para sacar la mitad, primero necesitas el número.", casi: "Casi. La mitad es dividir entre 2.", bien: "Se escribe 𝒙 ÷ 2 − 1. Con el 8 da 3."),
             Ejercicio(instruccion: "¿Cuál es la tercera parte de un número?", tipo: .elegir(["3𝒙", "𝒙 − 3", "𝒙 ÷ 3"], correcta: 2),
                       guia: "Partir en tres partes iguales.", casi: "Casi. 3𝒙 es el triple, no la tercera parte.", bien: "𝒙 ÷ 3: se reparte entre 3."),
-            Ejercicio(instruccion: "Luis tiene 𝒙 años y Ana, 4 menos que él", tipo: .elegir(["4 − 𝒙", "𝒙 − 4", "𝒙 + 4"], correcta: 1),
+            Ejercicio(instruccion: "Luis tiene 𝒙 años. ¿Y Ana, con 4 menos?", tipo: .elegir(["4 − 𝒙", "𝒙 − 4", "𝒙 + 4"], correcta: 1),
                       guia: "Si Luis tuviera 10, ¿cuántos tendría Ana?", casi: "Casi. A los años de Luis les quitas 4.", bien: "𝒙 − 4: si Luis tiene 10, Ana tiene 6."),
             Ejercicio(instruccion: "Traduce la frase a símbolos", tipo: .traducir(Traduccion(["7 menos que", "el triple de", "un número"], [("3", 1), ("𝒙", 2), ("− 7", 0)], otras: ["7", "+ 3", "÷ 3"], prueba: "3(4) − 7 = 5")),
                       guia: "¿A quién se le quitan los 7? Eso va primero.", casi: "Casi. Los 7 se quitan al final.", bien: "Se escribe 3𝒙 − 7. Con el 4 da 5."),
@@ -265,13 +265,13 @@ extension Leccion {
         ejercicios: [
             Ejercicio(instruccion: "Un cuadrado de lado 𝒙. ¿Su perímetro?", tipo: .elegir(["𝒙 + 4", "2𝒙", "4𝒙"], correcta: 2),
                       guia: "¿Cuántos lados iguales tiene?", casi: "Casi. Son 4 lados, y cada uno mide 𝒙.", bien: "𝒙 + 𝒙 + 𝒙 + 𝒙 = 4𝒙."),
-            Ejercicio(instruccion: "Perímetro de cada rectángulo", tipo: .escribir([Cuenta("Lados 𝒙 y 5: 2𝒙 +", 10), Cuenta("Lados 𝒙 y 8: 2𝒙 +", 16), Cuenta("Lados 𝒙 y 1: 2𝒙 +", 2)]),
+            Ejercicio(instruccion: "Escribe el perímetro de cada rectángulo", tipo: .escribir([Cuenta("Lados 𝒙 y 5: 2𝒙 +", 10), Cuenta("Lados 𝒙 y 8: 2𝒙 +", 16), Cuenta("Lados 𝒙 y 1: 2𝒙 +", 2)]),
                       guia: "Cada lado está dos veces.", casi: "Casi. El lado que sí conoces también va dos veces.", bien: "5 + 5, 8 + 8 y 1 + 1."),
             Ejercicio(instruccion: "¿En qué se equivocó Estela?", tipo: .corregir(Correccion(
                 dice: "Un rectángulo mide 𝒙 y 4. Su perímetro es 𝒙 + 4.", dibujo: nil, error: "Solo sumó dos lados", otras: ["Se le olvidó el 4", "Multiplicó los lados"],
                 arregla: "Arréglalo: si 𝒙 = 6", .escribir([Cuenta("2𝒙 + 8 =", 20)]), guia: "¡Eso fue! Son 4 lados: 2𝒙 + 8.")),
                       guia: "Solo hay un error. ¿Cuántos lados tiene?", casi: "Casi. Cuenta los lados que sumó.", bien: "6 + 4 + 6 + 4 = 20."),
-            Ejercicio(instruccion: "Triángulo: cada lado mide 𝒙 + 1", tipo: .elegir(["3𝒙 + 1", "3𝒙 + 3", "𝒙 + 4"], correcta: 1),
+            Ejercicio(instruccion: "Triángulo de lados 𝒙 + 1. ¿Su perímetro?", tipo: .elegir(["3𝒙 + 1", "3𝒙 + 3", "𝒙 + 4"], correcta: 1),
                       guia: "Son 3 veces 𝒙 + 1.", casi: "Casi. El 1 también va 3 veces.", bien: "3(𝒙 + 1) = 3𝒙 + 3."),
             Ejercicio(instruccion: "Si 𝒙 = 7, ¿cuánto mide el perímetro?", tipo: .escribir([Cuenta("4𝒙 =", 28), Cuenta("2𝒙 + 6 =", 20), Cuenta("3𝒙 + 3 =", 24)]),
                       guia: "Cambia la 𝒙 por 7 y haz la cuenta.", casi: "Casi. Primero multiplica, luego suma.", bien: "¡Listo! Ya puedes con el examen."),

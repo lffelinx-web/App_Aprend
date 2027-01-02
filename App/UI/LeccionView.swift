@@ -42,6 +42,9 @@ struct LeccionView: View {
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 
+    /// A media clase de repaso, el examen sigue abierto: de ahí solo se regresa al examen.
+    private var enExamen: Bool { if case .examen = tienda.anterior { true } else { false } }
+
     private func salir() { if !tienda.ruta.isEmpty { tienda.ruta.removeLast() } }
 
     // MARK: Portada
@@ -67,7 +70,8 @@ struct LeccionView: View {
                 .accessibilityHidden(true)
                 VStack(spacing: 0) {
                     Text(leccion.saludo)
-                        .font(.titulo(23))
+                        .font(.titulo(Pantalla.chica ? 20 : 23))
+                        .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(16)
                         .background(.white, in: .rect(cornerRadius: 22))
@@ -81,8 +85,9 @@ struct LeccionView: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text(leccion.titulo).font(.titulo(31, .largeTitle)).accessibilityAddTraits(.isHeader)
                 Text(leccion.promesa).font(.texto(17))
-                Text("Primero la clase en el pizarrón. Después, \(leccion.ejercicios.count) ejercicios.").font(.texto(15, .subheadline))
+                Text("Primero el pizarrón; después, \(leccion.ejercicios.count) ejercicios.").font(.texto(15, .subheadline))
                 Button("Empezar la clase") { fase = .paso(0) }.buttonStyle(BotonGrande()).padding(.top, 6)
+                if !enExamen { BotonInicio() }
             }
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -117,7 +122,10 @@ struct LeccionView: View {
             .background(Color.amarillo.ignoresSafeArea(edges: .top))
         }
         .pie {
-            Button("Repetir la clase") { fase = .paso(0) }.buttonStyle(BotonGrande(fondo: .crema, letra: .tinta))
+            HStack(spacing: 12) {
+                Button("Repetir clase") { fase = .paso(0) }.buttonStyle(BotonGrande(fondo: .crema, letra: .tinta))
+                if !enExamen { BotonInicio() }
+            }
             Button(siguiente.texto, action: siguiente.accion).buttonStyle(BotonGrande())
         }
     }
@@ -139,6 +147,21 @@ private struct Triangulo: Shape {
             p.addLine(to: CGPoint(x: r.midX, y: r.maxY))
             p.closeSubpath()
         }
+    }
+}
+
+/// Para dejar la clase y descansar. Lleva la misma casita que la pestaña a la que va.
+private struct BotonInicio: View {
+    @Environment(Tienda.self) private var tienda
+
+    var body: some View {
+        Button { tienda.irAInicio() } label: {
+            HStack(spacing: 8) {
+                Image(systemName: "house.fill").accessibilityHidden(true)
+                Text("Ir a inicio")
+            }
+        }
+        .buttonStyle(BotonGrande(fondo: .crema, letra: .tinta))
     }
 }
 

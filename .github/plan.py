@@ -20,7 +20,8 @@ POR_MAC = 19  # clases que recorre una Mac en poco más de una hora
 MAS_DE_UN_ARCHIVO = {'ClasesArea': 'Circulo', 'ClasesAreaFiguras': 'Circulo', 'ClasesAreaCirculo': 'Circulo', 'ClasesPerimetro': 'Circulo', 'DibujosCirculo': 'Circulo',
                       'ClasesSucesionesRegla': 'Sucesiones', 'ClasesConversiones': 'Fracciones', 'LeccionBajoCero': 'Signos', 'ClasesTrazos': 'Angulos', 'ClasesTrazosNuevas': 'Angulos',
                       'DibujosAngulos': 'Angulos', 'ClasesTriangulosAngulos': 'Triangulos', 'ClasesTriangulosTrazos': 'Triangulos', 'ClasesTriangulosRectas': 'Triangulos',
-                      'ClasesTriangulosCirculos': 'Triangulos', 'ClasesCuadrilateros': 'Triangulos', 'ClasesCuadrilaterosNuevas': 'Triangulos', 'DibujosTriangulos': 'Triangulos'}
+                      'ClasesTriangulosCirculos': 'Triangulos', 'ClasesCuadrilateros': 'Triangulos', 'ClasesCuadrilaterosNuevas': 'Triangulos', 'DibujosTriangulos': 'Triangulos',
+                      'ClasesDatosPastel': 'Datos', 'ClasesDatosMedidas': 'Datos', 'ClasesAzar': 'Datos', 'DibujosDatos': 'Datos'}
 # Pantallas propias, que ninguna clase usa. Lo que no esté aquí cuenta como compartido.
 AJENOS = re.compile(r'(docs/|\.github/plan\.py|Tests/|README|CLAUDE\.md|\.gitignore|Package\.swift|fastlane/|App/Resources/Assets'
                     r'|App/Core/(Cuaderno|Evaluacion|Practica|Progreso|Temario)\.swift'
